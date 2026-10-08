@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://yt3.googleusercontent.com/a_ObkPAmsrQ3y0zk-_iehrJmFe5FSyRdctvWhTGyp1cLdDi5U5QDWIU6gCnPuYdLnypw-QWP=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/sblockgamer-avatar.jpg",
+    "output": "public/assets/landing/creators/sblockgamer-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/WBaE3RzJ7yqiNhdxhsp3vMuWjORKGtPzyCIi_YhjKjqcerryVsUErYXiaG7ER-tnmnwjKxeHLg=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "path": "assets/landing/creators/sblockgamer-banner.jpg",
+    "output": "public/assets/landing/creators/sblockgamer-banner.webp",
+    "type": "banner"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/WkVfkdk4fFPxWB1pI9KBriDuisOOgKa9cwhgNDRnx_xfjhgrpQPfxXKr-fZZbLQySjWISZKe=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/dark-radian-avatar.jpg",
+    "output": "public/assets/landing/creators/dark-radian-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/2Bt2Wp9vx23M-_olyd38RDwTTUKq7klyAwhhnrEsoVxsdmDrlJg9102RmC6ReAMOSw6SBG86fQ=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "path": "assets/landing/creators/dark-radian-banner.jpg",
+    "output": "public/assets/landing/creators/dark-radian-banner.webp",
+    "type": "banner"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/X9rsZhIAmlC2KaCF0EcqzfgA0I1Tbw3Jq-dTCEnIgZZhjHj8bXl91jKlijJlkHZcS8cIz0zW=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/rupeshplays69-avatar.jpg",
+    "output": "public/assets/landing/creators/rupeshplays69-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/tkd-Z2r-HI3-87a_Ogwh-cwOEZSW_G92ILLH6Pm9kkTRGMx0D50G86vS_tWqS4THYaWZQVYa9w=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "path": "assets/landing/creators/rupeshplays69-banner.jpg",
+    "output": "public/assets/landing/creators/rupeshplays69-banner.webp",
+    "type": "banner"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/pX6NpmdkeQYVVCqfdPgUdaShrhbNytTsfaRcqwsM6ZOMx-UcujPcrAJCcoluT3vb80XEpIIfSrw=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/kyuu3063-avatar.jpg",
+    "output": "public/assets/landing/creators/kyuu3063-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/ytc/AIdro_kGcrGwj8eO5n38sf-16qL6rP_kWOrDyl0yDYV5duKJfQ=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/missunknown-avatar.jpg",
+    "output": "public/assets/landing/creators/missunknown-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/zyPPsRQgXkX8TWUZ2R2rfvrwEj5_RsW3L130lupBedl_GGknSx8iGnsxmI5aFsnXAv0M4TTF2w=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "path": "assets/landing/creators/missunknown-banner.jpg",
+    "output": "public/assets/landing/creators/missunknown-banner.webp",
+    "type": "banner"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/4N9G6_m-Ezs54h_yYoDWqi84e-PDTHEKcAs0XE9kxYfsM3t4cZBK4Swtlcy-JZeqqYNJ64gH=s900-c-k-c0x00ffffff-no-rj",
+    "path": "assets/landing/creators/zycolx-avatar.jpg",
+    "output": "public/assets/landing/creators/zycolx-avatar.webp",
+    "type": "avatar"
+  },
+  {
+    "url": "https://yt3.googleusercontent.com/Kav0B_AxsIYKw0GSvVvNOWMV2fP7w7qLaUorQyHpglhCxM55pFPVAbmEgksK-nRkoLPvszfh=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+    "path": "assets/landing/creators/zycolx-banner.jpg",
+    "output": "public/assets/landing/creators/zycolx-banner.webp",
+    "type": "banner"
+  }
+]
