@@ -2,7 +2,7 @@
 .filters { position: absolute; width: 0; height: 0; pointer-events: none; }
 .bend, .face, .edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .bend { z-index: 0; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-.face { z-index: 1; background: rgb(255 255 255 / 6%); box-shadow: 0 4px 4px rgb(0 0 0 / 15%), 0 0 12px rgb(0 0 0 / 8%); }
+.face { z-index: 1; background: rgb(0 0 0 / 24%); box-shadow: 0 4px 4px rgb(0 0 0 / 22%), 0 0 12px rgb(0 0 0 / 16%); }
 .edge { z-index: 2; box-shadow: inset 3px 3px 3px rgb(255 255 255 / 45%), inset -3px -3px 3px rgb(255 255 255 / 45%); }
 .content { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
 @supports not (backdrop-filter: blur(3px)) { .face { background: rgb(17 42 145 / 65%); } }

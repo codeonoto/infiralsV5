@@ -89,7 +89,7 @@ export function CreatorsHero() {
         whileInView={uiMotion ? { opacity: [0.85, 1], y: [14, 0] } : { opacity: 1, y: 0 }}
         viewport={{once:true,amount:0.2}} transition={creatorsTransition}><span>#CREATE</span><span>YOUR OWN</span><span>STORY.</span></m.h1>
       <div className={styles.cards}>
-        {creators.filter(creator => ["sblockgamer", "dark-radian"].includes(creator.id)).map((creator, index) => <div className={`${styles.cardPosition} ${index === 0 ? styles.left : styles.right}`} key={creator.id} data-floating-card>
+        {creators.filter(creator => ["sblockgamer", "dark-radian", "rupesh-plays"].includes(creator.id)).map((creator, index) => <div className={`${styles.cardPosition} ${index === 0 ? styles.left : index === 1 ? styles.right : styles.third}`} key={creator.id} data-floating-card>
           <a className={styles.card} href={creator.socials.youtube!} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${creator.name} on YouTube`} onPointerEnter={event => {
             if (!motion || event.pointerType !== "mouse") return;
             tiltBounds.current.set(event.currentTarget, event.currentTarget.parentElement!.getBoundingClientRect());
