@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DiscordLogoIcon, YoutubeLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { discordUrl } from "@/content/site";
 import { setRadialFillOrigin } from "@/components/radial-fill";
+import { NotifyForm } from "@/components/notifications/notify-form";
 
 const socials = [
   { name: "Discord", href: discordUrl, icon: DiscordLogoIcon },
@@ -33,7 +34,6 @@ export function StoreComingSoon({ content = storeContent, coveredBy }: { content
   const root = useRef<HTMLElement>(null);
   // Coming-soon motion is explicitly enabled by the user; leave global site preferences alone.
   const [paused, setPaused] = useState(false);
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
     const element = root.current;
@@ -75,12 +75,6 @@ export function StoreComingSoon({ content = storeContent, coveredBy }: { content
     };
   }, [paused, coveredBy]);
 
-  function notify(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // No email service exists yet. Never report a subscription or retain an address.
-    setMessage("Email notifications aren’t open yet. Follow INFIRALS below for launch updates.");
-  }
-
   return <section ref={root} className="store-stage" data-nav-tone="canvas" aria-labelledby="store-title">
     <div className="store-topline"><span className="store-status">INFIRALS {content.name.toUpperCase()}</span><button className="store-motion-control" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume background animation" : "Pause background animation"} aria-pressed={paused}>{paused ? <PlayIcon size={15} weight="fill" aria-hidden="true" /> : <PauseIcon size={15} weight="fill" aria-hidden="true" />}</button></div>
     <h1 id="store-title" className="sr-only">INFIRALS {content.name}. Coming soon.</h1>
@@ -95,12 +89,7 @@ export function StoreComingSoon({ content = storeContent, coveredBy }: { content
       <div className="store-mascot"><Image src={content.image} alt={content.alt} width={800} height={1200} sizes="(max-width: 600px) 340px, 470px" preload /><span className="store-scribble" aria-hidden="true">{content.marker}</span></div>
       <div className="store-invite">
         <h2><span className="store-headline-strip">{content.headline[0]}</span><br /><span className="store-headline-strip">{content.headline[1]}</span></h2>
-        <form className="store-email" onSubmit={notify} aria-label={`${content.name} launch notifications`}>
-          <label className="sr-only" htmlFor="store-email">Your email address</label>
-          <input id="store-email" name="email" type="email" autoComplete="email" placeholder="Enter your email address" required aria-describedby="store-email-status" />
-          <button type="submit" onPointerEnter={setRadialFillOrigin}><span>Notify Me</span></button>
-        </form>
-        <p id="store-email-status" className="store-form-note" role="status">{message || "Email notifications open soon. Find us below in the meantime."}</p>
+        <NotifyForm name={content.name} />
         <nav className="store-socials" aria-label="INFIRALS social profiles">{socials.map(({ name, href, icon: SocialIcon }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`INFIRALS on ${name}`} onPointerEnter={setRadialFillOrigin}><SocialIcon size={23} weight={name === "Instagram" ? "regular" : "fill"} aria-hidden="true" /></a>)}</nav>
       </div>
     </div>

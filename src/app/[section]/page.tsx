@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   const { section } = await params;
   const platform = platformFor(section);
   if (!platform) notFound();
-  return pageMetadata(`${platform.name}. Coming Soon`, platform.description, `/${section}`);
+  return pageMetadata(platform.name, platform.description, `/${section}`);
 }
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {

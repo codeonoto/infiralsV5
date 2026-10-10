@@ -1,0 +1,40 @@
+# Notifications and cookie preferences
+
+Frontend: Vercel /api/notifications/[action] proxies the Cloudflare Worker at https://notifications.infirals.in. The Worker uses the infirals-notifications D1 database. No account authentication or commerce backend was added.
+
+The user has configured RESEND_API_KEY in the Worker. It is stored as an encrypted secret, alongside TURNSTILE_SECRET. Never commit or print these values. TURNSTILE_SITE_KEY is public. No secret is needed in the frontend or Vercel project.
+
+## Flow
+
+1. A visitor gives explicit consent to INFIRALS launch updates, covering Store, xStudio and xSkills.
+2. The Worker validates the email, consent, origin and single-use Turnstile token (including hostname and action).
+3. D1 saves a pending request; Resend sends the themed confirmation email. Sending failure never reports a successful signup.
+4. The visitor opens the confirmation page and presses Confirm. Merely opening a link does not subscribe them, which avoids email scanners confirming it.
+5. Only confirmed records belong on the launch announcement list. Confirmation tokens are random, hashed in D1, expire after 24 hours, and are consumed once.
+6. A signed unsubscribe link and one-click POST endpoint stop announcements and invalidate remembered sessions. Resending preserves older unsubscribe links.
+
+The browser cookie contains an opaque random ID, not an email address. D1 keeps only its hash. The HttpOnly, Secure, SameSite=Lax cookie expires after 90 days and is only stored with functional-cookie permission. Without that permission, the current mounted site can display success in memory, but a reload forgets it. Changing or forgetting the remembered address does not unsubscribe the server record.
+
+Cookie preferences are stored locally for 180 days. Accept enables remembering; Essential only disables it. Preferences can be reopened from every footer or the fixed cookie control. No analytics or advertising cookies are currently installed. Privacy details are published at /privacy.
+
+## Free-tier safeguards
+
+At most three confirmation requests per address per hour, at least 60 seconds apart; at most 80 provider sends reserved per UTC day across this application. These safeguards leave headroom under the provider's free daily quota but do not account for emails sent by other applications in the same provider account. No paid subscription or overage option was enabled.
+
+Pending requests older than seven days past expiry, expired sessions and old daily budget rows are cleaned during subsequent signups. Email addresses, bearer tokens and credentials are never logged by this Worker. Query strings and automatic invocation logs are disabled/redacted in Worker observability.
+
+## Verification
+
+Run `node --test tests/notifications.test.mjs` for SQL-backed workflow tests. Tests use an in-memory SQLite database and mock only outbound provider/Turnstile requests; they send no real email. Run `npm run lint`, `npm run typecheck` and `npm run build` for the site.
+
+Production testing must additionally check a real confirmation email, its confirmation button, reload persistence, cross-page masked status, Essential only, and unsubscribe. A real managed challenge needs a human if Cloudflare asks for interaction; never bypass it. Test delivery and inbox placement are separate from API acceptance.
+
+## Operations
+
+- Dashboard: Cloudflare → Workers & Pages → infirals-notifications → Settings → Variables and Secrets.
+- Subscriber database: Cloudflare → D1 → infirals-notifications. Future announcements must query confirmed subscribers only and must include unsubscribe support. No automatic launch broadcast is configured.
+- Schema: workers/notifications/schema.sql. Worker source and non-secret configuration: workers/notifications/worker.mjs and wrangler.jsonc.
+- When deploying through the API, preserve existing secret_text bindings. Do not overwrite user-added sending credentials.
+- V5 sitemap: https://infirals.in/sitemap.xml. Google Search Console resubmission was accepted on 10 October 2026. Its old discovered-page count remains until Google reads the new sitemap.
+- Homepage title: Where Play Meets Possibility | INFIRALS. Route titles use the route name, for example Realms | INFIRALS.
+- Favicons and general Open Graph thumbnails use the square logo; large Twitter cards retain the brand banner. Editorial article sharing retains its cover image. Preview layout and cached previews are controlled by the receiving application.

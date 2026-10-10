@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "infirals-notifications",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-10",
+  "workers_dev": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "infirals-notifications", "database_id": "d6a69c1f-c178-45d9-8ad3-c79902b4c1f5" }],
+  "vars": { "SITE_URL": "https://infirals.in", "TURNSTILE_SITE_KEY": "0x4AAAAAAFS30l3i4nd2TbSq" },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "redact_query_string": true }
+}

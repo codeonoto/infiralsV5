@@ -17,11 +17,11 @@ import "./realms.css";
 import "./page-refinements.css";
 
 export const metadata: Metadata = {
-  title: "Realms — Our Minecraft story",
+  title: "Realms",
   alternates: { canonical: "/realms" },
   description: "Explore the INFIRALS Minecraft story, from the community today to Spirals MC, four Half Heart seasons, INFIRALS SMP and Winzestiers.",
-  openGraph: { url: "/realms", type: "website", siteName: "INFIRALS", title: "The Realms Chronicle | INFIRALS", description: "The worlds we built. The people who made them matter.", images: [{ url: "/assets/realms/osaka-editorial.webp", width: 1672, height: 941, alt: "Editorial illustration based on Osaka from the Spirals MC archive" }] },
-  twitter: { card: "summary_large_image", images: ["/assets/realms/osaka-editorial.webp"] },
+  openGraph: { url: "/realms", type: "website", siteName: "INFIRALS", title: "Realms | INFIRALS", description: "The worlds we built. The people who made them matter.", images: [{ url: "/assets/brand/infirals-icon.png", width: 512, height: 512, alt: "INFIRALS infinity and feather logo" }] },
+  twitter: { card: "summary_large_image", title: "Realms | INFIRALS", images: ["/assets/realms/osaka-editorial.webp"] },
 };
 const totalPlayers: Record<number, number> = { 1: 443, 2: 800, 3: 1227, 4: 1674 };
 const heartStories = [

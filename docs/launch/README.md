@@ -26,6 +26,6 @@ The old infirals Vercel project is paused. Its project and deployment URLs retur
 
 ## Remaining Coming Soon work
 
-Notify Me currently tells visitors that notifications are not open. It does not save addresses or send messages. Before activation, implement persistent subscriptions, consent and double confirmation, unsubscribe handling, abuse protection, a scoped sending key and an end-to-end delivery test. The email template alone does not activate this flow.
+Notify Me now has persistent subscriptions, explicit consent, confirmation and unsubscribe flows, masked browser memory and bot protection. The live service and verification details are recorded in notifications.md. No automated launch broadcast has been scheduled.
 
 Web DNS records remain DNS-only for Vercel's CDN and certificates. Cloudflare manages DNS and incoming routing; its web proxy/WAF is not active for these hostnames. Cloudflare settings use strict TLS and minimum TLS 1.2 for any proxied traffic. Required mail and domain verification records were retained.

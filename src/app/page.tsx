@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
-export const metadata = { ...pageMetadata("Play your own game.", "A connected ecosystem for gamers, creators, competitors, digital talent, and learners. Explore INFIRALS and join our community.", "/"), title: { absolute: "INFIRALS | Play your own game." } };
+export const metadata = { ...pageMetadata("Where Play Meets Possibility", "A connected ecosystem for gamers, creators, competitors, digital talent, and learners. Explore INFIRALS and join our community.", "/"), title: { absolute: "Where Play Meets Possibility | INFIRALS" } };
 import { KeywordText } from "@/components/keyword-text";
 import Image from "next/image";
 import Link from "next/link";
