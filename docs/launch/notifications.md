@@ -38,3 +38,12 @@ Production testing must additionally check a real confirmation email, its confir
 - V5 sitemap: https://infirals.in/sitemap.xml. Google Search Console resubmission was accepted on 10 October 2026. Its old discovered-page count remains until Google reads the new sitemap.
 - Homepage title: Where Play Meets Possibility | INFIRALS. Route titles use the route name, for example Realms | INFIRALS.
 - Favicons and general Open Graph thumbnails use the square logo; large Twitter cards retain the brand banner. Editorial article sharing retains its cover image. Preview layout and cached previews are controlled by the receiving application.
+
+### Production verification — 10 October 2026
+
+- Vercel production deployment `dpl_6ncFrtdg6DFdCUKyPFe8qinQ2ahc` is Ready; release `db8c972` is live on infirals.in.
+- All 18 public routes, 100 referenced assets, internal anchors, canonical metadata, sitemap and robots passed the live audit. Retired and unknown routes return 404.
+- A real signup through the Store form passed production Turnstile verification and sent a themed confirmation email to the owner's supplied INFIRALS inbox. The owner confirmed delivery and completion; D1 records the subscription as confirmed. Only one provider send was reserved for this test.
+- Browser verification covered pending masked status after reload and across Store/xSkills, saved cookie preferences, Essential only clearing remembered browser state, mobile preferences at 390 × 844, and Escape dismissal.
+- Unsubscribe, expired confirmation, resend limits, token hashing, send failures and daily budgets passed SQL-backed automated tests. Live unsubscribe was not used on the owner's confirmed subscription.
+- Both provider and Turnstile credentials are secret_text bindings. No credentials are included in this repository.
