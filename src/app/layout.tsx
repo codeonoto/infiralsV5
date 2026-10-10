@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { RouteTransition } from "@/components/route-transition";
 import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
 import { BrowserPreferences } from "@/components/privacy/browser-preferences";
+import { SiteInsights } from "@/components/site-insights";
 import "./globals.css";
 import "./home.css";
 const sans = Archivo_Narrow({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
   },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /></BrowserPreferences></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /><SiteInsights/></BrowserPreferences></body></html>;
 }
