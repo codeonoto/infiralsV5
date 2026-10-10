@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Anton, Barlow_Condensed } from "next/font/google";
+import { Archivo_Narrow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { RouteTransition } from "@/components/route-transition";
+import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
 import "./globals.css";
 import "./home.css";
-const sans = Inter({ subsets: ["latin"], variable: "--font-body" });
-const display = Anton({ subsets: ["latin"], variable: "--font-display", weight: "400" });
-const editorial = Barlow_Condensed({ subsets:["latin"], variable:"--font-editorial", weight:"700", display:"swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const sans = Archivo_Narrow({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = IBM_Plex_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", weight: ["400", "700"], display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "600", "700"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://infirals.in"),
   title: { default: "INFIRALS | Play your own game.", template: "%s | INFIRALS" },
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images:["/assets/brand/infirals-share.jpg"] },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable} ${editorial.variable}`}><body id="top"><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /></body></html>;
 }

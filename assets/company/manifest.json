@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-10-09",
+  "tool": "Built-in image_gen",
+  "references": [
+    "assets/landing/services/minecraft.png",
+    "public/assets/brand/infirals-logo.png"
+  ],
+  "assets": [
+    {
+      "name": "vision-paths",
+      "route": "/vision",
+      "prompt": "Use case: stylized-concept. Create a premium tactile 3D illustration for an INFIRALS editorial website, not a screenshot. Reference 1 defines the teddy identity: honey-beige plush bear with dense curly fur, mint chunky knitted beanie, mint sunglasses, friendly black nose, dark paw pads. Reference 2 defines the existing infinity-feather logo; integrate it as small dark green embroidered thread on the beanie cuff as seen in reference 1. Keep character proportions and identity. Warm pale gray seamless studio backdrop and floor, soft daylight, honest tactile fur/knit/paper/clay materials, restrained mint and small yellow accents. No typography, captions, watermarks, invented logos, neon, religious props or rendered UI. Landscape 3:2 composition, all important objects within central 80%, generous breathing room. Scene: the teddy sitting on a broad ivory plinth at a junction of three elegant physical looping mint paths, like sculptural ribbon roads on the studio floor. One small yellow sphere travels along a path; the bear gently holds one end of the ribbon with a paw. An optimistic metaphor for different passions meeting in a community. Hero for Our Vision. Full body bear occupies about 55% of height, slightly right of center, paths create a clean low horizontal composition. No extra characters."
+    },
+    {
+      "name": "about-table",
+      "route": "/about",
+      "prompt": "Use case: stylized-concept. Create a premium tactile 3D illustration for an INFIRALS editorial website, not a screenshot. Reference 1 defines the teddy identity: honey-beige plush bear with dense curly fur, mint chunky knitted beanie, mint sunglasses, friendly black nose, dark paw pads. Reference 2 defines the existing infinity-feather logo; integrate it as small dark green embroidered thread on the beanie cuff as seen in reference 1. Keep character proportions and identity. Warm pale gray seamless studio backdrop and floor, soft daylight, honest tactile fur/knit/paper/clay materials, restrained mint and small yellow accents. No typography, captions, watermarks, invented logos, neon, religious props or rendered UI. Landscape 3:2 composition, all important objects within central 80%, generous breathing room. Scene: a single branded teddy seated at a low round ivory community table, one paw welcoming the viewer toward an empty mint stool. On the table only a miniature grass-block cube, a simple matte black controller, and two blank ivory paper cards with one yellow pencil. These are a still-life metaphor for gaming, making and meeting, not actual people or real team members. About Us page narrative illustration. Three-quarter view, full body character centered-left, table centered-right, warm calm physical product photography, landscape 3:2. No other bears or humans."
+    },
+    {
+      "name": "future-workspace",
+      "route": "/future-platforms",
+      "prompt": "Use case: stylized-concept. Create a premium tactile 3D illustration for an INFIRALS editorial website, not a screenshot. Reference 1 defines the teddy identity: honey-beige plush bear with dense curly fur, mint chunky knitted beanie, mint sunglasses, friendly black nose, dark paw pads. Reference 2 defines the existing infinity-feather logo; integrate it as small dark green embroidered thread on the beanie cuff as seen in reference 1. Keep character proportions and identity. Warm pale gray seamless studio backdrop and floor, soft daylight, honest tactile fur/knit/paper/clay materials, restrained mint and small yellow accents. No typography, captions, watermarks, invented logos, neon, religious props or rendered UI. Landscape 3:2 composition, all important objects within central 80%, generous breathing room. Scene: the teddy at a minimal ivory creative desk, reading an open blank book, with a closed silver laptop leaning against a mint rounded block and a single oversized yellow pencil beside it. A small stack of two ivory books sits on the floor. One simple mint arch rises behind the desk like an open doorway toward a future chapter. No screen visible, no charts, no UI, no writing on books. Full body bear toward center-right, engaging three-quarter angle, tactile premium product illustration with strong clean silhouette and purposeful asymmetry. Future learning and creative platforms website. Landscape 3:2."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export function HomeLoader() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotionPreference();
   useEffect(() => {
-    if (!root.current || !motion) return;
+    if (!root.current || !motion || document.documentElement.dataset.siteNavigated === "true") return;
     const started = performance.now();
     let disposed = false;
     let completed = 0;

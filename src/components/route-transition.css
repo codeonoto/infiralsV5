@@ -1,0 +1,72 @@
+.site-route-transition {
+  --transition-color: #f3f0e9;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+.site-route-transition[data-phase="leave"],
+.site-route-transition[data-phase="covered"],
+.site-route-transition[data-phase="enter"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+.site-transition-tile {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(20% + 1px);
+  background: var(--transition-color);
+  clip-path: inset(0% 100% 0% 0%);
+  overflow: hidden;
+  will-change: clip-path;
+}
+html[data-route-refresh="true"] .site-route-transition { visibility: visible; pointer-events: auto; }
+html[data-route-refresh="true"] .site-transition-tile { clip-path: inset(0%); }
+.site-transition-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(100px, 14vw, 160px);
+  aspect-ratio: 448 / 302;
+  transform: translate(-50%, -50%);
+  background: #000;
+  mask: url('/brand/infirals-mark.svg') center / contain no-repeat;
+}
+html[data-site-navigated="true"][data-motion] .home-loader { display: none; }
+html[data-motion="off"] .site-route-transition { display: none; }
+.realms-menu.realms-menu[data-state] {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  animation: none !important;
+  transform-origin: top center;
+}
+.realms-menu.realms-menu::before { display: none; }
+.realms-page .realms-mark {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  --realms-mark-progress: 0;
+}
+.realms-page .realms-mark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -.025em;
+  bottom: .015em;
+  width: calc(100% + .05em);
+  height: .1em;
+  background: var(--realms-accent, #c03f13);
+  clip-path: polygon(0 30%, 23% 0, 52% 18%, 75% 8%, 100% 30%, 98% 100%, 69% 72%, 31% 92%, 1% 72%);
+  transform: scaleX(var(--realms-mark-progress));
+  transform-origin: left center;
+}
+.realms-page .realms-mark[data-realms-mark="highlight"]::after {
+  height: .7em;
+  bottom: .05em;
+  opacity: .23;
+}

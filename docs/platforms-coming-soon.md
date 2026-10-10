@@ -1,0 +1,11 @@
+# xStudio and xSkills coming soon
+
+2026-10-10. The old generic hero, concept artwork, feature lists and status prose were replaced on `/xstudios` and `/xskills` with the approved Store coming-soon composition. Their metadata labels both platforms planned. No marketplace, course catalog, launch date or subscription success was introduced.
+
+The existing Store component accepts small static content props; Store defaults preserve its approved teddy, headline and behavior. Each platform gets a new transparent mascot generated with the supplied logo and mascot references. Prompts and originals: `assets/platforms/manifest.md`. The xStudio teddy has headphones, tablet and stylus; xSkills has clear mint glasses, open notebook and pencil. Ivory chest embroidery uses the supplied asymmetric INFIRALS logo, with feather above the infinity loop. Marker labels are positioned above the embroidery so the brand remains visible.
+
+Both pages inherit alternating moving typography, manual icon pause, per-row offscreen pausing, hidden-tab pausing, cleanup, email validation, social links and the grouped light footer. The explicit coming-soon motion opt-in follows the approved Store implementation; shared site motion preferences and homepage interactions are unchanged. Email notifications remain a truthful preview; no email is sent or stored.
+
+Validation: lint and typecheck passed; production build passed. Browser inspected at 1440 x 1000 and 390 x 844. Both mobile documents have scrollWidth equal to clientWidth (378px), no horizontal overflow. Four rows run in alternating directions; Enter pauses all rows; footer scroll pauses all offscreen rows. xStudio email submission using Tab/Enter returns the availability notice. Navigation switches platform names/assets correctly and returns to the original Store asset. Shared React review: effects have cleanup, continuous motion does not update React state, data props are serializable, page stays a Server Component, controls have accessible names, and keyed platform changes reset local UI state.
+
+Previews: `assets/review/xstudio-coming-soon-desktop.jpg`, `assets/review/xstudio-coming-soon-mobile.jpg`, `assets/review/xskills-coming-soon-desktop.jpg`, `assets/review/xskills-coming-soon-mobile.jpg`.

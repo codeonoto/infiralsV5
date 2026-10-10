@@ -1,0 +1,115 @@
+.page { --career-gutter:clamp(24px,5vw,100px); margin-top:-108px; background:#000; color:#fff; font-family:var(--font-body),Arial,sans-serif; }
+.page h1,.page h2,.page h3 { font-family:var(--font-editorial),Impact,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:-.035em; margin:0; }
+.hero { display:flex; flex-direction:column; justify-content:center; min-height:80svh; padding:170px var(--career-gutter) 120px; }
+.hero h1 { font-size:clamp(88px,10vw,190px); line-height:.95; }
+.hero p { max-width:850px; margin:35px 0 0; font-size:clamp(24px,2.2vw,38px); line-height:1.35; color:#bdbdbd; }
+.chapter { position:relative; z-index:2; padding:110px var(--career-gutter) 130px; background:#fff; color:#000; border-radius:64px 64px 0 0; }
+.roles { display:grid; grid-template-columns:25% minmax(0,1fr); gap:60px; align-items:start; }
+.roles h2 { font-size:clamp(62px,7vw,110px); line-height:.93; padding-top:25px; }
+.roleList { min-width:0; }
+.roleRow { display:grid; grid-template-columns:1.8fr minmax(100px,1fr) auto; gap:24px; align-items:center; padding:25px 12px; border-bottom:1px solid #c9c9c9; color:#000; transition:background .35s; }
+.roleRow:first-child { border-top:1px solid #c9c9c9; }
+.roleRow strong { font-size:clamp(21px,1.8vw,29px); font-weight:700; }
+.roleRow > span { font-size:20px; color:#555; }
+.roleRow .applyLabel { display:flex; align-items:center; gap:12px; color:#000; font-size:16px; font-weight:700; }
+.applyLabel svg { box-sizing:content-box; border:1px solid #888; border-radius:8px; padding:8px; transition:transform .35s; }
+.roleRow:hover,.roleRow:focus-visible { background:#f0f0f0; }
+.roleRow:hover svg { transform:translate(2px,-2px); }
+.jobHero { padding:160px var(--career-gutter) 95px; }
+.jobHeroInner,.detailGrid,.applyInner { width:min(100%,1280px); margin-inline:auto; }
+.back { display:inline-flex; align-items:center; gap:10px; color:#bcbcbc; font-size:15px; font-weight:700; margin-bottom:35px; }
+.back:hover { color:#fff; }
+.eyebrow { display:block; font:600 11px/1.4 var(--font-mono),monospace; color:#888; letter-spacing:.06em; margin-bottom:22px; text-transform:uppercase; }
+.jobHero h1 { font-size:clamp(64px,7.5vw,140px); line-height:.94; max-width:1050px; }
+.heroDetails { display:grid; grid-template-columns:1.4fr minmax(260px,1fr); gap:80px; margin-top:50px; }
+.heroDetails > p { font-size:25px; line-height:1.4; margin:0; max-width:700px; }
+.facts { border-top:1px solid #555; padding-top:16px; margin:0 0 24px; }
+.facts div { display:grid; grid-template-columns:90px 1fr; gap:16px; padding:9px 0; }
+.facts dt { font:11px var(--font-mono),monospace; text-transform:uppercase; color:#999; }
+.facts dd { font-size:17px; margin:0; }
+.applyButton { display:inline-flex; align-items:center; gap:18px; padding:15px 22px; border-radius:32px; background:#fff100; color:#000; font-size:18px; font-weight:700; transition:background .35s; }
+.applyButton:hover { background:#e4e4e4; }
+.detailBody { position:relative; z-index:2; padding:90px var(--career-gutter) 110px; background:#fff; color:#000; }
+.detailGrid { display:grid; grid-template-columns:250px minmax(0,1fr); gap:90px; }
+.sidebar { position:sticky; top:140px; align-self:start; }
+.sidebar .facts { border-color:#ddd; }
+.sidebar dd { color:#333; }
+.sidebar a { display:block; margin-top:16px; color:#555; font-size:17px; }
+.sidebar a:hover { color:#000; text-decoration:underline; text-underline-offset:4px; }
+.section { margin-bottom:90px; scroll-margin-top:140px; }
+.section:last-child { margin-bottom:0; }
+.section h2 { font-size:clamp(42px,4.3vw,72px); line-height:.97; max-width:800px; margin-bottom:28px; }
+.section p { font-size:20px; line-height:1.6; margin:0 0 22px; }
+.numbered { list-style:none; margin:0; padding:0; counter-reset:items; }
+.numbered li { counter-increment:items; display:grid; grid-template-columns:30px 1fr; gap:18px; border-top:1px solid #ddd; padding:20px 0; font-size:19px; line-height:1.5; }
+.numbered li::before { content:counter(items,decimal-leading-zero); color:#888; font:11px var(--font-mono),monospace; padding-top:6px; }
+.qualities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
+.qualities h3 { font-size:27px; line-height:1.1; margin-bottom:12px; }
+.qualities p { font-size:18px; line-height:1.55; }
+.applySection { padding:100px var(--career-gutter) 120px; background:#000; color:#fff; scroll-margin-top:100px; }
+.applyInner { display:grid; grid-template-columns:1fr 1.2fr; gap:90px; }
+.applyInner h2 { font-size:clamp(52px,6vw,96px); line-height:.95; }
+.applySection .numbered li { border-color:#333; }
+.applySection .applyButton { margin-top:28px; }
+.email { display:block; margin-top:20px; color:#aaa; font-size:17px; overflow-wrap:anywhere; }
+.page a:focus-visible { outline:3px solid #1eaa62; outline-offset:5px; }
+@media (max-width:1050px) { .page { margin-top:-102px; }.roles { grid-template-columns:22% minmax(0,1fr); gap:30px; }.detailGrid { grid-template-columns:210px minmax(0,1fr); gap:45px; }.heroDetails,.applyInner { gap:40px; } }
+@media (max-width:760px) { .hero { min-height:78svh; padding-top:145px; padding-bottom:90px; }.hero h1 { font-size:clamp(74px,16vw,110px); }.hero p { font-size:26px; }.chapter { padding:65px var(--career-gutter) 80px; border-radius:36px 36px 0 0; }.roles { display:block; }.roles h2 { font-size:64px; margin-bottom:40px; }.roleRow { grid-template-columns:1fr auto; gap:12px; padding:24px 0; }.roleRow strong { font-size:25px; }.roleRow > span { font-size:18px; grid-column:1; }.roleRow .applyLabel { grid-column:2; grid-row:1 / span 2; font-size:14px; gap:8px; }.jobHero { padding:140px var(--career-gutter) 65px; }.jobHero h1 { font-size:clamp(56px,13vw,82px); }.heroDetails { display:block; margin-top:34px; }.heroDetails > p { font-size:23px; margin-bottom:36px; }.detailBody { padding-top:60px; padding-bottom:70px; }.detailGrid { display:block; }.sidebar { position:static; margin-bottom:65px; padding-bottom:30px; border-bottom:1px solid #ddd; }.section { margin-bottom:65px; }.section h2 { font-size:44px; }.section p { font-size:19px; }.qualities { grid-template-columns:1fr; gap:22px; }.applyInner { display:block; }.applyInner h2 { font-size:60px; margin-bottom:40px; }.applySection { padding-top:70px; padding-bottom:90px; } }
+@media (prefers-reduced-motion:reduce) { .page a,.applyLabel svg { transition:none; } }
+.hero { min-height:calc(100svh + 100px); justify-content:flex-start; padding-top:190px; padding-bottom:100px; }
+.heroRoles { margin-top:85px; }
+.heroRoles .roles { grid-template-columns:23% minmax(0,1fr); gap:60px; }
+.heroRoles .roles h2 { font-size:clamp(44px,4.5vw,76px); }
+.heroRoles .roleRow { color:#fff; border-color:#444; }
+.heroRoles .roleRow > span { color:#a8a8a8; }
+.heroRoles .roleRow .applyLabel { color:#fff; }
+.heroRoles .roleRow:hover,.heroRoles .roleRow:focus-visible { background:#171717; }
+.jobHero { padding-block:170px 100px; }
+.jobHeroInner { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr); align-items:center; gap:clamp(45px,5vw,90px); }
+.jobHero h1 { font-size:clamp(64px,6.7vw,124px); line-height:.97; }
+.jobSummary { font-size:clamp(23px,1.85vw,30px); line-height:1.45; color:#c6c6c6; margin:36px 0 0; max-width:680px; }
+.applicationCard { background:#f5f5f5; color:#111; border:1px solid #dedede; border-radius:24px; overflow:hidden; }
+.cardHeading { padding:30px; text-align:center; border-bottom:1px solid #d5d5d5; }
+.cardLabel { display:inline-block; font:500 11px var(--font-mono),monospace; text-transform:uppercase; letter-spacing:.06em; border:1px solid #c7c7c7; border-radius:20px; padding:8px 12px; }
+.cardHeading h2 { font-size:35px; line-height:1.05; margin:20px 0 12px; }
+.cardHeading p { font-size:17px; line-height:1.45; color:#555; margin:0; }
+.cardAction { padding:28px 30px; }
+.cardAction > strong { display:block; text-align:center; font-size:27px; line-height:1.2; margin-bottom:23px; }
+.cardButton { display:flex; justify-content:center; align-items:center; gap:16px; width:100%; border-radius:30px; padding:16px 20px; background:#111; color:#fff; font-size:19px; font-weight:700; transition:background .25s; }
+.cardButton:hover { background:#333; }
+.cardBadges { display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-top:20px; color:#555; font-size:14px; }
+.cardBadges span { display:inline-flex; align-items:center; gap:6px; }
+.cardSkills { padding:28px 30px; border-top:1px solid #d5d5d5; }
+.cardSkills h3 { font:600 11px var(--font-mono),monospace; letter-spacing:.06em; margin-bottom:18px; }
+.cardSkills ul { padding:0; margin:0; list-style:none; display:grid; gap:13px; }
+.cardSkills li { display:grid; grid-template-columns:18px 1fr; gap:10px; font-size:17px; line-height:1.35; }
+.cardSkills svg { margin-top:3px; }
+.cardFoot { border-top:1px solid #d5d5d5; padding:18px 25px; text-align:center; font-size:14px; color:#666; }
+.detailGrid { grid-template-columns:285px minmax(0,1fr); gap:65px; }
+.sidebar { position:static; top:auto; padding-right:35px; border-right:1px solid #ddd; align-self:stretch; }
+.sidebarHeading { font:600 12px/1.4 var(--font-mono),monospace !important; color:#777; letter-spacing:0 !important; margin-bottom:18px !important; }
+.sidebar .facts { padding:0; margin-bottom:42px; }
+.sidebar .facts div { display:block; padding:17px 0; border-bottom:1px solid #ddd; }
+.sidebar .facts dt { margin-bottom:7px; }
+.sidebar .facts dd { font-size:18px; line-height:1.35; color:#111; }
+.interviewSteps { list-style:none; counter-reset:interview; padding:0; margin:0; border-top:1px solid #ddd; }
+.interviewSteps li { position:relative; counter-increment:interview; padding:20px 0 20px 35px; border-bottom:1px solid #ddd; }
+.interviewSteps li::before { content:counter(interview,decimal-leading-zero); position:absolute; left:0; top:23px; font:11px var(--font-mono),monospace; }
+.interviewSteps strong { font-size:18px; line-height:1.3; }
+.interviewSteps p { font-size:16px; line-height:1.5; margin:8px 0 0; color:#555; }
+@media(max-width:1050px) { .jobHeroInner { grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr); gap:35px; }.jobHero h1 { font-size:72px; }.detailGrid { grid-template-columns:250px minmax(0,1fr); gap:40px; }.sidebar { padding-right:25px; } }
+@media(max-width:760px) { .hero { min-height:100svh; padding-top:145px; padding-bottom:75px; }.heroRoles { margin-top:55px; }.heroRoles .roles { display:block; }.heroRoles .roles h2 { font-size:48px; padding-top:0; margin-bottom:25px; }.jobHero { padding-top:135px; padding-bottom:65px; }.jobHeroInner { display:block; }.jobHero h1 { font-size:clamp(56px,13vw,82px); }.jobSummary { margin-top:26px; font-size:23px; }.applicationCard { margin-top:42px; }.detailGrid { display:block; }.sidebar { border-right:0; padding-right:0; padding-bottom:40px; }.cardHeading,.cardAction,.cardSkills { padding:26px; } }
+@media(prefers-reduced-motion:reduce) { .cardButton { transition:none; } }
+.jobHeroInner { align-items:start; }
+.back { padding:18px 28px; border:0; border-radius:18px; background:#fff; color:#000; font:700 18px/1.4 var(--font-body),Arial,sans-serif; margin-bottom:45px; }
+.back:hover { background:#f5f5f5; color:#000; }
+.applyInner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:70px; align-items:start; }
+.applyInner h2 { font-size:clamp(56px,6.5vw,104px); line-height:.96; }
+.applyInner .eyebrow { color:#bbb; margin-bottom:14px; }
+.applySection .numbered li { padding:20px 0; font-size:20px; font-weight:600; line-height:1.5; }
+.applySection .numbered li:last-child { border-bottom:1px solid #333; }
+.applySection .applyButton { margin-top:24px; font-size:18px; padding:16px 24px; }
+.applySection .email { font:500 11px/1.6 var(--font-mono),monospace; color:#bcbcbc; margin-top:15px; }
+@media(min-width:601px) and (max-width:1050px) { .page { margin-top:-108px; } }
+@media(max-width:1050px) { .applyInner { gap:40px; }.applySection .applyButton { font-size:16px; } }
+@media(max-width:760px) { .back { font-size:18px; padding:16px 24px; }.applyInner { display:block; }.applyInner h2 { font-size:60px; margin-bottom:35px; }.applySection .applyButton { font-size:16px; padding-inline:18px; }.applySection .numbered li { font-size:19px; } }

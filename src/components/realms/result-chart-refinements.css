@@ -1,0 +1,12 @@
+.realms-page .result-comparison-ten .result-chart-key-primary { margin-bottom:9px; }
+.realms-page .result-comparison-ten .result-chart-key-primary button:nth-child(2)>span { background:var(--line-ink); }
+.realms-page .result-comparison-ten .result-chart-key-secondary { gap:8px; margin-top:0; margin-bottom:13px; }
+.realms-page .result-comparison-ten .result-chart-key-secondary button { gap:6px; padding:7px 9px; font-size:13px; letter-spacing:.04em; }
+.realms-page .result-comparison-ten .result-chart-key-secondary button>span { width:18px; height:2px; background:repeating-linear-gradient(90deg,var(--line-ink) 0 2px,transparent 2px 5px); }
+@media(max-width:767px) { .realms-page .result-comparison-ten .result-chart-key-primary button { font-size:15px; }.realms-page .result-comparison-ten .result-chart-key-secondary button { font-size:11px; padding:6px; } }
+.realms-page .result-comparison{min-width:0;max-width:100%}.realms-page .result-comparison .result-chart-canvas>svg{height:auto;aspect-ratio:970/330;min-height:0}.realms-page .result-comparison .result-chart-categories button{min-width:0}.realms-page .result-comparison .result-chart-categories button>svg{width:26px;height:26px;min-height:0;max-height:none;flex:none}.realms-page .result-chart-key button{min-width:0;max-width:100%;white-space:normal}.realms-page .result-chart-key button>span{flex-shrink:0}
+@media(max-width:767px){.realms-page .result-comparison .result-chart-canvas>svg{min-height:160px}.realms-page .result-comparison .result-chart-categories{gap:6px;padding-inline:0}.realms-page .result-comparison .result-chart-categories button{font-size:clamp(9px,2.15vw,12px);letter-spacing:.035em;line-height:1.15;padding:10px 2px;gap:7px}.realms-page .result-comparison .result-chart-categories button>svg{width:24px;height:24px}.realms-page .result-chart-key-primary{display:grid;grid-template-columns:1fr;gap:7px}.realms-page .result-chart-key-primary button{justify-content:flex-start;font-size:14px;padding:9px}.realms-page .result-chart-key-primary button b{margin-left:auto;white-space:nowrap}.realms-page .result-chart-key-secondary{gap:6px}.realms-page .result-chart-heading h3{font-size:clamp(28px,8vw,45px)}}
+
+@media(max-width:767px){.realms-page .result-comparison .result-chart-categories button{overflow-wrap:anywhere}}
+
+@media(max-width:420px){.realms-page .result-comparison .result-chart-categories button:nth-child(4)>span{font-size:8px;letter-spacing:0;white-space:nowrap}}

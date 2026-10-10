@@ -1,0 +1,8 @@
+/* Route flag keeps the shared geometry and surface masks intact. */
+.reference-header.site-header[data-creators="true"] { background:#002ac2; color:#fff; }
+.reference-header[data-creators="true"] > .header-inner .reference-nav { background:#00229e; color:#fff; }
+.reference-header[data-creators="true"] > .header-inner .reference-register { background:#fff; color:#00229e; }
+.reference-header[data-creators="true"] > .header-inner .reference-register:hover { background:#d1ffca; }
+.reference-header.site-header[data-creators="true"][data-creators-white="true"] { background:#fff; color:#000; }
+.reference-header[data-creators-white="true"] > .header-inner .reference-nav { background:#f3f3f3; color:#444; }
+.reference-header[data-creators-white="true"] > .header-inner .reference-register { background:#000; color:#fff; }

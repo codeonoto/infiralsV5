@@ -1,0 +1,132 @@
+{
+  "base": "https://infirals.in",
+  "routes": [
+    {
+      "path": "/about",
+      "status": 200,
+      "canonical": "https://infirals.in/about",
+      "sharing": true
+    },
+    {
+      "path": "/blog/esports-belongs-in-the-school-conversation",
+      "status": 200,
+      "canonical": "https://infirals.in/blog/esports-belongs-in-the-school-conversation",
+      "sharing": true
+    },
+    {
+      "path": "/blog/gaming-stress-and-finding-balance",
+      "status": 200,
+      "canonical": "https://infirals.in/blog/gaming-stress-and-finding-balance",
+      "sharing": true
+    },
+    {
+      "path": "/blog/india-mobile-esports-and-the-pc-gap",
+      "status": 200,
+      "canonical": "https://infirals.in/blog/india-mobile-esports-and-the-pc-gap",
+      "sharing": true
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "canonical": "https://infirals.in/blog",
+      "sharing": true
+    },
+    {
+      "path": "/careers/esport-managers",
+      "status": 200,
+      "canonical": "https://infirals.in/careers/esport-managers",
+      "sharing": true
+    },
+    {
+      "path": "/careers/event-managers",
+      "status": 200,
+      "canonical": "https://infirals.in/careers/event-managers",
+      "sharing": true
+    },
+    {
+      "path": "/careers/media-editor",
+      "status": 200,
+      "canonical": "https://infirals.in/careers/media-editor",
+      "sharing": true
+    },
+    {
+      "path": "/careers/social-media-manager",
+      "status": 200,
+      "canonical": "https://infirals.in/careers/social-media-manager",
+      "sharing": true
+    },
+    {
+      "path": "/careers",
+      "status": 200,
+      "canonical": "https://infirals.in/careers",
+      "sharing": true
+    },
+    {
+      "path": "/creators",
+      "status": 200,
+      "canonical": "https://infirals.in/creators",
+      "sharing": true
+    },
+    {
+      "path": "/esports",
+      "status": 200,
+      "canonical": "https://infirals.in/esports",
+      "sharing": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "canonical": "https://infirals.in",
+      "sharing": true
+    },
+    {
+      "path": "/realms",
+      "status": 200,
+      "canonical": "https://infirals.in/realms",
+      "sharing": true
+    },
+    {
+      "path": "/store",
+      "status": 200,
+      "canonical": "https://infirals.in/store",
+      "sharing": true
+    },
+    {
+      "path": "/xskills",
+      "status": 200,
+      "canonical": "https://infirals.in/xskills",
+      "sharing": true
+    },
+    {
+      "path": "/xstudios",
+      "status": 200,
+      "canonical": "https://infirals.in/xstudios",
+      "sharing": true
+    }
+  ],
+  "assetsChecked": 99,
+  "missingAssets": [],
+  "brokenAnchors": [],
+  "other": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/does-not-exist",
+      "status": 404
+    },
+    {
+      "path": "/dashboard",
+      "status": 404
+    },
+    {
+      "path": "/api/creators/unknown/stats",
+      "status": 404
+    }
+  ]
+}

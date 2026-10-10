@@ -1,0 +1,49 @@
+[
+  {
+    "id": "turnip",
+    "source": "https://uploads-ssl.webflow.com/5f070a44bfec1a6dc8895bb1/60073c34cea7fbf95bcaf850_Turnip_Full%20Logo%20Main.png",
+    "file": "turnip.png",
+    "width": 2080,
+    "height": 545
+  },
+  {
+    "id": "sparked-host",
+    "source": "https://sparkedhost.com/_next/static/media/logo-text.01s37zlus3clu.svg",
+    "file": "sparked-host.svg",
+    "width": 860,
+    "height": 110
+  },
+  {
+    "id": "world-of-tanks",
+    "source": "https://cdn.akamai.steamstatic.com/steam/apps/1407200/logo.png",
+    "file": "world-of-tanks.png",
+    "width": 640,
+    "height": 360
+  },
+  {
+    "id": "world-of-warships",
+    "source": "https://cdn.akamai.steamstatic.com/steam/apps/552990/logo.png",
+    "file": "world-of-warships.png",
+    "width": 640,
+    "height": 360
+  },
+  {
+    "id": "mcdonalds",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4b/McDonald%27s_logo.svg",
+    "file": "mcdonalds.svg",
+    "width": 450,
+    "height": 341
+  },
+  {
+    "id": "sparked-host-stacked",
+    "source": "https://sparkedhost.com/company/branding/SparkedLogo.svg",
+    "file": "sparked-host-stacked.svg",
+    "note": "Official vector emblem and wordmark recomposed vertically; source retained in assets/creators/brands/sparked-official.svg"
+  },
+  {
+    "id": "mcdonalds-yellow",
+    "source": "mcdonalds.svg",
+    "file": "mcdonalds-yellow.svg",
+    "note": "Arches path from existing verified SVG, yellow fill, opaque panel removed"
+  }
+]

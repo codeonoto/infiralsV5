@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@paper-design/shaders": "^0.0.81",
+    "@paper-design/shaders-react": "^0.0.81",
     "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-dialog": "^1.2.0",
     "@radix-ui/react-slot": "^1.4.0",
@@ -33,6 +35,8 @@
     "@types/three": "^0.186.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"
   }

@@ -1,0 +1,2 @@
+const urls=['https://turnip.gg','https://sparkedhost.com/about/branding','https://worldofwarships.com','https://worldoftanks.eu','https://corporate.mcdonalds.com/corpmcd/our-stories/media-assets-library/logos.html'];
+for(const url of urls){try{const t=await fetch(url,{signal:AbortSignal.timeout(15000)}).then(r=>r.text());const matches=[...t.matchAll(/(?:src|href)=["']([^"']+(?:svg|png|webp)(?:\?[^"']*)?)["']/g)].map(m=>m[1]).filter(u=>/logo|brand|arch|turnip/i.test(u));console.log(url,JSON.stringify([...new Set(matches)].slice(0,20)));}catch{console.log(url,'unavailable');}}

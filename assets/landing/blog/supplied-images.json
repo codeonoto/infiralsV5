@@ -1,0 +1,11 @@
+{
+  "source": "User-supplied illustrations, replacing the served teddy artwork",
+  "images": [
+    { "original": "C:/Users/onoto/Downloads/Sunset Minecraft Gaming Sanctuary.png", "export": "/assets/landing/blog/gaming-sanctuary.webp", "placement": "Wellbeing cover, hero, catalogue, related cards and social preview" },
+    { "original": "C:/Users/onoto/Downloads/Esports Victory Under Neon Lights.png", "export": "/assets/landing/blog/esports-victory.webp", "placement": "Esports cover, hero, catalogue, related cards and social preview" },
+    { "original": "C:/Users/onoto/Downloads/Sunset Classroom Standoff.png", "export": "/assets/landing/blog/classroom-conversation.webp", "placement": "Education cover, hero, catalogue, related cards and social preview" },
+    { "original": "C:/Users/onoto/Downloads/Sunset Builders by the Lanterns.png", "export": "/assets/landing/blog/sunset-builders.webp", "placement": "Wellbeing creative-play interior illustration" }
+  ],
+  "author": { "source": "/assets/team/sblock.webp", "export": "/assets/team/sblock-author.webp", "crop": "Hair to chest, retaining the supplied grey background #dcdcdc" },
+  "heroBackground": "#ffe0c4 sampled from the supplied reference"
+}

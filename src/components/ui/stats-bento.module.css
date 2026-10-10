@@ -1,0 +1,81 @@
+.wrap { min-width:0; color:#eeece5; font-family:var(--font-body),Arial,sans-serif; }
+.caption { display:flex; justify-content:space-between; gap:12px; font:9px/1.4 var(--font-mono),monospace; color:#a6a39a; margin-bottom:18px; letter-spacing:.04em; }
+.grid { display:grid; grid-template-columns:1.1fr 1fr; border-top:1px solid #ffffff30; border-bottom:1px solid #ffffff30; }
+.primary,.views,.highest,.uploads { min-width:0; padding:25px 18px; }
+.primary,.highest { border-right:1px solid #ffffff22; }.primary,.views { border-bottom:1px solid #ffffff22; }
+.primary { background:#e9e2ce; color:#171714; }
+.label { display:block; font:11px/1.4 var(--font-body),Arial,sans-serif; text-transform:uppercase; letter-spacing:.07em; color:#aaa69c; }.primary .label { color:#625e53; }
+.wrap .big { font:500 clamp(40px,3.8vw,68px)/1 var(--font-body),Arial,sans-serif; letter-spacing:-.065em; margin:23px 0 24px; }.primaryFoot { font-size:12px; color:#676255; }
+.grid .views p,.grid .uploads p { font:500 clamp(30px,2.7vw,48px)/1 var(--font-body),Arial,sans-serif; letter-spacing:-.055em; margin:22px 0 18px; }.detail { display:block; font-size:12px; color:#a09c93; line-height:1.5; }
+.highest a { display:grid; grid-template-columns:1fr auto; gap:13px; margin-top:20px; color:inherit; }.highest strong { font:500 clamp(28px,2.5vw,43px)/1 var(--font-body),Arial,sans-serif; letter-spacing:-.04em; }.highest svg { align-self:center; }.highest a > span { grid-column:1 / -1; font:12px/1.45 var(--font-body),Arial,sans-serif; color:#a09c93; display:-webkit-box;  -webkit-box-orient:vertical; overflow:hidden; }
+.highest a:focus-visible { outline:2px solid #fff100; outline-offset:4px; }
+@media(max-width:600px) { .primary,.views,.highest,.uploads { padding:22px 15px; }.wrap .big { font-size:49px; }.views p,.uploads p { font-size:37px; } }
+
+.wrap .big { font-weight:700; font-size:clamp(48px,4.3vw,76px); }
+.grid .views p,.grid .uploads p { font-weight:700; font-size:clamp(36px,3.2vw,56px); }
+.highest strong { font-weight:700; font-size:clamp(34px,3vw,50px); }
+.label { font-size:13px; font-weight:700; }
+.caption { font-size:10px; font-weight:600; }
+.primaryFoot,.detail { font-size:14px; font-weight:500; }
+.highest a > .videoTitle { background:#252525; border:1px solid #ffffff24; border-radius:0; padding:12px; color:#dedbd2; font-size:14px; font-weight:600; line-height:1.5;  }
+
+.compact .caption { font-size:9px; margin-bottom:12px; gap:8px; }
+.compact .primary,.compact .views,.compact .highest,.compact .uploads { padding:18px 12px; }
+.compact .label { font-size:11px; letter-spacing:.04em; }
+.compact .big { font-size:38px; margin:16px 0; }
+.compact .grid .views p,.compact .grid .uploads p { font-size:30px; margin:16px 0 12px; }
+.compact .highest strong { font-size:29px; }
+.compact .highest a { margin-top:15px; gap:9px; }
+.compact .primaryFoot,.compact .detail { font-size:12px; }
+.compact .highest a > .videoTitle { font-size:12px; padding:8px;  }
+
+/* Size numbers from the stats panel, rather than the whole viewport. */
+.wrap { container-type:inline-size; }
+.grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.caption { flex-wrap:wrap; }
+.label,.primaryFoot,.detail { overflow-wrap:anywhere; }
+.highest a { grid-template-columns:minmax(0,1fr) auto; }
+.highest strong { overflow-wrap:anywhere; }
+.highest a > .videoTitle { overflow-wrap:anywhere; }
+.wrap .big { font-size:clamp(38px,16cqi,76px); }
+.grid .views p,.grid .uploads p { font-size:clamp(30px,12cqi,56px); }
+.highest strong { font-size:clamp(28px,11cqi,50px); }
+.compact .big { font-size:clamp(32px,11cqi,38px); }
+.compact .grid .views p,.compact .grid .uploads p { font-size:clamp(27px,9cqi,30px); }
+.compact .highest strong { font-size:clamp(26px,8cqi,29px); }
+@container(max-width:340px) {
+  .primary,.views,.highest,.uploads { padding:18px 12px; }
+  .label { font-size:12px; letter-spacing:.035em; }
+  .primaryFoot,.detail { font-size:12px; }
+  .highest a > .videoTitle { font-size:12px; padding:8px; }
+}
+
+/* Clamp the unpadded text so box padding cannot reveal a third line. */
+.highest a > .videoTitle { display:block; }
+.videoTitleText { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; text-overflow:ellipsis; }
+@media(max-width:1199px) {
+  .compactBelowLaptop .caption { font-size:9px; margin-bottom:12px; gap:8px; }
+  .compactBelowLaptop .primary,.compactBelowLaptop .views,.compactBelowLaptop .highest,.compactBelowLaptop .uploads { padding:18px 12px; }
+  .compactBelowLaptop .label { font-size:11px; letter-spacing:.04em; }
+  .compactBelowLaptop .big { font-size:clamp(32px,11cqi,38px); margin:16px 0; }
+  .compactBelowLaptop .grid .views p,.compactBelowLaptop .grid .uploads p { font-size:clamp(27px,9cqi,30px); margin:16px 0 12px; }
+  .compactBelowLaptop .highest strong { font-size:clamp(26px,8cqi,29px); }
+  .compactBelowLaptop .highest a { margin-top:15px; gap:9px; }
+  .compactBelowLaptop .primaryFoot,.compactBelowLaptop .detail { font-size:12px; }
+  .compactBelowLaptop .highest a > .videoTitle { font-size:12px; padding:8px; }
+}
+
+/* Small-screen stats keep only the metric label and value. */
+@media(max-width:1199px) {
+  .primaryFoot,.detail,.highest a > .videoTitle { display:none; }
+  .primary,.views,.highest,.uploads,
+  .compact .primary,.compact .views,.compact .highest,.compact .uploads,
+  .compactBelowLaptop .primary,.compactBelowLaptop .views,.compactBelowLaptop .highest,.compactBelowLaptop .uploads { padding:14px 12px; }
+  .wrap .big,.compact .big,.compactBelowLaptop .big { font-size:clamp(28px,9cqi,36px); margin:10px 0 0; }
+  .grid .views p,.grid .uploads p,
+  .compact .grid .views p,.compact .grid .uploads p,
+  .compactBelowLaptop .grid .views p,.compactBelowLaptop .grid .uploads p { font-size:clamp(26px,8cqi,32px); margin:10px 0 0; }
+  .highest a,.compact .highest a,.compactBelowLaptop .highest a { margin-top:10px; gap:8px; }
+  .highest strong,.compact .highest strong,.compactBelowLaptop .highest strong { font-size:clamp(26px,8cqi,32px); }
+}
+@media(max-width:1199px) { .highest svg { display:none; } }

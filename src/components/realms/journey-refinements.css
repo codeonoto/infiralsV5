@@ -1,0 +1,85 @@
+.realms-page .journey-full-panels{height:calc(100dvh - 78px);min-height:0;max-height:none;padding:18px 0;overflow:hidden}
+.realms-page .journey-full-panels .journey-heading{margin-bottom:18px;flex-shrink:0}
+.realms-page .journey-full-panels .journey-heading h2{font-size:clamp(46px,6.7vw,118px)}
+.realms-page .journey-full-panels .journey-timeline{width:100%;gap:0}
+.realms-page .journey-full-panels .journey-timeline>li{flex:0 0 100%;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:24px 3vw;overflow:auto;overscroll-behavior:contain;background:#d8c4ad44}
+.realms-page .journey-full-panels .journey-timeline li>div{margin-top:0;min-width:0}
+.realms-page .journey-full-panels .journey-panel-story h3{font-size:clamp(35px,4.3vw,80px);margin-top:14px;line-height:.97}
+.realms-page .journey-full-panels .journey-panel-story p{font-size:clamp(20px,2vw,31px);line-height:1.15;max-width:42ch}
+.realms-page .journey-full-panels .journey-controls{--journey-icon-row:1.5rem;--journey-row-gap:.45rem;--journey-dot-row:.65rem;flex-shrink:0;margin-top:12px}
+.realms-page .journey-full-panels .journey-progress{position:absolute;top:calc(var(--journey-icon-row) + var(--journey-row-gap) + var(--journey-dot-row)/2 - 1px);left:calc(100% / 18);right:calc(100% / 18);height:2px}
+.realms-page .journey-full-panels .journey-controls input{top:calc(var(--journey-icon-row) + var(--journey-row-gap) + var(--journey-dot-row)/2 - .75rem);height:1.5rem;width:calc(100% - 100% / 9);left:calc(100% / 18);z-index:1}
+.realms-page .journey-full-panels .journey-steps{grid-template-columns:repeat(9,minmax(0,1fr));margin-top:0;gap:0}
+.realms-page .journey-full-panels .journey-step{display:grid;grid-template-rows:var(--journey-icon-row) var(--journey-dot-row) auto auto;justify-items:center;align-items:center;row-gap:var(--journey-row-gap);color:#1d1d1b;font-size:17px;text-align:center;padding:0 2px;position:relative}
+.realms-page .journey-full-panels .journey-step-dot{width:10px;height:10px;border-radius:50%;background:#1d1d1b;border:2px solid var(--realms-paper);z-index:2;box-shadow:0 0 0 1px currentColor}
+.realms-page .journey-full-panels .journey-step[data-visited=true]{color:#c03f13}
+.realms-page .journey-full-panels .journey-step[data-visited=true] .journey-step-dot{background:#c03f13}
+.realms-page .journey-full-panels .journey-step small{font-size:11px;max-width:110px}
+.realms-page .journey-full-panels .journey-step:focus-visible{outline:2px solid #c03f13;outline-offset:4px}
+.journey-direction-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;font-size:14px}
+.journey-direction-controls button{border:1px solid #1d1d1b;background:transparent;padding:4px 12px;cursor:pointer}.journey-direction-controls button:disabled{opacity:.3;cursor:default}.journey-previous-arrow{transform:rotate(180deg)}
+.journey-logo-evolution{display:flex;align-items:center;justify-content:center;gap:10px}.journey-logo-evolution figure{width:38%;margin:0;text-align:center}.journey-logo-evolution img{width:100%;height:auto;max-height:210px;object-fit:contain}.journey-logo-evolution figcaption{font-size:12px;margin-top:16px;letter-spacing:.07em}.journey-logo-evolution .journey-sketch-arrow{width:24%;height:auto;color:#c03f13}
+.journey-playlist{display:block;border:1px solid #1d1d1b;color:inherit;text-decoration:none;max-width:620px}.journey-playlist-art{aspect-ratio:16/9;position:relative;background:repeating-linear-gradient(-25deg,#1d1d1b0a 0 1px,transparent 1px 7px),#caba9f;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}.journey-playlist-art>img{width:100%;height:100%;object-fit:cover}.journey-playlist-art>strong{font-family:var(--font-realms-display),Georgia,serif;font-size:clamp(27px,3vw,52px);margin-top:10px}.journey-playlist-art>span:not(.journey-play-symbol){font-size:12px;letter-spacing:.14em}.journey-play-symbol{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;width:48px;height:48px;border:1px solid #1d1d1b;background:#e6d4bd}.journey-playlist>div:last-child{padding:12px 16px;position:relative}.journey-playlist>div:last-child>span{font-size:12px;letter-spacing:.09em}.journey-playlist h4{font-size:24px;line-height:1.1;padding-right:28px}.journey-playlist>div:last-child>svg{position:absolute;right:14px;bottom:14px;transition:transform .25s}.journey-playlist:hover>div:last-child>svg{transform:translate(3px,-3px)}.journey-present-mark{text-align:center}.journey-present-mark img{width:60%;height:auto}.journey-present-mark p{font-size:27px!important}
+@media(max-width:767px){.realms-page .journey-full-panels{min-height:0;padding:12px 0}.realms-page .journey-full-panels .journey-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}.realms-page .journey-full-panels .journey-heading h2{font-size:12vw}.realms-page .journey-full-panels .journey-heading>p{display:none}.realms-page .journey-full-panels .journey-timeline>li{grid-template-columns:1fr;gap:14px;padding:16px;align-content:start}.realms-page .journey-full-panels .journey-panel-story h3{font-size:9vw;margin-top:8px}.realms-page .journey-full-panels .journey-panel-story p{font-size:20px;margin-top:9px}.realms-page .journey-full-panels .journey-number{font-size:11px;margin-bottom:5px}.realms-page .journey-full-panels .journey-timeline time{font-size:24px}.realms-page .journey-full-panels .journey-players{margin-top:10px;gap:5px}.journey-playlist{max-width:400px;width:100%;justify-self:center}.journey-playlist-art{aspect-ratio:2.8}.journey-playlist-art>svg{height:34px}.journey-playlist-art>strong{font-size:26px;margin-top:4px}.journey-playlist-art>span:not(.journey-play-symbol){display:none}.journey-playlist h4{font-size:19px}.journey-playlist>div:last-child{padding:8px 12px}.journey-logo-evolution img{max-height:140px}.journey-logo-evolution figcaption{font-size:10px;letter-spacing:0;margin-top:8px}.realms-page .journey-full-panels .journey-step{font-size:10px;row-gap:var(--journey-row-gap)}.realms-page .journey-full-panels .journey-step small{display:none}.realms-page .journey-full-panels .journey-step>svg{width:19px;height:23px}.journey-direction-controls{margin-top:10px}.journey-present-mark img{max-height:140px;width:45%}}
+
+@media(max-height:650px){.realms-page .journey-full-panels .journey-heading h2{font-size:40px}.realms-page .journey-full-panels .journey-heading{margin-bottom:8px}.realms-page .journey-full-panels .journey-heading>p{display:none}.realms-page .journey-full-panels .journey-timeline>li{padding:12px 18px;align-items:start}.realms-page .journey-full-panels .journey-panel-story h3{font-size:34px}.realms-page .journey-full-panels .journey-panel-story p{font-size:19px}.realms-page .journey-full-panels .journey-step small{display:none}.journey-logo-evolution img{max-height:145px}.journey-playlist{max-width:340px}.journey-direction-controls{margin-top:6px}}
+@media(max-width:767px){.realms-page .journey-playlist-art{aspect-ratio:16/9}.realms-page .journey-playlist-art>img{object-fit:contain}}
+
+.realms-page .journey-full-panels .journey-controls:focus-within .journey-progress{outline:none}
+.realms-page .journey-full-panels .journey-controls:has(input:focus-visible) .journey-progress{outline:2px solid #c03f13;outline-offset:4px}
+.realms-next-poll{border:1px solid #1d1d1b;padding:20px;background:#d6c5ae66;max-width:600px;width:100%}.realms-poll-label{display:inline-block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;border:1px solid #1d1d1b66;padding:4px 7px;margin-bottom:12px}.realms-next-poll h4{font-family:var(--font-realms-display),Georgia,serif;font-size:clamp(25px,3vw,42px);line-height:1.05;margin:0 0 16px}.realms-poll-options{display:grid;gap:9px}.realms-poll-options button{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:45px;gap:12px;padding:11px 13px;border:1px solid #1d1d1b;background:transparent;text-align:left;font-size:19px;cursor:pointer;overflow:hidden}.realms-poll-options button:disabled{cursor:default}.realms-poll-options button>span:not(.realms-poll-fill){position:relative;z-index:1}.realms-poll-options button[aria-pressed=true]{border-color:#c03f13}.realms-poll-fill{position:absolute;inset:0 auto 0 0;background:#c03f132e;transition:width .5s ease}.realms-poll-value{display:flex;align-items:center;gap:8px}.realms-page .journey-full-panels .realms-poll-status{font-size:14px;line-height:1.2;margin-top:12px;max-width:none}.realms-next-poll button:focus-visible{outline:2px solid #c03f13;outline-offset:3px}@media(max-height:650px){.realms-next-poll{padding:12px}.realms-next-poll h4{font-size:25px;margin-bottom:10px}.realms-poll-label{margin-bottom:7px}.realms-poll-options{gap:6px}.realms-poll-options button{min-height:36px;padding:8px 10px;font-size:17px}}@media(max-width:767px){.realms-next-poll{padding:13px}.realms-next-poll h4{font-size:28px;margin-bottom:11px}.realms-poll-options button{min-height:38px;padding:8px 10px;font-size:17px}.realms-poll-options{gap:6px}.realms-poll-label{margin-bottom:8px}}
+.journey-playlist>div:last-child>svg{width:40px;height:40px;padding:8px;border:1px solid #1d1d1b;border-radius:12px}.journey-playlist h4{padding-right:48px}
+.realms-page .journey-full-panels .journey-controls input{pointer-events:none}.realms-page .journey-full-panels .journey-step{z-index:2}
+.realms-page .journey-full-panels .journey-timeline>li{overscroll-behavior:auto}.realms-page .journey-full-panels[data-pinned=false] .journey-timeline>li{overflow-y:hidden}
+/* Let text take its natural height and give media the remaining panel space. */
+.realms-page .journey-full-panels .journey-timeline>li{overflow:visible;min-height:0}
+.realms-page .journey-full-panels .journey-timeline>li>.journey-panel-story{min-height:0}
+.realms-page .journey-full-panels .journey-playlist{display:flex;flex-direction:column;min-height:0;max-height:100%;height:min(100%,420px);align-self:center;width:100%}
+.realms-page .journey-full-panels .journey-playlist-art{aspect-ratio:auto;min-height:0;flex:1;overflow:hidden}
+.realms-page .journey-full-panels .journey-playlist-art>img{height:100%;width:100%;object-fit:contain}
+.realms-page .journey-full-panels .journey-playlist>div:last-child{flex-shrink:0}
+.realms-page .journey-full-panels .journey-playlist h4{padding-right:0}
+@media(max-width:767px){
+ .realms-page .journey-full-panels{padding:10px 0}
+ .realms-page .journey-full-panels .journey-heading{margin-bottom:10px}
+ .realms-page .journey-full-panels .journey-heading h2{font-size:11vw;margin-top:7px}
+ .realms-page .journey-full-panels .journey-timeline>li{grid-template-rows:auto minmax(0,1fr);gap:10px;padding:12px;align-content:stretch;align-items:stretch}
+ .realms-page .journey-full-panels .journey-panel-story h3{font-size:clamp(26px,7.2vw,36px);margin-top:5px;line-height:1}
+ .realms-page .journey-full-panels .journey-panel-story p{font-size:16px;line-height:1.18;margin-top:7px;max-width:none}
+ .realms-page .journey-full-panels .journey-number{font-size:10px;line-height:1.1;margin-bottom:3px}
+ .realms-page .journey-full-panels .journey-timeline time{font-size:20px}
+ .realms-page .journey-full-panels .journey-players{gap:4px;margin-top:7px}
+ .realms-page .journey-full-panels .journey-players .player-chip{font-size:11px;line-height:1.1;padding:4px 6px;gap:5px}
+ .realms-page .journey-full-panels .journey-players .player-chip img{width:18px;height:18px}
+ .realms-page .journey-full-panels .journey-playlist{height:100%;max-width:100%;align-self:stretch}
+ .realms-page .journey-full-panels .journey-playlist>div:last-child{padding:7px 9px}
+ .realms-page .journey-full-panels .journey-playlist>div:last-child>span{font-size:10px}
+ .realms-page .journey-full-panels .journey-playlist h4{font-size:16px;line-height:1.1}
+ .realms-page .journey-full-panels .journey-logo-evolution{min-height:0;align-items:center}
+ .realms-page .journey-full-panels .journey-logo-evolution figure{height:100%;display:flex;flex-direction:column;justify-content:center;min-height:0}
+ .realms-page .journey-full-panels .journey-logo-evolution img{max-height:calc(100% - 25px);height:100%;min-height:0;object-fit:contain}
+ .realms-page .journey-full-panels .journey-controls{--journey-icon-row:1.3rem;--journey-row-gap:.3rem;--journey-dot-row:.65rem;margin-top:10px}
+ .realms-page .journey-full-panels .journey-step>svg{height:20px}
+ .realms-page .journey-full-panels .journey-direction-controls{margin-top:7px;font-size:12px}
+ .realms-page .journey-full-panels .journey-direction-controls button{padding:3px 9px}
+ .realms-page .journey-full-panels .realms-next-poll{padding:10px;align-self:start}
+ .realms-page .journey-full-panels .realms-poll-label{font-size:9px;padding:3px 5px;margin-bottom:6px}
+ .realms-page .journey-full-panels .realms-next-poll h4{font-size:22px;line-height:1.05;margin-bottom:8px}
+ .realms-page .journey-full-panels .realms-poll-options{gap:4px}
+ .realms-page .journey-full-panels .realms-poll-options button{min-height:30px;padding:6px 8px;font-size:14px;line-height:1.1}
+ .realms-page .journey-full-panels .realms-poll-status{font-size:12px;line-height:1.15;margin-top:7px}
+}
+.realms-page .journey-full-panels[data-compact-flow=true]{height:auto;overflow:visible}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-window{overflow:visible;flex:none}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-timeline{display:grid;height:auto;gap:16px;transform:none!important}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-timeline>li{height:auto;min-height:0;overflow:visible;scroll-margin-top:90px}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-playlist{height:auto;max-height:none}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-playlist-art{aspect-ratio:16/9;flex:none}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-logo-evolution img{height:auto;max-height:145px}
+.realms-page .journey-full-panels[data-compact-flow=true] .journey-timeline>li{grid-template-rows:auto}
+@media(min-width:480px) and (max-width:767px){
+ .realms-page .journey-full-panels:not([data-compact-flow=true]) .journey-timeline>li:has(.realms-next-poll){grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:16px}
+ .realms-page .journey-full-panels .journey-timeline>li:has(.realms-next-poll) .journey-panel-story h3{font-size:clamp(26px,4.7vw,34px)}
+ .realms-page .journey-full-panels .journey-timeline>li:has(.realms-next-poll) .realms-next-poll{align-self:center}
+ .realms-page .journey-full-panels .journey-timeline>li:has(.realms-next-poll) .realms-next-poll h4{font-size:20px}
+}

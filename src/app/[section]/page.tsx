@@ -1,39 +1,57 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import { MotionStory } from "@/components/motion-story";
-import { Icon } from "@/components/icon";
-import { discordUrl, legacy, pageContent, pillars } from "@/content/site";
+import { StoreComingSoon } from "@/components/store/store-coming-soon";
+import { XstudioDetails } from "@/components/xstudio/xstudio-details";
+import { CompanyMotion } from "@/components/company/company-motion";
+import "../store/store.css";
 
-export function generateStaticParams() { return pillars.map(({ slug }) => ({ section: slug })); }
+const platforms = {
+  xstudios: {
+    name: "xStudio",
+    image: "/assets/platforms/xstudio-teddy.webp",
+    alt: "INFIRALS creative teddy with headphones, drawing tablet and stylus, wearing the embroidered brand logo.",
+    headline: ["Your next creation.", "Coming soon."] as [string, string],
+    marker: "make something!",
+    description: "xStudio, the planned INFIRALS creative-services platform, is coming soon. Follow the community for updates.",
+  },
+  xskills: {
+    name: "xSkills",
+    image: "/assets/platforms/xskills-teddy.webp",
+    alt: "INFIRALS learning teddy with clear glasses, an open notebook and pencil, wearing the embroidered brand logo.",
+    headline: ["Your next skill.", "Coming soon."] as [string, string],
+    marker: "stay curious!",
+    description: "xSkills, the planned INFIRALS learning platform, is coming soon. Follow the community for updates.",
+  },
+};
+
+function platformFor(section: string) {
+  if (section === "xstudios" || section === "xskills") return platforms[section];
+  return null;
+}
+
+export function generateStaticParams() {
+  return Object.keys(platforms).map(section => ({ section }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
   const { section } = await params;
-  const pillar = pillars.find(item => item.slug === section);
-  return { title: pillar?.name, description: pillar?.description };
+  const platform = platformFor(section);
+  if (!platform) notFound();
+  return pageMetadata(`${platform.name}. Coming Soon`, platform.description, `/${section}`);
 }
+
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
-  const { section } = await params;
-  const pillar = pillars.find(item => item.slug === section);
-  if (!pillar) notFound();
-  const artwork = { realms: "realms", creators: "creator", esports: "arena", xstudios: "creator", xskills: "skills", store: "merch" }[pillar.slug];
-  const content = section in pageContent ? pageContent[section as keyof typeof pageContent] : null;
-  const title = content?.title ?? (section === "realms" ? "Worlds we built.\nStories we share." : "A new way\nto belong.");
-  return <main id="main"><MotionStory>
-    <section className="inner-page-hero shell">
-      <p className="eyebrow hero-intro">INFIRALS / {pillar.name}</p>
-      <h1>{title.split("\n").map(line => <span className="title-line" key={line}><span>{line}</span></span>)}</h1>
-      <p className="hero-intro">{content?.intro ?? pillar.description}</p>
-      <div className="inner-page-art appear"><Image src={`/assets/landing/gaming/${artwork}.webp`} alt={`Concept artwork for INFIRALS ${pillar.name}`} fill sizes="(max-width: 767px) 100vw, 1200px" /></div>
-    </section>
-    <section className="page-copy shell">
-      <h2 className="appear">{content?.heading ?? (section === "realms" ? "Our shared history." : "Coming soon.")}</h2>
-      <p className="appear">{content?.body ?? (section === "realms" ? "These worlds are part of our history. All three servers below are closed. Explore the memories that helped shape INFIRALS." : "Community merchandise is a future chapter. Products, pricing, availability, and delivery details will be shared when confirmed.")}</p>
-      <div className="feature-list">
-        {content?.features.map(feature => <article className="appear" key={feature.title}><h3>{feature.title}</h3><p>{feature.text}</p></article>)}
-        {section === "realms" && legacy.map(world => <article className="appear" key={world.name}><p className="eyebrow">{world.period}</p><h3>{world.name}</h3><p>{world.description}</p><p>{world.details.join(" / ")}</p></article>)}
-      </div>
-      {content && <aside className="status-note appear"><h3>{content.noteTitle}</h3><p>{content.note}</p></aside>}
-      <a href={discordUrl} target="_blank" rel="noopener noreferrer" className="editorial-link appear">Join the conversation <Icon name="arrow" size={20} /></a>
-    </section>
-  </MotionStory></main>;
+  const platform = platformFor((await params).section);
+  if (!platform) notFound();
+  return (
+    <main id="main" className="store-page platform-coming-soon">
+      {platform.name === "xStudio" ? (
+        <CompanyMotion forceMotion={false} chapterScroll={0.08} chapterScrub={true} pinUntilCovered>
+          <div data-company-hero><StoreComingSoon key={platform.name} content={platform} coveredBy="[data-xstudio-chapter]" /></div>
+          <XstudioDetails />
+        </CompanyMotion>
+      ) : <StoreComingSoon key={platform.name} content={platform} />}
+    </main>
+  );
 }

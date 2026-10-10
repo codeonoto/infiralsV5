@@ -1,0 +1,216 @@
+{
+  "pool": [
+    "/assets/realms/heads/skins/generic-0.png",
+    "/assets/realms/heads/skins/generic-1.png",
+    "/assets/realms/heads/skins/generic-2.png",
+    "/assets/realms/heads/skins/generic-3.png",
+    "/assets/realms/heads/skins/generic-4.png",
+    "/assets/realms/heads/skins/generic-5.png"
+  ],
+  "heads": {
+    "sblockgameryt_": {
+      "src": "/assets/realms/heads/skins/player-0.png",
+      "generic": false
+    },
+    "sneha": {
+      "src": "/assets/realms/heads/skins/player-5.png",
+      "generic": false
+    },
+    "darkradianyt_": {
+      "src": "/assets/realms/heads/skins/player-2.png",
+      "generic": false
+    },
+    "missunknown": {
+      "src": "/assets/realms/heads/skins/player-1.png",
+      "generic": false
+    },
+    "erawatbgm": {
+      "src": "/assets/realms/heads/skins/player-6.png",
+      "generic": false
+    },
+    "sunnypapa_": {
+      "src": "/assets/realms/heads/skins/player-8.png",
+      "generic": false
+    },
+    "preetigamers": {
+      "src": "/assets/realms/heads/skins/generic-1.png",
+      "generic": true
+    },
+    "mentaldaaku": {
+      "src": "/assets/realms/heads/skins/generic-3.png",
+      "generic": true
+    },
+    "asianbihari": {
+      "src": "/assets/realms/heads/skins/generic-4.png",
+      "generic": true
+    },
+    "ansh_09": {
+      "src": "/assets/realms/heads/skins/player-12.png",
+      "generic": false
+    },
+    "titan": {
+      "src": "/assets/realms/heads/skins/player-11.png",
+      "generic": false
+    },
+    "rajput_bhai": {
+      "src": "/assets/realms/heads/skins/generic-1.png",
+      "generic": true
+    },
+    "midkniight_": {
+      "src": "/assets/realms/heads/skins/player-14.png",
+      "generic": false
+    },
+    "tani": {
+      "src": "/assets/realms/heads/skins/player-3.png",
+      "generic": false
+    },
+    "rupeshplays": {
+      "src": "/assets/realms/heads/skins/player-4.png",
+      "generic": false
+    },
+    "som": {
+      "src": "/assets/realms/heads/skins/player-15.png",
+      "generic": false
+    },
+    "rj": {
+      "src": "/assets/realms/heads/skins/generic-4.png",
+      "generic": true
+    },
+    "badmashji": {
+      "src": "/assets/realms/heads/skins/generic-5.png",
+      "generic": true
+    },
+    "devilspy_": {
+      "src": "/assets/realms/heads/skins/player-22.png",
+      "generic": false
+    },
+    "arontex": {
+      "src": "/assets/realms/heads/skins/player-21.png",
+      "generic": false
+    },
+    "_tanishk": {
+      "src": "/assets/realms/heads/skins/player-20.png",
+      "generic": false
+    },
+    "fireprism": {
+      "src": "/assets/realms/heads/skins/player-24.png",
+      "generic": false
+    },
+    "royal_uni": {
+      "src": "/assets/realms/heads/skins/player-25.png",
+      "generic": false
+    },
+    "proknight": {
+      "src": "/assets/realms/heads/skins/player-18.png",
+      "generic": false
+    },
+    "notsofaygo": {
+      "src": "/assets/realms/heads/skins/generic-2.png",
+      "generic": true
+    },
+    "goldbead": {
+      "src": "/assets/realms/heads/skins/player-19.png",
+      "generic": false
+    },
+    "alpha": {
+      "src": "/assets/realms/heads/skins/player-27.png",
+      "generic": false
+    },
+    "rishabh": {
+      "src": "/assets/realms/heads/skins/player-29.png",
+      "generic": false
+    },
+    "notdragonsharma": {
+      "src": "/assets/realms/heads/skins/generic-1.png",
+      "generic": true
+    },
+    "evil_titan": {
+      "src": "/assets/realms/heads/skins/generic-2.png",
+      "generic": true
+    },
+    "rkboss": {
+      "src": "/assets/realms/heads/skins/generic-3.png",
+      "generic": true
+    },
+    "aman": {
+      "src": "/assets/realms/heads/skins/player-34.png",
+      "generic": false
+    },
+    "humli": {
+      "src": "/assets/realms/heads/skins/player-28.png",
+      "generic": false
+    },
+    "deadpool": {
+      "src": "/assets/realms/heads/skins/generic-0.png",
+      "generic": true
+    },
+    "addu": {
+      "src": "/assets/realms/heads/skins/player-35.png",
+      "generic": false
+    },
+    "toyo": {
+      "src": "/assets/realms/heads/skins/player-36.png",
+      "generic": false
+    },
+    "shreyanshu15": {
+      "src": "/assets/realms/heads/skins/generic-3.png",
+      "generic": true
+    },
+    "_xarmy_": {
+      "src": "/assets/realms/heads/skins/generic-4.png",
+      "generic": true
+    },
+    "himanshu0743": {
+      "src": "/assets/realms/heads/skins/generic-5.png",
+      "generic": true
+    },
+    "taggerxd": {
+      "src": "/assets/realms/heads/skins/generic-0.png",
+      "generic": true
+    },
+    "not_gamer99": {
+      "src": "/assets/realms/heads/skins/player-43.png",
+      "generic": false
+    },
+    "clyxl": {
+      "src": "/assets/realms/heads/skins/generic-5.png",
+      "generic": true
+    },
+    "improbhushan69": {
+      "src": "/assets/realms/heads/skins/generic-2.png",
+      "generic": true
+    },
+    "shivansh": {
+      "src": "/assets/realms/heads/skins/player-37.png",
+      "generic": false
+    },
+    "suniarayt": {
+      "src": "/assets/realms/heads/skins/player-38.png",
+      "generic": false
+    },
+    "royal__69": {
+      "src": "/assets/realms/heads/skins/generic-3.png",
+      "generic": true
+    },
+    "cha1tanya": {
+      "src": "/assets/realms/heads/skins/player-46.png",
+      "generic": false
+    },
+    "epic_vampires": {
+      "src": "/assets/realms/heads/skins/generic-5.png",
+      "generic": true
+    },
+    "riteshheree": {
+      "src": "/assets/realms/heads/skins/generic-2.png",
+      "generic": true
+    },
+    "armanbot": {
+      "src": "/assets/realms/heads/skins/generic-0.png",
+      "generic": true
+    },
+    "bossnavjyot8": {
+      "src": "/assets/realms/heads/skins/generic-1.png",
+      "generic": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/assets/
+/docs/
+/tests/
+/scripts/
+/.agents/
+/.codex/
+*.md
+.env*
+!.env.example
+/output/

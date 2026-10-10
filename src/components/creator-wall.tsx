@@ -4,6 +4,7 @@ import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon, UserIcon, CrownIco
 import Image from "next/image";
 import { creators } from "@/content/creators";
 import { useMotionPreference } from "@/lib/motion-preference";
+import { CreatorCardSurface } from "./creator-card-surface";
 
 const platforms = [
   {key:"youtube", label:"YouTube", Icon:YoutubeLogoIcon},
@@ -54,7 +55,7 @@ export function CreatorWall() {
     ["--hover-x","--hover-y","--hover-skew"].forEach(key => node.style.setProperty(key,"0deg"));
   };
   return <div className="creator-wall">{creators.map((creator,index) => <div className="creator-entry" key={creator.id} onPointerMove={event => tilt(event,index)} onPointerLeave={() => reset(index)} onPointerCancel={() => reset(index)}>
-    <article ref={node => {nodes.current[index]=node;}} tabIndex={0} aria-label={`${creator.name}, social profiles`} style={{backdropFilter:"blur(26px) saturate(180%)",WebkitBackdropFilter:"blur(26px) saturate(180%)"}} className={`creator-slot creator-${creator.gender === "male" ? "green" : "pink"}`}>
+    <CreatorCardSurface ref={node => {nodes.current[index]=node;}} tabIndex={0} aria-label={`${creator.name}, social profiles`} tone={creator.gender === "male" ? "green" : "pink"}>
       <div className={`creator-banner${creator.banner ? " creator-banner-art" : ""}`}>{creator.banner ? <Image src={creator.banner} alt={`${creator.name} channel banner`} fill sizes="(max-width:600px) 90vw, 33vw"/> : <><span>{creator.name}</span><small>GAMING CREATOR</small></>}</div>
       {creator.founder && <span className="creator-founder" title="INFIRALS founder" role="img" aria-label="INFIRALS founder"><CrownIcon weight="fill" size={22} aria-hidden="true"/></span>}
       {creator.socials.youtube ? <a className="creator-profile" href={creator.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label={`${creator.name} YouTube profile`}>{creator.avatar ? <Image src={creator.avatar} alt="" width={64} height={64} unoptimized/> : <UserIcon weight="fill" size={32} aria-hidden="true"/>}</a> : <span className="creator-profile" role="img" aria-label={`${creator.name} profile photo coming soon`}>{creator.avatar ? <Image src={creator.avatar} alt="" width={64} height={64} unoptimized/> : <UserIcon weight="fill" size={32} aria-hidden="true"/>}</span>}
@@ -69,6 +70,6 @@ export function CreatorWall() {
         return <a key={key} className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${creator.name} on ${label}`} title={`${creator.name} on ${label}`}>{content}</a>;
       })}<span className="creator-social-base" aria-hidden="true"/></div>
       <span className="creator-social-status">CHANNEL SOCIALS</span>
-    </article>
+    </CreatorCardSurface>
   </div>)}</div>;
 }

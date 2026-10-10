@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = { ...pageMetadata("Play your own game.", "A connected ecosystem for gamers, creators, competitors, digital talent, and learners. Explore INFIRALS and join our community.", "/"), title: { absolute: "INFIRALS | Play your own game." } };
 import { KeywordText } from "@/components/keyword-text";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,10 +19,10 @@ const services = [
   { title: "MORE MOMENTS.\nMORE REASONS TO PLAY.", name: "Events & Giveaways", body: "Community is built by showing up together. Our vision for events brings game nights, creative challenges, and community celebrations into the same space. Upcoming giveaways will always include clear dates, eligibility, and participation rules when announced.", href: "#register", image: "events" },
 ];
 const realms = [
-  { title: "Spirals SMP", body: "Build your survival base, explore with friends, and take the fight to the PvP arena. A shared Minecraft world for players across platforms.", href: "/realms", image: "spirals-plains" },
-  { title: "Infirals SMP", body: "Make a dedicated plot your own. Build, explore, and grow your survival world alongside a community of players across platforms.", href: "/realms", image: "infirals-spruce" },
-  { title: "Half Heart SMP", body: "Every heart matters. Take on lifesteal survival, build alliances, and face your next challenge with players across platforms.", href: "/realms", image: "half-heart-nether" },
-  { title: "Winzestiers SMP", body: "Find your people in a shared survival world. Team up on builds, explore together, and make community adventures your own across platforms.", href: "/realms", image: "winzestiers-end" },
+  { title: "Spirals SMP", body: "Remember the bases, friendships, and PvP stories of Spirals MC. This Java and Bedrock world closed in May 2026.", href: "/realms", image: "spirals-plains" },
+  { title: "Infirals SMP", body: "Our first public SMP brought players together to build, explore, and grow. A closed world, remembered through its community.", href: "/realms", image: "infirals-spruce" },
+  { title: "Half Heart SMP", body: "Four closed seasons of Lifesteal survival, alliances, and competition. Explore the Half Heart stories that shaped our community.", href: "/realms", image: "half-heart-nether" },
+  { title: "Winzestiers SMP", body: "Explore the early survival world behind our community story. Winzestiers is part of our archive, rather than an active server.", href: "/realms", image: "winzestiers-end" },
 ];
 function RevealHeading({ children }: { children: string }) {
   return <h2 className="home-display scroll-heading" aria-label={children}>{children.split(" ").map((word, index) => <span aria-hidden="true" key={index}>{word} </span>)}</h2>;

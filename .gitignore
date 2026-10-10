@@ -4,4 +4,6 @@ out/
 .env*
 !.env.example
 *.tsbuildinfo
+.vercel/
+docs/launch/cloudflare-before.json
 output/qa/

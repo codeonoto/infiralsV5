@@ -1,0 +1,234 @@
+[
+  {
+    "name": "egg-throne",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/dragon-egg-sunny.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-5227000a-0870-4dbc-b86b-41a27883a759.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/egg-throne.png",
+    "export": "public/assets/realms/expanded/egg-throne.webp"
+  },
+  {
+    "name": "medieval-manor",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/medivi-house.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-b7416a73-4c9f-40a9-854b-3b40f62e98d8.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/medieval-manor.png",
+    "export": "public/assets/realms/expanded/medieval-manor.webp"
+  },
+  {
+    "name": "modern-villa",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/modern-house.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-c2beffc5-539f-4b0f-8991-7639a3dda935.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/modern-villa.png",
+    "export": "public/assets/realms/expanded/modern-villa.webp"
+  },
+  {
+    "name": "lakeside-retreat",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/modern-house2.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-ed5c28c1-dcf0-400c-b205-898bd82f4806.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/lakeside-retreat.png",
+    "export": "public/assets/realms/expanded/lakeside-retreat.webp"
+  },
+  {
+    "name": "urban-penthouse",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/modern-house3.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-84f94036-0191-4beb-9e43-8a4c4caace43.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/urban-penthouse.png",
+    "export": "public/assets/realms/expanded/urban-penthouse.webp"
+  },
+  {
+    "name": "white-castle",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/white-castle.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-f0ad7cee-bc6a-4090-a17f-0991af3566c5.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/white-castle.png",
+    "export": "public/assets/realms/expanded/white-castle.webp"
+  },
+  {
+    "name": "japanese-pagoda",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/japanese-castle.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-7d5299b7-0bdf-4c68-95a8-8d086454eec0.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/japanese-pagoda.png",
+    "export": "public/assets/realms/expanded/japanese-pagoda.webp"
+  },
+  {
+    "name": "winter-cottage",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/builds/santa-house.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-4b405024-0120-4896-9df2-c1dfda2e5bce.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/winter-cottage.png",
+    "export": "public/assets/realms/expanded/winter-cottage.webp"
+  },
+  {
+    "name": "shivji",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/shivji.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-4ea2ec29-1c61-4c39-befa-89f62cb58d9d.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/shivji.png",
+    "export": "public/assets/realms/expanded/shivji.webp"
+  },
+  {
+    "name": "bharat-mata",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/bharatmata.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-15c436ac-9e09-4087-aef2-c8e96f295a78.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/bharat-mata.png",
+    "export": "public/assets/realms/expanded/bharat-mata.webp"
+  },
+  {
+    "name": "technoblade",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/technoblade.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-8f38a872-a89a-4b2a-85fc-ca3b481c3441.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/technoblade.png",
+    "export": "public/assets/realms/expanded/technoblade.webp"
+  },
+  {
+    "name": "mace-arena",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/pvp/mace-arena.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-9431d239-eaa1-447d-b65a-309a4f46b046.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/mace-arena.png",
+    "export": "public/assets/realms/expanded/mace-arena.webp"
+  },
+  {
+    "name": "sword-arena",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/pvp/sword-arena.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-18bec126-62b0-43d6-9e94-3e1ffe7bed2f.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/sword-arena.png",
+    "export": "public/assets/realms/expanded/sword-arena.webp"
+  },
+  {
+    "name": "bedrock-arena",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/pvp/br-arena.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-adb18c36-32cb-4c57-882c-7f16e205117c.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/bedrock-arena.png",
+    "export": "public/assets/realms/expanded/bedrock-arena.webp"
+  },
+  {
+    "name": "blocktown-skyline",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/world/bt_skyline.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-94248671-e33b-4a93-8931-1a788e6616c5.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/blocktown-skyline.png",
+    "export": "public/assets/realms/expanded/blocktown-skyline.webp"
+  },
+  {
+    "name": "blocktown-school",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/world/bt_school.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-ab92e029-2945-4337-b16f-084d9c22be3b.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/blocktown-school.png",
+    "export": "public/assets/realms/expanded/blocktown-school.webp"
+  },
+  {
+    "name": "blocktown-market",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/world/bt_market.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-36101797-2429-43d5-8504-2307162aaa11.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/blocktown-market.png",
+    "export": "public/assets/realms/expanded/blocktown-market.webp"
+  },
+  {
+    "name": "blocktown-hospital",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/world/bt_hospital.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-51befc92-0e17-488e-9f5b-726ff7f08aa6.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/blocktown-hospital.png",
+    "export": "public/assets/realms/expanded/blocktown-hospital.webp"
+  },
+  {
+    "name": "blocktown-apartments",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/world/bt_complex.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-bec2727e-53d6-4e8e-b0b3-7e96cefd90fd.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/blocktown-apartments.png",
+    "export": "public/assets/realms/expanded/blocktown-apartments.webp"
+  },
+  {
+    "name": "osaka-castle",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/o1.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-fe99a9df-b7ce-4dbc-834e-840a3b344ad8.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/osaka-castle.png",
+    "export": "public/assets/realms/expanded/osaka-castle.webp"
+  },
+  {
+    "name": "osaka-village",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/o3.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-2c034c64-bef1-4762-a500-0f58fcd6cef1.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/osaka-village.png",
+    "export": "public/assets/realms/expanded/osaka-village.webp"
+  },
+  {
+    "name": "osaka-temple",
+    "source": "S:/CoreProjects/infiralsV3/public/realms/spirals-mc/images/kingdoms/o8.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-37b9e91b-cae3-4292-958b-094bf7377862.png",
+    "prompt": "Transform this supplied Minecraft screenshot into a refined vintage newspaper illustration for INFIRALS Realms. Preserve the exact identifiable voxel architecture, camera composition and block geometry. Warm parchment, charcoal ink crosshatching, restrained burnt-orange/ochre color, hand-painted editorial print detail, slightly aged lithograph texture. Match the earlier approved Osaka treatment. Keep Minecraft distinctly block-shaped. No typography, no logos, no invented buildings, no frame. Full-bleed square artwork.",
+    "master": "assets/realms/expanded/osaka-temple.png",
+    "export": "public/assets/realms/expanded/osaka-temple.webp"
+  },
+  {
+    "name": "halfheart-pvp",
+    "source": null,
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-1ec1973a-bf75-4872-867f-0423477bece6.png",
+    "prompt": "Create a landscape 16:9 vintage newspaper editorial illustration for INFIRALS Realms. Two opposing teams of blocky Minecraft players fighting with swords and shields among overworld stone ruins. Lifesteal tension, dramatic close action, visible cubic heads and rectangular limbs. Charcoal crosshatching, warm parchment, restrained burnt orange and ochre, aged lithograph texture, hand-painted print detail matching the Osaka archive illustration. Minecraft block geometry throughout. No text, no logos, no border. This is a concept illustration, not a historical screenshot.",
+    "master": "assets/realms/expanded/halfheart-pvp.png",
+    "export": "public/assets/realms/expanded/halfheart-pvp.webp"
+  },
+  {
+    "name": "halfheart-end",
+    "source": null,
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-ca77cde6-55cf-4085-898f-c4a878c7098f.png",
+    "prompt": "Create a landscape 16:9 vintage newspaper editorial illustration for INFIRALS Realms. Two teams of armored blocky Minecraft players contesting a dragon egg on the bedrock exit portal of an End island. Obsidian pillars, muted purple void, swords and shields, dynamic battle composition. Clearly cubic Minecraft geometry. Charcoal crosshatching, warm parchment, restrained burnt orange and ochre, aged lithograph texture, hand-painted print detail matching the Osaka archive illustration. Minecraft block geometry throughout. No text, no logos, no border. This is a concept illustration, not a historical screenshot.",
+    "master": "assets/realms/expanded/halfheart-end.png",
+    "export": "public/assets/realms/expanded/halfheart-end.webp"
+  },
+  {
+    "name": "community-players",
+    "source": null,
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-3bf2a5d4-c050-4741-93af-0dc94fff10e7.png",
+    "prompt": "Create a landscape 16:9 vintage newspaper editorial illustration for INFIRALS Realms. An ensemble of eight distinct blocky Minecraft players: builders holding blocks, fighters with swords and shields, merchants and explorers, standing together in a voxel town. Generic imagined skins, no named player likeness. Charcoal crosshatching, warm parchment, restrained burnt orange and ochre, aged lithograph texture, hand-painted print detail matching the Osaka archive illustration. Minecraft block geometry throughout. No text, no logos, no border. This is a concept illustration, not a historical screenshot.",
+    "master": "assets/realms/expanded/community-players.png",
+    "export": "public/assets/realms/expanded/community-players.webp"
+  },
+  {
+    "name": "sblock-portrait",
+    "source": "S:/CoreProjects/infiralsV3/public/landing/sblock1.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-951f2170-3132-45c0-aca0-9dc8aadae8e3.png",
+    "prompt": "Supplied Sblock skin reinterpreted in print; transparent portrait.",
+    "master": "assets/realms/expanded/sblock-portrait.png",
+    "export": "public/assets/realms/expanded/sblock-portrait.webp"
+  },
+  {
+    "name": "builder-portrait",
+    "source": null,
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-f11a4fd8-efb4-4414-a14f-86fecabc7b39.png",
+    "prompt": "Imagined generic Minecraft builder-portrait; charcoal ink on warm parchment, aged lithograph, square portrait, no text, no named likeness.",
+    "master": "assets/realms/expanded/builder-portrait.png",
+    "export": "public/assets/realms/expanded/builder-portrait.webp"
+  },
+  {
+    "name": "fighter-portrait",
+    "source": null,
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-a098cb94-b9e5-4e70-934d-cf97eb0cf48a.png",
+    "prompt": "Imagined generic Minecraft fighter-portrait; charcoal ink on warm parchment, aged lithograph, square portrait, no text, no named likeness.",
+    "master": "assets/realms/expanded/fighter-portrait.png",
+    "export": "public/assets/realms/expanded/fighter-portrait.webp"
+  },
+  {
+    "name": "clyxl-result",
+    "source": "V3 clyxl.mp4 at 00:12; captured frame assets/realms/expanded/clyxl-source-frame.png",
+    "generated": "C:\\Users\\onoto\\.codex\\generated_images\\01a11c1c-883b-7cb1-9be0-0d186e0d215c\\exec-ecfb53dc-c951-4258-9cc6-08b9248fa550.png",
+    "master": "assets/realms/expanded/clyxl-result.png",
+    "export": "public/assets/realms/expanded/clyxl-result.webp",
+    "prompt": "Transform this actual archived Minecraft build video frame into the same warm newspaper print illustration as the approved INFIRALS Realms artwork. Preserve exact block geometry and composition: snowy landscape, straight Republic Day parade road, military formations, white aircraft and golden aircraft overhead, colored smoke trails. Charcoal ink crosshatching, aged lithograph detail, warm parchment, restrained burnt orange and ochre with muted original colors. Wide landscape 16:9, full bleed. No text, no border, no logo, no invented structures. This is clyxl's third-place Republic Day build."
+  }
+]

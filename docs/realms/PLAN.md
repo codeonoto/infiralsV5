@@ -1,6 +1,6 @@
 # Realms redesign: reference breakdown and proposed plan
 
-Status: planning only. Page implementation and image generation have not started.
+Status: implemented locally. Planning was completed before image generation. The user approved the Osaka sample treatment, applying it to remaining images, substitute fonts, and the V3 Winzestiers origin story.
 
 ## Design read
 
@@ -88,3 +88,12 @@ On mobile, masthead becomes compact, newspaper columns stack in narrative order,
 ## Work sequence after inputs
 
 Agree the section mapping and image placements; confirm type assets; produce one sample image conversion; approve its treatment; produce remaining assets; implement the route; verify desktop/mobile, navigation, keyboard/touch and reduced motion; run lint, typecheck and production build. No deployment requested.
+
+
+## Implemented decisions
+
+The dedicated Realms masthead/footer preserve INFIRALS destinations. Bodoni Moda, Cormorant Garamond and Pirata One are the approved temporary substitutes; exact reference font files can replace them later. Osaka, BlockTown and the stone dragon use the approved print illustration treatment. Natural-color originals remain available in the accessible archive gallery/lightbox. Prompt records and original generated images are in assets/realms/README.md.
+
+The page flows from the present community to Spirals, then undated Half Heart seasons 4 through 1, INFIRALS SMP, and the confirmed 2021 Winzestiers origin. Unconfirmed Half Heart dates and interleaving are omitted. No reused Spirals screenshot is presented as proof of a Half Heart season. Historical servers are clearly closed; future experiences have no invented launch date.
+
+The gallery supports touch scrolling, buttons and keyboard arrows; menu/lightbox support focus trapping and Escape. Reveal effects respect reduced motion and release observers/GSAP resources on unmount. Desktop content uses fluid widths, and mobile stacks into a readable portrait layout.

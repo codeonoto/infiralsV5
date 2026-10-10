@@ -1,0 +1,39 @@
+{
+  "created": "2026-10-09",
+  "generator": "Codex built-in image_gen",
+  "useCase": "stylized-concept",
+  "assets": [
+    {
+      "name": "gaming-reset-cover",
+      "original": "assets/landing/blog/gaming-reset-cover.png",
+      "served": "public/assets/landing/blog/gaming-reset-cover.webp",
+      "source": "C:/Users/onoto/.codex/generated_images/01a11f1a-3bdb-7a33-9970-78a824f2015f/exec-b3377c67-e695-4f21-8f69-450d9e72ec67.png",
+      "prompt": "Create one original wide landscape 2:1 editorial 3D illustration for INFIRALS blog about gaming as a calm break from everyday pressure. Premium tactile tan plush teddy with round ears, black nose, subtle smile, mint knitted beanie and mint-frame dark sunglasses, sitting comfortably on a pale mint lounge chair holding a black game controller in both paws. Cozy restrained warm-gray architectural room, soft evening window light, small ivory side table with water glass, a tiny potted plant, one closed notebook, unbranded monitor showing a serene abstract open-world landscape. Teddy and essential gaming objects within central 60% width, spacious sides, comfortable headroom, fit 2.2:1 wide crop and 1.4:1 mobile crop. Photoreal plush texture, handmade miniature diorama, soft contact shadows, cinematic warm neutral light. Palette warm gray, cream, tan, mint #d1ffca, black, tiny yellow accent. Calm grown-up editorial mood, polished homepage illustration family. No text, no logos, no UI labels, no medical imagery, no collage, no border. Single cohesive scene.",
+      "placement": "Article cover, catalogue and related-post thumbnail"
+    },
+    {
+      "name": "india-esports-cover",
+      "original": "assets/landing/blog/india-esports-cover.png",
+      "served": "public/assets/landing/blog/india-esports-cover.webp",
+      "source": "C:/Users/onoto/.codex/generated_images/01a11f1a-3bdb-7a33-9970-78a824f2015f/exec-eca2ab5d-843d-42b5-bb3a-7edc2d207220.png",
+      "prompt": "Original INFIRALS editorial illustration, wide landscape exactly 2:1 composition. Premium cinematic tactile 3D miniature diorama with a tan plush teddy mascot wearing pale mint knitted beanie and mint-frame dark sunglasses, round ears, black nose, gentle face. Cream, warm gray, tan, mint #d1ffca, graphite and tiny yellow accents. Photoreal plush fibers, soft warm daylight, refined matte materials, realistic contact shadows, grown-up playful art direction matching a premium plush teddy gaming campaign. Essential subjects inside central 60 percent, comfortable headroom, keep key subject visible in 2.2:1 desktop and 1.4:1 centered mobile crop. No text, no captions, no logos, no brand marks, no badges, no collage, no frame. Scene: Indian esports access and opportunity, a single cohesive contemporary practice room. Two friendly teddy competitors at a shared ivory desk, one using an unbranded smartphone horizontally with both paws, the other at a graphite gaming PC with headset, keyboard and mouse. Mint seating, abstract competitive game scenery on phone and monitor. Both players equally credible, no trophy or victory hierarchy. Phone player central-left, PC player central-right, medium wide eye-level view, uncluttered studio architecture with soft curved panels. Illustrative concept rather than a real tournament.",
+      "placement": "Article cover, catalogue and related-post thumbnail"
+    },
+    {
+      "name": "school-esports-cover",
+      "original": "assets/landing/blog/school-esports-cover.png",
+      "served": "public/assets/landing/blog/school-esports-cover.webp",
+      "source": "C:/Users/onoto/.codex/generated_images/01a11f1a-3bdb-7a33-9970-78a824f2015f/exec-2be40e21-fd73-45aa-bbdc-f479031216fb.png",
+      "prompt": "Original INFIRALS editorial illustration, wide landscape exactly 2:1 composition. Premium cinematic tactile 3D miniature diorama with a tan plush teddy mascot wearing pale mint knitted beanie and mint-frame dark sunglasses, round ears, black nose, gentle face. Cream, warm gray, tan, mint #d1ffca, graphite and tiny yellow accents. Photoreal plush fibers, soft warm daylight, refined matte materials, realistic contact shadows, grown-up playful art direction matching a premium plush teddy gaming campaign. Essential subjects inside central 60 percent, comfortable headroom, keep key subject visible in 2.2:1 desktop and 1.4:1 centered mobile crop. No text, no captions, no logos, no brand marks, no badges, no collage, no frame. Scene: a proposed school esports learning lab as a welcoming miniature classroom concept. Three student-sized teddy characters at two shared PCs around a broad ivory desk, one slightly taller mentor teddy attentively supervising. A notebook and pencil beside keyboard, a simple tactile cube puzzle and a water bottle. Collaborative learning, one teddy calmly points to game strategy on a monitor, other teddy listens. Mint chairs, warm-gray walls, daylight through tall windows, geometric unlabelled wall board. All teddy figures clustered near center; spacious sides. No trophy, no actual school insignia, no written lessons. It must read as education and teamwork, not an unsupervised arcade.",
+      "placement": "Article cover, catalogue and related-post thumbnail"
+    },
+    {
+      "name": "creative-play-wide",
+      "original": "assets/landing/blog/creative-play-wide.png",
+      "served": "public/assets/landing/blog/creative-play-wide.webp",
+      "source": "C:/Users/onoto/.codex/generated_images/01a11f1a-3bdb-7a33-9970-78a824f2015f/exec-555f17c7-ecab-4d08-a4fa-df05e047e4b0.png",
+      "prompt": "Original INFIRALS editorial illustration, wide landscape exactly 2:1 composition. Premium cinematic tactile 3D miniature diorama with a tan plush teddy mascot wearing pale mint knitted beanie and mint-frame dark sunglasses, round ears, black nose, gentle face. Cream, warm gray, tan, mint #d1ffca, graphite and tiny yellow accents. Photoreal plush fibers, soft warm daylight, refined matte materials, realistic contact shadows, grown-up playful art direction matching a premium plush teddy gaming campaign. Essential subjects inside central 60 percent, comfortable headroom, keep key subject visible in 2.2:1 desktop and 1.4:1 centered mobile crop. No text, no captions, no logos, no brand marks, no badges, no collage, no frame. Scene: a quiet collaborative creative voxel adventure, one plush mascot teddy foreground center-left holding a chunky miniature wooden building block, another friendly plush teddy foreground center-right placing a block. Both have mint knitted beanies, main mascot has mint dark sunglasses. Between them a small partly-built cozy voxel cottage, grass cubes, miniature stream and bridge, rounded block trees. Hybrid real plush toy characters with crafted cube world, peaceful imaginative collaboration. Cream platform with warm-gray horizon, sunlight, mint grass and restrained yellow flowers. Wide eye-level editorial shot, keep teddy faces and cottage in center crop. Original voxel world, no Minecraft logo or copied game interface.",
+      "placement": "First article creative-play interior illustration"
+    }
+  ]
+}
