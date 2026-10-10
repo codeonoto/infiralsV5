@@ -15,7 +15,7 @@ The user has configured RESEND_API_KEY in the Worker. It is stored as an encrypt
 
 The browser cookie contains an opaque random ID, not an email address. D1 keeps only its hash. The HttpOnly, Secure, SameSite=Lax cookie expires after 90 days and is only stored with functional-cookie permission. Without that permission, the current mounted site can display success in memory, but a reload forgets it. Changing or forgetting the remembered address does not unsubscribe the server record.
 
-Cookie preferences are stored locally for 180 days. Accept enables remembering; Essential only disables it. Preferences can be reopened from every footer or the fixed cookie control. No analytics or advertising cookies are currently installed. Privacy details are published at /privacy.
+Cookie preferences are stored locally for 180 days. Accept enables remembering; Essential only disables it. A consent card appears on a first visit when no choice has been saved. Preferences can be reopened from the cookie icon in every footer. No analytics or advertising cookies are currently installed. Privacy details are published at /privacy.
 
 ## Free-tier safeguards
 

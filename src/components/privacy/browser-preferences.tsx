@@ -86,7 +86,6 @@ export function BrowserPreferences({ children }: { children: ReactNode }) {
         <Link href="/privacy">Read our privacy & cookie details</Link>
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root>
-    <button className="cookie-settings-launcher" aria-label="Cookie settings" onClick={openSettings}><CookieIcon size={22} aria-hidden="true" /></button>
   </context.Provider>;
 }
 
@@ -98,5 +97,5 @@ export function useBrowserPreferences() {
 
 export function CookieSettingsButton() {
   const { openSettings } = useBrowserPreferences();
-  return <button type="button" className="cookie-footer-button" onClick={openSettings}>Cookie settings</button>;
+  return <button type="button" className="cookie-footer-button" onClick={openSettings}><CookieIcon size={20} aria-hidden="true" /><span>Cookie settings</span></button>;
 }
