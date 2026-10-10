@@ -2,11 +2,12 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { CreatorParagraph } from "./creator-paragraph";
-import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon } from "@phosphor-icons/react";
 import LanyardBadge, { Ornament } from "@/components/ui/lanyard-badge";
 import StatsBento from "@/components/ui/stats-bento";
 import { pageCreators, type PageCreator } from "@/content/creators-page";
 import styles from "./creator-roster.module.css";
+import { CreatorsReveal, CreatorsSocialLink } from "./creators-ui-motion";
 
 const platforms = [{ key: "youtube", label: "YouTube", Icon: YoutubeLogoIcon }, { key: "instagram", label: "Instagram", Icon: InstagramLogoIcon }, { key: "discord", label: "Discord", Icon: DiscordLogoIcon }] as const;
 const brands = [["turnip", "Turnip", "turnip-symbol.svg"], ["world-of-tanks", "World of Tanks", "world-of-tanks.png"], ["world-of-warships", "World of Warships", "world-of-warships.png"], ["mcdonalds", "McDonald’s", "mcdonalds-yellow.svg"], ["sparked-host", "Sparked Host", "sparked-host-symbol.svg"]];
@@ -43,16 +44,16 @@ function Journey() {
 }
 export function CreatorRoster() {
   return <section id="our-creators" className={styles.section} data-nav-tone="dark" aria-labelledby="roster-title">
-    <header className={styles.heading}><h2 id="roster-title">OUR CREATORS</h2><p>The games we play. The stories we tell.<br />Meet the people behind the channels.</p></header>
+    <header className={styles.heading}><CreatorsReveal><h2 id="roster-title">OUR CREATORS</h2><p>The games we play. The stories we tell.<br />Meet the people behind the channels.</p></CreatorsReveal></header>
     <div className={styles.roster}>{pageCreators.map((creator,index) => <article key={creator.id} className={`${styles.row} ${index === 0 ? styles.featured : ""}`}>
-      <div className={styles.info}><span className={styles.eyebrow}>{index === 0 ? "SBLOCKGAMER / FEATURED CREATOR" : `CREATOR / 0${index + 1}`}</span><h3>{creator.name}</h3>{creator.realName && <span className={styles.realName}>{creator.realName}</span>}
+      <CreatorsReveal className={styles.info}><span className={styles.eyebrow}>{index === 0 ? "SBLOCKGAMER / FEATURED CREATOR" : `CREATOR / 0${index + 1}`}</span><h3>{creator.name}</h3>{creator.realName && <span className={styles.realName}>{creator.realName}</span>}
         {index === 0 && <div className={styles.featuredDetails}><p className={styles.description}><CreatorParagraph>Gaming videos, live streams, and the community that became INFIRALS. SBlock brings Minecraft worlds, competitive games, and everyday moments from the stream to his channel.</CreatorParagraph></p>
         <h4>ON THE CHANNEL</h4><ul className={styles.points}>{["Minecraft SMP, survival, and builds", "Valorant, GTA V, BGMI, and story games", "Live streams with the community"].map(point => <li key={point}>{point}</li>)}</ul></div>}
         <div className={styles.tags} aria-label={`${creator.name} games and topics`}>{creator.tags.map(tag => <span key={tag}><i />{tag}</span>)}</div>
         {index === 0 && <div className={styles.featuredDetails}><Journey /></div>}
-        <nav className={styles.socials} aria-label={`${creator.name} social links`}>{platforms.map(({key,label,Icon}) => creator.socials[key] && <a key={key} href={creator.socials[key]!} target="_blank" rel="noopener noreferrer"><Icon size={22} aria-hidden="true" /><span>{label}</span><ArrowUpRightIcon size={15} aria-hidden="true" /></a>)}</nav>
-      </div>
-      <div className={styles.analytics}><StatsBento creator={creator} compact={index !== 0} />{index === 0 && <div className={styles.brands}><h4>WORKED WITH</h4><div>{brands.map(([id,name,file]) => <div key={id} className={styles.brand} data-brand={id}><span className={styles.brandArtwork}><Image src={`/assets/creators/brands/${file}`} alt={name} fill sizes="100px" unoptimized /></span></div>)}</div></div>}</div><div className={styles.id}><CreatorBadge creator={creator} compact={index !== 0} /></div>
+        <nav className={styles.socials} aria-label={`${creator.name} social links`}>{platforms.map(({key,label,Icon}) => creator.socials[key] && <CreatorsSocialLink key={key} href={creator.socials[key]!} target="_blank" rel="noopener noreferrer"><Icon size={22} aria-hidden="true" /><span>{label}</span></CreatorsSocialLink>)}</nav>
+      </CreatorsReveal>
+      <CreatorsReveal className={styles.analytics} delay={0.08}><StatsBento creator={creator} compact={index !== 0} />{index === 0 && <div className={styles.brands}><h4>WORKED WITH</h4><div>{brands.map(([id,name,file]) => <div key={id} className={styles.brand} data-brand={id}><span className={styles.brandArtwork}><Image src={`/assets/creators/brands/${file}`} alt={name} fill sizes="100px" unoptimized /></span></div>)}</div></div>}</CreatorsReveal><div className={styles.id}><CreatorBadge creator={creator} compact={index !== 0} /></div>
       {index === 0 && <div className={styles.divider} aria-hidden="true" />}
     </article>)}</div><div className={`${styles.divider} ${styles.endDivider}`} aria-hidden="true" />
   </section>;

@@ -10,7 +10,7 @@ import styles from "../page.module.css";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return careerRoles.map(role => ({ slug: role.slug })); }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const role = getCareerRole((await params).slug); return role ? pageMetadata(`${role.title} — Careers`, role.summary, `/careers/${role.slug}`) : {}; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const role = getCareerRole((await params).slug); return role ? pageMetadata(`${role.title} | Careers`, role.summary, `/careers/${role.slug}`) : {}; }
 export default async function CareerRolePage({ params }: Props) {
   const role = getCareerRole((await params).slug);
   if (!role) notFound();

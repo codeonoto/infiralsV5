@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, useSyncExt
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { CookieIcon, XIcon } from "@phosphor-icons/react";
+import { CookieNotice } from "./cookie-notice";
 import "./privacy.css";
 
 const preferenceCookie = "infirals_preferences";
@@ -68,12 +69,7 @@ export function BrowserPreferences({ children }: { children: ReactNode }) {
 
   return <context.Provider value={{ preferences: { functional, saved }, notification, setNotification, forget, openSettings }}>
     {children}
-    {mounted && !saved && !dismissed && !open && <aside className="cookie-notice" aria-label="Cookie choices">
-      <div className="cookie-notice-heading"><CookieIcon size={24} aria-hidden="true" /><strong>A little memory for your next visit</strong><button className="cookie-close" aria-label="Dismiss cookie notice" onClick={() => setDismissed(true)}><XIcon size={20} aria-hidden="true" /></button></div>
-      <p>Essential cookies keep your choices working. With your permission, we’ll also remember your masked notification email on this browser. No advertising or analytics cookies are installed.</p>
-      <div className="cookie-actions"><button className="privacy-primary" onClick={() => void save(true)}>Accept</button><button className="privacy-secondary" onClick={() => void save(false)}>Essential only</button><button className="privacy-text" onClick={openSettings}>Preferences</button></div>
-      <Link href="/privacy">Privacy & cookies</Link>
-    </aside>}
+    {mounted && !saved && !dismissed && !open && <CookieNotice onAccept={() => void save(true)} onEssential={() => void save(false)} onPreferences={openSettings} onDismiss={() => setDismissed(true)} error={storageError} />}
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal><Dialog.Overlay className="privacy-overlay" /><Dialog.Content className="privacy-dialog">
         <Dialog.Close className="cookie-close privacy-dialog-close" aria-label="Close cookie preferences"><XIcon size={25} aria-hidden="true" /></Dialog.Close>

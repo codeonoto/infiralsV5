@@ -9,7 +9,7 @@
 .copy h3 { font:700 7cqw/.95 var(--font-display),Impact,sans-serif!important; letter-spacing:-.03em; margin:3.8cqw 0 0!important; }
 .copy p { font:500 1.8cqw/1.4 var(--font-body),sans-serif; margin-top:2cqw!important; }
 .button { display:inline-flex; align-items:center; justify-content:space-between; gap:3cqw; border:0; border-radius:10px; padding:1.5cqw 2.2cqw; font:600 1.75cqw/1.2 var(--font-body),sans-serif; background:#000; color:#fff; margin-top:2.5cqw; cursor:pointer; transition:background .25s; }
-.button:hover { background:#2f2f2f; }
+.button { transition:none; }
 .button svg { width:2.3cqw; height:2.3cqw; }
 .note { font:500 .95cqw/1.4 var(--font-mono),monospace; margin-top:1.5cqw; }
 .stub { position:absolute; inset:0 0 0 75.84%; border-left:2px dashed #00000045; display:grid; place-items:center; overflow:hidden; }

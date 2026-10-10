@@ -22,8 +22,8 @@ export function XstudioDetails() {
         <div className={styles.introGrid}>
           <h2 id="studio-idea-title" data-company-reveal>Ideas meet<br /><span className="marker-keyword" data-marker-color="green" data-marker-kind="underline">talent.</span></h2>
           <div className={styles.introCopy} data-company-reveal>
-            <p>A video to edit. A brand to build. A world to bring together.</p>
-            <p><KeywordText>xStudio is the planned INFIRALS space for creative and technical freelance work, built around gamers, creators and communities.</KeywordText></p>
+            <p>Creative projects need a clear brief and the right skills.</p>
+            <p><KeywordText>xStudio is our planned marketplace for creative and technical freelance services, with a focus on gamers, creators, and communities.</KeywordText></p>
             <a href="#studio-services"><span>Explore the direction</span><ArrowDownRight size={22} aria-hidden="true" /></a>
           </div>
         </div>
@@ -33,7 +33,7 @@ export function XstudioDetails() {
         <div className={styles.sectionLabel}><span>02 / THE CREATIVE TOOLKIT</span><span className={styles.tag}>COMING SOON</span></div>
         <div className={styles.servicesHeading}>
           <h2 id="studio-services-title" data-company-reveal>What could<br />we make?</h2>
-          <p data-company-reveal>Five service directions from the original xStudio concept. The final offering is still being shaped.</p>
+          <p data-company-reveal>The xStudio concept covers these five service areas. The final offering is still to be confirmed.</p>
         </div>
         <ol className={styles.serviceList}>
           {services.map(({ title, detail, icon: ServiceIcon, note }, index) => (
@@ -53,8 +53,8 @@ export function XstudioDetails() {
         <div className={styles.sectionLabel}><span>03 / BOTH SIDES OF THE BRIEF</span><span className={styles.handwritten}>let’s make it happen.</span></div>
         <h2 id="studio-people-title" data-company-reveal>Got an idea?<br />Got the skills?</h2>
         <div className={styles.audiences}>
-          <article data-company-reveal tabIndex={0}><span className={styles.audienceLabel}>FOR CREATORS & COMMUNITIES</span><h3>A project in mind.</h3><p><KeywordText>The vision is a place to find creative and technical talent for your content, brand or community.</KeywordText></p></article>
-          <article data-company-reveal tabIndex={0}><span className={styles.audienceLabel}>FOR FREELANCERS & FRESH TALENT</span><h3>A skill to share.</h3><p>The vision is a place for <span className="marker-keyword" data-marker-color="yellow" data-marker-kind="highlight">digital talent</span> to present their work and connect with people who need it.</p></article>
+          <article data-company-reveal tabIndex={0}><span className={styles.audienceLabel}>FOR CREATORS & COMMUNITIES</span><h3>A project in mind.</h3><p><KeywordText>We plan to help you find editors, designers, and developers for your content, brand, or community.</KeywordText></p></article>
+          <article data-company-reveal tabIndex={0}><span className={styles.audienceLabel}>FOR FREELANCERS & FRESH TALENT</span><h3>A skill to share.</h3><p>We plan to give <span className="marker-keyword" data-marker-color="yellow" data-marker-kind="highlight">digital talent</span> a place to show their work and connect with potential clients.</p></article>
         </div>
         <div className={styles.nextChapter} data-company-reveal>
           <p>xStudio is coming as a separate platform. Hiring and service bookings are not open yet.</p>

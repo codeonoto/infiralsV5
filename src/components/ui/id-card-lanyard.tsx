@@ -290,7 +290,7 @@ export function IDCardLanyard({ member, anchorSide = "center" }: IDCardLanyardPr
           <span className={styles.idNumber}>ID: {profileId}</span>
           <span className={styles.photo}><Image src={portrait} alt={`${realName} illustrated portrait`} fill sizes="365px" draggable={false} style={{top:portraitOffset}}/></span>
           <strong className={styles.name}>{name}</strong><span className={styles.role}>{role}</span>
-          <span className={styles.details}><span>TEAM<span>INFIRALS</span></span><span>REAL NAME<span>{realName}</span></span><span>ALIAS<span>{alias}</span></span><span>DOB<span>{dobPending ? "—" : dob}</span></span><span>ADDRESS<span>{address}</span></span></span>
+          <span className={styles.details}><span>TEAM<span>INFIRALS</span></span><span>REAL NAME<span>{realName}</span></span><span>ALIAS<span>{alias}</span></span><span>DOB<span>{dobPending ? "TBD" : dob}</span></span><span>ADDRESS<span>{address}</span></span></span>
           <span className={styles.footer}>PLAY <i>·</i> CREATE <i>·</i> BELONG<button type="button" aria-label={`Flip ${name} card`} onClick={() => {setFlipped(true);}} tabIndex={flipped ? -1 : 0}><ArrowClockwiseIcon size={14} aria-hidden="true"/></button></span>
         </span>
         <span className={`${styles.face} ${styles.back}`} aria-hidden={!flipped}>

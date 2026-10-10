@@ -6,11 +6,14 @@ import { ArrowUpRightIcon, ArrowBendRightDownIcon } from "@phosphor-icons/react"
 import { creators } from "@/content/creators";
 import { discordUrl } from "@/content/site";
 import { useMotionPreference } from "@/lib/motion-preference";
+import { m } from "motion/react";
+import { useCreatorsMotion, creatorsTransition } from "@/components/creators/creators-ui-motion";
 import { LiquidGlassCard } from "./liquid-glass-card";
 import styles from "./hero.module.css";
 
 /** The supplied stacked-type / floating-card composition in INFIRALS tokens. */
 export function CreatorsHero() {
+  const uiMotion = useCreatorsMotion();
   const root = useRef<HTMLElement>(null);
   const motion = useMotionPreference();
   const tiltFrames = useRef(new Map<HTMLAnchorElement, number>());
@@ -82,7 +85,9 @@ export function CreatorsHero() {
     <div className={styles.grid} aria-hidden="true" />
     <div className={styles.topline}><span><i />INFIRALS / CREATORS</span><span>YOUR VOICE. OUR WORLD.</span></div>
     <div className={styles.stage}>
-      <h1 id="creators-title" className={styles.title}><span>#CREATE</span><span>YOUR OWN</span><span>STORY.</span></h1>
+      <m.h1 id="creators-title" className={styles.title} initial={false}
+        whileInView={uiMotion ? { opacity: [0.85, 1], y: [14, 0] } : { opacity: 1, y: 0 }}
+        viewport={{once:true,amount:0.2}} transition={creatorsTransition}><span>#CREATE</span><span>YOUR OWN</span><span>STORY.</span></m.h1>
       <div className={styles.cards}>
         {creators.filter(creator => ["sblockgamer", "dark-radian"].includes(creator.id)).map((creator, index) => <div className={`${styles.cardPosition} ${index === 0 ? styles.left : styles.right}`} key={creator.id} data-floating-card>
           <a className={styles.card} href={creator.socials.youtube!} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${creator.name} on YouTube`} onPointerEnter={event => {
@@ -99,13 +104,15 @@ export function CreatorsHero() {
       </div>
       <ArrowBendRightDownIcon className={styles.doodleLeft} weight="light" aria-hidden="true" />
       <ArrowBendRightDownIcon className={styles.doodleRight} weight="light" aria-hidden="true" />
-      <a href={discordUrl} target="_blank" rel="noopener noreferrer" className={styles.badge} aria-label="Join the INFIRALS community on Discord">
+      <m.a href={discordUrl} target="_blank" rel="noopener noreferrer" className={styles.badge} aria-label="Join the INFIRALS community on Discord"
+        initial={false} animate={{rotate:0,scale:1}} whileHover={uiMotion ? {rotate:-12,scale:1.04} : undefined}
+        whileFocus={uiMotion ? {rotate:-12,scale:1.04} : undefined} whileTap={uiMotion ? {scale:0.98} : undefined} transition={creatorsTransition}>
         <svg viewBox="0 0 100 100" aria-hidden="true" className={styles.badgeRing}>
           <defs><path id="creators-community-circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" /></defs>
           <text><textPath href="#creators-community-circle">JOIN THE COMMUNITY • JOIN THE COMMUNITY • </textPath></text>
         </svg>
         <ArrowUpRightIcon size={44} weight="bold" aria-hidden="true" />
-      </a>
+      </m.a>
     </div>
   </section>;
 }

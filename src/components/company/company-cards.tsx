@@ -8,8 +8,8 @@ import styles from "./company.module.css";
 
 const platforms = [
   {name:"xStudio",href:"/xstudios",Icon:BriefcaseIcon,status:"Planned platform",tags:["Create","Collaborate"],text:"A planned creative-services platform connecting creators, gaming communities, and digital projects with freelance talent."},
-  {name:"xSkills",href:"/xskills",Icon:GraduationCapIcon,status:"Planned platform",tags:["Learn","Apply"],text:"A planned learning platform for practical creative and digital skills. Learn, apply, share, and prepare for future opportunities."},
-  {name:"Store",href:"/store",Icon:ShoppingBagIcon,status:"Coming soon",tags:["Community","Merchandise"],text:"A coming-soon chapter for community merchandise. Products, pricing, availability, and delivery details are still to be confirmed."},
+  {name:"xSkills",href:"/xskills",Icon:GraduationCapIcon,status:"Planned platform",tags:["Learn","Apply"],text:"A planned learning platform for creative and digital skills, with an emphasis on practical projects."},
+  {name:"Store",href:"/store",Icon:ShoppingBagIcon,status:"Coming soon",tags:["Community","Merchandise"],text:"INFIRALS merchandise is coming soon. Products, prices, and delivery details have yet to be announced."},
 ];
 export function FuturePlatformCards() {
   return <div className={styles.platforms}>{platforms.map((platform,index) => <div className="creator-entry" key={platform.name} data-company-reveal>

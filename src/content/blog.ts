@@ -37,7 +37,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "gaming-stress-and-finding-balance",
     title: "PRESS PAUSE ON THE PRESSURE. HOW GAMING CAN HELP YOU RESET.",
-    excerpt: "A shared world, a small win, a moment to breathe. Where gaming can help with everyday stress—and where balance matters.",
+    excerpt: "A look at gaming as a break from everyday stress, what the research says, and how to keep play in balance.",
     topic: "Wellbeing", format: "Guide", layout: "split",
     image: "/assets/landing/blog/gaming-sanctuary.webp", imageAlt: "Illustration of a player enjoying Minecraft in a quiet room at sunset",
     author: blogAuthor.name, published: "2026-10-09",
@@ -48,8 +48,8 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { id: "a-breathing-space", title: "A LITTLE ROOM TO BREATHE", paragraphs: [
-        { text: "Some days follow you home. An exam that went badly, a difficult conversation, a deadline that keeps moving closer. Opening a game can feel like stepping into a space with a clearer goal: build a shelter, finish a puzzle, help a friend through one more level. For some people, that change of focus is a welcome break." },
-        { text: "Gaming can be part of a relaxing evening, but it does not erase the problem waiting outside the screen. The useful question is personal: do you return to your day feeling more settled, or more frustrated and tired? A good break gives you something back." },
+        { text: "After a difficult exam, conversation, or day at work, a game can offer a welcome change of focus. Building a shelter, solving a puzzle, or helping a friend finish a level gives you a clear task to settle into for a while." },
+        { text: "Gaming can be part of a relaxing evening. Pay attention to how you feel afterwards: rested and ready to return to your day, or more frustrated and tired. That matters more than whether you won the last match." },
       ], cards: [
         { title: "CHOOSE", body: "Pick the experience that fits your mood." },
         { title: "CONNECT", body: "Spend time with people you enjoy." },
@@ -71,14 +71,14 @@ export const blogPosts: BlogPost[] = [
       ] },
       { id: "bring-the-calm-back", title: "BRING THE CALM BACK WITH YOU", paragraphs: [
         { text: "After the final match, do one small thing that reconnects you with the day: stretch, get a drink, message a friend, or write down the next task. You do not have to solve every tension in one evening. A break can still be useful when it helps you return with a little more room to think." },
-        { text: "At INFIRALS, we value the community around play as much as the game itself. Make space for fun, make space for each other, and leave room for the life your gaming fits into." },
+        { text: "At INFIRALS, we value spending time with other players as much as playing the game. Enjoy the session, look out for one another, and leave time for your responsibilities and rest." },
       ] },
     ],
   },
   {
     slug: "india-mobile-esports-and-the-pc-gap",
     title: "INDIA’S ESPORTS GAP: WHY MOBILE HAS MOMENTUM AND PC NEEDS A WIDER DOOR.",
-    excerpt: "The device is only the beginning. Access, regular competition, and a path to improve shape who gets a chance to compete.",
+    excerpt: "Hardware access, regular competition, and consistent practice all affect who can take part in esports.",
     topic: "Esports", format: "Analysis", layout: "bands",
     image: "/assets/landing/blog/esports-victory.webp", imageAlt: "Illustration of PC esports teammates celebrating under blue and purple stage lights",
     author: blogAuthor.name, published: "2026-10-09",
@@ -88,9 +88,9 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       { id: "access-before-aim", title: "BEFORE THE AIM, THERE’S ACCESS", paragraphs: [
-        { text: "Why does mobile esports often feel closer to Indian players than PC esports? Our starting argument is access. If a suitable phone is already part of everyday life, trying a competitive mobile game can involve fewer new purchases than building a dedicated PC setup. That is an explanation of the entry barrier, not a national ranking of talent." },
+        { text: "Access is one possible reason mobile esports can feel more within reach for Indian players. Someone who already owns a suitable phone may need fewer new purchases to start than someone assembling a PC setup. This is an argument about entry costs, rather than the relative talent of mobile and PC players." },
         { text: "A PC player may need a machine, monitor, peripherals, a place to use them, and reliable connectivity before meaningful practice begins. A phone can make that first step simpler for someone who already owns it. Neither route is free, and serious mobile competition has its own demands: performance, heat, connection quality, and consistent practice." },
-        { text: "Calling PC esports weak can hide the actual question: how many interested people get a fair opportunity to start, improve, and keep competing? The device opens the door. The ecosystem determines what happens after it." },
+        { text: "It is more useful to ask what prevents interested PC players from starting and staying in competition. Equipment is one barrier; access to practice, teammates, and regular events also matters." },
       ] },
       { id: "competition-builds-habits", title: "A CALENDAR GIVES AMBITION SOMEWHERE TO GO", tone: "gray", paragraphs: [
         { text: "Mobile competition has visible examples of recurring support. KRAFTON India’s official history lists BGIS, BMPS, and other BGMI competitions across multiple years, alongside open-to-professional participation. Those are concrete events players can recognise and follow; they do not, by themselves, establish that mobile has reached a permanent peak.", citations: [1] },
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { id: "room-for-both", title: "ROOM FOR BOTH SCREENS", paragraphs: [
         { text: "India does not have to choose one device to take esports seriously. Mobile participation can be a strength while PC opportunities expand. The useful challenge is to make a player’s next step depend less on the equipment they happen to own and more on the effort they can put into their craft." },
-        { text: "For INFIRALS, the direction is a connected community across games and creative paths. A stronger esports future starts with practical opportunities people can actually reach." },
+        { text: "For INFIRALS, this means considering how players across games can access teammates, practice, and competition as we develop our esports plans." },
       ] },
     ],
   },
@@ -150,11 +150,11 @@ export const blogPosts: BlogPost[] = [
       ] },
       { id: "earn-trust", title: "PARENTS NEED A PLAN THEY CAN SEE", tone: "dark", paragraphs: [
         { text: "Invite families to see what students do. Show a practice timetable, a match review, an edited broadcast, and the rules for conduct. Explain who supervises sessions and how concerns are handled. Trust is easier to build when the programme has visible boundaries and useful work to discuss." },
-        { text: "Professional pathways do exist—for example, Riot describes organised amateur competition through Premier and Challengers—but a pathway is not a guarantee of employment. Keep career conversations honest. A student can explore gaming-related interests while maintaining academic options.", citations: [2] },
+        { text: "Riot describes an organised amateur competition pathway through Premier and Challengers. Such a pathway does not guarantee employment. Career discussions should make that clear while allowing students to explore gaming-related interests alongside their academic options.", citations: [2] },
       ] },
       { id: "expand-with-purpose", title: "EXPAND THE OPPORTUNITY, NOT THE HYPE", paragraphs: [
         { text: "Once a pilot works, neighbouring schools could share event rules, equipment access, or teacher training. Colleges, responsible community organisers, and local technology partners could support workshops without making recruitment or expensive purchases the price of entry. Expansion should follow evidence from the programme, rather than a promise that every child will become a champion." },
-        { text: "For INFIRALS, this is a direction worth discussing: a community where gaming, learning, and creative work meet. The next step is a serious conversation about what young people can learn—and the support they need to do it well." },
+        { text: "INFIRALS would like to see more discussion between schools, families, and gaming communities about these proposals. A useful starting point is to agree on learning goals, supervision, and how a pilot would be evaluated." },
       ] },
     ],
   },

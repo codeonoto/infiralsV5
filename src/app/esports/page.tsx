@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { searchPageMetadata } from "@/lib/metadata";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +13,7 @@ import company from "@/components/company/company.module.css";
 import styles from "./esports.module.css";
 import { esportsDisplay } from "./fonts";
 
-export const metadata: Metadata = pageMetadata("Esports", "Discover the competitive ambition behind INFIRALS Esports. Target games, team values, and a community conversation for players and squads. Teams are in planning.", "/esports");
+export const metadata: Metadata = searchPageMetadata("/esports");
 
 const chapters = [["team-search", "The next team"], ["arenas", "The games"], ["team-rules", "Our rules"]];
 const arenas = [
@@ -46,15 +46,15 @@ export default function EsportsPage() {
             <p className={company.label}>LOOKING FOR OUR NEXT TEAM</p>
             <h2 id="team-search-title" data-company-reveal>YOUR GAME.<br />OUR NEXT TEAM.</h2>
             <div className={company.prose} data-company-reveal>
-              <p>Solo player or already a squad? We’re looking for players and teams to help shape the competitive future of INFIRALS across PC and mobile games.</p>
-              <p>Our esports teams are in planning. If you want to play, bring your interest to the <KeywordText>community</KeywordText> while we build the next chapter.</p>
+              <p>Play solo or with a squad? We want to hear from PC and mobile players interested in representing INFIRALS as we plan our competitive teams.</p>
+              <p>Teams are still in planning. Tell our <KeywordText>community</KeywordText> what you play and the kind of team you want to join.</p>
               <Link href={discord} className={styles.communityLink}><span>I want to play</span><Icon name="arrow" size={24} /></Link>
             </div>
           </section>
           <section id="arenas" className={company.storySection} aria-labelledby="arenas-title">
             <p className={company.label}>TARGET GAMES</p>
             <h2 id="arenas-title" data-company-reveal>PICK YOUR ARENA.</h2>
-            <div className={company.prose} data-company-reveal><p>Different games. One competitive ambition. These are the games we’re building toward.</p></div>
+            <div className={company.prose} data-company-reveal><p>These are the PC and mobile games under consideration for future INFIRALS teams.</p></div>
             <div className={styles.arenas}>{arenas.map(({ platform, games }) => <div key={platform} className={styles.arenaGroup} data-company-reveal>
               <div className={styles.arenaHeading}><h3>{platform}</h3></div>
               <div className={styles.gameRail} role="region" aria-label={`${platform.toLowerCase()} target games`}>
@@ -63,7 +63,7 @@ export default function EsportsPage() {
                 </li>)}</ul>
               </div>
             </div>)}</div>
-            <p className={styles.smallNote}>Target games, rather than active INFIRALS rosters. Our scope can grow, including additional football titles and other competitive games.</p>
+            <p className={styles.smallNote}>No active INFIRALS rosters are announced for these games. We may consider additional football titles and other competitive games.</p>
           </section>
           <section id="team-rules" className={`${company.storySection} ${styles.rulesSection}`} aria-labelledby="rules-title">
             <h3 id="rules-title" className={company.sectionHeading} data-company-reveal>OUR RULES</h3>

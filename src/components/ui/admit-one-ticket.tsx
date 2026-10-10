@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { m } from "motion/react";
+import { creatorsTransition, useCreatorsMotion } from "@/components/creators/creators-ui-motion";
 import { ShaderMount } from "@paper-design/shaders-react";
 import { ditheringFragmentShader, type PaperShaderElement } from "@paper-design/shaders";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -37,6 +39,7 @@ export function ticketClipPath(width: number, height: number) {
 export function AdmitOneTicket() {
   const clipId = `creator-ticket-${useId().replace(/:/g, "")}`;
   const motion = useMotionPreference();
+  const uiMotion = useCreatorsMotion();
   const wrapper = useRef<HTMLDivElement>(null);
   const ticket = useRef<HTMLDivElement>(null);
   const shader = useRef<PaperShaderElement>(null);
@@ -119,7 +122,7 @@ export function AdmitOneTicket() {
         <div className={styles.presenter}><BrandLogo decorative /> <span>INFIRALS PRESENTS<br />THE CREATOR PROGRAM</span></div>
         <h3>YOUR VOICE.<br />YOUR NEXT<br />CHAPTER.</h3>
         <p>Bring your ideas. Find your people.<br />Make something worth sharing.</p>
-        <Dialog.Root><Dialog.Trigger asChild><button className={styles.button}>Apply as a creator <ArrowUpRightIcon size={20} aria-hidden="true" /></button></Dialog.Trigger><Dialog.Portal>
+        <Dialog.Root><Dialog.Trigger asChild><m.button className={styles.button} initial={false} animate={{ y: 0, scale: 1, backgroundColor: "#000000" }} whileHover={{ y: uiMotion ? -2 : 0, backgroundColor: "#2f2f2f" }} whileFocus={{ y: uiMotion ? -2 : 0, backgroundColor: "#2f2f2f" }} whileTap={uiMotion ? { scale: 0.98 } : undefined} transition={{ ...creatorsTransition, duration: uiMotion ? 0.25 : 0 }}>Apply as a creator <ArrowUpRightIcon size={20} aria-hidden="true" /></m.button></Dialog.Trigger><Dialog.Portal>
           <Dialog.Overlay className="registration-overlay" />
           <Dialog.Content className={`registration-dialog ${styles.dialog}`}>
             <Dialog.Close className={styles.close} aria-label="Close creator application details"><XIcon size={24} aria-hidden="true" /></Dialog.Close>

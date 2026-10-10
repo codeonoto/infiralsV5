@@ -29,5 +29,5 @@ export function TeamCards() {
 }
 
 export function TeamCareers() {
-  return <div className={styles.teamCareers}><h4>YOUR NEXT CHAPTER<br/>COULD BE WITH US.</h4><p>Bring your curiosity, your craft, and your love for community. Future opportunities to contribute to INFIRALS will be shared on our Careers page.</p><Link href="/careers"><span>Visit Careers</span><ArrowUpRightIcon size={24} aria-hidden="true"/></Link></div>;
+  return <div className={styles.teamCareers}><h4>YOUR NEXT CHAPTER<br/>COULD BE WITH US.</h4><p>Explore roles in esports, events, social media, and editing. Visit Careers for responsibilities and application details.</p><Link href="/careers"><span>Visit Careers</span><ArrowUpRightIcon size={24} aria-hidden="true"/></Link></div>;
 }

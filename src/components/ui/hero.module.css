@@ -46,7 +46,7 @@
 .doodleLeft { bottom: 2%; left: 1%; transform: rotate(-25deg); }
 .doodleRight { top: 0; right: 0; transform: rotate(160deg); }
 .badge { position: absolute; display: grid; place-items: center; width: clamp(112px, 11vw, 164px); aspect-ratio: 1; border-radius: 50%; background: #ccff00; color: #000; bottom: 3%; right: 13%; z-index: 3; transition: transform .3s; }
-.badge:hover, .badge:focus-visible { transform: rotate(-12deg) scale(1.04); }
+.badge { transition:none; }
 .badgeRing { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); animation: creator-spin 24s linear infinite; animation-play-state: paused; fill: none; }
 .badgeRing text { fill: #000; font: 700 9px Arial, sans-serif; letter-spacing: 1px; }
 .hero a:focus-visible { outline: 3px solid #ccff00; outline-offset: 6px; }

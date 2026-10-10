@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { searchPageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { StoreComingSoon } from "@/components/store/store-coming-soon";
 import { XstudioDetails } from "@/components/xstudio/xstudio-details";
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   const { section } = await params;
   const platform = platformFor(section);
   if (!platform) notFound();
-  return pageMetadata(platform.name, platform.description, `/${section}`);
+  return searchPageMetadata(`/${section}`);
 }
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {

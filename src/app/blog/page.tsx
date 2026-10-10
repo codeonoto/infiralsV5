@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { searchPageMetadata } from "@/lib/metadata";
 import { CompanyMotion } from "@/components/company/company-motion";
 import { BlogCatalog } from "@/components/blog/blog-catalog";
 import styles from "@/components/blog/blog.module.css";
 
-export const metadata: Metadata = pageMetadata("Blog", "Thoughts on gaming, wellbeing, esports, and the communities shaping what comes next.", "/blog");
+export const metadata: Metadata = searchPageMetadata("/blog");
 
 export default function BlogPage() {
   return <main id="main" className={styles.page} data-blog-page><CompanyMotion>

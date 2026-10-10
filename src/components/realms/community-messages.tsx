@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { ArrowDownLeftIcon } from "@phosphor-icons/react";
 import { draftMessages } from "@/content/spirals-archive";
 
 export function CommunityMessages() {
@@ -17,7 +18,7 @@ export function RealmsMarquee() {
     let inView=false;
     let tween:gsap.core.Tween;
     const context=gsap.context(()=>{
-      tween=gsap.to(".realms-marquee-track",{xPercent:-50,duration:28,ease:"none",repeat:-1,paused:true});
+      tween=gsap.to(".realms-marquee-track",{xPercent:-50,duration:28,ease:"none",repeat:-1,paused:true,force3D:true});
     },element);
     const sync=()=>{
       const active=inView&&!document.hidden;
@@ -30,5 +31,5 @@ export function RealmsMarquee() {
     sync();
     return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",sync);context.revert();delete element.dataset.animationActive;};
   },[]);
-  return <div className="realms-marquee" ref={root}><div className="realms-marquee-track">{[0,1].map(index=><span key={index} aria-hidden={index===1 ? true : undefined}>{links.map(link=><span className="marquee-link-item" key={link.href}><span>{link.description}</span><a href={link.href} tabIndex={index===1 ? -1 : undefined}>{link.label}<i aria-hidden="true"> ↙ </i></a></span>)}</span>)}</div></div>;
+  return <div className="realms-marquee" ref={root}><div className="realms-marquee-track">{[0,1].map(index=><span key={index} aria-hidden={index===1 ? true : undefined} inert={index===1 ? true : undefined}>{links.map(link=><span className="marquee-link-item" key={link.href}><span>{link.description}</span><a href={link.href} tabIndex={index===1 ? -1 : undefined}>{link.label}<ArrowDownLeftIcon size={32} aria-hidden="true" /></a></span>)}</span>)}</div></div>;
 }

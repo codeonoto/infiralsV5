@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { searchPageMetadata } from "@/lib/metadata";
 import { CreatorsHero } from "@/components/ui/hero";
 import { LogoCloud } from "@/components/ui/logo-cloud-2";
 import { AboutNavigation } from "@/components/company/about-navigation";
 import { CompanyMotion } from "@/components/company/company-motion";
 import { KeywordText } from "@/components/keyword-text";
 import { CreatorRoster } from "@/components/creators/creator-roster";
+import { CreatorsReveal } from "@/components/creators/creators-ui-motion";
 import { AdmitOneTicket } from "@/components/ui/admit-one-ticket";
 import company from "@/components/company/company.module.css";
 import styles from "./creators.module.css";
 import "./header.css";
 
-export const metadata: Metadata = pageMetadata("Creators", "Meet the voices behind INFIRALS. Explore our creator vision, discover creators, and connect with the community.", "/creators");
+export const metadata: Metadata = searchPageMetadata("/creators");
 const sections = [["vision", "Our vision"], ["what-we-do", "What we do"]];
 const principles = [
-  ["BRING VOICES TOGETHER.", "Meet people who care about the same games, stories, and ideas. Our community is a place to exchange perspectives and start conversations beyond your own channel."],
-  ["MAKE ROOM FOR COLLABORATION.", "We want to make it easier for creators to find each other, explore shared projects, and turn a good conversation into something worth making together."],
-  ["PUT YOUR CRAFT FIRST.", "Streaming, storytelling, editing, and design each take practice. Sharing what we learn and supporting one another is part of the creator culture we want to build."],
-  ["BUILD TOWARD OPPORTUNITY.", "Our longer-term vision includes promotion, community events, sponsorships, and paid creative opportunities. These are planned directions; individual opportunities and terms will be shared when confirmed."],
-  ["CONNECT IDEAS WITH TALENT.", "The future xStudios and xSkills platforms aim to connect creative services and practical learning with this community. Both are planned products, with launch details still to come."],
+  ["BRING VOICES TOGETHER.", "Meet creators with similar interests, discuss your work, and get to know people beyond your own audience."],
+  ["MAKE ROOM FOR COLLABORATION.", "We want to help creators find collaborators for streams, videos, and community projects."],
+  ["PUT YOUR CRAFT FIRST.", "Share editing techniques, streaming experience, and honest feedback. Creators should be able to learn from each other at every stage."],
+  ["BUILD TOWARD OPPORTUNITY.", "Promotion, community events, sponsorships, and paid work are part of our long-term plans. Any opportunity will be announced with its requirements and terms once confirmed."],
+  ["CONNECT IDEAS WITH TALENT.", "Our planned xStudios and xSkills platforms would give this community access to creative services and practical learning. Neither platform has launched."],
 ];
 
 export default function CreatorsPage() {
@@ -30,19 +31,19 @@ export default function CreatorsPage() {
         <section id="vision" className={company.storySection}>
           <p className={company.label}>OUR VISION / THE PEOPLE BEHIND THE SCREEN</p>
           <h2 data-company-reveal>YOUR VOICE.<br />MORE POSSIBILITIES.</h2>
-          <div className={company.prose} data-company-reveal><p><KeywordText>Every creator brings a different way of seeing the world. A stream that feels like hanging out with friends. A story that makes someone stay. A moment that becomes a shared memory.</KeywordText></p><p><KeywordText>INFIRALS is building a creator network around those voices. Our ambition is to connect storytellers, streamers, and digital talent with a community where they can exchange ideas, find collaborators, and grow their craft together.</KeywordText></p><p><KeywordText>It starts with people together. Your creativity gives the next chapter its shape.</KeywordText></p></div>
+          <div className={company.prose} data-company-reveal><p><KeywordText>Gaming creators give people a reason to watch, join the conversation, and come back. Their channels reflect different interests, from Minecraft builds and live matches to walkthroughs and short-form videos.</KeywordText></p><p><KeywordText>We are developing the INFIRALS creator network to help streamers, storytellers, and digital professionals meet each other. The aim is to make it easier to exchange feedback and find collaborators for shared projects.</KeywordText></p><p><KeywordText>Explore the creators below and get to know their work.</KeywordText></p></div>
         </section>
         <section id="what-we-do" className={`${company.storySection} ${styles.lastStory}`}>
           <h3 className={company.sectionHeading} data-company-reveal>WHAT WE DO</h3>
-          <p className={company.principleIntro}>The direction we are building for creators:</p>
+          <p className={company.principleIntro}>Our priorities for the creator network:</p>
           <ol className={company.principles}>{principles.map(([title, body], index) => <li className={company.principle} key={title} tabIndex={0} data-company-reveal><span className={company.number} aria-hidden="true">0{index + 1}</span><h4>{title}</h4><p><KeywordText>{body}</KeywordText></p></li>)}</ol>
         </section>
       </div>
-    </div><div className={styles.storyOutro}><p className={company.manifesto} data-company-reveal><KeywordText>Different voices. Shared ambition. A place to make your own story, with people who want to see what you create next.</KeywordText></p></div></div>
+    </div><div className={styles.storyOutro}><p className={company.manifesto} data-company-reveal><KeywordText>Find creators whose work you enjoy, share your own ideas, and start a conversation about making something together.</KeywordText></p></div></div>
     <section className={styles.platforms} data-nav-tone="white" aria-labelledby="platforms-title">
-      <div className={styles.platformContent}><h2 id="platforms-title" className={styles.platformTitle}>Many platforms. <span>One creative community.</span></h2><LogoCloud /></div>
+      <CreatorsReveal className={styles.platformContent}><h2 id="platforms-title" className={styles.platformTitle}>Many platforms. <span>One creative community.</span></h2><LogoCloud /></CreatorsReveal>
     </section>
     <CreatorRoster />
-    <section id="apply" className={styles.ticketSection} data-nav-tone="dark" aria-labelledby="apply-title"><div className={styles.ticketIntro}><span>THE INFIRALS CREATOR PROGRAM</span><h2 id="apply-title">MAKE YOUR VOICE<br />PART OF OUR WORLD.</h2><p><KeywordText>Your next story starts with the people you create alongside. Bring your curiosity, your craft, and the ideas you cannot wait to share. Connect with a community built around gaming and creativity.</KeywordText></p></div><AdmitOneTicket /></section>
+    <section id="apply" className={styles.ticketSection} data-nav-tone="dark" aria-labelledby="apply-title"><CreatorsReveal className={styles.ticketIntro}><span>THE INFIRALS CREATOR PROGRAM</span><h2 id="apply-title">MAKE YOUR VOICE<br />PART OF OUR WORLD.</h2><p><KeywordText>If you create gaming content, introduce yourself to the INFIRALS community. Tell us what you make, share your channel, and meet other creators.</KeywordText></p></CreatorsReveal><AdmitOneTicket /></section>
   </CompanyMotion></main>;
 }

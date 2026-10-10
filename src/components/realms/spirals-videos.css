@@ -28,3 +28,12 @@
 
 
 @media(max-width:900px) { .realms-page .spirals-videos { grid-template-columns:1fr; gap:28px; }.realms-page .spirals-video-intro { padding-right:0; }.realms-page .spirals-popular-column { border-left:0; border-top:1px solid #1d1d1b77; padding:25px 0 0; } }
+/* Each duplicated group owns exactly half the track, including on Safari. */
+.realms-page .realms-marquee .realms-marquee-track>span { flex:0 0 auto; }
+.realms-page .realms-marquee .realms-marquee-track .marquee-link-item { flex:0 0 auto; width:clamp(440px,42vw,760px); }
+.realms-page .realms-marquee .marquee-link-item>a { white-space:normal; overflow-wrap:anywhere; display:block; }
+.realms-page .realms-marquee .marquee-link-item>a svg { display:inline-block; vertical-align:baseline; }
+@media(max-width:767px) {
+ .realms-page .realms-marquee .realms-marquee-track .marquee-link-item { width:290px; min-width:290px; }
+ .realms-page .realms-marquee .marquee-link-item>a { font-size:28px; line-height:1.1; }
+}

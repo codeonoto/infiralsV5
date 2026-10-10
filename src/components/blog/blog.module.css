@@ -24,6 +24,13 @@
 .filterBox button,.empty button { border:0; border-bottom:1px solid; padding:0; background:none; font:13px/1.5 Arial,sans-serif; cursor:pointer; margin-top:18px; }
 .resultsMeta { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; margin-bottom:6px; font:10px/1.4 var(--font-mono),monospace; color:#666; text-transform:uppercase; letter-spacing:.04em; }
 .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.cardShell { display:flex; min-width:0; }
+.cardShell > .card { width:100%; }
+.hoverFill { position:absolute; top:var(--fill-y,50%); left:var(--fill-x,50%); width:calc(var(--fill-radius,700px)*2); height:calc(var(--fill-radius,700px)*2); border-radius:50%; background:var(--blog-card-fill,#dedede); z-index:-1; pointer-events:none; }
+.imageMotion { position:absolute; inset:0; }
+.card[data-motion-card="true"]::before { content:none; }
+.card[data-motion-card="true"] .cardImage img { transition:none; transform:none; }
+.card[data-motion-card="true"] .arrowTrack { transition:none; }
 .card { display:flex; flex-direction:column; position:relative; overflow:hidden; border-radius:30px; isolation:isolate; background:#f3f3f3; color:#000; text-decoration:none; }
 .card::before { content:""; position:absolute; top:var(--fill-y,50%); left:var(--fill-x,50%); width:calc(var(--fill-radius,700px)*2); height:calc(var(--fill-radius,700px)*2); border-radius:50%; transform:translate(-50%,-50%) scale(0); background:var(--blog-card-fill,#fff100); transition:transform .65s cubic-bezier(.22,1,.36,1); z-index:-1; }
 .card:hover::before,.card:focus-visible::before { transform:translate(-50%,-50%) scale(1); }
