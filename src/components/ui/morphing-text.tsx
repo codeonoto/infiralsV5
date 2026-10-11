@@ -9,9 +9,11 @@ interface MorphingTextProps {
   className?: string;
   active?: boolean;
   pauseOnScroll?: boolean;
+  holdDuration?: number;
+  morphDuration?: number;
 }
 
-export function MorphingText({ texts, className, active = true, pauseOnScroll = false }: MorphingTextProps) {
+export function MorphingText({ texts, className, active = true, pauseOnScroll = false, holdDuration = .5, morphDuration = 1.5 }: MorphingTextProps) {
   const root = useRef<HTMLSpanElement>(null);
   const filterId = `text-threshold-${useId().replace(/:/g, "")}`;
   const motion = useMotionPreference();
@@ -21,14 +23,16 @@ export function MorphingText({ texts, className, active = true, pauseOnScroll = 
     const layers = element?.querySelectorAll<HTMLElement>("[data-morph-layer]");
     if (!element || !layers || !texts.length) return;
     const [first, second] = layers;
+    const composite = first.parentElement;
     let index = 0;
     let elapsed = 0;
     let lastTime: number | null = null;
     let frame = 0;
     let running = false;
-    const cooldownTime = .5;
-    const morphTime = 1.5;
+    const cooldownTime = Math.max(0, holdDuration);
+    const morphTime = Math.max(.01, morphDuration);
     const settle = () => {
+      if (composite) composite.style.filter = "none";
       first.textContent = texts[index % texts.length];
       second.textContent = texts[(index + 1) % texts.length];
       first.style.filter = second.style.filter = "none";
@@ -45,6 +49,7 @@ export function MorphingText({ texts, className, active = true, pauseOnScroll = 
         settle();
       }
       if (elapsed > cooldownTime) {
+        if (composite) composite.style.filter = `url(#${filterId}) blur(0.6px)`;
         const fraction = Math.min((elapsed - cooldownTime) / morphTime, 1);
         first.style.filter = `blur(${Math.min(8 / Math.max(1 - fraction, .001) - 8, 100)}px)`;
         first.style.opacity = String(Math.pow(1 - fraction, .4));
@@ -79,7 +84,7 @@ export function MorphingText({ texts, className, active = true, pauseOnScroll = 
       document.removeEventListener("visibilitychange", sync);
       if (pauseOnScroll) window.removeEventListener("scroll", sync);
     };
-  }, [texts, active, pauseOnScroll, motion]);
+  }, [texts, active, pauseOnScroll, motion, holdDuration, morphDuration, filterId]);
 
   if (!texts.length) return null;
   const longest = texts.reduce((a, b) => a.length >= b.length ? a : b);

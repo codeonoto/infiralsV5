@@ -1,0 +1,10 @@
+.root { --bubble-hover-color:#000; }
+.root[data-bubble-tone="dark"],:global(.home-black) .root { --bubble-hover-color:#fff; }
+.word { display:inline-block; white-space:nowrap; }
+.letter { position:relative; display:inline-block; }
+.measure { visibility:hidden; }
+.glyph { position:absolute; left:0; top:0; transition:font-weight 300ms ease-in-out,color 300ms ease-in-out; }
+.letter[data-distance="0"] .glyph { font-weight:900; color:var(--bubble-hover-color); }
+.letter[data-distance="1"] .glyph { font-weight:500; color:var(--bubble-hover-color); }
+.letter[data-distance="2"] .glyph { font-weight:300; }
+@media(prefers-reduced-motion:reduce) { .glyph { transition:none; } }

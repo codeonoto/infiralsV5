@@ -10,19 +10,25 @@ export function HeroVideo() {
 
   const targetTime = useRef(0);
   const seeking = useRef(false);
+  const frame = useRef(0);
   const previousX = useRef<number | null>(null);
   const enabled = useMotionPreference();
 
-  // Match the supplied Mainframe interaction: one seek at a time, latest target queued.
+  // Coalesce pointer events and approach the latest target one decoded frame at a time.
   const executeSeek = useCallback(() => {
-    const element = video.current;
-    if (!element || !Number.isFinite(element.duration) || element.duration <= 0 || seeking.current) return;
-    const end = Math.max(0, element.duration - 0.04);
-    const target = Math.max(0, Math.min(end, targetTime.current));
-    if (Math.abs(element.currentTime - target) > 0.01) {
-      seeking.current = true;
-      element.currentTime = target;
-    }
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const element = video.current;
+      if (!element || document.hidden || !Number.isFinite(element.duration) || element.duration <= 0 || seeking.current) return;
+      const end = Math.max(0, element.duration - 0.04);
+      const target = Math.max(0, Math.min(end, targetTime.current));
+      const distance = target - element.currentTime;
+      if (Math.abs(distance) > 0.012) {
+        seeking.current = true;
+        element.currentTime = Math.abs(distance) < .04 ? target : element.currentTime + distance * .4;
+      }
+    });
   }, []);
 
   const handleSeeked = useCallback(() => {
@@ -54,6 +60,8 @@ export function HeroVideo() {
     hero.addEventListener("pointerup", reset);
     hero.addEventListener("pointercancel", reset);
     return () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
       hero.removeEventListener("pointermove", move);
       hero.removeEventListener("pointerleave", reset);
       hero.removeEventListener("pointerup", reset);
@@ -73,7 +81,7 @@ export function HeroVideo() {
       const element = video.current;
       if (element) { element.pause(); targetTime.current = element.currentTime; }
     }} onSeeked={handleSeeked} aria-label="Teddy animation controlled by horizontal movement">
-      <source src="/assets/landing/animated-teddy-current.mp4" type="video/mp4"/>
+      <source src="/assets/landing/animated-teddy-scrub.mp4" type="video/mp4"/>
     </video>
 
   </div>;

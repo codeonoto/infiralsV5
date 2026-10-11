@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeMotion } from "@/components/home-motion";
 import { HeroVideo } from "@/components/hero-video";
+import { HomeHeroCopy } from "@/components/home-hero-copy";
+import { HeroGlow } from "@/components/hero-glow";
 import { HomeCarousel } from "@/components/home-carousel";
 import { ClosingCards } from "@/components/closing-cards";
 import { FolderCard } from "@/components/ui/folder-card";
@@ -30,8 +32,9 @@ function RevealHeading({ children }: { children: string }) {
 export default function HomePage() {
   return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeLoader/><HomeMotion>
     <section className="home-hero" data-nav-tone="canvas">
+      <HeroGlow />
       <div className="home-container hero-composition">
-        <h1 className="home-hero-title">{["BORN TO PLAY.", "DRIVEN TO", "CREATE. BUILT", "TO BELONG."].map(line => <span className="home-title-line" key={line}><span>{line}</span></span>)}</h1>
+        <HomeHeroCopy />
         <HeroVideo />
       </div>
     </section>

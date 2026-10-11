@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useMotionPreference } from "@/lib/motion-preference";
+import { animate } from "motion/react";
 type Item = {title: string; body: string; href: string; name?: string; image?: string};
 export function HomeCarousel({items, variant, label}: {items: Item[]; variant: "showcase" | "realms"; label: string}) {
   const [index, setIndex] = useState(0);
@@ -53,11 +54,27 @@ export function HomeCarousel({items, variant, label}: {items: Item[]; variant: "
     const node = viewport.current;
     const card = node?.querySelector<HTMLElement>(".home-carousel-card");
     if (!node || !card) return;
-    const position = (animate: boolean) => node.scrollTo({left: index * (card.offsetWidth + 24), behavior: enabled && animate ? "smooth" : "instant"});
-    position(true);
-    const resize = new ResizeObserver(() => position(false));
+    const target = () => Math.min(index * (card.offsetWidth + 24), node.scrollWidth - node.clientWidth);
+    // Disable snap only during the tween so it cannot fight intermediate positions.
+    node.style.scrollSnapType = "none";
+    const restoreSnap = () => { node.style.scrollSnapType = ""; };
+    const animation = enabled ? animate(node.scrollLeft, target(), {
+      duration: 1.15,
+      ease: [.22, 1, .36, 1],
+      onUpdate: value => { node.scrollLeft = value; },
+      onComplete: restoreSnap,
+    }) : null;
+    if (!animation) { node.scrollLeft = target(); restoreSnap(); }
+    let width = node.clientWidth;
+    const resize = new ResizeObserver(() => {
+      if (node.clientWidth === width) return;
+      width = node.clientWidth;
+      animation?.stop();
+      node.scrollLeft = target();
+      restoreSnap();
+    });
     resize.observe(node);
-    return () => resize.disconnect();
+    return () => { animation?.stop(); resize.disconnect(); restoreSnap(); };
   }, [index, enabled]);
   const move = (delta: number) => {
     const node = viewport.current;
