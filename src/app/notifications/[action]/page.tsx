@@ -9,12 +9,9 @@ export default async function NotificationPage({ params, searchParams }: { param
   const { action } = await params;
   if (action !== "confirm" && action !== "unsubscribe") notFound();
   const { token } = await searchParams;
-  if (action === "unsubscribe") {
-    return <main id="main" className={styles.page}><div className={styles.content}>
-      <p className={styles.eyebrow}>EMAIL PREFERENCES</p>
-      <h1 className={styles.heading}>Your email,<br />your choice.</h1>
+  return <main id="main" className={styles.page}><div className={styles.content}>
+      <p className={styles.eyebrow}>{action === "confirm" ? "LAUNCH UPDATES" : "EMAIL PREFERENCES"}</p>
+      <h1 className={styles.heading}>{action === "confirm" ? <>Your next chapter<br />starts here.</> : <>Your email,<br />your choice.</>}</h1>
       <NotificationAction action={action} token={typeof token === "string" ? token : ""} />
     </div></main>;
-  }
-  return <main id="main" className="privacy-page"><div className="privacy-page-inner"><h1>{action === "confirm" ? "Your next chapter starts here" : "Your email, your choice"}</h1><NotificationAction action={action} token={typeof token === "string" ? token : ""} /></div></main>;
 }

@@ -25,7 +25,7 @@
   .page { min-height: calc(100svh - 82px); padding: 40px 20px; }
   .description { font-size: 16px; }
   .actions { gap: 10px; }
-  .primary, .secondary { padding: 13px 16px; font-size: 16px; }
+  .primary, .secondary { padding: 13px 12px; font-size: 16px; }
 }
 
 @media (max-width: 360px) {
