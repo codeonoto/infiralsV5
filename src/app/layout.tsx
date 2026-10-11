@@ -15,6 +15,9 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-mono", weight
 export const metadata: Metadata = {
   ...homeMetadata,
   metadataBase: new URL(siteUrl),
+  verification: {
+    other: { "msvalidate.01": "993F8E01450D9EF809CEB77A5F482ACF" },
+  },
   title: { default: "INFIRALS | Gaming Community, Creators & Esports", template: "%s | INFIRALS" },
   // Next's file conventions also expose favicon.ico, icon.png and apple-icon.png.
   icons: {
