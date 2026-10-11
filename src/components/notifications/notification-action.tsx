@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useBrowserPreferences } from "@/components/privacy/browser-preferences";
+import styles from "./notification-action.module.css";
 
 export function NotificationAction({ action, token }: { action: "confirm" | "unsubscribe"; token: string }) {
   const { preferences, setNotification } = useBrowserPreferences();
@@ -24,6 +25,16 @@ export function NotificationAction({ action, token }: { action: "confirm" | "uns
     finally { setBusy(false); }
   }
 
+  if (action === "unsubscribe") {
+    return <>
+      <p className={styles.description}>Stop INFIRALS launch announcements for this email address. You can subscribe again whenever you like.</p>
+      <div className={styles.actions}>
+        {!done && token && <button className={styles.primary} disabled={busy} onClick={() => void submit()}>{busy ? "Unsubscribing…" : "Unsubscribe"}</button>}
+        <Link className={styles.secondary} href="/">Return to INFIRALS</Link>
+      </div>
+      <p className={styles.message} role="status" aria-live="polite">{message || (!token ? "Open the link from your email to continue." : "")}</p>
+    </>;
+  }
   return <>
     <p>{action === "confirm" ? "Confirm that you want INFIRALS launch announcements, including Store, xStudio and xSkills." : "Stop INFIRALS launch announcements for this email address. You can subscribe again whenever you like."}</p>
     {!done && token && <button className="privacy-primary" disabled={busy} onClick={() => void submit()}>{busy ? "Working…" : action === "confirm" ? "Confirm launch updates" : "Unsubscribe"}</button>}

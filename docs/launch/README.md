@@ -19,10 +19,12 @@ The old infirals Vercel project is paused. Its project and deployment URLs retur
 
 - official@infirals.in forwards to infirals@gmail.com.
 - sblock@infirals.in forwards to business.sblock@gmail.com.
-- Both destinations are verified in Cloudflare. Old unused aliases and destination registrations were removed. help@infirals.in remains deferred.
+- Both destinations are verified in Cloudflare. Old unused aliases and destination registrations were removed. help@infirals.in forwards to infirals@gmail.com and was enabled on 11 October 2026.
 - Incoming delivery still needs a real inbox test. Forwarding does not create independent staff mailboxes or automatically configure Gmail to send from these addresses.
 - Resend has verified infirals.in for outgoing application email. Tracking is disabled. Public DNS records are recorded in email-dns.md.
-- The themed confirmation email is notification-confirmation.html. A Resend draft is saved at https://resend.com/templates/c8df349a-26f1-422a-a2d5-6705cf971616. It has not been published or sent.
+- The confirmation email was redesigned on 11 October with a cream body, yellow INFIRALS logo, black confirmation button and dark footer. Its Resend draft is saved at https://resend.com/templates/c8df349a-26f1-422a-a2d5-6705cf971616 and was published on 11 October 2026. The live Worker sends HTML directly; editing the Resend draft alone does not change outgoing mail.
+- The local sender now uses workers/notifications/confirmation-email.mjs. Run `node scripts/export-confirmation-email.mjs` to regenerate the matching Resend HTML, plain text and browser preview in docs/launch/. Template sends require CONFIRM_URL and UNSUBSCRIBE_URL; PRODUCT_NAME defaults to INFIRALS. The approved production Worker deployment completed on 11 October 2026 with existing secrets preserved. Outgoing messages use updates@infirals.in with Reply-To help@infirals.in.
+- The live design includes two Phosphor PNG icon bullets and one row of text links for Discord, Instagram, YouTube and LinkedIn. Run `node scripts/export-email-icons.mjs` to regenerate workers/notifications/email-icons.mjs and the local PNGs. The email Worker serves the two icons at https://notifications.infirals.in/assets/email/v1/; both returned HTTP 200. `node scripts/preview-confirmation-email.mjs` starts a local preview on port 3094. Headings use About's IBM Plex Sans Condensed stack, labels use IBM Plex Mono and body text uses Arial. Custom font loading is not included; email clients use fallbacks when needed.
 
 ## Remaining Coming Soon work
 

@@ -31,6 +31,8 @@ Production testing must additionally check a real confirmation email, its confir
 
 ## Operations
 
+- Email design and sender updated live on 11 October 2026. From: INFIRALS <updates@infirals.in>; Reply-To and footer contact: help@infirals.in. Help forwards to the existing verified infirals@gmail.com destination through free Cloudflare Email Routing. No paid plan was activated. Footer socials are text links; the two Phosphor bullet icons are served by the notification Worker at /assets/email/v1/. Resend template infirals-launch-confirmation is published; the Worker continues sending its shared HTML/text directly. Settings/source verification confirmed both existing secrets were retained, and production icon URLs plus notification config returned HTTP 200. Real inbox delivery and forwarding receipt have not been retested during this change.
+
 - Dashboard: Cloudflare → Workers & Pages → infirals-notifications → Settings → Variables and Secrets.
 - Subscriber database: Cloudflare → D1 → infirals-notifications. Future announcements must query confirmed subscribers only and must include unsubscribe support. No automatic launch broadcast is configured.
 - Schema: workers/notifications/schema.sql. Worker source and non-secret configuration: workers/notifications/worker.mjs and wrangler.jsonc.

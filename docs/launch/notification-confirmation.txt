@@ -1,0 +1,21 @@
+INFIRALS
+
+A little closer to what’s next.
+
+Thanks for your interest in {{{PRODUCT_NAME}}}. Confirm your email to receive launch announcements for Store, xStudio and xSkills.
+These are still in the works. We’ll let you know when there’s something ready to share.
+
+Confirm my email: {{{CONFIRM_URL}}}
+This confirmation link expires in 24 hours. The button opens a page where you can confirm your request. You’ll only be subscribed after that step.
+
+No launch date has been announced yet. You can unsubscribe whenever you like. If you didn’t request this, ignore this email; you won’t be added to the confirmed list.
+
+Different paths. One connected community.
+https://infirals.in
+Questions? help@infirals.in
+Cancel request / unsubscribe: {{{UNSUBSCRIBE_URL}}}
+Privacy & cookies: https://infirals.in/privacy
+Instagram: https://www.instagram.com/infirals/
+YouTube: https://www.youtube.com/@infirals
+LinkedIn: https://www.linkedin.com/company/infirals/
+Discord: https://discord.gg/J2ZNqmz6Wa

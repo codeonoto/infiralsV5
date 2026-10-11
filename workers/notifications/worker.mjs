@@ -1,3 +1,6 @@
+import { confirmationEmail } from './confirmation-email.mjs';
+import { emailIcons } from './email-icons.mjs';
+
 const cookieName = 'infirals_notify';
 const consentVersion = 'launch-updates-2026-10-10';
 const day = 86400;
@@ -62,15 +65,10 @@ function summary(row) {
   return { maskedEmail: maskEmail(row.email), status: row.status === 'unsubscribed' ? 'unsubscribed' : row.verified ? row.status : 'pending' };
 }
 
-function confirmationEmail(confirmUrl, unsubscribeUrl) {
-  const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your INFIRALS launch updates</title></head><body style="margin:0;background:#efeee8"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;font-family:Arial,Helvetica,sans-serif"><tr><td style="padding:28px 32px;background:#b8edcf;font-size:24px;font-weight:bold;color:#111">INFIRALS</td></tr><tr><td style="padding:40px 32px;background:#111;color:#efeee8"><p style="font-size:12px;letter-spacing:2px;color:#b8edcf">PLAY · CREATE · BELONG</p><h1 style="font-size:42px;line-height:1.05;margin:28px 0">YOUR NEXT<br>CHAPTER IS COMING</h1><p style="font-size:17px;line-height:1.6">One last step: confirm your email for INFIRALS launch announcements, including Store, xStudio and xSkills.</p><table role="presentation" cellspacing="0" cellpadding="0"><tr><td style="padding:16px 22px;background:#b8edcf;border-radius:999px"><a href="${confirmUrl}" style="color:#111;font-size:16px;font-weight:bold;text-decoration:none">Confirm launch updates →</a></td></tr></table><p style="font-size:14px;line-height:1.6;margin-top:28px;color:#c9c8c2">This link expires in 24 hours. No launch date has been announced yet. If you did not request this, ignore this email; you will not be added to the confirmed list.</p></td></tr><tr><td style="padding:24px 32px;background:#fff;color:#333;font-size:13px;line-height:1.7">INFIRALS community · <a href="https://infirals.in" style="color:#111">infirals.in</a><br>Questions? <a href="mailto:official@infirals.in" style="color:#111">official@infirals.in</a><br><a href="${unsubscribeUrl}" style="color:#555">Cancel this request / unsubscribe</a></td></tr></table></td></tr></table></body></html>`;
-  return { html, text: `Confirm your INFIRALS launch updates, including Store, xStudio and xSkills: ${confirmUrl}\nThis link expires in 24 hours. If you did not request this, ignore this email.\nCancel / unsubscribe: ${unsubscribeUrl}\nContact: official@infirals.in` };
-}
-
 async function sendConfirmation(env, email, id, confirmation, unsubscribe, digest) {
   const confirmUrl = `${env.SITE_URL}/notifications/confirm?token=${confirmation}`;
   const unsubscribeUrl = `${env.SITE_URL}/notifications/unsubscribe?token=${unsubscribe}`;
-  const body = JSON.stringify({ from: 'INFIRALS <official@infirals.in>', reply_to: 'official@infirals.in', to: [email], subject: 'Confirm your INFIRALS launch updates', ...confirmationEmail(confirmUrl, unsubscribeUrl), headers: { 'List-Unsubscribe': `<${env.SITE_URL}/api/notifications/unsubscribe?token=${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+  const body = JSON.stringify({ from: 'INFIRALS <updates@infirals.in>', reply_to: 'help@infirals.in', to: [email], subject: 'Confirm your INFIRALS launch updates', ...confirmationEmail(confirmUrl, unsubscribeUrl), headers: { 'List-Unsubscribe': `<${env.SITE_URL}/api/notifications/unsubscribe?token=${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `infirals-confirm-${id}-${digest}` }, body, signal: AbortSignal.timeout(12000) });
@@ -85,6 +83,11 @@ const worker = {
   async fetch(request, env) {
     const now = Math.floor(Date.now() / 1000);
     const url = new URL(request.url);
+    const emailIcon = url.pathname.match(/^\/assets\/email\/v1\/(check-circle|bell-simple)\.png$/);
+    if (emailIcon && (request.method === 'GET' || request.method === 'HEAD')) {
+      const bytes = Uint8Array.from(atob(emailIcons[emailIcon[1]]), character => character.charCodeAt(0));
+      return new Response(request.method === 'HEAD' ? null : bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
+    }
     const path = url.pathname.replace(/^\/api\/notifications/, '');
     try {
       if (request.method === 'GET' && path === '/config') return json({ enabled: Boolean(env.RESEND_API_KEY && env.TURNSTILE_SECRET), siteKey: env.TURNSTILE_SITE_KEY });
