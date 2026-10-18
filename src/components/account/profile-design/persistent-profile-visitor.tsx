@@ -5,7 +5,7 @@ import { musicURL } from "../../../lib/member-profile/music.mjs";
 
 import { MemberAvatar } from "@/components/accounts/member-avatar";
 import { Chewy, Style_Script } from "next/font/google";
-import { useState, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart, Check, DownloadSimple, ShareNetwork, UserPlus, X } from "@phosphor-icons/react";
 import { SiteHeader } from "@/components/site-header";
@@ -30,9 +30,13 @@ const gamingQuoteFont = Chewy({ subsets: ["latin"], weight: "400", display: "swa
 
 type Relationship = { state: "signed-out" | "none" | "outgoing" | "incoming" | "friends" | "self" };
 type Action = "send" | "cancel" | "accept" | "decline";
-export function PersistentProfileVisitor({ value, relationship, fontClass }: { value: ProfilePreview; relationship: Relationship | null; fontClass: string }) {
+export function PersistentProfileVisitor({ value:initialValue, relationship, fontClass }: { value: ProfilePreview; relationship: Relationship | null; fontClass: string }) {
   const router = useRouter();
+  const [value,setValue]=useState(initialValue);
+  useEffect(()=>{const controller=new AbortController();void profileFetch<ProfilePreview>(`/public/${initialValue.username}`,"GET",undefined,undefined,controller.signal).then(setValue).catch(()=>{});return()=>controller.abort();},[initialValue.username]);
   const [friend, setFriend] = useState(relationship);
+  const [relationshipLoading,setRelationshipLoading]=useState(!relationship);
+  useEffect(()=>{if(relationship)return;const controller=new AbortController();void profileFetch<Relationship>(`/public/${value.username}/relationship`,"GET",undefined,undefined,controller.signal).then(setFriend).catch(()=>{}).finally(()=>{if(!controller.signal.aborted)setRelationshipLoading(false);});return()=>controller.abort();},[relationship,value.username]);
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<{ action: Action; requestKey: string } | null>(null);
   const [fallback, setFallback] = useState("");
@@ -81,7 +85,7 @@ export function PersistentProfileVisitor({ value, relationship, fontClass }: { v
         <button onClick={share}><ShareNetwork size={16} aria-hidden="true" />Share profile</button>
         <button type="button" onClick={() => profileToast.info("Profile download is not available yet.")}><DownloadSimple size={16} aria-hidden="true" />Download</button>
       </div></header>
-      {!relationship && <p className={styles.status} role="status">Friend actions are unavailable. Reload to try again.</p>}
+      {!friend && <p className={styles.status} role="status">{relationshipLoading ? "Loading friend actions…" : "Friend actions are unavailable. Reload to try again."}</p>}
       {fallback && <label className={styles.status}>Profile link <input aria-label="Profile link" value={fallback} readOnly onFocus={event => event.target.select()} /></label>}
       <div className={styles.overview}><ProfileGlassOverview quote={value.bio} displayName={value.displayName} completedWebsiteTasks={[]} records={statisticsRecords} character={value.characterURL ? { id: "custom", name: "Custom", category: "Custom", src: value.characterURL } : profileCharacters.find(item => item.id === value.character?.galleryId) ?? { id: "none", name: "No character", category: "Others", src: null }} socialConnections={connections(false)} spotify={musicURL(value.spotify)} visitor active onAdd={() => {}} />
         <ProfileGameCollections displayName={value.displayName} socialConnections={connections(false)} connections={connections(true)} selectedIds={value.favourites.map(game => game.gameId)} records={records} visitor onConnectionsChange={() => {}} onEditGame={() => {}} onAdd={() => {}} />

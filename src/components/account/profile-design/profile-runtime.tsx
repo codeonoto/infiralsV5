@@ -1,4 +1,5 @@
 "use client";
+import type {UploadProgress} from "@/lib/member-profile/client";
 
 import { createContext, useContext } from "react";
 
@@ -12,8 +13,10 @@ export type ProfileRuntime = {
   uploadsAvailable: boolean;
   mediaAvailable: boolean;
   busy: boolean;
+  favoriteSaving?:boolean;
+  librarySaving?:boolean;
   importSteam?: (appids: number[], requestKey: string, refresh?: boolean) => Promise<void>;
-  upload: (file: File, kind: "avatar" | "character", crop: Crop) => Promise<string>;
+  upload: (file: File, kind: "avatar" | "character", crop: Crop, onProgress?:(progress:UploadProgress)=>void) => Promise<string>;
   disconnect: (provider: string) => Promise<void>;
   saveConnection: (provider: string, flowId: string) => Promise<void>;
   saveManualCount: (provider: string, count: number | null, label: string, url: string) => Promise<void>;

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {closestGameSlot,directionalGameSlot} from '../src/components/account/profile-design/profile-game-order.ts';
+const slots=[{id:'left',x:0,y:50},{id:'right',x:100,y:50},{id:'up',x:50,y:0},{id:'down',x:50,y:100}];
+test('dragging picks the closest slot in two dimensions, including another row',()=>{assert.equal(closestGameSlot({x:51,y:92},slots),'down');assert.equal(closestGameSlot({x:3,y:48},slots),'left');assert.equal(closestGameSlot({x:48,y:2},slots),'up');assert.equal(closestGameSlot({x:96,y:53},slots),'right');});
+test('keyboard reordering follows all four directions and handles boundaries',()=>{for(const key of ['Left','Right','Up','Down'])assert.equal(directionalGameSlot({x:50,y:50},slots,'Arrow'+key),key.toLowerCase());assert.equal(directionalGameSlot({x:0,y:0},slots,'ArrowUp'),undefined);});

@@ -12,3 +12,6 @@ test('all five assigned categories receive a game, missing games and unknown pla
   assert.equal(result.length,5);
   for(const row of result){assert.equal(row.games,2);assert.equal(row.hours,10);}
 });
+
+import {radarPlaytimeFraction} from "../src/lib/member-profile/radar-layout.mjs";
+test("radar playtime fills at 1000 hours and safely clamps outliers",()=>{assert.equal(radarPlaytimeFraction(100),.1);assert.equal(radarPlaytimeFraction(500),.5);assert.equal(radarPlaytimeFraction(1000),1);assert.equal(radarPlaytimeFraction(5000),1);assert.equal(radarPlaytimeFraction(-2),0);});

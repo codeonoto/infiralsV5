@@ -1,4 +1,5 @@
 "use client";
+import type {UploadProgress} from "@/lib/member-profile/client";
 
 import { ProfileDialogContent, ProfileDialogOverlay } from "./profile-dialog";
 
@@ -25,6 +26,8 @@ import { isProfileSettingsId } from "./profile-settings-model";
 import { ProfileRuntimeContext, type Crop, type FriendAction, type NotificationPreferences } from "./profile-runtime";
 import { fromBackend, toBackend, libraryFromBackend, libraryToBackend, type Owner, type Contacts, type BackendRecord } from "./profile-backend-model";
 import { automaticFields, automaticProfileKey, profileSaveCandidate, sameCharacter } from "./profile-save-scopes";
+import {snapshotKey,libraryDraftKey} from "./profile-dirty-state";
+import {ProfileLoadingIndicator} from "./profile-panel-states";
 import { acknowledgeSnapshot } from "./profile-save-acknowledgement";
 import { mergeProfileDraft, type DraftChoices } from "./profile-draft-merge";
 import { identityError, musicReference, type ProfileDraft } from "./profile-save-model";
@@ -72,19 +75,20 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   const pending = useRef<Pending | null>(null);
   const running = useRef(false);
   const [backgroundSave, setBackgroundSave] = useState(false);
+  const [operationLabel, setOperationLabel] = useState("");
   const failedLibraryKey = useRef<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   useRememberProfileLoadingTheme(draft?.theme);
   const staged = useRef(new Set<string>());
   const failedAutomaticKey = useRef<string | null>(null);
-  const identityDirty = Boolean(owner && draft && JSON.stringify(draft.identity) !== JSON.stringify(fromBackend(owner).identity));
+  const identityDirty = Boolean(owner && draft && snapshotKey(draft.identity) !== snapshotKey(fromBackend(owner).identity));
   const characterDirty = Boolean(owner && draft && !sameCharacter(draft.character, fromBackend(owner).character));
   const musicDirty = Boolean(owner && draft && draft.spotify !== fromBackend(owner).spotify);
   const automaticKey = draft ? automaticProfileKey(draft) : "";
   const automaticDirty = Boolean(owner && draft && automaticKey !== automaticProfileKey(fromBackend(owner)));
-  const libraryDirty = Boolean(owner && JSON.stringify(records) !== JSON.stringify(libraryFromBackend(owner.library)));
+  const libraryDirty = Boolean(owner && libraryDraftKey(records) !== libraryDraftKey(libraryFromBackend(owner.library)));
   const groupsDirty = Boolean(contacts && JSON.stringify(directory.groups) !== JSON.stringify(directoryFrom(contacts).groups));
-  const dirty = identityDirty || characterDirty || musicDirty || automaticDirty || libraryDirty || groupsDirty || birthday !== owner?.preferences.birthdayWishes || JSON.stringify(notifications) !== JSON.stringify(owner?.preferences.notifications) || uncertain;
+  const dirty = identityDirty || characterDirty || musicDirty || automaticDirty || libraryDirty || groupsDirty || birthday !== owner?.preferences.birthdayWishes || snapshotKey(notifications) !== snapshotKey(owner?.preferences.notifications) || uncertain;
   const locked = busy || uncertain || Boolean(latest);
   const hasOwner = Boolean(owner);
   const needsPrivateMedia = Boolean(owner?.profile.avatarAssetId || owner?.profile.character.kind === "custom");
@@ -122,7 +126,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   }, [dirty]);
   async function execute(operation: Pending) {
     if (running.current) return;
-    running.current = true; pending.current = operation; setBusy(true); setBackgroundSave(["Automatic profile save", "My Games Save"].includes(operation.label)); setError(""); setMessage(operation.label + "…");
+    running.current = true; pending.current = operation; setOperationLabel(operation.label); setBusy(true); setBackgroundSave(["Automatic profile save", "My Games Save"].includes(operation.label)); setError(""); setMessage(operation.label + "…");
     try {
       const result = await operation.run();
       await operation.apply(result as never); pending.current = null; setUncertain(false); setMessage(operation.label + " confirmed.");
@@ -149,11 +153,11 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
       }
       reportError(error instanceof Error ? error.message : "Could not confirm the save. Your changes are retained.", code);
       setMessage(""); throw error;
-    } finally { running.current = false; setBusy(false); setBackgroundSave(false); }
+    } finally { running.current = false; setBusy(false); setBackgroundSave(false); setOperationLabel(""); }
   }
-  async function mutate<T>(label: string, path: string, method: string, body: object | FormData, apply: (value: T) => void | Promise<void>) {
+  async function mutate<T>(label: string, path: string, method: string, body: object | FormData, apply: (value: T) => void | Promise<void>, onProgress?:(progress:UploadProgress)=>void) {
     if (pending.current || running.current) throw new ProfileClientError("UNKNOWN_OUTCOME");
-    return execute({ label, run: () => profileFetch<T>(path, method, body, owner?.ownerKey), apply: apply as Pending["apply"], ...(path === "" && method === "PATCH" && owner ? { profileBase: owner } : {}) });
+    return execute({ label, run: () => profileFetch<T>(path, method, body, owner?.ownerKey, undefined, onProgress), apply: apply as Pending["apply"], ...(path === "" && method === "PATCH" && owner ? { profileBase: owner } : {}) });
   }
   function showRecoveryToast(message = error, code = errorCode) {
     const recover = (action: () => Promise<unknown>) => { void action().catch(error => reportError(error instanceof Error ? error.message : "The action could not be completed.", error instanceof ProfileClientError ? error.code : "SERVICE_UNAVAILABLE")); };
@@ -308,12 +312,12 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
     const groups = directory.groups.map(group => ({ id: group.id, name: group.name, friendIds: group.members.map(name => contacts.friends.find(friend => friend.username === name)?.targetId ?? name) }));
     await mutate("Groups Save", "/groups", "PATCH", { groups, expectedRevision: contacts.revision, requestKey: crypto.randomUUID() }, () => refreshContacts(true));
   }
-  async function upload(file: File, kind: "avatar" | "character", crop: Crop) {
+  async function upload(file: File, kind: "avatar" | "character", crop: Crop, onProgress?:(progress:UploadProgress)=>void) {
     const body = new FormData(); body.set("file", file); body.set("kind", kind); body.set("crop", JSON.stringify(crop)); body.set("requestKey", crypto.randomUUID());
     const result = await mutate<{ assetId: string; readyPreview: string }>(kind === "character" ? "Character upload" : "Photo upload", "/assets", "POST", body, value => {
       staged.current.add(value.assetId);
       // Upload stages a ready asset. The editor applies it to its own draft only.
-    });
+    }, onProgress);
     return (result as { readyPreview: string }).readyPreview;
   }
   function cancelProfile() {
@@ -346,7 +350,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   }, refreshDiscord: async () => {
     const next = await profileFetch<Owner>("", "GET", undefined, owner.ownerKey);
     setOwner(current => current ? { ...current, discord: next.discord ?? null } : current);
-  }, navigate, ownerKey: owner.ownerKey, defaultAvatarURL: owner.defaultAvatarURL, notifications, savedNotifications: owner.preferences.notifications, setNotifications, busy: locked, upload, friend, saveConnection: async (provider: string, flowId: string) => {
+  }, navigate, ownerKey: owner.ownerKey, defaultAvatarURL: owner.defaultAvatarURL, notifications, savedNotifications: owner.preferences.notifications, setNotifications, busy: locked, favoriteSaving: Boolean(!error && !uncertain && owner && draft && snapshotKey(draft.favorites)!==snapshotKey(fromBackend(owner).favorites)), librarySaving: (!error && !uncertain && libraryDirty) || (busy && operationLabel === "My Games Save"), upload, friend, saveConnection: async (provider: string, flowId: string) => {
     await mutate<Owner>("Save connection", `/connections/${provider}/save`, "POST", { flowId }, next => {
       setOwner(next);
       const saved = fromBackend(next);
@@ -396,6 +400,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
         <button type="button" disabled={busy || conflictReview.conflicts.some(field => !conflictChoices[field.key])} onClick={combineProfileChanges}>Combine changes</button></div>
       </div> : latest && <><p>Saved revision {latest.profileRevision}: {latest.profile.displayName}</p><p>{latest.profile.bio}</p><button onClick={() => { setLatest(null); setConflictBase(null); void load(); }}>Discard drafts and load saved version</button></>}
     </ProfileDialogContent></Dialog.Portal></Dialog.Root>
+    {busy && ["Profile Save","Character Save"].includes(operationLabel) && <div className={live.savingOverlay} aria-label="Saving profile changes"><ProfileLoadingIndicator label={operationLabel === "Character Save" ? "Saving character…" : "Saving profile…"}/></div>}
   </ProfileWorkspace></ProfileRuntimeContext.Provider>;
 }
 

@@ -144,7 +144,7 @@ export class ProfileApi {
           result.avatarURL ||= defaultProfileAvatar(owner);
           return readManualCounts(db,await withPublicGameDetails(db,result,owner),owner);
         });
-        return json(await withConnectionStatistics(publicResult));
+        return json(new URL(request.url).searchParams.get("profilePhase") === "base" ? publicResult : await withConnectionStatistics(publicResult));
       }
       if (isPublic && request.method === 'POST' && /^public\/[a-z0-9_]+\/friend$/.test(path)) {
         const name = v.username(path.split('/')[1]);

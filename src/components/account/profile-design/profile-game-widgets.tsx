@@ -1,7 +1,7 @@
 "use client";
 
 import {categoryRadarStatistics,libraryStatistics,metricRingFill} from "@/lib/member-profile/library-statistics.mjs";
-import { radarLayout } from "@/lib/member-profile/radar-layout.mjs";
+import { radarLayout, radarPlaytimeFraction } from "@/lib/member-profile/radar-layout.mjs";
 import { ProfileGameDescription } from "./profile-game-description";
 import { ProfileGameCategories } from "./profile-game-categories";
 import { usesGamertag, usesGameRank } from "./profile-game-stat-kind";
@@ -46,7 +46,7 @@ export function CategoryRadar({ records }: { records: LibraryRecord[] }) {
   const hours = axes.map(category => totals.find(total => total.category === category)?.hours ?? 0);
   const { width, height, center, radius, labels, point } = radarLayout(axes.length);
   function polygon(radius: number) { return axes.map((_, index) => { const p = point(index, radius); return p.x + "," + p.y; }).join(" "); }
-  function values(items: number[], playtime = false) { return items.map((value, index) => { const fraction = playtime ? Math.min(1, value / 200) : value / Math.max(1, ...items); const p = point(index, fraction * radius); return p.x + "," + p.y; }).join(" "); }
+  function values(items: number[], playtime = false) { return items.map((value, index) => { const fraction = playtime ? radarPlaytimeFraction(value) : value / Math.max(1, ...items); const p = point(index, fraction * radius); return p.x + "," + p.y; }).join(" "); }
   return <><svg className={styles.radar} data-category-radar viewBox={`0 0 ${width} ${height}`} role="img" aria-label={axes.map((category, index) => category + ": " + counts[index] + " games, " + hours[index] + " hours").join(", ") + ". Playtime scale: 0 to 200 hours per category; values above 200 hours fill the axis."} onMouseLeave={() => setHovered(null)}>
     {[.25, .5, .75, 1].map(level => <polygon key={level} points={polygon(radius * level)} className={styles.radarGrid} />)}
     {labels.map(label => <g key={axes[label.index]}><line x1={center.x} y1={center.y} x2={label.edge.x} y2={label.edge.y} className={styles.radarGrid} /><polyline points={`${label.edge.x},${label.edge.y} ${label.right ? 239 : 81},${label.y} ${label.right ? 244 : 76},${label.y}`} className={styles.radarGuide} /><text x={label.x} y={label.y} textAnchor={label.right ? "start" : "end"} dominantBaseline="middle">{axes[label.index]}<title>{`${axes[label.index]}: ${counts[label.index]} games, ${hours[label.index]} hours`}</title></text></g>)}

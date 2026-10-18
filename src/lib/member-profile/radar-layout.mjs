@@ -1,3 +1,5 @@
+export function radarPlaytimeFraction(hours) { return Math.min(1,Math.max(0,Number(hours)||0)/1000); }
+
 /** Keep every category visible, with non-overlapping labels on either side. */
 export function radarLayout(count) {
   const height=Math.max(240,(Math.floor(count/2)+1)*17+40);

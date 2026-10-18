@@ -57,3 +57,5 @@
 .conflictFooter > button:hover:not(:disabled) { background:color-mix(in srgb,var(--profile-accent,#869653) 27%,var(--profile-control-bg,#ffffff60)); }
 .conflictFooter > button:disabled { opacity:.45; cursor:not-allowed; }
 @media(max-width:360px) { .conflictDialog.conflictDialog.conflictDialog.conflictDialog { padding:16px; border-radius:20px; }.conflictFields fieldset { grid-template-columns:minmax(0,1fr); }.conflictFields label span span { max-height:52px; } }
+
+.savingOverlay { position:fixed; inset:0; z-index:1100; display:grid; place-items:center; background:color-mix(in srgb,var(--profile-theme-start,#f1f1ed) 82%,transparent); cursor:wait; }

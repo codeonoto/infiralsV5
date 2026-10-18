@@ -456,3 +456,5 @@
 .connectionsEmpty > button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:30px; padding:5px 12px; border:1px solid var(--profile-control-border); border-radius:12px; background:var(--profile-control-bg); color:inherit; font:12px var(--font-profile-card),Arial,sans-serif; cursor:pointer; }
 .connectionsEmpty > button:hover { background:var(--profile-track); }
 .connectionsEmpty > button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+
+.characterOption {position:relative;}.providerPicker button:disabled {opacity:.5;cursor:wait;}.providerPicker button[aria-busy=true]{border-color:var(--profile-accent,#869653);}

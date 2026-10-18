@@ -186,7 +186,7 @@
 
 
 /* Keep the bio inside the space between the greeting and Social Hub. */
-.stage .heroMessage[data-bio=true],.stage[data-visitor=true] .heroMessage[data-bio=true] { position:absolute; top:var(--hero-bio-top,100px); bottom:var(--hero-bio-bottom,170px); left:30px; margin:0; max-width:52%; max-height:none; min-height:0; overflow:hidden; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--hero-bio-lines,5); line-clamp:var(--hero-bio-lines,5); font-size:14px; line-height:1.5; }
+.stage .heroMessage[data-bio=true],.stage[data-visitor=true] .heroMessage[data-bio=true] { position:absolute; top:var(--hero-bio-top,100px); bottom:var(--hero-bio-bottom,170px); left:30px; margin:0; max-width:52%; max-height:none; min-height:0; overflow:hidden; white-space:pre-wrap; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--hero-bio-lines,5); line-clamp:var(--hero-bio-lines,5); font-size:14px; line-height:1.5; }
 @media(max-width:767px) { .stage .heroMessage[data-bio=true],.stage[data-visitor=true] .heroMessage[data-bio=true] { left:24px; } }
 /* Mobile uses one pair per social page, leaving room for the character. */
 @media(max-width:767px), (max-width:1023px) and (pointer:coarse) {
@@ -225,3 +225,5 @@
   .socialStrip .socialItem > strong { font-size:46px; }
   .socialItems { gap:12px; }
 }
+
+.characterLoading {position:absolute;right:12%;top:35%;width:35%;z-index:3;pointer-events:none;text-align:center;font-size:12px;}

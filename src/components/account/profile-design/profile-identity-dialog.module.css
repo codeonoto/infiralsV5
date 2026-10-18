@@ -23,3 +23,5 @@
 .ratioOptions { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }.ratioOptions button[aria-pressed=true] { background:#74864e; color:#fff9e8; border-color:#74864e; }
 .characterCropStage { display:grid; place-items:center; height:300px; margin:20px auto; }
 .characterCropStage > .crop { margin:0; }
+
+.uploadProgress {display:grid; gap:6px; margin:12px 0;color:inherit;}.uploadProgress progress {width:100%;height:8px;accent-color:var(--profile-accent,#869653);}.uploadProgress small {font-size:11px;opacity:.75;}

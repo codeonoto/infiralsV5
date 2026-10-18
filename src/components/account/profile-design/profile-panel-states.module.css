@@ -11,3 +11,5 @@
 @keyframes profile-buffer { to { transform:rotate(360deg); } }
 @media(prefers-reduced-motion:reduce) { .loading .bufferRing { animation-duration:1.8s!important; } }
 .loading[data-reduce-effects=true] .bufferRing { animation:none!important; }
+
+.loading[data-compact=true]{min-height:0;gap:8px;}.loading[data-compact=true] .bufferRing{width:24px;height:24px;border-width:2px;}.loading[data-compact=true] .loadingLabel{font-size:10px;}

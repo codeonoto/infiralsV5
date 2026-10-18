@@ -8,7 +8,7 @@ import { Dialog } from "radix-ui";
 import { ArrowsClockwise, Minus, Plus, UploadSimple, X } from "@phosphor-icons/react";
 import { imageCrop } from "./profile-image-crop";
 import { profileToast } from "./profile-toast";
-import { ProfileClientError } from "@/lib/member-profile/client";
+import { ProfileClientError, type UploadProgress } from "@/lib/member-profile/client";
 import styles from "./profile-identity-dialog.module.css";
 import { useProfileRuntime } from "./profile-runtime";
 import { ProfileActionButton } from "./profile-action-button";
@@ -29,6 +29,8 @@ export function ProfileImageEditor({ onChange, hasPhoto = false, kind = "avatar"
   const [x, setX] = useState(.5);
   const [y, setY] = useState(.5);
   const [status, setStatus] = useState("");
+  const [progress, setProgress] = useState<number | null>(null);
+  function uploadProgress(value:UploadProgress) { setStatus(value.phase === "uploading" ? `Uploading ${noun}…` : `Validating ${noun} and running safety checks…`); setProgress(value.phase === "uploading" && value.total ? Math.round(value.loaded/value.total*100) : null); }
   const sourceRef = useRef("");
   const request = useRef(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -61,12 +63,12 @@ export function ProfileImageEditor({ onChange, hasPhoto = false, kind = "avatar"
   async function apply() {
     if (!source || status || applying.current) return;
     applying.current = true;
-    const current = ++request.current; setStatus(`Processing ${noun}…`); 
+    const current = ++request.current; setProgress(null);setStatus(`Preparing ${noun}…`);
     try {
       const image = new window.Image(); image.src = source; await image.decode();
       const crop = imageCrop(image.naturalWidth, image.naturalHeight, ratio, zoom, x, y);
       if (runtime && originalFile.current && !isCharacter) {
-        const url = await runtime.upload(originalFile.current, "avatar", { left: Math.round(crop.x), top: Math.round(crop.y), width: Math.floor(crop.width), height: Math.floor(crop.width) });
+        const url = await runtime.upload(originalFile.current, "avatar", { left: Math.round(crop.x), top: Math.round(crop.y), width: Math.floor(crop.width), height: Math.floor(crop.width) }, uploadProgress);
         if (current === request.current) { onChange(url); close(); }
         return;
       }
@@ -78,7 +80,7 @@ export function ProfileImageEditor({ onChange, hasPhoto = false, kind = "avatar"
       const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error()), "image/webp", .9));
       if (current !== request.current) return;
       if (runtime) {
-        const url = await runtime.upload(new File([blob], "character.webp", { type: "image/webp" }), "character", null);
+        const url = await runtime.upload(new File([blob], "character.webp", { type: "image/webp" }), "character", null, uploadProgress);
         if (current === request.current) { onChange(url); close(); }
         return;
       }
@@ -121,6 +123,7 @@ export function ProfileImageEditor({ onChange, hasPhoto = false, kind = "avatar"
     </div>
     <p id="photo-crop-help" className={styles.cropHelp}>{source ? "Drag to reposition · Scroll to zoom" : `Click to choose a ${noun}`}</p>
     <p role="status" aria-live="polite">{status || (isCharacter ? `${ratioChoice} crop · PNG, WebP · Up to 15 MB` : "1:1 crop · JPG, PNG, WebP · Up to 10 MB")}</p>
+    {status && <div className={styles.uploadProgress}><progress aria-label={status} max={100} value={progress ?? undefined}/><small>{progress === null ? "Please keep this window open." : `${progress}% uploaded`}</small></div>}
     <div className={styles.actions}><button disabled={Boolean(status)} onClick={() => fileInput.current?.click()}>{source ? "Choose another" : `Choose ${noun}`}</button><button className={styles.primary} disabled={!source || Boolean(status)} onClick={apply}>Use {noun}</button></div>
   </ProfileDialogContent></Dialog.Portal></Dialog.Root>;
 }

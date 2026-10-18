@@ -26,7 +26,7 @@
 .card h2 { text-transform:none; }
 .slot[data-dragging=true] { opacity:.8; }
 .slot[data-dragging=true] .game { box-shadow:0 5px 12px #30372a35; }
-.game { touch-action:pan-y; }
+.game { touch-action:none; }
 .card { container-type:size; }
 @container(max-height:70px) { .slot,.empty { width:25px; height:25px; }.slots { gap:4px; }.controls button { min-width:17px; padding:0 2px; font-size:7px; }.remove { width:12px; height:12px; } }
 

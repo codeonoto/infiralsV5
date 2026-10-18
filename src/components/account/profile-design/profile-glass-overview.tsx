@@ -12,6 +12,7 @@ import styles from "./profile-glass-overview.module.css";
 import { ProfileGameActivityCard, ProfileSpotifyCard } from "./profile-music-activity";
 import { ProfileStatusBadge, ProfileVerificationBadge } from "./profile-verification-badge";
 import { ProfileVisitorEmpty } from "./profile-visitor-empty";
+import {ProfileLoadingIndicator} from "./profile-panel-states";
 import { ProfileEmptyContent } from "./profile-panel-states";
 import { ProfileStoryStats } from "./profile-game-widgets";
 import type { LibraryRecord } from "./profile-games-model";
@@ -38,6 +39,8 @@ export function ProfileGlassOverview({ quote, displayName, records, character, s
   const systemReducedMotion = useReducedMotion();
   const reducedMotion = reduceEffects || systemReducedMotion;
   const [page, setPage] = useState(0);
+  const [loadedCharacter, setLoadedCharacter] = useState("");
+  const [failedCharacter, setFailedCharacter] = useState("");
   const mobile = useSyncExternalStore(subscribeMobileOverview, isMobileOverview, desktopOverview);
   const socialPageSize = mobile ? 2 : 4;
   const stageRef = useRef<HTMLElement>(null);
@@ -86,7 +89,7 @@ export function ProfileGlassOverview({ quote, displayName, records, character, s
         <div className={styles.heroOrbits} aria-hidden="true" />
         <div className={styles.heroCopy}><h1 id="glass-hero-title">Hello, {displayName}</h1></div>
         {quote && <p className={styles.heroMessage} data-bio="true">{quote}</p>}
-        {character.src && <><Image className={styles.character} data-hero-character="sharp" src={character.src} alt={`${character.name} character artwork`} width={460} height={780} priority unoptimized /><div className={styles.characterBlur} aria-hidden="true"><Image className={styles.character} src={character.src} alt="" width={460} height={780} loading="eager" unoptimized /></div></>}
+        {character.src && <>{loadedCharacter !== character.src && failedCharacter !== character.src && <div className={styles.characterLoading}><ProfileLoadingIndicator label="Loading character…"/></div>}{failedCharacter === character.src && <span className={styles.characterLoading} role="status">Character unavailable</span>}<Image className={styles.character} data-hero-character="sharp" onLoad={()=>setLoadedCharacter(character.src!)} onError={()=>setFailedCharacter(character.src!)} src={character.src} alt={`${character.name} character artwork`} width={460} height={780} priority unoptimized /><div className={styles.characterBlur} aria-hidden="true"><Image className={styles.character} src={character.src} alt="" width={460} height={780} loading="eager" unoptimized /></div></>}
         <ProfileGlassCard className={styles.socialStrip} aria-label="Social profiles">
           <div className={styles.socialViewport}>
             <AnimatePresence mode="wait" initial={false}>

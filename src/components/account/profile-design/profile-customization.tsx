@@ -1,7 +1,7 @@
 "use client";
+import {ProfileCharacterArtwork} from "./profile-character-artwork";
 
 import { useState, type ReactNode } from "react";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowsClockwise, Check, ImageSquare, MagnifyingGlass, Plus, Sun, Moon, Crosshair, Cube, SquaresFour } from "@phosphor-icons/react";
 import { sameCharacter } from "./profile-save-scopes";
 import { ProfileImageEditor } from "./profile-avatar-editor";
@@ -47,7 +47,7 @@ export function ProfileCustomization({ theme, onThemeChange, character, onCharac
           </nav>
           <div className={styles.characterResults}>
             {category === "Search" && <label className={styles.characterSearch}><MagnifyingGlass size={15} aria-hidden="true" /><input type="search" value={search} onChange={event => { setSearch(event.target.value); setPage(0); }} placeholder="Search characters" aria-label="Search characters" /></label>}
-            <div className={styles.characterGallery}>{visible.map(item => <button className={styles.characterOption} key={item.id} disabled={Boolean(runtime && item.id !== "custom" && !runtime.galleryIds.includes(item.id))} title={runtime && item.id !== "custom" && !runtime.galleryIds.includes(item.id) ? "This gallery character is not available in the saved catalog yet" : undefined} aria-pressed={sameCharacter(character, item)} onClick={() => onCharacterChange(item)}><Image src={item.src!} alt={item.name} width={220} height={350} unoptimized /><strong>{item.name}</strong>{sameCharacter(character, item) && <span className={styles.selected}><Check size={15} aria-hidden="true" /></span>}</button>)}
+            <div className={styles.characterGallery}>{visible.map(item => <button className={styles.characterOption} key={item.id} disabled={Boolean(runtime && item.id !== "custom" && !runtime.galleryIds.includes(item.id))} title={runtime && item.id !== "custom" && !runtime.galleryIds.includes(item.id) ? "This gallery character is not available in the saved catalog yet" : undefined} aria-pressed={sameCharacter(character, item)} onClick={() => onCharacterChange(item)}><ProfileCharacterArtwork key={item.src} src={item.src!} alt={item.name}/><strong>{item.name}</strong>{sameCharacter(character, item) && <span className={styles.selected}><Check size={15} aria-hidden="true" /></span>}</button>)}
               {category === "Custom" && !displayedCustom && <ProfileImageEditor kind="character" onChange={useCustom} />}
             </div>
           </div>

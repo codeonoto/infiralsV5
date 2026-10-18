@@ -40,7 +40,25 @@ export function errorMessage(code: string, retryAt?: string) {
   };
   return messages[code] ?? "This action could not be completed. Your draft is preserved.";
 }
-export async function profileFetch<T>(path = "", method = "GET", body?: object | FormData, ownerKey?: string, signal?: AbortSignal): Promise<T> {
+export type UploadProgress = {phase:"uploading"|"processing";loaded:number;total:number|null};
+function uploadRequest<T>(path:string, method:string, body:FormData, ownerKey:string|undefined, signal:AbortSignal|undefined, progress:(value:UploadProgress)=>void):Promise<T> {
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    const finish=()=>signal?.removeEventListener("abort",abort);
+    const abort=()=>xhr.abort();
+    xhr.open(method,"/api/member-profile"+path);xhr.timeout=30000;xhr.withCredentials=true;
+    if(ownerKey)xhr.setRequestHeader("X-Profile-Owner",ownerKey);
+    xhr.upload.onprogress=event=>progress({phase:"uploading",loaded:event.loaded,total:event.lengthComputable?event.total:null});
+    xhr.upload.onload=()=>progress({phase:"processing",loaded:0,total:null});
+    xhr.onload=()=>{finish();try{const value=JSON.parse(xhr.responseText);if(xhr.status<200||xhr.status>=300)reject(new ProfileClientError(value.error?.code??"SERVICE_UNAVAILABLE",value.error?.retryAt));else resolve(value);}catch{reject(new ProfileClientError("UNKNOWN_OUTCOME"));}};
+    xhr.onerror=xhr.ontimeout=xhr.onabort=()=>{finish();reject(new ProfileClientError("UNKNOWN_OUTCOME"));};
+    signal?.addEventListener("abort",abort,{once:true});
+    if(signal?.aborted){finish();reject(new ProfileClientError("UNKNOWN_OUTCOME"));return;}
+    progress({phase:"uploading",loaded:0,total:null});xhr.send(body);
+  });
+}
+export async function profileFetch<T>(path = "", method = "GET", body?: object | FormData, ownerKey?: string, signal?: AbortSignal, onUploadProgress?:(value:UploadProgress)=>void): Promise<T> {
+  if (body instanceof FormData && onUploadProgress) return uploadRequest<T>(path,method,body,ownerKey,signal,onUploadProgress);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
   try {

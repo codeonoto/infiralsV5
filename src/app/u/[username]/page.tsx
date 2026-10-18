@@ -1,22 +1,26 @@
-import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { Poppins } from "next/font/google";
-import { profileRequest } from "@/lib/member-profile/server";
-import { PersistentProfileVisitor, VisitorUnavailable } from "@/components/account/profile-design/persistent-profile-visitor";
-
-const cardFont = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-profile-card", display: "swap" });
-export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Member profile", description: "INFIRALS member profile", robots: { index: false, follow: false, noarchive: true }, openGraph: null, twitter: null, alternates: { canonical: null } };
-export default async function VisitorPage({ params }: { params: Promise<{ username: string }> }) {
-  const { username } = await params;
-  if (!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username)) notFound();
-  const request = new Request("http://localhost/api/member-profile", { headers: await headers() });
-  const result = await profileRequest(request, `public/${username}`);
-  if ([400, 404].includes(result.status)) notFound();
-  if (!result.ok) return <VisitorUnavailable fontClass={cardFont.variable} service />;
-  const value = await result.json();
-  const relationship = await profileRequest(request, `public/${username}/relationship`);
-  if (relationship.status === 404) notFound();
-  return <PersistentProfileVisitor key={value.username} value={value} relationship={relationship.ok ? await relationship.json() : null} fontClass={cardFont.variable} />;
+import type {Metadata} from "next";
+import {Suspense} from "react";
+import {notFound} from "next/navigation";
+import {Poppins} from "next/font/google";
+import {publicPage} from "@/lib/member-profile/public-page";
+import {PersistentProfileVisitor,VisitorUnavailable} from "@/components/account/profile-design/persistent-profile-visitor";
+import {ProfileVisitorLoading} from "@/components/account/profile-design/profile-visitor-loading";
+const cardFont=Poppins({subsets:["latin"],weight:["400","500","600","700"],variable:"--font-profile-card",display:"swap"});
+export const dynamic="force-dynamic";
+type Props={params:Promise<{username:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {username}=await params;
+ if(!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username))return {title:"Member profile",robots:{index:false,follow:false},openGraph:null,twitter:null};
+ const {value}=await publicPage(username);
+ if(!value)return {title:"Member profile",robots:{index:false,follow:false,noarchive:true},openGraph:null,twitter:null};
+ const title=`${value.displayName} (@${value.username}) | INFIRALS`;
+ const description=value.bio.trim().replace(/\s+/g," ").slice(0,180)||`Explore ${value.displayName}'s games, favorites and connected profiles on INFIRALS.`;
+ return {title:{absolute:title},description,robots:{index:false,follow:false,noarchive:true},alternates:{canonical:`https://infirals.in/u/${value.username}`},openGraph:{title,description,type:"profile",url:`https://infirals.in/u/${value.username}`,siteName:"INFIRALS",images:[{url:`/u/${value.username}/opengraph-image`,width:1200,height:630,alt:`${value.displayName}'s INFIRALS profile`}]},twitter:{card:"summary_large_image",title,description,images:[`/u/${value.username}/opengraph-image`]}};
 }
+async function VisitorContent({username}:{username:string}){
+ const {status,value}=await publicPage(username);
+ if([400,404].includes(status))notFound();
+ if(!value)return <VisitorUnavailable fontClass={cardFont.variable} service/>;
+ return <PersistentProfileVisitor key={value.username} value={value} relationship={null} fontClass={cardFont.variable}/>;
+}
+export default async function VisitorPage({params}:Props){const {username}=await params;if(!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username))notFound();return <Suspense fallback={<ProfileVisitorLoading/>}><VisitorContent username={username}/></Suspense>;}
