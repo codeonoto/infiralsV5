@@ -1,0 +1,130 @@
+{
+  "environment": "Disposable embedded PostgreSQL 17.4; Supabase auth/storage schema fixtures; role context simulation",
+  "date": "2026-10-14",
+  "results": [
+    {
+      "name": "Onboarding RPC source and grants preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "Reads do not initialize public or private records",
+      "result": "PASS"
+    },
+    {
+      "name": "Unconfigured durable limits fail closed",
+      "result": "PASS"
+    },
+    {
+      "name": "First Save atomically creates allowlisted saved Overview",
+      "result": "PASS"
+    },
+    {
+      "name": "Same normalized key/body retry replays; changed body conflicts",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid mutations, DOB edits, unknown keys and stale revisions are atomic",
+      "result": "PASS"
+    },
+    {
+      "name": "Owner-only private tables; anon denied; all direct writes denied",
+      "result": "PASS"
+    },
+    {
+      "name": "Separate birthday preference Save cannot be overwritten by profile Save",
+      "result": "PASS"
+    },
+    {
+      "name": "Concurrent same-revision saves accept exactly one",
+      "result": "PASS"
+    },
+    {
+      "name": "Username rename updates canonical/public lookup; old names reserved",
+      "result": "PASS"
+    },
+    {
+      "name": "Exact 2160-hour cooldown, owner reclaim, collision race and onboarding reservation",
+      "result": "PASS"
+    },
+    {
+      "name": "Bounded owned library and ordered favourites; client linked mode rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Library deletion prunes projection and rejects stale/deleted favourites",
+      "result": "PASS"
+    },
+    {
+      "name": "Client cannot grant provider proof; server proof unique, edited/disconnected revoked",
+      "result": "PASS"
+    },
+    {
+      "name": "Request transitions, private groups, blocking cleanup and authenticated denial",
+      "result": "PASS"
+    },
+    {
+      "name": "Private storage bucket/object denies arbitrary clients despite broad policies",
+      "result": "PASS"
+    },
+    {
+      "name": "Privileged media lifecycle, foreign asset denial and replacement failure retain old",
+      "result": "PASS"
+    },
+    {
+      "name": "Disabled/deleted account public projections and media are unavailable",
+      "result": "PASS"
+    },
+    {
+      "name": "Every definer/helper permission and RLS audited",
+      "result": "PASS"
+    },
+    {
+      "name": "Unicode code-point/NFC and all nullable field types are enforced",
+      "result": "PASS"
+    },
+    {
+      "name": "Concurrent identical request retries produce one revision and receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "Favourite deletion/save race converges without resurrection; receipt replay survives deletion",
+      "result": "PASS"
+    },
+    {
+      "name": "All social/gaming providers enforce exact enums, host/path and proof keys",
+      "result": "PASS"
+    },
+    {
+      "name": "Cross-send, cancel, decline, remove and block/accept races are safe",
+      "result": "PASS"
+    },
+    {
+      "name": "Durable global request limit resists concurrent independent members",
+      "result": "PASS"
+    },
+    {
+      "name": "Durable storage reservation/staging budgets resist upload races",
+      "result": "PASS"
+    },
+    {
+      "name": "Committed admission survives downstream failure without double-counting retry",
+      "result": "PASS"
+    },
+    {
+      "name": "Notification categories persist privately with replay, validation and stale-revision protection",
+      "result": "PASS"
+    },
+    {
+      "name": "Killjoy and Jett are approved gallery selections that survive profile Save",
+      "result": "PASS"
+    }
+  ],
+  "passed": true,
+  "scope": "Database engine evidence only; real service/JWT/object evidence is recorded separately",
+  "serviceEvidence": "p2-supabase-service-results-20261014.json",
+  "laterReleasePrerequisites": [
+    "Production auth/session regression",
+    "SMTP email delivery/recovery",
+    "Launch budgets/egress/retention configuration"
+  ]
+}

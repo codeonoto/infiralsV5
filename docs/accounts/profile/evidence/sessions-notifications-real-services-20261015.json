@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Disposable native Auth and PostgreSQL",
+  "checks": [
+    "three real Auth sessions listed",
+    "peer revocation denied",
+    "individual revoke prevents actual token refresh",
+    "other sessions revoke prevents actual token refresh",
+    "current and peer refresh remain working"
+  ],
+  "hostedSessionsRevoked": false
+}

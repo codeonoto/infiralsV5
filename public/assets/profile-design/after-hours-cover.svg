@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#adacbf"/><stop offset=".5" stop-color="#575e74"/><stop offset="1" stop-color="#292f3d"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#eadbb0"/><stop offset="1" stop-color="#b98263"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#sky)"/>
+  <circle cx="200" cy="178" r="103" fill="url(#sun)"/>
+  <path d="M0 233Q90 168 190 247T400 218V400H0Z" fill="#373e51"/>
+  <path d="M0 290Q100 242 235 294T400 274V400H0Z" fill="#252c3c"/>
+  <text x="28" y="43" fill="#fff" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">INFIRALS</text>
+  <text x="28" y="346" fill="#eee7dc" font-family="Arial,sans-serif" font-size="32">After hours</text>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-14T17:22:53.8955003+00:00",
+  "preparation": "PASS",
+  "productionCleanup": "BLOCKED",
+  "scope": "Fresh actual loopback Auth/Storage/PostgreSQL/Next and hosted aggregate read-only audit",
+  "isolatedCompilation": "PASS",
+  "p7SmokeGroups": 13,
+  "cleanupRecoveryGroups": 11,
+  "p3ApiGroups": 27,
+  "typecheck": "PASS",
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 1
+  },
+  "reviewArtifact": "docs/accounts/profile/review/cleanup-deadlines-and-role.sql",
+  "sha256": "3405c261fc92b99c2a3f6c53b88f71ff248816c10b00eadb95d9ff26b98fb496",
+  "migrationVersion": null,
+  "hostedApplied": false,
+  "hostedRoleInstalled": false,
+  "originalMigrationArtifacts": 8,
+  "originalMigrationHashesUnchanged": true,
+  "cronHistoryPlan": {
+    "status": "APPROVED_PREPARED_NOT_ACTIVATED",
+    "days": 30,
+    "jobid": "1",
+    "jobname": "infirals-profile-p7-usage-monitor",
+    "history": {
+      "total": 3,
+      "eligible_old_terminal_rows": 0
+    },
+    "scope": "Only exact owned job terminal history; no deletion performed; unrelated/running/unfinished rows excluded"
+  },
+  "hostedHold": {
+    "enabled": false,
+    "maintenance_enabled": false,
+    "cleanup_batch": 10
+  },
+  "liveDeletion": false,
+  "paidChanges": false,
+  "deployment": false,
+  "resolved": "Future-deadline candidate/claim boundary; minimal-role settings RLS; typed missing settings; owner repository deadline filter",
+  "injections": "Own synthetic future marker, rolled-back old claim, expired staging, local adapter role membership, synthetic moderation/deletion outage",
+  "remaining": "Formal versioned held apply, reviewed hosted executor/storage credential/scheduler, broader retention/privacy decisions, long-run reliability and held deployment",
+  "initialIsolatedRoleFailure": "Missing settings RLS denied singleton row; corrected and final tests passed",
+  "sourceReconciliation": "18 P6 artifacts: 11 unchanged and 7 expected P7 differences; targeted current P7/P3 verification only"
+}

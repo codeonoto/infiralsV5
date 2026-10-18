@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Read-only held-off target review; no configuration/migration mutation",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+  "sha256": "773bdde687fcaeae15c0d297774821435bb2aeb103d622596ff088eb8da0ea70",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "counts": {
+    "auth_users": 3,
+    "onboarding": 3,
+    "profiles": 0,
+    "assets": 0,
+    "objects": 0,
+    "reservations": 1
+  },
+  "ledger": [
+    "202610110001",
+    "20261014032728",
+    "20261014043709",
+    "20261014092355",
+    "20261014102602"
+  ],
+  "plannedSettings": {
+    "date": "2026-10-14",
+    "status": "PREPARED_NOT_ACTIVATED",
+    "mediaGlobalBytes": 500000000,
+    "mediaGlobalDecision": "Owner approved preparation",
+    "mediaPerMemberBytes": 10485760,
+    "mediaEgressBytesMonth": 1000000000,
+    "processingGlobalHour": 100,
+    "ownerRequestsMemberHour": 120,
+    "ownerRequestsGlobalHour": 5000,
+    "publicRequestsHour": 5000,
+    "uploadsMemberDay": 10,
+    "stagingSlotsMember": 3,
+    "stagingTtlHours": 24,
+    "privateDataBytes": 50000000,
+    "receiptBytes": 25000000,
+    "cleanupBatch": 10,
+    "remainingValues": "Engineering proposals; require actual hosted calibration and operational approval",
+    "releaseEnabled": false,
+    "maintenanceEnabled": false,
+    "additionalMigration": {
+      "file": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+      "sha256": "773bdde687fcaeae15c0d297774821435bb2aeb103d622596ff088eb8da0ea70",
+      "hostedApplied": false
+    },
+    "paidServices": "None; no automatic purchase/upgrade"
+  }
+}

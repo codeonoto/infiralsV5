@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-16T18:45:12.355Z",
+  "status": "DRY_RUN_PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "migration": "supabase/migrations/20261015120000_member_profile_dob_corrections.sql",
+  "sha256": "071e791fff80d7f871ac648fcb33bf713866ee1f72638d4b19c0c3f97f2ae5cb",
+  "maximumCorrections": 2,
+  "initialEntryCounted": false,
+  "existingDobValuesProfilesRevisionsOverviewsReleaseAndSavePermissionsPreserved": true,
+  "syntheticTriggerProbePassed": true,
+  "websiteDeployment": false,
+  "githubPush": false
+}

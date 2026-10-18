@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "versions": {
+    "auth": {
+      "version": "v2.197.0",
+      "commit": "4eee58f",
+      "adaptation": "Removed Linux SO_REUSEPORT socket-startup option for native Windows; authentication logic unchanged"
+    },
+    "postgrest": {
+      "version": "16.4"
+    },
+    "storage": {
+      "version": "v1.81.5",
+      "commit": "03a68fa7d4871ac4c87b46d003863f0bee2b5337",
+      "adaptation": "Disabled unused Windows-incompatible file backend import; S3/HTTP/JWT/RLS logic unchanged"
+    },
+    "objectBackend": {
+      "name": "s3rver",
+      "version": "3.7.1",
+      "purpose": "Test-only local S3-compatible physical object backing store; not a hosted S3/provider test"
+    },
+    "postgres": "17.4"
+  },
+  "ports": {
+    "database": 62471,
+    "gateway": 62472,
+    "auth": 62473,
+    "rest": 62474,
+    "storage": 62475,
+    "s3": 62476,
+    "storageAdmin": 62477,
+    "missingConfiguration": 65439,
+    "featureOff": 65440,
+    "app": 3003
+  },
+  "network": "All service listeners bound to loopback; dedicated server environment, no hosted project/provider requests",
+  "migration": "P2 plus 20261014043709_member_profile_p3_boundary.sql",
+  "cleanup": "Own synthetic Auth users and object removed; all disposable service processes stopped after run",
+  "launchBudgets": "TBD; disposable synthetic values only"
+}

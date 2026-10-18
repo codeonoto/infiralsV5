@@ -1,0 +1,11 @@
+.badges { position:relative; display:flex; flex-wrap:nowrap; align-items:center; gap:3px; width:100%; min-width:0; max-width:100%; margin-top:4px; }
+.badges .badge { display:inline-flex; flex:0 0 auto; align-items:center; gap:4px; min-width:0; padding:2px 5px; border:1px solid var(--profile-control-border,#a6a88b38); border-radius:5px; background:var(--profile-control-bg,#ffffff45); color:inherit; font:500 9px/1.3 var(--font-profile-card,Arial),Arial,sans-serif; }
+.badge .label { flex:0 0 auto; white-space:nowrap; }
+.badges .more { display:inline-flex; flex:0 0 20px; align-items:center; justify-content:center; width:20px; height:20px; padding:0; border:1px solid var(--profile-control-border,#a6a88b38); border-radius:5px; background:var(--profile-control-bg,#ffffff45); color:inherit; font:600 12px/1 Arial,sans-serif; cursor:pointer; }
+.more:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.tooltipBadges { flex-wrap:wrap; margin:0; }
+.tooltipBadges .badge { flex:0 1 auto; max-width:100%; }
+.tooltipBadges .label { flex:0 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+.badges .measure { position:absolute; top:0; left:0; display:flex; align-items:center; gap:3px; width:max-content; max-width:none; visibility:hidden; pointer-events:none; }
+.dot { display:block; flex:0 0 4px; width:4px; height:4px; border-radius:50%; background:var(--category-dot); }
+@media(max-width:700px) { .badges .badge { font-size:10px; } }

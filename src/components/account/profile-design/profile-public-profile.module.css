@@ -1,0 +1,116 @@
+.profileCard { height:100%; min-height:0; padding:22px; display:flex; flex-direction:column; overflow:auto; font-family:var(--font-profile-card),Arial,sans-serif; }
+.editorShell { height:100%; min-height:0; display:flex; flex-direction:column; gap:12px; }
+.editorShell > section { flex:1; min-height:0; }
+.fields { display:flex; flex-direction:column; gap:5px; overflow:auto; min-height:0; padding:0 4px 12px; }
+.fields p,.fields small { font-size:11px; margin:0; opacity:.7; }
+.nameFields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.nameFields > div { min-width:0; display:flex; flex-direction:column; gap:5px; }
+.saveBar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:18px; background:var(--profile-glass-background,#ffffff80); border:1px solid var(--profile-control-border); }
+.saveBar p { flex:1; min-width:160px; font-size:12px; margin:0; }
+.saveBar > div { display:flex; gap:8px; flex-wrap:wrap; }
+.saveBar button,.musicEditor button,.fields > button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:8px 12px; border:1px solid var(--profile-control-border); background:var(--profile-control-bg); color:inherit; border-radius:12px; }
+.saveBar button:last-child { background:#30372a; color:#fff9e8; }
+.musicEditor { display:flex; flex-direction:column; gap:8px; min-height:0; }
+.musicEditor input { width:100%; border-radius:10px; padding:8px; background:var(--profile-control-bg); border:1px solid var(--profile-control-border); color:inherit; }
+.musicEditor p { font-size:11px; margin:0; }
+@media(max-width:767px) { .editorShell { height:auto; }.saveBar { position:sticky; bottom:0; z-index:5; backdrop-filter:blur(12px); }.saveBar > div { width:100%; }.saveBar button { flex:1; }.nameFields { grid-template-columns:1fr; } }
+.profileCard h2 { font:500 20px/1.2 var(--font-profile-card),Arial,sans-serif; margin:0 0 16px; text-transform:none; letter-spacing:-.025em; }
+.identity { display:flex; align-items:center; gap:12px; margin-bottom:18px; }.identity > div { display:grid; place-items:center; width:50px; height:50px; border-radius:50%; background:linear-gradient(145deg,#f4d776,#e5bd43); font-size:24px; flex-shrink:0; color:#30372a; }.identity > span { flex:1; min-width:0; }.identity strong,.identity small { display:block; overflow-wrap:anywhere; }.identity strong { font-size:15px; }.identity small { font-size:12px; opacity:.65; margin-top:3px; }
+.profileCard form { display:flex; flex-direction:column; min-height:0; gap:7px; }.profileCard label { font-size:13px; margin-top:9px; }
+.profileCard input,.profileCard textarea { width:100%; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:12px; padding:10px 12px; background:var(--profile-control-bg,#ffffff40); font:14px/1.45 var(--font-profile-card),Arial,sans-serif; color:inherit; }.profileCard textarea { resize:none; flex-shrink:0; }.profileCard input[readonly] { opacity:.65; }
+.profileCard form > p { margin:0; font-size:12px; line-height:1.4; opacity:.7; }.formActions { display:flex; gap:8px; margin-top:16px; }.formActions button { display:flex; align-items:center; justify-content:center; gap:6px; flex:1; padding:10px; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:12px; background:var(--profile-control-bg,#ffffff40); font:13px var(--font-profile-card),Arial,sans-serif; color:inherit; }.formActions button[type=submit] { background:#30372a!important; color:#fff9e8!important; }
+.profileCard :focus-visible { outline:2px solid #9b8736; outline-offset:3px; }
+.identity > div { width:56px; height:56px; overflow:hidden; }.identity img { width:100%; height:100%; object-fit:cover; }.profileCard form { gap:5px; }.profileCard label { margin-top:7px; }.profileCard .counter { font-size:10px; opacity:.6; }.profileCard button:disabled { opacity:.35; cursor:not-allowed; }.profileCard form > .message { min-height:17px; }.formActions { margin-top:10px; }
+@media(max-height:760px) and (min-width:701px) { .profileCard { padding:16px; }.identity { margin-bottom:8px; }.profileCard label { margin-top:3px; }.profileCard input,.profileCard textarea { padding:7px 10px; }.profileCard h2 { margin-bottom:10px; }.formActions { margin-top:8px; } }
+.profileCard h2 { margin-bottom:10px; }.identity { margin-bottom:10px; }.profileCard label { margin-top:4px; }.profileCard form { gap:4px; }.profileCard input,.profileCard textarea { padding:8px 10px; font-size:13px; }.formActions button { padding:8px; }
+@media(max-height:760px) and (min-width:701px) { .profileCard h2 { font-size:18px; margin-bottom:8px; }.identity { margin-bottom:8px; }.identity > div { width:44px; height:44px; }.identity strong { font-size:13px; }.identity button { padding:5px 8px; margin-top:5px; font-size:10px; }.profileCard form { gap:3px; }.profileCard label { margin-top:1px; font-size:12px; }.profileCard input,.profileCard textarea { padding:6px 9px; font-size:12px; }.profileCard button[role=combobox],.profileCard button[id=public-profile-dob] { padding:6px 9px; font-size:12px; }.formActions { margin-top:8px; }.formActions button { padding:7px; font-size:12px; } }
+
+@media(min-width:768px) { .profileCard { height:100%; overflow:hidden; }.profileCard form { min-height:0; }.profileCard label { margin-top:6px; font-size:12px; }.profileCard input,.profileCard textarea { min-height:34px; padding:8px; font-size:14px; }.profileCard .identity { margin-bottom:8px; } }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .profileCard { height:auto; overflow:visible; }.profileCard form { gap:7px; }.profileCard label { font-size:13px; margin-top:9px; }.profileCard input,.profileCard textarea { min-height:44px; font-size:16px; }.profileCard .identity { margin-bottom:16px; }.formActions { margin-top:18px; }.formActions button { min-height:44px; } }
+.birthday { display:flex; gap:8px; align-items:center; font-size:12px; }
+.required { color:#d92d35!important; font-weight:800!important; font-size:1.15em; line-height:1; }
+.profileCard button[id=public-profile-dob] { display:flex!important; align-items:center; justify-content:space-between; text-align:left; min-height:40px; width:100%; padding:9px 11px!important; border:1px solid var(--profile-control-border,#a6a88b50)!important; border-radius:12px!important; background:var(--profile-control-bg,#ffffff40)!important; color:inherit; font:13px/1.4 var(--font-profile-card),Arial,sans-serif; }
+.profileCard input[readonly] { opacity:1; }
+.savedDobField { position:relative; }
+.photoActions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:7px; }
+.savedDobField input { padding-right:44px!important; }
+.profileCard .dobEdit { position:absolute; right:5px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:32px; height:32px; min-height:0; padding:0; border:0; border-radius:8px; background:transparent; color:inherit; }
+.dobEdit:hover { background:var(--profile-control-bg,#ffffff40); }
+.dobTooltip { z-index:1100; width:270px; max-width:calc(100vw - 32px); padding:12px!important; font:12px/1.5 var(--font-profile-card),Arial,sans-serif; --profile-glass-radius:16px; }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .profileCard .dobEdit { width:40px; height:40px; right:2px; } }
+.saveBar { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start; gap:10px; width:100%; min-width:0; min-height:max-content; height:max-content; flex-shrink:0; padding:14px 16px; border-radius:var(--profile-glass-radius,32px); background:var(--profile-glass-background); border:1px solid var(--profile-glass-border); }
+.saveBar h2 { margin:0; font:500 16px/1.2 var(--font-profile-card),Arial,sans-serif; letter-spacing:-.035em; }
+.saveBar p { min-width:0; margin:0; font:12px/1.45 var(--font-profile-card),Arial,sans-serif; flex:0 0 auto; overflow-wrap:anywhere; }
+.saveBar > p:not([role]) { min-height:4.35em; }
+.saveBar > p[role=status] { min-height:2.9em; }
+.saveBar > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; width:100%; min-width:0; flex-shrink:0; }
+.saveBar button { min-height:34px; padding:7px 9px; font:12px/1.3 var(--font-profile-card),Arial,sans-serif; }
+.saveBar button:first-child { grid-column:1/-1; }
+.saveBar button:last-child { background:#30372a; color:#fff9e8; }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .saveBar { position:static; backdrop-filter:none; }.saveBar button,.profileCard button[id=public-profile-dob] { min-height:44px; }.saveBar p { font-size:13px; } }
+.musicEditor { overflow:visible; height:auto; gap:8px; }
+.musicEditor h2,.musicEditor label,.musicEditor input,.musicEditor p,.musicEditor button { flex-shrink:0; }
+.musicEditor input { min-width:0; min-height:34px; }
+.musicEditor button { min-height:30px; padding:6px 10px; align-self:flex-start; }
+.musicEditor p { line-height:1.4; }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .musicEditor input { min-height:44px; }.musicEditor button { min-height:40px; } }
+.musicEditor { position:relative; }
+.musicEditor > h2 { padding-right:82px; }
+.musicEditor > button { position:absolute; top:10px; right:12px; min-height:26px; padding:4px 7px; font-size:10px; }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .musicEditor > button { min-height:40px; top:8px; } }
+.fieldLabel { display:flex; align-items:center; gap:5px; }
+.profileCard .fieldLabel label { margin:0; }
+.profileCard .fieldHelp { display:grid; place-items:center; padding:3px; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:6px; }
+.fieldHelp:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.dobTooltip p { margin:0; }
+.bioLimitTooltip { color:#c52635!important; }
+.bioLimitTooltip[data-profile-theme=dark] { color:#ff8d98!important; }
+.dobTooltip a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.regionPicker { position:relative; }
+.regionOptions { list-style:none; margin:6px 0; padding:4px; max-height:220px; overflow:auto; border:1px solid var(--profile-control-border); background:var(--profile-control-bg); border-radius:12px; color:inherit; font:13px/1.4 var(--font-profile-card),Arial,sans-serif; }
+.regionOptions li { padding:9px 8px; border-radius:8px; overflow-wrap:anywhere; cursor:pointer; }
+.regionOptions li[aria-selected=true] { background:var(--profile-control-border); }
+
+.saveBar { min-height:0; height:100%; gap:7px; overflow:auto; }
+.saveBar > p:not([role]),.saveBar > p[role=status] { min-height:0; }
+.saveBar p { font-size:11px; line-height:1.4; }
+.saveBar > div { margin-top:auto; }
+.saveBar > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.saveBar button:first-child { grid-column:auto; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .editorShell { height:100%; min-height:0; }
+ .profileCard .fields { flex:1; overflow:auto; padding-bottom:16px; }
+ .saveBar { padding:10px 12px; }
+ .saveBar p { font-size:11px; }
+ .saveBar h2 { font-size:14px; }
+ .saveBar > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .saveBar button:first-child { grid-column:auto; }
+ .saveBar button { min-height:40px; font-size:11px; }
+}
+
+/* Keep the controls clear of the card's curved bottom corners. */
+.editorShell .saveBar[data-profile-card-style=standard] { padding:16px 20px 22px!important; }
+.saveBar > div > a { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:34px; padding:7px 9px; border:1px solid var(--profile-control-border); border-radius:12px; background:var(--profile-control-bg); color:inherit; text-decoration:none; font:12px/1.3 var(--font-profile-card),Arial,sans-serif; }
+.saveBar > div > a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.saveBar > div > :is(a,button) { flex-shrink:0; }
+.saveBar button:disabled { opacity:.6; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .editorShell .saveBar[data-profile-card-style=standard] { padding:12px 16px 20px!important; }
+ .saveBar > div > a { min-height:40px; font-size:11px; }
+}
+
+.profileCard .fields { flex:1; min-height:0; }
+.identityActions { display:flex; justify-content:center; align-items:center; gap:10px; flex-shrink:0; padding:16px 0 8px; }
+.identityActions button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:9px 16px; border:1px solid var(--profile-control-border); border-radius:12px; background:var(--profile-control-bg); color:inherit; font:12px/1.3 var(--font-profile-card),Arial,sans-serif; }
+.identityActions button:last-child { background:#30372a; color:#fff9e8; }
+.identityStatus { margin:0; font:11px/1.4 var(--font-profile-card),Arial,sans-serif; text-align:center; flex-shrink:0; }
+.identityStatus:empty { display:none; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) { .identityActions button { min-height:44px; } }
+
+/* The identity card owns scrolling on phones, including short landscape views. */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .profileCard .fields { flex:0 0 auto; min-height:auto; overflow:visible; }
+ .profileCard > h2,.profileCard > .identity { flex-shrink:0; }
+ .profileCard :is(input,textarea,[role=combobox]) { flex-shrink:0; }
+}
+

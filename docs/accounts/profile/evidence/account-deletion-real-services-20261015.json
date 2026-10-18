@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "Disposable loopback Auth/PostgreSQL/Storage only",
+  "checks": [
+    "24-hour deadline persisted",
+    "deactivation",
+    "cancel restores data and media",
+    "deadline worker real Storage and Auth deletion",
+    "profile cascade",
+    "peer isolation",
+    "permanent now"
+  ],
+  "realHostedAccountsChanged": false
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-15",
+  "scope": "Owner-approved Discord sign-in identity reuse with separate opt-in public visibility",
+  "implementation": "LIVE_LINKING_VERIFIED",
+  "schema": "20261015160000_member_profile_discord_signin_visibility.sql",
+  "hostedSchemaApplied": true,
+  "existingProfileContentPreserved": true,
+  "realAuthIdentitiesChanged": true,
+  "validation": {
+    "typecheck": "PASS",
+    "focusedNodeTests": 17,
+    "disposablePostgres": "PASS; identity reuse, default hidden, opt-in public projection, replacement/relink consent isolation, hide retains login, unlink disappearance, direct public RPC gates and private-table access",
+    "lint": "PASS; one pre-existing unrelated warning",
+    "productionBuildWebpack": "PASS",
+    "desktopPopup": "Instructions and Go to sign-in methods navigation verified",
+    "realAccountStatus": "Existing account shows Discord and Google after refresh and full reload; public visibility unchecked",
+    "linkStart": "PASS; Discord dedicated callback reports linked for sign-in",
+    "mobileViewport": 390,
+    "mobileDocumentWidth": 390,
+    "mobileNavigation": "Account Sign-in Methods selected from URL"
+  },
+  "pendingConfiguration": {
+    "target": "uvyolagblkpfmagfxskg",
+    "discordProviderEnabled": true,
+    "allowManualLinking": true,
+    "callbackToAdd": "http://localhost:3001/auth/link/discord/callback",
+    "callbackFormPrepared": true,
+    "callbackSaved": true,
+    "actionTimeConfirmationRequired": false,
+    "manualLinkingSettingIsProjectWide": true,
+    "ownerConfirmed": true
+  },
+  "remoteDiscordConsentAndLoginLifecycle": "Link callback and same-account persistence PASS; fresh login, real visibility toggle and unlink not exercised",
+  "screenshots": [
+    "output/discord-signin-guide.jpg",
+    "output/discord-signin-settings-blocker.jpg",
+    "output/discord-signin-methods-mobile.jpg",
+    "output/discord-supabase-callback-ready.jpg",
+    "output/discord-supabase-manual-linking-off.jpg",
+    "output/discord-signin-linked.jpg",
+    "output/discord-signin-linked-callback.jpg",
+    "output/discord-manual-linking-enabled.jpg"
+  ],
+  "githubCommitPush": false,
+  "deployment": false
+}

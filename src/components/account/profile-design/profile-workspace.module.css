@@ -1,0 +1,9 @@
+.workspace.workspace { margin:0; padding:0; min-height:0; box-sizing:border-box; overflow:hidden; }
+.workspace.workspace { position:relative; isolation:isolate; }
+.workspace { --profile-pattern:url('/assets/profile-design/gaming-creator-pattern.svg?v=2'); --profile-pattern-size:336px 252px; }
+.workspace[data-profile-theme=dark] { --profile-pattern:url('/assets/profile-design/gaming-creator-pattern-dark.svg?v=2'); }
+.workspace.workspace > [data-panel] { background-image:var(--profile-pattern),linear-gradient(120deg,var(--profile-theme-start,#f1f1ed),var(--profile-theme-end,#f9edbd))!important; background-size:var(--profile-pattern-size),cover; background-repeat:repeat,no-repeat; background-position:0 0!important; }
+@media(max-width:767px) { .workspace { --profile-pattern-size:264px 198px; } }
+:global(html):has(.workspace),:global(body):has(.workspace) { height:100%; overflow:hidden; overscroll-behavior:none; }
+.panels.panels { border:0; padding:0; margin:0; min-width:0; min-height:0; }
+.panels[hidden] { display:none!important; }

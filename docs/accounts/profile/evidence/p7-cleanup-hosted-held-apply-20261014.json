@@ -1,0 +1,129 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+  "version": "20261014173207",
+  "sha256": "03d1379141c4953247bc808d2451de951377074ca7d02bac4c506caf92eafe83",
+  "backupArchiveSha256": "46899d9f8be0d272d347ddf398e73eef6f580e62154a822704885bc269f5136f",
+  "changedRoutines": [
+    "member_profile.claim_cleanup(uuid,uuid)",
+    "member_profile.operator_ack_cleanup(uuid)",
+    "member_profile.operator_claim_cleanup(uuid)",
+    "member_profile.operator_cleanup_candidates()"
+  ],
+  "existingRolePermissionsPreserved": true,
+  "role": {
+    "attributes": {
+      "rolcanlogin": false,
+      "rolinherit": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "private_read": false,
+      "schema_create": false
+    },
+    "membership": [
+      {
+        "role": "member_profile_maintenance",
+        "member": "postgres",
+        "admin_option": true,
+        "inherit_option": false,
+        "set_option": false
+      }
+    ],
+    "permissions": [
+      {
+        "signature": "member_profile.claim_cleanup(uuid,uuid)",
+        "allowed": false
+      },
+      {
+        "signature": "member_profile.operator_ack_cleanup(uuid)",
+        "allowed": true
+      },
+      {
+        "signature": "member_profile.operator_claim_cleanup(uuid)",
+        "allowed": true
+      },
+      {
+        "signature": "member_profile.operator_cleanup_candidates()",
+        "allowed": true
+      }
+    ],
+    "settingsPolicy": {
+      "cmd": "SELECT",
+      "roles": [
+        "member_profile_maintenance"
+      ],
+      "qual": "singleton",
+      "with_check": null
+    },
+    "scope": "No login/runtime membership/Storage permissions or scheduler granted. PostgreSQL may add administrator-only creator membership."
+  },
+  "rpcProbes": [
+    {
+      "rpc": "operator_ack_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    },
+    {
+      "rpc": "operator_cleanup_candidates",
+      "status": "DENIED_WHILE_HELD",
+      "code": "55000"
+    },
+    {
+      "rpc": "operator_claim_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    },
+    {
+      "rpc": "claim_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    }
+  ],
+  "preservedTables": [
+    "public.account_profiles",
+    "auth.users",
+    "auth.identities",
+    "storage.buckets",
+    "storage.objects",
+    "member_profile.assets",
+    "member_profile.attachments",
+    "member_profile.blocks",
+    "member_profile.budgets",
+    "member_profile.catalog",
+    "member_profile.content",
+    "member_profile.favourites",
+    "member_profile.gallery",
+    "member_profile.group_members",
+    "member_profile.groups",
+    "member_profile.http_receipts",
+    "member_profile.library",
+    "member_profile.operations",
+    "member_profile.operations_monitor",
+    "member_profile.overviews",
+    "member_profile.preferences",
+    "member_profile.proofs",
+    "member_profile.region_catalog",
+    "member_profile.relationships",
+    "member_profile.release_counters",
+    "member_profile.release_settings",
+    "member_profile.request_counters",
+    "member_profile.state",
+    "member_profile.username_reservations"
+  ],
+  "tableFingerprintsPreserved": true,
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "scope": "Exact additive cleanup safety DDL/NOLOGIN role/RLS/grants and one ledger entry; no member/log/media data mutation, activation or Storage call",
+  "noDeletion": true,
+  "noPruning": true,
+  "noCleanup": true,
+  "noDeployment": true,
+  "noBackfill": true,
+  "noPaidChanges": true
+}

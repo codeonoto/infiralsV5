@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "artifact": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+  "sha256": "03d1379141c4953247bc808d2451de951377074ca7d02bac4c506caf92eafe83",
+  "checks": [
+    {
+      "name": "Original acknowledgement bypasses maintenance OFF; reproduction is rolled back",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact artifact preserves rows; minimal role has no login, bypass or private-data read and can read settings through RLS",
+      "status": "PASS"
+    },
+    {
+      "name": "Operator and owner direct claim defer future deadline while attached object always rejects",
+      "status": "PASS"
+    },
+    {
+      "name": "Due claim works when enabled; switching maintenance OFF denies direct ack and retains pending charge",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Fresh actual native loopback PostgreSQL with simulated Auth/Storage schemas and synthetic rows; no hosted data or physical object deletion",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p7-cleanup-F4Bdx7",
+  "stopped": true
+}

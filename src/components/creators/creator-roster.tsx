@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { CreatorParagraph } from "./creator-paragraph";
-import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon } from "@phosphor-icons/react";
+import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon } from "@/components/brand-icons";
 import LanyardBadge, { Ornament } from "@/components/ui/lanyard-badge";
 import StatsBento from "@/components/ui/stats-bento";
 import { pageCreators, type PageCreator } from "@/content/creators-page";

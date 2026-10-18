@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Preserved real onboarding POST/private account; profile feature-off keeps existing account/onboarding",
+      "result": "PASS",
+      "scope": "actual Edge/Next/Auth/PostgreSQL/private Storage"
+    },
+    {
+      "name": "Saved pronouns/location render; actual HTML and raw Flight RSC exclude private data",
+      "result": "PASS",
+      "scope": "actual Edge/Next/Auth/PostgreSQL/private Storage"
+    },
+    {
+      "name": "Visitor custom character stages privately, renders after Save, replaces and removes through real media",
+      "result": "PASS",
+      "scope": "actual image decode/Storage/browser/atomic conflict; INJECTED test moderation approval only"
+    },
+    {
+      "name": "Account unavailable, Auth soft-delete and identified block revoke BOTH attached media kinds",
+      "result": "PASS",
+      "scope": "actual Edge/Next/Auth/PostgreSQL/private Storage"
+    },
+    {
+      "name": "Canonical rename uses actual username password handler; old login rejects, email/session remain valid",
+      "result": "PASS",
+      "scope": "actual Next identifier resolver/Auth password/canonical SQL; CAPTCHA enforcement unavailable in local Auth, synthetic token only"
+    },
+    {
+      "name": "Delayed committed Save stays pending and prevents a duplicate click until response arrives",
+      "result": "PASS",
+      "scope": "actual committed Next/Auth/SQL save; INJECTED delayed HTTP response delivery"
+    },
+    {
+      "name": "Offline draft Save has no false success; retry recovers using same pending key",
+      "result": "PASS",
+      "scope": "actual Next/Auth/SQL persistence; INJECTED browser offline network"
+    },
+    {
+      "name": "Actual same-browser cookie account switch rejects stale editor from another tab and preserves B",
+      "result": "PASS",
+      "scope": "actual Edge/Next/Auth/PostgreSQL/private Storage"
+    },
+    {
+      "name": "Original Sign out button revokes actual Auth session and denies private routes",
+      "result": "PASS",
+      "scope": "actual Edge/Next/Auth/PostgreSQL/private Storage"
+    }
+  ],
+  "privacyDataset": {
+    "library": 1,
+    "birthdayWishes": true,
+    "groups": 1,
+    "groupMembers": 1,
+    "blocks": 1,
+    "groupReceipt": 1
+  },
+  "responses": [
+    {
+      "file": "p6-guest-html.txt",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "private, no-store",
+      "bytes": 407711
+    },
+    {
+      "file": "p6-guest-flight.txt",
+      "status": 200,
+      "contentType": "text/x-component",
+      "cacheControl": "private, no-store",
+      "bytes": 12837
+    },
+    {
+      "file": "p6-member-html.txt",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "private, no-store",
+      "bytes": 407705
+    },
+    {
+      "file": "p6-member-flight.txt",
+      "status": 200,
+      "contentType": "text/x-component",
+      "cacheControl": "private, no-store",
+      "bytes": 12831
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+      "status": 200,
+      "bytes": 30549
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/2pwpty2guh3s0.js",
+      "status": 200,
+      "bytes": 228651
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/1zmqu2d9hp55u.js",
+      "status": 200,
+      "bytes": 158448
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+      "status": 200,
+      "bytes": 11255
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/42onvq6nokjl2.js",
+      "status": 200,
+      "bytes": 13822
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/2bwo_quu5qzxk.js",
+      "status": 200,
+      "bytes": 41396
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3nj_tugpscwaq.js",
+      "status": 200,
+      "bytes": 33748
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3dop11osv0vte.js",
+      "status": 200,
+      "bytes": 27702
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3_ax6n0db8rzt.js",
+      "status": 200,
+      "bytes": 24448
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3333t4ydq2x3s.js",
+      "status": 200,
+      "bytes": 9086
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3g4nymvo3v-sd.js",
+      "status": 200,
+      "bytes": 134171
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3z15mya_a5gz0.js",
+      "status": 200,
+      "bytes": 40733
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3aw2o5t7s96ta.js",
+      "status": 200,
+      "bytes": 65817
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3c90rmm1r9nxb.js",
+      "status": 200,
+      "bytes": 70162
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0kz83vex152hl.js",
+      "status": 200,
+      "bytes": 59050
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/06ce_pi-uuqd1.js",
+      "status": 200,
+      "bytes": 41123
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3i5goatuu96n7.js",
+      "status": 200,
+      "bytes": 99239
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "status": 200,
+      "bytes": 112594
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/05b_lo06_yx_c.js",
+      "status": 200,
+      "bytes": 16507
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0icqp5p40c_j3.js",
+      "status": 200,
+      "bytes": 43346
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3gkus2wvpgn1l.js",
+      "status": 200,
+      "bytes": 55309
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0mwk-b2f_9gz5.js",
+      "status": 200,
+      "bytes": 28774
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/26wmx3coprjf7.js",
+      "status": 200,
+      "bytes": 76722
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3l15y3icnzjw1.js",
+      "status": 200,
+      "bytes": 2424
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/2mn-lfpadzavy.js",
+      "status": 200,
+      "bytes": 14555
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0yz97mxsifzhu.js",
+      "status": 200,
+      "bytes": 73477
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3nixqzw1uzed_.js",
+      "status": 200,
+      "bytes": 19689
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/2mhrvi0iwm5kk.js",
+      "status": 200,
+      "bytes": 13240
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/05wjci380js-5.js",
+      "status": 200,
+      "bytes": 14438
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/0w-ewpk47_w41.js",
+      "status": 200,
+      "bytes": 55904
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/1swh1hd3zf7dt.js",
+      "status": 200,
+      "bytes": 289885
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3vq3868yh_g9l.js",
+      "status": 200,
+      "bytes": 23828
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/23cmki67llg-n.js",
+      "status": 200,
+      "bytes": 79170
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/3n8phhzhusn6y.js",
+      "status": 200,
+      "bytes": 2062
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/26wspcwq88bn7.js",
+      "status": 200,
+      "bytes": 43175
+    },
+    {
+      "kind": "served-browser-chunk",
+      "path": "/_next/static/chunks/18_tt9bh9zj6m.js",
+      "status": 200,
+      "bytes": 3348
+    }
+  ],
+  "diagnostics": [
+    {
+      "cookieFlags": [
+        {
+          "name": "sb-127-auth-token",
+          "secure": false,
+          "httpOnly": false,
+          "path": "/"
+        }
+      ]
+    },
+    {
+      "path": "/auth/v1/logout",
+      "status": 204
+    },
+    {
+      "failedPath": "/auth/v1/logout",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

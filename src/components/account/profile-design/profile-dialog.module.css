@@ -1,0 +1,20 @@
+.overlay.overlay { position:fixed; inset:0; z-index:1050; background:#1c1e1b70; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+.surface.surface.surface {
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:1051;
+  max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain;
+  padding:28px; border:1px solid #ffffffb0; border-radius:27px;
+  background:#f4f0e6; color:#30372a;
+  box-shadow:0 24px 70px #30372a35; font:13px/1.5 var(--font-profile-card,Arial),Arial,Helvetica,sans-serif;
+  scrollbar-width:thin; scrollbar-color:#87956590 #87956512; color-scheme:light;
+}
+.surface.surface h2 { margin:0; font:600 25px/1.2 var(--font-profile-card,Arial),Arial,sans-serif; letter-spacing:-.035em; text-transform:none; }
+.surface.surface > div:has(> h2),.surface.surface > div:has(> div > h2) { align-items:center; gap:16px; margin-bottom:22px; }
+.surface.surface > p { margin:0 0 22px; font-size:13px; line-height:1.6; color:var(--profile-muted,#737864); }
+.surface.surface button { font-family:inherit; cursor:pointer; }
+.surface.surface button:disabled { opacity:.45; cursor:not-allowed; }
+.surface.surface button[aria-label^="Close"] { display:grid; place-items:center; flex-shrink:0; width:32px; height:32px; min-height:32px; padding:0; border:1px solid var(--profile-control-border,#a6a88b35); border-radius:50%; background:var(--profile-control-bg,#ffffff80); color:inherit; }
+.surface.surface input:not([type=range]):not([type=checkbox]):not([type=radio]),.surface.surface textarea { min-height:44px; font-family:inherit; font-size:16px; border-color:var(--profile-control-border,#a6a88b50); background:var(--profile-control-bg,#fffdf580); color:inherit; }
+.surface.surface :focus-visible { outline:2px solid var(--profile-accent,#849256); outline-offset:3px; }
+.surface.surface.surface[data-profile-theme=dark] { background:#262e29; color:#fff9e8; border-color:#ffffff25; box-shadow:0 24px 70px #0008; scrollbar-color:#d9c56280 #ffffff08; color-scheme:dark; }
+@media(max-width:700px) { .surface.surface.surface { padding:20px; }.surface.surface h2 { font-size:22px; } }
+@media(prefers-reduced-motion:reduce) { .surface.surface.surface { animation:none; transition:none; } }

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Strict CA-TLS read-only exact-target held review; no changes",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014213000_member_profile_dob_calendar_only.sql",
+  "sha256": "c4080533b454b8f7e24c3443a8ba258e3d5553b4785fa601d43d4a5122d1418c",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "counts": {
+    "authusers": 3,
+    "onboarding": 3,
+    "profiles": 0,
+    "assets": 0,
+    "objects": 0,
+    "reservations": 1
+  },
+  "ledger": [
+    "202610110001",
+    "20261014032728",
+    "20261014043709",
+    "20261014092355",
+    "20261014102602",
+    "20261014145200"
+  ],
+  "permissions": [
+    {
+      "role": "anon",
+      "execute": false
+    },
+    {
+      "role": "authenticated",
+      "execute": false
+    },
+    {
+      "role": "service_role",
+      "execute": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Built-in imagegen edit of pubg-mobile-rank-atlas.jpg. Preserve the ten rank emblems in the original order; remove blue background and lower ribbon labels; arrange as 5x2 equal cells with actual alpha transparency. Split generated sheet into individual transparent PNGs; each icon padded to 160x160.

@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Owner-requested same-PC folder outside V5; final current ZIP copy hashes matched, no cloud upload",
+  "folder": "S:/CoreProjects/INFIRALS-P7-Recovery-20261014",
+  "file": "infirals-p7-encrypted-recovery-pack-current-20261014.zip",
+  "bytes": 2961846,
+  "sha256": "471f2b350ff2fe7264a81363b4eee631d5390199032fd49d708450c371d35827",
+  "encryptedArchives": 5,
+  "sameOwnerVerifiedPhoneKey": true,
+  "authenticatedCompleteArchiveList": true,
+  "rawKeyIncluded": false,
+  "windowsDpapiMasterIncluded": false,
+  "oldArchivesPreserved": true,
+  "offDeviceCopy": "BLOCKED: owner manual copy not yet confirmed"
+}

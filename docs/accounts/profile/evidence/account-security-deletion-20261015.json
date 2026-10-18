@@ -1,0 +1,12 @@
+{
+ "date":"2026-10-15",
+ "scope":"Discord height/copy/toggle placement, Google primary-account toast, Delete account card and 24-hour cancellation grace",
+ "ui":{"desktop":"Verified","mobileWidth":390,"mobileDocumentWidth":390,"mobileFourthTab":"Delete account","primaryInfoToast":"Verified","deletionDialogEscape":"Verified without sending OTP"},
+ "deletion":{"graceHours":24,"deadline":"PostgreSQL persisted","deactivatedProfile":"Unavailable immediately","cancel":"Available before deadline and irreversible processing","permanentNow":"Fresh email verification and DELETE confirmation","automaticWorker":"Enabled on local persistent Node runtime, every 60 seconds, resumes queued deadlines after restart","productionGate":"Persistent Node worker or authenticated scheduler required on deployment; no public deployment created"},
+ "checks":{"typecheck":"PASS","lint":"PASS; one pre-existing catalog warning","productionBuildWebpack":"PASS","focusedNodeTests":29,"disposablePostgres":"PASS including storage-failure retry and peer isolation","realDisposableAuthStorage":"PASS including old-session rejection and real media/Auth deletion"},
+ "schema":"20261015121526_member_profile_account_deletion.sql",
+ "hostedRealAccountDeletionTest":false,
+ "realOwnerDeactivatedByAgent":false,
+ "screenshots":["output/account-security-deletion-desktop.jpg","output/account-primary-toast.jpg","output/account-deletion-verification.jpg","output/account-delete-mobile-fourth-tab.jpg","output/account-security-mobile.jpg"],
+ "commitPush":false,"deployment":false
+}

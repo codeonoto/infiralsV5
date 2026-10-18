@@ -1,0 +1,11 @@
+{
+  "name": "infirals-account-deletion",
+  "account_id": "8115f51a8a028bdef6b26ded0fb18dbf",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {"ACCOUNT_DELETION_SCHEDULE_ENABLED": "false"},
+  "triggers": {"crons": []},
+  "observability": {"enabled": true}
+}

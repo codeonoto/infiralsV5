@@ -3,14 +3,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMotionPreference } from "@/lib/motion-preference";
-import { YoutubeLogoIcon, DiscordLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, ListIcon, XIcon, CaretDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ListIcon, XIcon, CaretDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { YoutubeLogoIcon, DiscordLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@/components/brand-icons";
 import { Popover } from "radix-ui";
 import "./desktop-navigation.css";
 import { discordUrl, navigation } from "@/content/site";
 import { BrandLogo } from "./brand-logo";
 import { RegisterButton } from "./register-button";
+import { ProfileMenu } from "./accounts/profile-menu";
+import { ProfileUtilities } from "./account/profile-design/profile-toolbar";
+import { useNavbarAccount } from "./accounts/use-navbar-account";
+import { useNavbarPanelTone } from "./accounts/use-navbar-panel-tone";
 import { RealmsHeader } from "./realms/realms-header";
 
 const mobilePageGroups = [
@@ -34,65 +39,11 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverOpened = useRef(false);
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useNavbarPanelTone(!!expanded);
   const canHover = () => matchMedia("(min-width: 1367px) and (hover: hover) and (pointer: fine)").matches;
   const cancelClose = () => { if (closeTimer.current) clearTimeout(closeTimer.current); };
   const scheduleClose = () => { cancelClose(); closeTimer.current = setTimeout(() => setExpanded(null), 160); };
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
-  useEffect(() => {
-    if (!expanded) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const element = panel.current;
-      const nav = document.querySelector<HTMLElement>(".reference-header > .header-inner .reference-nav");
-      if (!element || !nav) return;
-      const rect = element.getBoundingClientRect();
-      const base = getComputedStyle(nav);
-      element.style.background = base.backgroundColor;
-      element.style.color = base.color;
-      element.style.filter = base.filter;
-      element.style.backdropFilter = base.backdropFilter;
-      element.style.setProperty("-webkit-backdrop-filter", base.getPropertyValue("-webkit-backdrop-filter"));
-      const paths: Record<string, string[]> = { dark: [], white: [] };
-      // Use the panel's own geometry so section colours reach it before the navbar.
-      document.querySelectorAll<HTMLElement>("[data-nav-tone]").forEach(section => {
-        const tone = section.dataset.navTone || "canvas";
-        if (!paths[tone]) return;
-        const bounds = section.getBoundingClientRect();
-        if (bounds.bottom <= rect.top || bounds.top >= rect.bottom) return;
-        const surface = section.matches(".home-black, .home-white") ? getComputedStyle(section, "::before") : getComputedStyle(section);
-        const inset = section.matches(".home-black, .home-white") ? parseFloat(surface.left) || 0 : 0;
-        const left = bounds.left - rect.left + inset;
-        const right = bounds.right - rect.left - inset;
-        const top = bounds.top - rect.top;
-        const bottom = bounds.bottom - rect.top;
-        const radius = Math.min((parseFloat(surface.borderTopLeftRadius) || 0) * bounds.width / section.offsetWidth, (right - left) / 2);
-        paths[tone].push(radius > 0 ? `M ${left+radius} ${top} H ${right-radius} A ${radius} ${radius} 0 0 1 ${right} ${top+radius} V ${bottom} H ${left} V ${top+radius} A ${radius} ${radius} 0 0 1 ${left+radius} ${top} Z` : `M ${left} ${top} H ${right} V ${bottom} H ${left} Z`);
-      });
-      element.querySelectorAll<HTMLElement>(".desktop-dropdown-tone").forEach(layer => {
-        const skin = layer.dataset.skin || "";
-        const source = document.querySelector<HTMLElement>(`.header-tone-layer[data-skin="${skin}"] .reference-nav`);
-        if (!source) return;
-        const style = getComputedStyle(source);
-        layer.style.background = style.backgroundColor;
-        layer.style.color = style.color;
-        layer.style.filter = style.filter;
-        layer.style.backdropFilter = style.backdropFilter;
-        layer.style.setProperty("-webkit-backdrop-filter", style.getPropertyValue("-webkit-backdrop-filter"));
-        layer.style.clipPath = `path("${paths[skin]?.join(" ") || "M 0 0 H 0 V 0 Z"}")`;
-      });
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("infirals:surface", schedule);
-    const observer = new ResizeObserver(schedule);
-    if (panel.current) observer.observe(panel.current);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
-  }, [expanded]);
   return <nav className="desktop-nav reference-nav" aria-label="Main navigation">
     {desktopLinks.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}<NavMarker/></Link>)}
     {desktopGroups.map(group => <Popover.Root key={group.label} open={expanded === group.label} onOpenChange={value => setExpanded(value ? group.label : null)}>
@@ -116,15 +67,15 @@ function PageLabel({ pathname }: { pathname: string }) {
   return label ? <span className="wordmark-page" aria-hidden="true">{label}</span> : null;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ profilePreview = false }: { profilePreview?: boolean } = {}) {
   const pathname = usePathname();
+  const account = useNavbarAccount();
   const [open, setOpen] = useState(false);
   const motionEnabled = useMotionPreference();
-  const reducedMotion = useReducedMotion();
-  const menuMotion = motionEnabled && !reducedMotion;
+  const menuMotion = motionEnabled;
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (pathname === "/realms" || pathname.startsWith("/blog/")) return;
+    if (pathname === "/realms" || pathname === "/dev/profile-design" || pathname.startsWith("/blog/")) return;
     const element = header.current;
     if (!element) return;
     let frame = 0;
@@ -174,18 +125,19 @@ export function SiteHeader() {
     observer.observe(element);
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
   }, [pathname]);
+  if ((pathname.startsWith("/u/") || pathname === "/dev/profile-design" || pathname === "/account/profile/edit") && !profilePreview) return null;
   if (pathname === "/realms") return <RealmsHeader />;
-  return <header ref={header} className="site-header reference-header" data-creators={pathname === "/creators"} data-blog-article={pathname.startsWith("/blog/")} data-tone={pathname.startsWith("/blog/") ? "white" : pathname === "/esports" || pathname === "/about" || pathname === "/blog" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/blog") || pathname.startsWith("/careers")}>
+  return <header ref={header} className="site-header reference-header" data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-blog-article={pathname.startsWith("/blog/")} data-tone={pathname.startsWith("/blog/") ? "white" : pathname === "/esports" || pathname === "/about" || pathname === "/blog" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/blog") || pathname.startsWith("/careers")}>
     {pathname === "/" && <div className="header-hero-glass" aria-hidden="true" style={{backdropFilter:"blur(18px)",WebkitBackdropFilter:"blur(18px)"}}/>}
     <div className="header-inner">
       <Link className="wordmark" href="/" aria-label="INFIRALS home" aria-current={pathname === "/" ? "page" : undefined} onClick={event => { if (pathname === "/") {event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({top:0,behavior:"instant"});} }}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></Link>
       <DesktopNavigation key={pathname} pathname={pathname}/>
-      <div className="reference-nav-actions"><RegisterButton className="reference-register"/><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger asChild><button className="reference-menu-button" aria-label="Open navigation"><ListIcon size={24} aria-hidden="true"/></button></Dialog.Trigger><Dialog.Portal forceMount><AnimatePresence>
+      <div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar/><ProfileMenu {...account} navbar /></> : account === undefined ? <span className="reference-account-pending" role="status" aria-label="Loading account" /> : <RegisterButton className="reference-register"/>}</div><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger asChild><button className="reference-menu-button" aria-label="Open navigation"><ListIcon size={24} aria-hidden="true"/></button></Dialog.Trigger><Dialog.Portal forceMount><AnimatePresence>
         {open && <Dialog.Overlay forceMount asChild key="menu-overlay"><motion.div className="registration-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:menuMotion ? .3 : 0}}/></Dialog.Overlay>}
         {open && <Dialog.Content forceMount asChild key="mobile-menu"><motion.div className="reference-mobile-menu" initial={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 1}} animate={{y:0,opacity:1}} exit={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 0}} transition={{duration:menuMotion ? .48 : 0,ease:[.22,1,.36,1]}}>
         <Dialog.Title className="sr-only">INFIRALS navigation</Dialog.Title>
         <Dialog.Description className="sr-only">Explore our platforms, worlds, creators and community.</Dialog.Description>
-        <div className="mobile-menu-top"><Dialog.Close className="mobile-menu-close" aria-label="Close navigation"><XIcon size={24} aria-hidden="true"/></Dialog.Close><Link className="mobile-menu-register" href="/#register" onClick={() => setOpen(false)}>Register now</Link></div>
+        <div className="mobile-menu-top"><Dialog.Close className="mobile-menu-close" aria-label="Close navigation"><XIcon size={24} aria-hidden="true"/></Dialog.Close>{account === undefined ? <span className="reference-account-pending" role="status" aria-label="Loading account" /> : <Link className="mobile-menu-register" href={account ? "/account" : "/auth"} onClick={() => setOpen(false)}>{account ? "My Profile" : "Register now"}</Link>}</div>
         <nav aria-label="Mobile navigation">
           <Link href="/" className="mobile-menu-brand" aria-label="INFIRALS home" onClick={() => setOpen(false)}><BrandLogo decorative/><span>INFIRALS</span></Link>
           {mobilePageGroups.map((group,index) => <div className="mobile-menu-page-group" key={group[0].href}>
@@ -198,7 +150,7 @@ export function SiteHeader() {
       </AnimatePresence></Dialog.Portal></Dialog.Root></div>
     </div>
     {(pathname.startsWith("/blog/") ? [] : ["dark","white"]).map(skin => <div key={skin} className="header-tone-layer" data-skin={skin} aria-hidden="true" inert>
-      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{desktopGroups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><span className="reference-register">Register now</span><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
+      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{desktopGroups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar decorative/><ProfileMenu {...account} navbar decorative /></> : account === undefined ? <span className="reference-account-pending" aria-hidden="true" /> : <span className="reference-register">Register now</span>}</div><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
     </div>)}
   </header>;
 }

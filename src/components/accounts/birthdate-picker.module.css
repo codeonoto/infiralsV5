@@ -1,0 +1,57 @@
+.field { position:relative; width:100%; min-width:0; }
+.field input { padding-right:54px!important; color-scheme:light; }
+.field input::-webkit-calendar-picker-indicator { display:none; }
+.trigger { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:40px; display:grid; place-items:center; border:0; border-radius:10px; background:transparent; color:#444c38; cursor:pointer; }
+.trigger:hover { background:#e8ebdb; }
+.trigger:disabled { opacity:.45; cursor:default; }
+.overlay { position:fixed; inset:0; z-index:1200; background:#20251d55; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.dialog { position:fixed; z-index:1201; top:50%; left:50%; transform:translate(-50%,-50%); width:min(400px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain; padding:24px; border:1px solid #fffdf4; border-radius:28px; background:#f7f5eb; color:#282d24; box-shadow:0 24px 90px #171e2230; font:400 14px/1.45 Arial,Helvetica,sans-serif; box-sizing:border-box; }
+.dialog * { box-sizing:border-box; }
+.header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.icon { display:grid; place-items:center; width:46px; height:46px; border:1px solid #dce0cd; border-radius:15px; background:#e8edd9; color:#4f6040; }
+.close { display:grid; place-items:center; width:44px; height:44px; border:1px solid #dedfd3; border-radius:50%; background:#fffdf5; color:inherit; cursor:pointer; }
+.title { margin:0; font:400 30px/1.05 var(--font-display),Arial,Helvetica,sans-serif; letter-spacing:-.035em; text-transform:uppercase; }
+.description { margin:10px 0 20px; color:#686c60; font-size:14px; line-height:1.5; }
+.calendar { --rdp-accent-color:#3c4b31; --rdp-accent-background-color:#e7ecd9; --rdp-day-height:42px; --rdp-day-width:42px; --rdp-day_button-height:40px; --rdp-day_button-width:40px; --rdp-day_button-border-radius:12px; --rdp-selected-border:0; --rdp-today-color:#4b653b; --rdp-outside-opacity:.3; --rdp-disabled-opacity:.2; --rdp-nav_button-height:38px; --rdp-nav_button-width:34px; margin:0; width:100%; }
+.calendar :global(.rdp-months),.calendar :global(.rdp-month) { width:100%; max-width:none; }
+.calendar :global(.rdp-month_caption) { height:44px; padding:0; margin-bottom:12px; }
+.calendar :global(.rdp-dropdowns) { gap:8px; padding-right:76px; width:100%; min-width:0; }
+.dropdownTrigger { display:flex; align-items:center; justify-content:space-between; gap:6px; flex:1; min-width:0; min-height:40px; padding:8px 9px; border:1px solid #dedfd3; border-radius:10px; background:#fffdf6; color:#282d24; font:600 14px/1.3 Arial,Helvetica,sans-serif; cursor:pointer; }
+.dropdownTrigger:first-child { flex:1.4; }
+.dropdownTrigger > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dropdownTrigger > span:last-child { display:flex; flex-shrink:0; transition:transform .18s; }
+.dropdownTrigger[data-state=open] > span:last-child { transform:rotate(180deg); }
+.dropdownTrigger:focus-visible { outline:none; background:#e9eedc; }
+.dropdownMenu { z-index:1210; min-width:var(--radix-select-trigger-width); max-width:calc(100vw - 32px); max-height:min(280px,var(--radix-select-content-available-height)); overflow:hidden; padding:5px; border:1px solid #d9decd; border-radius:15px; background:#fcfaf1; color:#282d24; box-shadow:0 12px 35px #252d2526; font:400 14px/1.3 Arial,Helvetica,sans-serif; }
+.dropdownViewport { padding:3px; scrollbar-width:thin; scrollbar-color:#a0ad8c transparent; }
+.dropdownOption { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:40px; padding:9px 11px; border-radius:9px; cursor:pointer; outline:none; user-select:none; }
+.dropdownOption[data-state=checked] { background:#e9eedc; color:#3c4b31; font-weight:600; }
+.dropdownOption[data-highlighted] { background:#3c4b31; color:#fffef3; }
+.dropdownOption[data-disabled] { opacity:.3; pointer-events:none; }
+.dropdownScroll { display:flex; justify-content:center; align-items:center; min-height:26px; color:#62714e; }
+.calendar :global(.rdp-dropdown_root) { min-width:0; flex:1; border:1px solid #dedfd3; border-radius:10px; background:#fffdf6; padding:8px 9px; font:600 14px/1.3 Arial,Helvetica,sans-serif; }
+.calendar :global(.rdp-dropdown_root):first-child { flex:1.4; }
+.calendar :global(.rdp-caption_label) { gap:6px; max-width:100%; overflow:hidden; white-space:nowrap; font:inherit; }
+.calendar :global(.rdp-dropdown) { color:#282d24; background:#fffdf6; cursor:pointer; }
+.calendar :global(.rdp-nav) { gap:3px; height:40px; }
+.calendar :global(.rdp-button_previous),.calendar :global(.rdp-button_next) { border:1px solid #dedfd3; border-radius:10px; background:#fffdf6; color:#454f39; }
+.calendar :global(.rdp-month_grid) { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0 2px; }
+.calendar :global(.rdp-weekday) { padding:6px 0 10px; font:400 11px/1 Arial,Helvetica,sans-serif; color:#777c70; text-transform:uppercase; letter-spacing:.04em; }
+.calendar :global(.rdp-day) { padding:0; text-align:center; }
+.calendar :global(.rdp-day_button) { margin:auto; max-width:100%; font:500 14px/1 Arial,Helvetica,sans-serif; transition:background .15s; }
+.calendar :global(.rdp-day_button):hover:not(:disabled) { background:#e6eadb; }
+.calendar :global(.rdp-selected) :global(.rdp-day_button) { background:#3c4b31; color:#fffef3; font-weight:700; box-shadow:0 3px 8px #3c4b3125; }
+.calendar :global(.rdp-today):not(:global(.rdp-selected)) :global(.rdp-day_button) { box-shadow:inset 0 0 0 1px #9da88b; }
+.footer { margin-top:16px; padding-top:16px; border-top:1px solid #dddfd2; }
+.selection { display:flex; flex-direction:column; gap:4px; }
+.selection > span { font-size:11px; color:#787d70; }
+.selection > strong { min-height:23px; font-size:16px; font-weight:500; letter-spacing:-.02em; }
+.actions { display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:16px; }
+.actions button { display:flex; justify-content:center; align-items:center; gap:7px; min-height:46px; padding:10px 12px; border:1px solid #d9dccd; border-radius:12px; background:#fffdf5; color:inherit; cursor:pointer; font:500 14px/1.3 Arial,Helvetica,sans-serif; }
+.actions button:last-child { background:#2e362a; border-color:#2e362a; color:#fffdf2; }
+.actions button:disabled { opacity:.4; cursor:default; }
+.dialog :focus-visible,.trigger:focus-visible { outline:none; }
+@media(max-width:360px) { .dialog { padding:18px; border-radius:24px; }.calendar { --rdp-day_button-width:34px; --rdp-day_button-height:38px; }.calendar :global(.rdp-dropdowns) { gap:5px; }.calendar :global(.rdp-dropdown_root) { padding:8px 6px; font-size:13px; } }
+@media(prefers-reduced-motion:reduce) { .calendar :global(.rdp-day_button) { transition:none; } }
+@media(max-width:360px) { .dropdownTrigger { padding:8px 6px; font-size:13px; } }
+@media(prefers-reduced-motion:reduce) { .dropdownTrigger > span:last-child { transition:none; } }

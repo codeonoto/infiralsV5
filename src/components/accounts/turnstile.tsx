@@ -1,0 +1,30 @@
+"use client";
+import Script from "next/script";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+export function Turnstile({ onToken, attempt }: { onToken: (token: string) => void; attempt: number }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const loaded = useCallback(() => setReady(true), []);
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new ResizeObserver(entries => setCompact(entries[0].contentRect.width < 300));
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!ready || !root.current || !window.turnstile) return;
+    const api = window.turnstile;
+    const widget = api.render(root.current, {
+      sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+      theme: "light", size: compact ? "compact" : "flexible",
+      callback: (token: string) => { setFailed(false); onToken(token); },
+      "expired-callback": () => onToken(""),
+      "error-callback": () => { onToken(""); setFailed(true); },
+    });
+    return () => { api.remove(widget); };
+  }, [ready, onToken, attempt, compact]);
+  return <div className="accounts-captcha"><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={loaded} onError={() => setFailed(true)} strategy="afterInteractive" /><div ref={root} />{failed && <p role="alert">Security check couldn’t load. Reload this page or check your connection.</p>}</div>;
+}

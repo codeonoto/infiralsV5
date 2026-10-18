@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Actual pg_cron one-shot invocation updated the private report and self-unscheduled; hourly UTC job configured/read back. First hourly tick not separately observed.",
+  "target": "uvyolagblkpfmagfxskg",
+  "job": {
+    "jobid": "1",
+    "jobname": "infirals-profile-p7-usage-monitor",
+    "schedule": "0 * * * *",
+    "command": "SELECT member_profile.record_operations_monitor();",
+    "username": "postgres",
+    "active": true
+  },
+  "actualRun": {
+    "status": "succeeded",
+    "start_time": "2026-10-14T14:39:28.327Z",
+    "end_time": "2026-10-14T14:39:28.342Z"
+  },
+  "snapshot": {
+    "observed_at": "2026-10-14T14:39:28.327Z",
+    "report": {
+      "status": "PASS",
+      "metrics": [
+        {
+          "cap": 50000000,
+          "name": "logical-private",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 500000000,
+          "name": "media-charged",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 1000000000,
+          "name": "media-egress-month",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 500000000,
+          "name": "physical-database",
+          "used": 17594035,
+          "state": "OK"
+        },
+        {
+          "cap": 100,
+          "name": "processing-hour",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 5000,
+          "name": "public-hour",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 25000000,
+          "name": "receipt-subset",
+          "used": 0,
+          "state": "OK"
+        }
+      ],
+      "meterScope": "Logical profile counters and database size; not complete provider egress/Storage/CPU billing usage",
+      "alertDelivery": "NOT_CONFIGURED",
+      "releaseEnabled": false,
+      "cleanupPerformed": false,
+      "cleanupCandidates": 0,
+      "maintenanceEnabled": false
+    }
+  },
+  "proofSelfUnschedule": true,
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "physicalSnapshotRows": 1,
+  "cleanupScheduled": false,
+  "emailDelivery": "BLOCKED: not configured or sent; alert state is private DB report only",
+  "providerMeters": "BLOCKED: logical counters not complete billing/egress dashboards",
+  "paidChanges": false
+}

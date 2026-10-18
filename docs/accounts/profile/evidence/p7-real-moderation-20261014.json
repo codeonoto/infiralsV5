@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "httpStatus": 200,
+  "endpoint": "POST /v1/moderations",
+  "requestedModel": "omni-moderation-latest",
+  "returnedModel": "omni-moderation-latest",
+  "results": [
+    {
+      "flagged": false,
+      "categoryCount": 13
+    }
+  ],
+  "providerErrorCode": null,
+  "scope": "Actual API with harmless synthetic text and generated solid-color 32px image. No member content, private data, passwords or provider credentials retained.",
+  "keyExpiration": "Never per explicit owner selection",
+  "billingOrPaidGenerationUsed": false
+}

@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "status": "FAIL",
+      "scope": "restricted native-process startup",
+      "runtime": "sandbox temp infirals-p2-services-aRUiWp",
+      "result": "No service success counted; native Windows runtime required approved process access"
+    },
+    {
+      "status": "FAIL",
+      "scope": "disposable smoke fixture",
+      "runtime": "infirals-p2-services-jzFTL3",
+      "result": "FIELD_INVALID from unsupported fixture avatarPreference photo; corrected to existing custom enum. Product code unchanged.",
+      "checksPassed": 1
+    },
+    {
+      "status": "FAIL",
+      "scope": "lint generated output",
+      "result": "Initial ESLint included new .next-profile-p7 generated files; output ignore added. Final zero errors, one existing warning."
+    },
+    {
+      "status": "PASS",
+      "scope": "initial six-group local smoke",
+      "result": "Superseded by stronger final populated-reservation/physical-media smoke; no production claims."
+    },
+    {
+      "status": "PASS",
+      "scope": "final strengthened six-group local smoke",
+      "runtime": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p2-services-DX0rqH",
+      "result": "All six groups passed; services stopped; website 3001 verified 200 from host loopback."
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "restricted sandbox health probe",
+      "result": "Sandbox could not reach host listeners; read-only host probe confirmed 3001 200 and all P7 listener ports closed."
+    },
+    {
+      "status": "FAIL",
+      "scope": "DOB notice synthetic browser test",
+      "result": "Incorrect Edit profile navigation selector; replaced with actual Public profile navigation."
+    },
+    {
+      "status": "FAIL",
+      "scope": "DOB notice synthetic mobile test",
+      "result": "Desktop-only Public profile navigation was hidden after mobile reload; screenshot confirmed responsive Overview, not a product failure. Corrected to open editor then resize using established P4 flow."
+    },
+    {
+      "status": "FAIL_THEN_FIXED",
+      "scope": "Tooltip/toast actual browser blur",
+      "result": "First computed-style check returned none. Inspected production CSS: standard property was removed by prefix ordering. Reversed declaration order; actual popover/toast both verify blur(28px); final 12 groups PASS."
+    }
+  ]
+}

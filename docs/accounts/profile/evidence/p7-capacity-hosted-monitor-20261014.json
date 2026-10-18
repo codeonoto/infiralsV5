@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Real hosted read-only aggregate report; no cleanup/delete, email, scheduler or feature enable",
+  "target": "uvyolagblkpfmagfxskg",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "counts": {
+    "auth_users": 3,
+    "onboarding": 3,
+    "profiles": 0,
+    "assets": 0,
+    "objects": 0,
+    "reservations": 1
+  },
+  "metrics": [
+    {
+      "name": "media-charged",
+      "used": 0,
+      "cap": 500000000,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "media-egress-month",
+      "used": 0,
+      "cap": 1000000000,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "processing-hour",
+      "used": 0,
+      "cap": 100,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "public-hour",
+      "used": 0,
+      "cap": 5000,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "logical-private",
+      "used": 0,
+      "cap": 50000000,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "receipt-subset",
+      "used": 0,
+      "cap": 25000000,
+      "usedPercent": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "physical-database",
+      "used": 17594035,
+      "cap": 500000000,
+      "usedPercent": 3.52,
+      "status": "PASS"
+    }
+  ],
+  "runtime": {
+    "status": "PASS",
+    "scope": "Actual restricted CA-TLS login, read-only transaction; SET ROLE probes, held projection null and finalized-media call denied",
+    "permissions": {
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolbypassrls": false,
+      "implicit_onboarding_read": false
+    },
+    "serviceProjection": null,
+    "memberProjection": null,
+    "finalizeWhileHeld": "UNAVAILABLE",
+    "dataMutated": false
+  },
+  "unattached": 0,
+  "cleanupCandidates": 0,
+  "maintenance": "OFF until separately approved reliable runner; candidate count does not authorize deletion",
+  "providerUsage": "Physical database measured. Provider egress/Storage billing usage, frontend CPU/network and moderation consumption require their own dashboard checks; logical counters are not a complete provider meter.",
+  "alerts": "Console/report only; internal contact recorded, no email sent",
+  "freeOnly": true
+}

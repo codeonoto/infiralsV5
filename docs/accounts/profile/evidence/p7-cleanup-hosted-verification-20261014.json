@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+  "sha256": "03d1379141c4953247bc808d2451de951377074ca7d02bac4c506caf92eafe83",
+  "ledger": [
+    "202610110001",
+    "20261014032728",
+    "20261014043709",
+    "20261014092355",
+    "20261014102602",
+    "20261014145200",
+    "20261014173207",
+    "20261014213000",
+    "20261014223000"
+  ],
+  "role": {
+    "attributes": {
+      "rolcanlogin": false,
+      "rolinherit": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "private_read": false,
+      "schema_create": false
+    },
+    "membership": [
+      {
+        "role": "member_profile_maintenance",
+        "member": "postgres",
+        "admin_option": true,
+        "inherit_option": false,
+        "set_option": false
+      }
+    ],
+    "permissions": [
+      {
+        "signature": "member_profile.claim_cleanup(uuid,uuid)",
+        "allowed": false
+      },
+      {
+        "signature": "member_profile.operator_ack_cleanup(uuid)",
+        "allowed": true
+      },
+      {
+        "signature": "member_profile.operator_claim_cleanup(uuid)",
+        "allowed": true
+      },
+      {
+        "signature": "member_profile.operator_cleanup_candidates()",
+        "allowed": true
+      }
+    ],
+    "settingsPolicy": {
+      "cmd": "SELECT",
+      "roles": [
+        "member_profile_maintenance"
+      ],
+      "qual": "singleton",
+      "with_check": null
+    },
+    "scope": "No login/runtime membership/Storage permissions or scheduler granted. PostgreSQL may add administrator-only creator membership."
+  },
+  "rpcProbes": [
+    {
+      "rpc": "operator_ack_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    },
+    {
+      "rpc": "operator_cleanup_candidates",
+      "status": "DENIED_WHILE_HELD",
+      "code": "55000"
+    },
+    {
+      "rpc": "operator_claim_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    },
+    {
+      "rpc": "claim_cleanup",
+      "status": "DENIED_WHILE_HELD",
+      "code": "42501"
+    }
+  ],
+  "exactInstalledBodiesMatch": true,
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "scope": "Hosted read-only installed role/permission and actual service-role held RPC probes; random nonexistent IDs only",
+  "noDeletion": true,
+  "noCleanup": true,
+  "noDeployment": true
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-14",
+  "timezone": "Asia/Calcutta",
+  "projectId": "uvyolagblkpfmagfxskg",
+  "projectName": "infirals-v5",
+  "organizationPlan": "free",
+  "scope": "Read-only hosted inventory after owner authorized remaining P7 work except website deployment. No row contents/credentials exported.",
+  "audit": {
+    "adapterRole": null,
+    "authUserCount": 2,
+    "databaseBytes": 11318963,
+    "onboardingRls": true,
+    "profileSchema": null,
+    "serverVersion": "17.11",
+    "onboardingRows": 2,
+    "storageBuckets": 0,
+    "storageObjects": 0,
+    "projectionFunction": null
+  },
+  "migrationLedger": [],
+  "migrationLedgerNote": "Onboarding was previously SQL-editor applied; empty ledger does not mean baseline absent. Do not rerun onboarding.",
+  "credentials": {
+    "applicationDatabaseConfigured": false,
+    "serverSecretConfigured": false,
+    "note": "Names-only .env.local inspection; no values printed."
+  },
+  "actions": {
+    "liveMigrationApplied": false,
+    "websiteDeployed": false,
+    "providerChanged": false,
+    "paidUpgrade": false,
+    "realDataDeleted": false
+  },
+  "nextDependencies": [
+    "Secure backup/migration-executor connection and tested recovery before live apply",
+    "Age/region and actual moderation/support/incident ownership",
+    "Controlled test email and human OAuth/CAPTCHA steps"
+  ],
+  "securityAdvisors": [
+    {
+      "name": "anon_security_definer_function_executable",
+      "function": "public.rls_auto_enable",
+      "context": "Existing event-trigger function, not a profile function; inspect actual callable capability before treating advisor as an exploitable RPC."
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "function": "public.complete_account_profile",
+      "context": "Intentional existing subject-derived onboarding RPC; do not revoke or rewrite because of advisor label."
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "status": "disabled",
+      "context": "Actual hosted capability setting; no paid upgrade or certification inferred."
+    }
+  ]
+}

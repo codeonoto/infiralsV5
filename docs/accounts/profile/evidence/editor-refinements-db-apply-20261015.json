@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-15T04:49:09.142Z",
+  "status": "APPLIED",
+  "target": "uvyolagblkpfmagfxskg",
+  "migration": "supabase/migrations/20261015060000_member_profile_notifications_gallery.sql",
+  "sha256": "23eedb01aa769295160d7a5f218001651d5e148ec6486330575e74ea788c7ac9",
+  "gallery": [
+    {
+      "id": "jett",
+      "asset_path": "/assets/profile-design/characters/jett.webp"
+    },
+    {
+      "id": "killjoy",
+      "asset_path": "/assets/profile-design/characters/killjoy.webp"
+    }
+  ],
+  "permissions": {
+    "anon": false,
+    "member": true
+  },
+  "existingContentLibraryStateAndReleasePreserved": true,
+  "websiteDeployment": false,
+  "githubPush": false
+}

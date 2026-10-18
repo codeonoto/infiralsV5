@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Actual restricted hosted CA-TLS connection, dry-run cycle only",
+  "target": "uvyolagblkpfmagfxskg",
+  "result": {
+    "mode": "dry-run",
+    "claimed": 0,
+    "deleted": 0,
+    "acknowledged": 0,
+    "failed": 0,
+    "candidates": 0,
+    "held": true,
+    "busy": false,
+    "paused": false
+  },
+  "scheduled": false,
+  "realDataDeleted": false,
+  "objectRequestsMade": false,
+  "productionCleanupAuthorized": false
+}

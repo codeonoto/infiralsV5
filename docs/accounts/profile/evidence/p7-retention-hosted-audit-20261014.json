@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-14T17:51:26.671Z",
+  "status": "PASS_READONLY",
+  "target": "uvyolagblkpfmagfxskg",
+  "settings": {
+    "enabled": false,
+    "maintenance_enabled": false,
+    "cleanup_batch": 10
+  },
+  "budgets": {
+    "staging_ttl_seconds": 86400,
+    "staging_per_member": 3,
+    "storage_global_bytes": "500000000"
+  },
+  "inventory": {
+    "total": 0,
+    "due_unattached": 0,
+    "future_cleanup_markers": 0,
+    "attached": 0,
+    "physical_storage_objects": 0,
+    "receipts": 0,
+    "reservations": 1
+  },
+  "permissions": [
+    {
+      "role": "anon",
+      "candidates": false,
+      "claim": false,
+      "ack": false
+    },
+    {
+      "role": "authenticated",
+      "candidates": false,
+      "claim": false,
+      "ack": false
+    },
+    {
+      "role": "service_role",
+      "candidates": true,
+      "claim": true,
+      "ack": true
+    }
+  ],
+  "maintenanceRoleInstalled": true,
+  "currentRules": "Staging TTL is stored configuration, not proof of recurring physical cleanup. Attached objects/reservations/receipts preserved.",
+  "cronHistoryPlan": {
+    "status": "APPROVED_PREPARED_NOT_ACTIVATED",
+    "days": 30,
+    "jobid": "1",
+    "jobname": "infirals-profile-p7-usage-monitor",
+    "history": {
+      "total": 3,
+      "eligible_old_terminal_rows": 0
+    },
+    "scope": "Only exact owned job terminal history; no deletion performed; unrelated/running/unfinished rows excluded"
+  },
+  "activation": false,
+  "realDataDeleted": false,
+  "roleGranted": false,
+  "retentionDecisions": "BLOCKED: broader receipt/private-data/backup retention and future detached-media policy require actual decisions; owned monitor technical logs approved at 30 days for preparation only"
+}

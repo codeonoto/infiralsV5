@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Read-only live Cloudflare routing configuration; no email sent or routing modified",
+  "rules": [
+    {
+      "address": "help@infirals.in",
+      "enabled": true,
+      "forwardsTo": "infirals@gmail.com"
+    },
+    {
+      "address": "official@infirals.in",
+      "enabled": true,
+      "forwardsTo": "infirals@gmail.com"
+    }
+  ],
+  "inboxDelivery": {
+    "help": "PASS: owner confirmed Gmail send to help@infirals.in and receipt in infirals@gmail.com",
+    "official": "PASS: owner confirmed Gmail send to official@infirals.in and receipt in infirals@gmail.com; not independently read by agent",
+    "scope": "Owner confirmation, not automated mailbox reading; prior read-only configuration evidence preserved"
+  }
+}

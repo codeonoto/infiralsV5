@@ -1,0 +1,158 @@
+{
+  "date": "2026-10-14",
+  "rows": [
+    {
+      "file": "src/app/account/profile/route.ts",
+      "sha256": "E39B529B657AF7F20230627DAAF1128F7D0337CFFAD14B96AB54A371A083D545",
+      "currentSha256": "E39B529B657AF7F20230627DAAF1128F7D0337CFFAD14B96AB54A371A083D545",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/app/auth/callback/route.ts",
+      "sha256": "A4DD0502CEA62246D231E0DF94320D9DAA597AB60EFAFEEB83A7B73DA9088A01",
+      "currentSha256": "A4DD0502CEA62246D231E0DF94320D9DAA597AB60EFAFEEB83A7B73DA9088A01",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "tests/accounts.spec.mjs",
+      "sha256": "57C5E5D2D9C0042733D82C3A331CD36BE4FD4331FAE1C18B4759F5A29D39790D",
+      "currentSha256": "57C5E5D2D9C0042733D82C3A331CD36BE4FD4331FAE1C18B4759F5A29D39790D",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "tests/profile-p6-acceptance.spec.mjs",
+      "sha256": "17A32DE618A95BFEA2434E062283B4709A8507F7800EA2499453EF4AB520AC2E",
+      "currentSha256": "61692AD9391C0C2B943AE777B46805DA140600A82541BF6B4262CF36E48819E5",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "scripts/run-profile-p2-services.mjs",
+      "sha256": "1C00EFE0109B4279BA741F71867C93615B8E042B37DA9EBEA74CBF25F3142AB9",
+      "currentSha256": "8E3755525D3A7C9E6299773F78E497B1E4CE0E521C8A35FCBC54AF8302A98297",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "next.config.ts",
+      "sha256": "44483BF93F7303735803CFF4598F7D8E41082CFC7CDD5F1A7A555BEE628C729E",
+      "currentSha256": "457E6FAAA384DC8D81F6F37AFC87FD2658D2431CFF420ECB684B1C815DCD4027",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "src/proxy.ts",
+      "sha256": "7C5777E8671376006786C0B9EBECEFB66B3721E9FDA1B85E8A0B24049A8F87A9",
+      "currentSha256": "7C5777E8671376006786C0B9EBECEFB66B3721E9FDA1B85E8A0B24049A8F87A9",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/app/u/[username]/page.tsx",
+      "sha256": "C73B8A12D268C11F2898069A7A3E6004D4A4DE3E0F44D1A77F776D46A47D6917",
+      "currentSha256": "C73B8A12D268C11F2898069A7A3E6004D4A4DE3E0F44D1A77F776D46A47D6917",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/components/account/profile-design/persistent-owner-dashboard.tsx",
+      "sha256": "E56A493FEB6A8EC7FC2B27898B0E3D1F5681A8885E8B01E0E3C80C5A765B9D83",
+      "currentSha256": "E56A493FEB6A8EC7FC2B27898B0E3D1F5681A8885E8B01E0E3C80C5A765B9D83",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/components/account/profile-design/persistent-profile-visitor.tsx",
+      "sha256": "2C6ADC9498F4603DB958A76E168EDB2F56AC720517AFA19522866DFC8A8F2D59",
+      "currentSha256": "2C6ADC9498F4603DB958A76E168EDB2F56AC720517AFA19522866DFC8A8F2D59",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/lib/member-profile/api.mjs",
+      "sha256": "7DB05F002A0A61899A94263942015BCC17E82DE907EDF2522064382AE31774C2",
+      "currentSha256": "FF6605BABDA1403282E4D00B5CE39D60C371D79F7B3B5D234363B4CD5428E072",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "src/lib/member-profile/repository.mjs",
+      "sha256": "91C88CA190BF64BB81B3B9AE6762001B9ECB2FEBF196DDE28B616736A83D366F",
+      "currentSha256": "021408861DC1E6C313595BE7851BC3D3F570974EB39B46CC935123A438A487CC",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "src/lib/member-profile/media.mjs",
+      "sha256": "7904A01D6C837B603ADC42BCC9B7F2A48349EE83A29F45756EE6AD8DB108C755",
+      "currentSha256": "7904A01D6C837B603ADC42BCC9B7F2A48349EE83A29F45756EE6AD8DB108C755",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "src/lib/member-profile/validation.mjs",
+      "sha256": "7D3B56E5A6612177CAA2EA3AC73BD18F9985D8B366770CD8EF17A9FDD61C0078",
+      "currentSha256": "E323C7A55014AE67943633DBF25FD67248DF53694BBAC7542D63E8D588A1FA3D",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "src/lib/member-profile/server.ts",
+      "sha256": "F8F3662D3169FE76ECCA5CF29DD7C23A1E251C091EE7D555AD9861056FBD19DA",
+      "currentSha256": "4F86229BA872570F621EC0837A02CC94E9A574AD84450C07CBFB665E4A621E8F",
+      "status": "PASS",
+      "reason": "Changed by reviewed P7 continuation; see current capacity/service evidence, not identical P6 proof"
+    },
+    {
+      "file": "supabase/migrations/202610110001_account_profiles.sql",
+      "sha256": "A8BD29440048EBA039C7179BF08FE8470BD3AD7750EEED0A0002FAA1A54BE033",
+      "currentSha256": "A8BD29440048EBA039C7179BF08FE8470BD3AD7750EEED0A0002FAA1A54BE033",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "supabase/migrations/20261014032728_member_profile_p2.sql",
+      "sha256": "22EBE42F5CD74BBEEB20600CA5B59A16D3464E2076BC75995E93752C56AD7098",
+      "currentSha256": "22EBE42F5CD74BBEEB20600CA5B59A16D3464E2076BC75995E93752C56AD7098",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    },
+    {
+      "file": "supabase/migrations/20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485F64ABEE14B1446EC4CB920FF8504BE749D9BEB5BF9300488A0A3BB4",
+      "currentSha256": "098777485F64ABEE14B1446EC4CB920FF8504BE749D9BEB5BF9300488A0A3BB4",
+      "status": "PASS",
+      "reason": "Identical to recorded P6 artifact"
+    }
+  ],
+  "identical": [
+    "src/app/account/profile/route.ts",
+    "src/app/auth/callback/route.ts",
+    "tests/accounts.spec.mjs",
+    "src/proxy.ts",
+    "src/app/u/[username]/page.tsx",
+    "src/components/account/profile-design/persistent-owner-dashboard.tsx",
+    "src/components/account/profile-design/persistent-profile-visitor.tsx",
+    "src/lib/member-profile/media.mjs",
+    "supabase/migrations/202610110001_account_profiles.sql",
+    "supabase/migrations/20261014032728_member_profile_p2.sql",
+    "supabase/migrations/20261014043709_member_profile_p3_boundary.sql"
+  ],
+  "expectedP7Changes": [
+    "tests/profile-p6-acceptance.spec.mjs",
+    "scripts/run-profile-p2-services.mjs",
+    "next.config.ts",
+    "src/lib/member-profile/api.mjs",
+    "src/lib/member-profile/repository.mjs",
+    "src/lib/member-profile/validation.mjs",
+    "src/lib/member-profile/server.ts"
+  ],
+  "p6Evidence": {
+    "validationSha256": "592A731C86BC12AF29D07B2394D7CE6659CF494EEE403598C981239686EAEF47",
+    "environmentSha256": "A71077942E9D02BD09C851050688AB0330D7DAF9B9DAF9C8D68906589C6B5D1C"
+  },
+  "scope": "Current source hashes versus original P6 evidence; P7 differences explicitly recorded. Capacity and operations/recovery checks separately verified."
+}

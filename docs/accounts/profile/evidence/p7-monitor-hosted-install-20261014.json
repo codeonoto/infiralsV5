@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS_SETUP_RUNTIME_PENDING",
+  "scope": "Private aggregate monitoring schema and hourly job; separate own proof job self-unschedules after first attempt. No cleanup/launch/email",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014223000_member_profile_operations_monitor.sql",
+  "sha256": "13d1435e951e2db1bd5bf92b08fc1737cb0e98dcfb6b906644a1d3ca4ac9467e",
+  "backupArchiveSha256": "1877d64982a37b6f374e84ac55b5ca4532c46b102ec6412c15402e1ac2859327",
+  "preservedTables": [
+    "public.account_profiles",
+    "auth.users",
+    "auth.identities",
+    "storage.buckets",
+    "storage.objects",
+    "member_profile.assets",
+    "member_profile.attachments",
+    "member_profile.blocks",
+    "member_profile.budgets",
+    "member_profile.catalog",
+    "member_profile.content",
+    "member_profile.favourites",
+    "member_profile.gallery",
+    "member_profile.group_members",
+    "member_profile.groups",
+    "member_profile.http_receipts",
+    "member_profile.library",
+    "member_profile.operations",
+    "member_profile.overviews",
+    "member_profile.preferences",
+    "member_profile.proofs",
+    "member_profile.region_catalog",
+    "member_profile.relationships",
+    "member_profile.release_counters",
+    "member_profile.release_settings",
+    "member_profile.request_counters",
+    "member_profile.state",
+    "member_profile.username_reservations"
+  ],
+  "tableFingerprintsPreserved": true,
+  "previousJobsPreserved": true,
+  "installedCron": true,
+  "job": {
+    "jobid": "1",
+    "jobname": "infirals-profile-p7-usage-monitor",
+    "schedule": "0 * * * *",
+    "command": "SELECT member_profile.record_operations_monitor();",
+    "username": "postgres",
+    "active": true
+  },
+  "proofJobid": "2",
+  "proofName": "infirals-profile-p7-monitor-proof-20261014",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "report": {
+    "status": "PASS",
+    "metrics": [
+      {
+        "cap": 50000000,
+        "name": "logical-private",
+        "used": 0,
+        "state": "OK"
+      },
+      {
+        "cap": 500000000,
+        "name": "media-charged",
+        "used": 0,
+        "state": "OK"
+      },
+      {
+        "cap": 1000000000,
+        "name": "media-egress-month",
+        "used": 0,
+        "state": "OK"
+      },
+      {
+        "cap": 500000000,
+        "name": "physical-database",
+        "used": 17561267,
+        "state": "OK"
+      },
+      {
+        "cap": 100,
+        "name": "processing-hour",
+        "used": 0,
+        "state": "OK"
+      },
+      {
+        "cap": 5000,
+        "name": "public-hour",
+        "used": 0,
+        "state": "OK"
+      },
+      {
+        "cap": 25000000,
+        "name": "receipt-subset",
+        "used": 0,
+        "state": "OK"
+      }
+    ],
+    "meterScope": "Logical profile counters and database size; not complete provider egress/Storage/CPU billing usage",
+    "alertDelivery": "NOT_CONFIGURED",
+    "releaseEnabled": false,
+    "cleanupPerformed": false,
+    "cleanupCandidates": 0,
+    "maintenanceEnabled": false
+  },
+  "noPaidChanges": true,
+  "runtimeVerification": "PENDING; hourly configured, one-shot scheduler proof must be observed"
+}

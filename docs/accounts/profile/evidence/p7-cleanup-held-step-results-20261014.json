@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-14T17:58:24.5783842+00:00",
+  "status": "PASS_AUTHORIZED_BACKEND_STEP",
+  "productionGate": "BLOCKED",
+  "version": "20261014173207",
+  "artifact": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+  "sha256": "03d1379141c4953247bc808d2451de951377074ca7d02bac4c506caf92eafe83",
+  "freshEncryptedLocalRestore": "PASS",
+  "exactMigrationNativeGroups": 4,
+  "heldRpcDenials": 4,
+  "exactInstalledBodiesMatch": true,
+  "preservedTableFingerprints": 29,
+  "role": "NOLOGIN; no runtime membership; no RLS bypass; narrow private settings/RPC grants",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "portableArchives": 6,
+  "newPackOffDevice": "Not verified; old five-archive retrieval remains verified",
+  "advisor": "Scan completed; baseline warnings recorded, no clean-scan claim",
+  "typecheck": "PASS",
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 1
+  },
+  "realDeletion": false,
+  "pruningActivated": false,
+  "cleanupActivated": false,
+  "websiteDeployment": false,
+  "paidUpgrade": false,
+  "initialApply": "Rolled back before commit due verifier name-array representation; corrected/cast and locally retested; same SQL subsequently committed",
+  "remaining": "Actual safe physical executor/schedule, broader retention/privacy/vendor decisions, long-run calibration and held deployed verification"
+}

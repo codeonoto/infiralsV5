@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-14T18:55:42.427Z",
+  "target": "uvyolagblkpfmagfxskg",
+  "status": "PASS",
+  "before": {
+    "singleton": true,
+    "enabled": false,
+    "maintenance_enabled": false,
+    "public_requests_hour": "5000",
+    "egress_bytes_month": "1000000000",
+    "processing_global_hour": "100",
+    "private_data_bytes": "50000000",
+    "receipt_bytes": "25000000",
+    "cleanup_batch": 10
+  },
+  "after": {
+    "singleton": true,
+    "enabled": true,
+    "maintenance_enabled": false,
+    "public_requests_hour": "5000",
+    "egress_bytes_month": "1000000000",
+    "processing_global_hour": "100",
+    "private_data_bytes": "50000000",
+    "receipt_bytes": "25000000",
+    "cleanup_batch": 10
+  },
+  "inventory": {
+    "accounts": 3,
+    "profiles": 0,
+    "assets": 0
+  },
+  "websiteDeployment": false,
+  "cleanupActivated": false,
+  "memberDataDeleted": false,
+  "scope": "Explicitly authorized backend release flag; direct public backend projection now allowed. Website runs locally only."
+}

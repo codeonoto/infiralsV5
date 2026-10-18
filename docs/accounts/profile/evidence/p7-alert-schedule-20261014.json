@@ -1,0 +1,17 @@
+{
+    "date":  "2026-10-14T16:43:44.4545670+00:00",
+    "mode":  "Verify",
+    "status":  "PASS_ACTUAL_TASK_INVOCATION",
+    "task":  "INFIRALS-P7-Profile-Alerts",
+    "accountScope":  "Existing current user, interactive sign-in, limited privileges; no password stored",
+    "schedule":  "Hourly at UTC minute 10 / IST minute 40",
+    "independentOfWebsite":  true,
+    "pcMustBeOnSignedInAndOnline":  true,
+    "wakeComputer":  false,
+    "multipleInstances":  "IgnoreNew",
+    "runtimeEvidence":  "Ignored output/qa/p7-release only; tracked candidate hashes are not rewritten by scheduled runs",
+    "keysInArguments":  false,
+    "cleanup":  false,
+    "deployment":  false,
+    "paidChanges":  false
+}

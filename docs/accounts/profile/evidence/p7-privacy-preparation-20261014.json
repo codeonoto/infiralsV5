@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-14",
+  "preparation": "PASS",
+  "productionPrivacyGate": "BLOCKED",
+  "scope": "Local source/document audit, official web-source refresh and ten existing boundary groups; no fresh hosted test, schema/application change or deployment",
+  "sources": [
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "status": "PASS",
+      "scope": "Act sections 2, 3, 6, 8 and 9 read; applicability unapproved"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+      "status": "PASS",
+      "scope": "Published phased commencement read; 13 May 2027 computed from printed Gazette date"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2026/10/daf495a7b5798a3dfa72a944b51fc176.pdf",
+      "status": "PASS",
+      "scope": "October textual corrections, no commencement schedule amendment in this instrument"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf",
+      "status": "PASS",
+      "scope": "February amendment and complaint/takedown timings reviewed; applicability not certified"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf",
+      "status": "PASS",
+      "scope": "Official 2026 explanatory FAQs; URL directory date is not proof of document currency"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/12/3c7ebbae0e5456f493f486e6845df86b.pdf",
+      "status": "PASS",
+      "scope": "Rules corrigendum read"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "status": "BLOCKED",
+      "scope": "Fresh retrieval unavailable; no new Rule 10 verification claimed"
+    }
+  ],
+  "checks": {
+    "command": "node --conditions=react-server --test tests/profile-p7-boundary.test.mjs tests/profile-p3-boundary.test.mjs",
+    "passed": 10,
+    "failed": 0,
+    "initialInvocation": "Without react-server condition both test files failed to load server-only; corrected server test condition passed all ten. No source fix required.",
+    "warning": "Existing MODULE_TYPELESS_PACKAGE_JSON warning",
+    "moderation": "Synthetic fetch injection checks only; no real minor/user image submitted",
+    "existingPrivacyIsolation": "Prior P5/P6/P7 evidence referenced; no new full browser/service chain executed",
+    "scopeAmendment": "Earlier ten-boundary-check run was age-14 policy. New no-minimum policy results recorded separately."
+  },
+  "decisions": {
+    "age": null,
+    "dob": "required/private",
+    "regions": "all; legal applicability unapproved",
+    "guardianVerification": "No candidate flow requested; legal/children readiness remains BLOCKED",
+    "operatorIdentity": "Individual owner and legal name owner-confirmed; name kept in ignored local record. Public particulars/jurisdiction review TBD; company registration planned January 2027",
+    "legalReviewer": "TBD",
+    "publicMinorDisclosure": "BLOCKED",
+    "dobNecessity": "BLOCKED: exact-DOB collection before future services reviewed only as owner purpose decision",
+    "retention": "BLOCKED",
+    "correctionWithdrawal": "BLOCKED",
+    "minimumProfileAge": "Removed by latest owner instruction; earlier age-14 checks historical"
+  },
+  "sourceHashes": [
+    {
+      "file": "src/lib/member-profile/age.mjs",
+      "sha256": "56f8d6a8d15751d5f6eb6704083e2fcf83b498fabff457f623dda8daad1ce079"
+    },
+    {
+      "file": "src/lib/member-profile/validation.mjs",
+      "sha256": "e323c7a55014ae67943633dbf25fd67248df53694bbac7542d63e8d588a1fa3d"
+    },
+    {
+      "file": "src/lib/member-profile/moderation.mjs",
+      "sha256": "74eca43916b67a8a1b23a87efbcd55b624b863eb06c84bebca58528ff89fecb9"
+    },
+    {
+      "file": "src/lib/member-profile/server.ts",
+      "sha256": "4f86229ba872570f621ec0837a02cc94e9a574ad84450c07cbfb665e4a621e8f"
+    },
+    {
+      "file": "src/content/legal.ts",
+      "sha256": "d96d089917ca4d1b353ff5bc83535a2c2f759a9cd0b4e21e4f85f4099ecd6f15"
+    },
+    {
+      "file": "tests/profile-p7-boundary.test.mjs",
+      "sha256": "d60b25cadaee3bba8319cf02ddd840e6de59069400ed1b254dd545464aecbe3a"
+    },
+    {
+      "file": "tests/profile-p3-boundary.test.mjs",
+      "sha256": "c2e1ff3b90687a7cdf6348b086842e97631d1d0d2218b9c45cc4f6b17310acb3"
+    }
+  ],
+  "paidService": false,
+  "providerConfiguration": false,
+  "hostedDataChanged": false,
+  "currentPolicyAmendment": "P7-DOB-POLICY-AMENDMENT.md"
+}

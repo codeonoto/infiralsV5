@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-14T17:51:22.7047118+00:00",
+  "status": "PASS_LOCAL_HANDOFF",
+  "folder": "S:\\CoreProjects\\INFIRALS-P7-Recovery-20261014",
+  "file": "infirals-p7-encrypted-recovery-pack-cleanup-20261014.zip",
+  "bytes": 3677091,
+  "sha256": "6fa64e1343660cb3b69f90a2f33795910614516ed2d06b8971cc239ed633e184",
+  "archives": 6,
+  "sameOwnerPhoneKey": true,
+  "oldPacksPreserved": true,
+  "newPackOffDevice": "Not copied/verified; old five-archive iCloud retrieval remains separately verified",
+  "rawKeyIncluded": false,
+  "cloudUpload": false
+}

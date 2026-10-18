@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "phase": "P7",
+  "mode": "preparation-and-full-regressions",
+  "suites": [
+    {
+      "file": "profile-p7-readiness.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "profile-p6-acceptance.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "accounts.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "account-profile.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "profile-p5-visitor.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "profile-p4-editor.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "profile-p3-api.spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "file": "profile-p2-supabase.spec.mjs",
+      "exitCode": 0
+    }
+  ],
+  "origin": "http://127.0.0.1:3006",
+  "buildOutput": ".next-profile-p7",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p2-services-TSKcuq",
+  "authCors": "Actual GoTrue configured to allow browser apikey and client transport headers; no mocked Auth",
+  "captcha": "Disabled in disposable Auth; synthetic test token/widget is not production CAPTCHA proof",
+  "versions": {
+    "auth": {
+      "version": "v2.197.0",
+      "commit": "4eee58f",
+      "adaptation": "Removed Linux SO_REUSEPORT socket-startup option for native Windows; authentication logic unchanged"
+    },
+    "postgrest": {
+      "version": "16.4"
+    },
+    "storage": {
+      "version": "v1.81.5",
+      "commit": "03a68fa7d4871ac4c87b46d003863f0bee2b5337",
+      "adaptation": "Disabled unused Windows-incompatible file backend import; S3/HTTP/JWT/RLS logic unchanged"
+    },
+    "objectBackend": {
+      "name": "s3rver",
+      "version": "3.7.1",
+      "purpose": "Test-only local S3-compatible physical object backing store; not a hosted S3/provider test"
+    },
+    "postgres": "17.4"
+  },
+  "ports": {
+    "database": 55439,
+    "gateway": 55440,
+    "auth": 55441,
+    "rest": 55442,
+    "storage": 55443,
+    "s3": 55444,
+    "missingConfiguration": 57546,
+    "featureOff": 57547,
+    "app": 3006
+  },
+  "network": "Service listeners and Auth/database/Storage operations use the disposable loopback stack. Browsers may request public fonts/assets, an official Spotify iframe or test-key CAPTCHA; no hosted Supabase data or provider account configuration/mutations.",
+  "migration": "P2 plus 20261014043709_member_profile_p3_boundary.sql",
+  "cleanup": "Own synthetic Auth users and object removed; all disposable service processes stopped after run",
+  "launchBudgets": "TBD; disposable synthetic values only"
+}

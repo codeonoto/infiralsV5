@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-15T05:10:25.304Z",
+  "passed": true,
+  "checks": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "navbarGradient": "PASS",
+      "toast": "PASS",
+      "noInlineMessage": "PASS",
+      "horizontalOverflow": "NONE"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "navbarGradient": "PASS",
+      "toast": "PASS",
+      "noInlineMessage": "PASS",
+      "horizontalOverflow": "NONE"
+    }
+  ],
+  "downloadToast": "PASS",
+  "scope": "Read-only real public profile; no member/database mutation"
+}

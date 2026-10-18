@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-14",
+  "scope": "Explicit owner decisions during P7 continuation",
+  "profileMinimumAge": null,
+  "regions": "all",
+  "futureFeatureAgeRules": "independent",
+  "responsibleOwner": "Current INFIRALS owner personally",
+  "responsibilities": [
+    "moderation",
+    "support",
+    "incident/on-call"
+  ],
+  "futureTicketSystem": "deferred; not implemented",
+  "alertContact": "infirals@gmail.com",
+  "publicReportIntake": "help@infirals.in",
+  "websiteDeployment": "not authorized",
+  "status": "P7 in progress; decisions do not certify age assurance or children privacy compliance",
+  "profileMinimumAgeStatus": "Latest owner policy: no minimum profile age. Valid required/private non-future DOB only; previous 14+ decision superseded.",
+  "dobRequired": true,
+  "dobPurpose": [
+    "planned staff applications",
+    "planned online events",
+    "planned LAN events"
+  ],
+  "privacyContact": "official@infirals.in",
+  "contactDelivery": "Help and official Gmail receipts owner-confirmed PASS; not independently read by agent",
+  "guardianConsent": "No guardian flow requested by owner; no approved legal exception or readiness PASS. Children/privacy review remains BLOCKED.",
+  "freeOfCostRequired": true,
+  "productionLimits": "Prepared 500 MB Supabase capacity configuration stored while release/maintenance remain OFF. Production calibration/activation and policy duties unresolved.",
+  "mediaBudgetPreparationBytes": 500000000,
+  "supabaseStoragePlan": "Owner selected Supabase compression/capacity plan and authorized P7 continuation, free only",
+  "recoveryKey": "Same owner-verified locked iPhone key opens five encrypted snapshots; final current ZIP copied outside V5 on same PC/drive; owner off-device copy pending",
+  "operator": {
+    "type": "individual owner",
+    "status": "Owner-confirmed current personal operation; no registered company asserted",
+    "companyRegistration": "Planned January 2027; not completed or guaranteed",
+    "legalName": "Owner supplied; recorded only in ignored local operator-review.private.json. Public publication not authorized.",
+    "effect": "Does not approve guardian method, jurisdiction applicability or release"
+  },
+  "audience": "Owner reports audience mainly minors seeking esports teams; no age-distribution measurement or directed-to-children classification certified",
+  "policyImplementation": "Exact calendar-only DOB SQL hosted-applied with release/maintenance OFF; no profile backfill, deployment or public enable",
+  "operationalMonitor": "Hourly private aggregate monitor configured; two actual regular hosted ticks observed; long-run availability/calibration not certified",
+  "cleanup": "Safety migration 20261014173207 hosted-applied with release/maintenance OFF. Minimal role NOLOGIN/unassigned to runtime; four held RPC probes passed. No actual cleanup schedule or member/media/log deletion.",
+  "alertDelivery": "Actual Resend test accepted and inbox owner-confirmed; current-user local hourly task installed and actual healthy/no-send invocation passed. PC must be on, signed in and online.",
+  "cronHistoryRetention": {
+    "days": 30,
+    "status": "APPROVED_PREPARATION_ONLY",
+    "scope": "Exact owned INFIRALS hourly monitor technical run history; terminal rows only",
+    "ownerAnswer": "30 days ka kardo",
+    "liveDeletion": false,
+    "excludes": "Member profiles, media, DOB, receipts, username reservations, unrelated jobs"
+  },
+  "offDeviceRecovery": "Owner-reported iCloud download independently SHA256/size-matched to current encrypted ZIP; key not read; coherent future nonempty recovery not certified",
+  "latestRecoveryPack": "Latest six-archive cleanup ZIP owner-reported downloaded from iCloud and independently size/SHA256-matched. Same owner-verified iPhone key; no key read/decryption/restore. Older packs preserved."
+}

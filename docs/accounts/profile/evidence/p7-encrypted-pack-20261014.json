@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Local ignored encrypted recovery pack prepared and standalone verified; no cloud upload",
+  "file": "output/qa/p7-release/infirals-p7-encrypted-recovery-pack-20261014.zip",
+  "bytes": 1212919,
+  "sha256": "bb66c42cee6dd981d2e2efc2a472cb45d5987a87afcb5006181a114dabf15ef6",
+  "rawRecoveryKeyIncluded": false,
+  "windowsProtectedMasterIncluded": false,
+  "archives": 3,
+  "offDeviceCopy": "BLOCKED: owner copy pending",
+  "sensitiveContents": "Encrypted Auth/account/onboarding/Storage metadata, including password hashes; no hosted physical objects or provider configuration",
+  "ownerHandoffFolder": "S:/CoreProjects/INFIRALS-P7-Recovery-20261014",
+  "ownerHandoff": "PASS: outside-V5 ZIP copy hash verified; same PC/drive"
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-14",
+  "scope": "Preserved local website 3001, anonymous HTTP smoke after held-off hosted configuration; not deployed-preview verification",
+  "status": "PASS",
+  "profileFlagEnabled": false,
+  "results": [
+    {
+      "name": "auth",
+      "route": "/auth",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "name": "private-account-anonymous",
+      "route": "/account",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "name": "profile-owner-api",
+      "route": "/api/member-profile",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "profile-public-api",
+      "route": "/api/member-profile/public/p7_held_probe",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "profile-media",
+      "route": "/api/profile-media/00000000-0000-4000-8000-000000000001",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    }
+  ],
+  "noDataWritten": true,
+  "noDeployment": true
+}

@@ -10,17 +10,18 @@
 .desktop-dropdown-trigger:focus-visible { outline:3px solid #427b39; outline-offset:3px; border-radius:8px; }
 .desktop-dropdown {
   --dropdown-bg:#fff; --dropdown-fg:#444;
-  width:300px; max-width:calc(100vw - 40px); padding:24px;
+  width:240px; max-width:calc(100vw - 40px); padding:16px 18px;
   background:var(--dropdown-bg); color:var(--dropdown-fg); border:0;
-  border-radius:24px; clip-path:inset(0 round 24px); mask-image:linear-gradient(#000,#000); isolation:isolate; box-shadow:none; z-index:110;
+  border-radius:22px; isolation:isolate; box-shadow:0 8px 24px #0000000d,inset 0 0 0 1px color-mix(in srgb,currentColor 8%,transparent); z-index:110;
   font-family:var(--font-body),Arial,sans-serif; transform-origin:var(--radix-popover-content-transform-origin);
   animation:desktop-dropdown-enter .2s ease-out;
   position:relative; overflow:hidden;
 }
-.desktop-dropdown-tone { position:absolute; inset:0; padding:inherit; border:0; box-shadow:none; pointer-events:none; clip-path:inset(100%); }
-.desktop-dropdown-heading { margin:0 0 16px; font:11px/1.4 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.65; }
-.desktop-dropdown-link { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:18px 0; border:0; font-size:21px; line-height:1.2; color:inherit; text-decoration:none; }
-.desktop-dropdown-link:last-child { padding-bottom:4px; }
+.desktop-dropdown-tone { position:absolute; inset:0; padding:inherit; border:0; border-radius:inherit; box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 8%,transparent); pointer-events:none; clip-path:inset(100%); }
+.desktop-dropdown-heading { margin:0 0 6px; font:10px/1.4 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.65; }
+.desktop-dropdown-link { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; padding:10px 0; border:0; font-size:17px; line-height:1.2; color:inherit; text-decoration:none; }
+.desktop-dropdown .desktop-dropdown-link ~ .desktop-dropdown-link { position:relative; border-top:1px solid transparent; }
+.desktop-dropdown .desktop-dropdown-link ~ .desktop-dropdown-link::before { content:""; position:absolute; top:-1px; left:0; right:0; height:1px; background:linear-gradient(to right,transparent,currentColor 20%,currentColor 80%,transparent); opacity:.18; pointer-events:none; }
 .desktop-dropdown-link > svg { opacity:.6; transition:transform .2s; }
 .desktop-dropdown-link:is(:hover,:focus-visible) > svg { transform:translate(3px,-3px); opacity:1; }
 .desktop-dropdown-text { position:relative; }
@@ -32,8 +33,16 @@
 .desktop-dropdown-tone .nav-marker path { stroke-dashoffset:var(--dropdown-marker-offset,130); }
 .desktop-dropdown-tone .desktop-dropdown-link[data-current] .nav-marker path { stroke-dashoffset:0; }
 .desktop-dropdown-link:focus-visible { outline:2px solid currentColor; outline-offset:5px; border-radius:4px; }
+.profile-account-dropdown.desktop-dropdown { display:block; z-index:1200; background:var(--profile-glass-background,#fff); color:var(--profile-text-color,#444); font-family:Arial,Helvetica,sans-serif; }
+.profile-account-dropdown[data-navbar] { font-family:var(--font-body),Arial,sans-serif; }
+.profile-menu-cart { padding:0 0 10px; font:13px/1.5 Arial,Helvetica,sans-serif; }
+.profile-menu-cart p { margin:0 0 8px; }
+.profile-menu-cart :is(a,span) { text-decoration:underline; text-underline-offset:4px; }
+.profile-account-dropdown button.desktop-dropdown-link { width:100%; background:transparent; text-align:left; font-family:inherit; cursor:pointer; }
+.profile-account-dropdown button:disabled { cursor:wait; opacity:.6; }
+.profile-menu-avatar { margin-inline:8px; }
 @keyframes desktop-dropdown-enter { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
-@media(max-width:1050px) { .desktop-dropdown { display:none; } }
+@media(max-width:1050px) { .desktop-dropdown:not(.profile-account-dropdown) { display:none; } }
 @media(prefers-reduced-motion:reduce) { :root:not([data-motion="on"]) .desktop-dropdown { animation:none; } :root:not([data-motion="on"]) .desktop-dropdown *,:root:not([data-motion="on"]) .desktop-dropdown-trigger > svg { transition:none; } }
 :root[data-motion="off"] .desktop-dropdown { animation:none; }
 :root[data-motion="off"] .desktop-dropdown *,:root[data-motion="off"] .desktop-dropdown-trigger > svg { transition:none; }
@@ -41,3 +50,22 @@
 .reference-header:has(> .header-inner .desktop-dropdown-trigger:nth-child(5):is(:hover,:focus-visible,[data-state="open"])) .header-tone-layer .desktop-dropdown-label:nth-child(5) .nav-marker path { stroke-dashoffset:0; }
 .reference-header:has(> .header-inner .desktop-dropdown-trigger:nth-child(4)[data-state="open"]) .header-tone-layer .desktop-dropdown-label:nth-child(4) > svg:first-of-type,
 .reference-header:has(> .header-inner .desktop-dropdown-trigger:nth-child(5)[data-state="open"]) .header-tone-layer .desktop-dropdown-label:nth-child(5) > svg:first-of-type { transform:rotate(180deg); }
+/* One outer rounded clip; complementary base and section layers never overlap. */
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar]) { border:0!important; outline:none; box-shadow:none!important; clip-path:none; background:transparent!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar])::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--menu-base-background,#f3f3f3); clip-path:var(--menu-base-clip,none); }
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown-tone,.notification-menu-tone) { display:block; border:0!important; border-radius:0; box-shadow:none!important; }
+/* Flatten overlapping tone paints before rounding. Clipping each composited
+   layer separately lets the dark backing show through the grey perimeter. */
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar]) {
+  border-radius:22px!important;
+  clip-path:none;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000,#000);
+  mask-image:linear-gradient(#000,#000);
+}
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar])::before,
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown-tone,.notification-menu-tone) {
+  border-radius:0!important;
+}
+
+.reference-account-pending { display:inline-block; width:110px; height:38px; border-radius:999px; background:var(--nav-control-bg, #88888812); pointer-events:none; }

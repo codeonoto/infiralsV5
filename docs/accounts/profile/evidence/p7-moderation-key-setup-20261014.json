@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-14",
+  "status": "OWNER_REPORTED_CREATED_PENDING_API_VERIFICATION",
+  "platform": "OpenAI",
+  "organization": "Personal",
+  "project": "Default project",
+  "name": "INFIRALS profile moderation",
+  "owner": "Current user",
+  "permissions": [
+    "api.model.moderations.request"
+  ],
+  "otherPermissions": "None",
+  "expiration": "Never",
+  "billingChanged": false,
+  "keyCreatedByAgent": false,
+  "secretCaptured": false,
+  "policy": "Browser tool requires action-time confirmation for new security-sensitive credential access; final creation handed to owner.",
+  "expirationAuthority": "Explicit owner override of prepared 30-day expiry"
+}

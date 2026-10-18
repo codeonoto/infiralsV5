@@ -1,0 +1,119 @@
+{
+  "source": "Block Render",
+  "rights": "Minecraft textures belong to Mojang/Microsoft. Not an official Minecraft product.",
+  "purpose": "Permanent default member avatars; real profile photos take priority.",
+  "entries": [
+    {
+      "id": "grass_block",
+      "source": "https://blockrender.dev/render/block/grass_block.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/grass_block.png",
+      "output": "public/assets/accounts/block-avatars/grass_block.png",
+      "dominant": "#526b32",
+      "background": "#c2cbb7"
+    },
+    {
+      "id": "bricks",
+      "source": "https://blockrender.dev/render/block/bricks.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/bricks.png",
+      "output": "public/assets/accounts/block-avatars/bricks.png",
+      "dominant": "#553127",
+      "background": "#c4b7b3"
+    },
+    {
+      "id": "tnt",
+      "source": "https://blockrender.dev/render/block/tnt.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/tnt.png",
+      "output": "public/assets/accounts/block-avatars/tnt.png",
+      "dominant": "#8a1717",
+      "background": "#d6aeae"
+    },
+    {
+      "id": "sponge",
+      "source": "https://blockrender.dev/render/block/sponge.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/sponge.png",
+      "output": "public/assets/accounts/block-avatars/sponge.png",
+      "dominant": "#76732d",
+      "background": "#cfceb6"
+    },
+    {
+      "id": "crafting_table",
+      "source": "https://blockrender.dev/render/block/crafting_table.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/crafting_table.png",
+      "output": "public/assets/accounts/block-avatars/crafting_table.png",
+      "dominant": "#6d5534",
+      "background": "#ccc4b8"
+    },
+    {
+      "id": "dirt",
+      "source": "https://blockrender.dev/render/block/dirt.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/dirt.png",
+      "output": "public/assets/accounts/block-avatars/dirt.png",
+      "dominant": "#6e4e35",
+      "background": "#ccc1b8"
+    },
+    {
+      "id": "bookshelf",
+      "source": "https://blockrender.dev/render/block/bookshelf.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/bookshelf.png",
+      "output": "public/assets/accounts/block-avatars/bookshelf.png",
+      "dominant": "#b08f58",
+      "background": "#e3d8c5"
+    },
+    {
+      "id": "stone",
+      "source": "https://blockrender.dev/render/block/stone.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/stone.png",
+      "output": "public/assets/accounts/block-avatars/stone.png",
+      "dominant": "#707070",
+      "background": "#cdcdcd"
+    },
+    {
+      "id": "cobblestone",
+      "source": "https://blockrender.dev/render/block/cobblestone.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/cobblestone.png",
+      "output": "public/assets/accounts/block-avatars/cobblestone.png",
+      "dominant": "#4f4e4e",
+      "background": "#c1c1c1"
+    },
+    {
+      "id": "oak_log",
+      "source": "https://blockrender.dev/render/block/oak_log.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/oak_log.png",
+      "output": "public/assets/accounts/block-avatars/oak_log.png",
+      "dominant": "#5b472a",
+      "background": "#c6bfb4"
+    },
+    {
+      "id": "sand",
+      "source": "https://blockrender.dev/render/block/sand.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/sand.png",
+      "output": "public/assets/accounts/block-avatars/sand.png",
+      "dominant": "#b1a986",
+      "background": "#e4e1d5"
+    },
+    {
+      "id": "diamond_block",
+      "source": "https://blockrender.dev/render/block/diamond_block.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/diamond_block.png",
+      "output": "public/assets/accounts/block-avatars/diamond_block.png",
+      "dominant": "#318e89",
+      "background": "#b7d7d6"
+    },
+    {
+      "id": "emerald_block",
+      "source": "https://blockrender.dev/render/block/emerald_block.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/emerald_block.png",
+      "output": "public/assets/accounts/block-avatars/emerald_block.png",
+      "dominant": "#139333",
+      "background": "#acd9b8"
+    },
+    {
+      "id": "pumpkin",
+      "source": "https://blockrender.dev/render/block/pumpkin.png?size=128",
+      "sourceFile": "assets/accounts/block-avatars/pumpkin.png",
+      "output": "public/assets/accounts/block-avatars/pumpkin.png",
+      "dominant": "#8b500e",
+      "background": "#d6c2ab"
+    }
+  ]
+}

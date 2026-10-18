@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-15",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Authenticated owner loads actual absent profile and empty library; account entry opens the owner dashboard",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "First profile Save persists; reload restores; private names and DOB are excluded from backend preview",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Identity controls live inside Profile; Visitor is in title row and confirmation card is absent",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Character autosave persists without publishing unsaved identity; Cancel changes only identity",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Theme and Spotify autosave; invalid music keeps last saved track",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Connections and favourite slots save automatically on their existing database boundary",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Manual identity Save preserves automatically saved customization",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Typed autosave failure retains draft and a subsequent edit recovers",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Interrupted customization response retries its exact request and commits once",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Another-tab identity update causes autosave conflict without overwriting it",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Editor fits desktop/mobile and larger favourites use removed confirmation space",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    }
+  ],
+  "moderation": "INJECTED approval, isolated test only",
+  "screenshots": [
+    "profile-section-autosave-1920.png",
+    "profile-section-autosave-900.png",
+    "profile-section-autosave-390.png",
+    "profile-section-autosave-320.png"
+  ]
+}

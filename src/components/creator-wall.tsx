@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type PointerEvent } from "react";
-import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon, UserIcon, CrownIcon } from "@phosphor-icons/react";
+import { UserIcon, CrownIcon } from "@phosphor-icons/react";
+import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon } from "@/components/brand-icons";
 import Image from "next/image";
 import { creators } from "@/content/creators";
 import { useMotionPreference } from "@/lib/motion-preference";

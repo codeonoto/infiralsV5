@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Read-only localhost checks after isolated capacity services stopped",
+  "website3001": {
+    "httpAuthStatus": 200,
+    "preserved": true
+  },
+  "testServicePortsClosed": [
+    3006,
+    55439,
+    55440,
+    55441,
+    55442,
+    55443,
+    55444
+  ],
+  "capacityDatabase": "Fresh dynamic loopback PostgreSQL explicitly stopped in test finally",
+  "paidChanges": false,
+  "hostedFeatureEnable": false,
+  "additionalMigrationHostedApplied": true,
+  "verificationLimit": "Sandbox first health check was socket-denied; same read-only probe passed with normal workspace access",
+  "releaseAndMaintenanceOff": true,
+  "currentVerification": "Read-only post-apply loopback checks passed; website 3001 remains listening; 3006,55439-55444 and recovery 55446 stopped",
+  "backupCopies": [
+    {
+      "name": "pre-profile-backup.p7bak",
+      "exists": true
+    },
+    {
+      "name": "pre-profile-backup-before-apply-20261014.p7bak",
+      "exists": true
+    },
+    {
+      "name": "pre-profile-backup-before-capacity-20261014.p7bak",
+      "exists": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-14T16:43:20.8109175+00:00",
+  "status": "PASS_OWNER_CONFIRMED_RECEIPT",
+  "scope": "Actual Resend test accepted; owner confirmed receipt in infirals@gmail.com, not independently read by agent",
+  "recipient": "infirals@gmail.com",
+  "subject": "INFIRALS profile operations: TEST",
+  "acceptedAt": "2026-10-14T16:39:37.349Z",
+  "ownerReceipt": "Email aa gayi",
+  "memberDataIncluded": false,
+  "secretsIncluded": false,
+  "paidUpgrade": false
+}

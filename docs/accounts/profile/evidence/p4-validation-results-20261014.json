@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-14",
+  "timezone": "Asia/Calcutta",
+  "phase": "P4",
+  "gate": "PASSED_LOCAL_TEST_ONLY",
+  "checks": [
+    {
+      "command": "npm run test:profile:p4:services",
+      "passed": true,
+      "groups": 22,
+      "scope": "19 actual browser/service groups plus 3 mixed/injected groups; moderation injected only"
+    },
+    {
+      "command": "node scripts/run-profile-p2-services.mjs --p4-preview",
+      "passed": true,
+      "groups": 3,
+      "scope": "Final preview width/font/overflow desktop and 320px mobile; repeats two setup/persistence groups"
+    },
+    {
+      "command": "npm run test:profile:p3:services",
+      "passed": true,
+      "groups": 27,
+      "scope": "23 actual-service groups, 4 injected failure/configuration groups"
+    },
+    {
+      "command": "npm run test:profile:p2",
+      "passed": true,
+      "groups": 27,
+      "scope": "Disposable PostgreSQL role/transaction/concurrency suite"
+    },
+    {
+      "command": "node --conditions=react-server --test tests/profile-p3-boundary.test.mjs",
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "node --test tests/account-navigation.test.mjs tests/auth-field-validation.test.mjs tests/auth-view.test.mjs tests/profile-reconciliation.test.mjs tests/profile-identity-interactions.test.mjs tests/owner-dashboard-interactions.test.mjs tests/profile-review-state.test.mjs tests/profile-window-fit.test.mjs tests/profile-game-stat-kind.test.mjs tests/profile-category-shares.test.mjs",
+      "passed": true,
+      "tests": 33
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    },
+    {
+      "command": "npm run typecheck",
+      "passed": true
+    },
+    {
+      "command": "npm run lint",
+      "passed": true,
+      "errors": 0,
+      "warnings": 1,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    {
+      "command": "git diff --check",
+      "passed": true
+    }
+  ],
+  "runtime": {
+    "existingWebsite3001": {
+      "home": 200,
+      "profileFeatureOff": 404
+    },
+    "disposableP4Port3003AfterCleanup": "ECONNREFUSED",
+    "hostedSupabase": "untouched",
+    "deployments": "none",
+    "visitorRouteP5": "not implemented"
+  },
+  "migrations": [
+    {
+      "name": "202610110001_account_profiles.sql",
+      "sha256": "A8BD29440048EBA039C7179BF08FE8470BD3AD7750EEED0A0002FAA1A54BE033"
+    },
+    {
+      "name": "20261014032728_member_profile_p2.sql",
+      "sha256": "22EBE42F5CD74BBEEB20600CA5B59A16D3464E2076BC75995E93752C56AD7098"
+    },
+    {
+      "name": "20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485F64ABEE14B1446EC4CB920FF8504BE749D9BEB5BF9300488A0A3BB4"
+    }
+  ],
+  "limitations": [
+    "Injected moderation approval is not launch policy or provider proof",
+    "Portable Windows Auth/Storage startup adaptations and local s3rver backing store are disclosed in P2 completion",
+    "Browser close/reload warning remains best-effort",
+    "No FPS/long-session benchmark, hosted migration, provider configuration, deployment or P5 work"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-17T04:51:39.074Z",
+  "target": "uvyolagblkpfmagfxskg",
+  "status": "APPLIED",
+  "migration": "supabase/migrations/20261017202000_member_profile_cream_default.sql",
+  "sha256": "3c5889e803912cd25d7cfd29125f3e09678a1c52ec44941079445d3b4898c629",
+  "checks": {
+    "creamDefault": true,
+    "existingDataAndReleaseSettingsPreserved": true,
+    "initializationTriggerEnabled": true,
+    "triggerNotPublic": true
+  },
+  "verifiedAfterCommit": true,
+  "existingProfilesModified": false,
+  "websiteDeployment": false,
+  "githubPush": false
+}

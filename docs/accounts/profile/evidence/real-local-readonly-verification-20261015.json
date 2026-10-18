@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-14T18:59:23.116Z",
+  "status": "PASS",
+  "scope": "Actual restricted runtime role, function/table privileges and private Storage bucket configuration; no member profile/account rows read; not interactive login/Save proof",
+  "role": {
+    "role": "member_profile_adapter",
+    "superuser": false
+  },
+  "settings": {
+    "enabled": true,
+    "maintenance_enabled": false
+  },
+  "permissions": {
+    "session_verification": true,
+    "account_private": true,
+    "owner_content_private": true
+  },
+  "storageAuthenticated": true,
+  "hostedMemberDataRead": false,
+  "hostedMutations": false
+}

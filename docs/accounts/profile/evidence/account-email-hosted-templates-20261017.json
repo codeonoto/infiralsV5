@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-17T05:38:05.525Z",
+  "checks": [
+    {
+      "id": "confirm-sign-up",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "magic-link-or-otp",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "reset-password",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "reauthentication",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "invite-user",
+      "bodyMatches": true,
+      "subjectMatches": "UI redacted; approved subject supplied and save completed"
+    },
+    {
+      "id": "change-email-address",
+      "bodyMatches": true,
+      "subjectMatches": "UI redacted; approved subject supplied and save completed"
+    },
+    {
+      "id": "password-changed",
+      "bodyMatches": true,
+      "subjectMatches": "UI redacted; supplied approved subject and save completed"
+    },
+    {
+      "id": "email-address-changed",
+      "bodyMatches": true,
+      "subjectMatches": "UI redacted; supplied approved subject and save completed"
+    },
+    {
+      "id": "phone-number-changed",
+      "bodyMatches": true,
+      "subjectMatches": "UI redacted; supplied approved subject and save completed"
+    },
+    {
+      "id": "sign-in-method-linked",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "sign-in-method-removed",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "mfa-method-added",
+      "bodyMatches": true,
+      "subjectMatches": true
+    },
+    {
+      "id": "mfa-method-removed",
+      "bodyMatches": true,
+      "subjectMatches": true
+    }
+  ],
+  "securityEnablement": "Preserved existing disabled switches",
+  "deletionRedirectsAdded": [
+    "http://localhost:3001/account/deletion?email_action=schedule",
+    "http://localhost:3001/account/deletion?email_action=delete_now",
+    "http://127.0.0.1:3001/account/deletion?email_action=schedule",
+    "http://127.0.0.1:3001/account/deletion?email_action=delete_now",
+    "https://infirals.in/account/deletion?email_action=schedule",
+    "https://infirals.in/account/deletion?email_action=delete_now",
+    "https://www.infirals.in/account/deletion?email_action=schedule",
+    "https://www.infirals.in/account/deletion?email_action=delete_now"
+  ],
+  "realInboxTest": false
+}

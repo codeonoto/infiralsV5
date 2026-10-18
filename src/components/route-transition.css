@@ -21,8 +21,8 @@
   background: var(--transition-color);
   clip-path: inset(0% 100% 0% 0%);
   overflow: hidden;
-  will-change: clip-path;
 }
+.site-route-transition:not([data-phase="idle"]) .site-transition-tile { will-change:clip-path; }
 html[data-route-refresh="true"] .site-route-transition { visibility: visible; pointer-events: auto; }
 html[data-route-refresh="true"] .site-transition-tile { clip-path: inset(0%); }
 .site-transition-logo {

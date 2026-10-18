@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "provider": "twitch",
+  "channel": "onoto69",
+  "count": 1,
+  "statisticsUpdatedAt": "2026-10-15T14:46:06.399Z",
+  "scope": "Actual Twitch API through production statistics adapter",
+  "userTokensPersisted": false,
+  "followersListExposed": false
+}

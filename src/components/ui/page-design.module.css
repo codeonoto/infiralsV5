@@ -1,0 +1,63 @@
+/* Default for new INFIRALS pages: extracted from the approved About Us page. */
+.page {
+  --page-text:#000;
+  --page-surface:#fff;
+  --page-muted:#444;
+  --page-soft-surface:#f3f3f3;
+  --page-accent:#1eaa62;
+  --page-highlight:#fff100;
+  --page-radius:32px;
+  --page-chapter-radius:64px;
+  --page-section-space:190px;
+  --page-copy-space:68px;
+  --page-body-font:Arial,Helvetica,sans-serif;
+  color:var(--page-text);
+  background:var(--page-surface);
+  font-family:var(--page-body-font);
+}
+
+.page h1,.page h2,.page h3,.page h4 {
+  margin:0;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+
+.page h1,.page h2 {
+  font-family:var(--font-display),Impact,sans-serif;
+  font-weight:400;
+  line-height:1.04;
+}
+
+.page h3,.page h4 {
+  font-family:var(--font-editorial),Impact,sans-serif;
+  font-weight:700;
+  line-height:1;
+}
+
+.page p { margin:0; }
+.page :focus-visible { outline:2px solid var(--page-accent); outline-offset:6px; }
+.hero { min-height:100svh; background:#000; color:#fff; padding:152px var(--page-gutter) 80px; }
+.hero h1 { font-size:clamp(75px,8.2vw,165px); line-height:1; max-width:1450px; }
+.heroLead { font:700 clamp(32px,4.6vw,80px)/1 var(--font-editorial),Impact,sans-serif; letter-spacing:-.04em; color:#bcbcbc; }
+.chapter { background:#fff; border-radius:var(--page-chapter-radius) var(--page-chapter-radius) 0 0; padding:80px var(--page-gutter); }
+.section { padding-bottom:var(--page-section-space); scroll-margin-top:140px; }
+.section h2 { font-size:clamp(52px,5.7vw,110px); max-width:1050px; }
+.prose { font-size:clamp(22px,1.65vw,30px); font-weight:500; line-height:1.4; margin-top:var(--page-copy-space); max-width:1000px; }
+.prose p+p { margin-top:36px; }
+.label { display:inline-flex; align-items:center; gap:9px; border:1px solid #ccc; border-radius:6px; padding:10px 13px; font:11px/1.5 var(--font-mono),monospace; color:var(--page-muted); margin-bottom:36px!important; }
+.label::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--page-accent); flex-shrink:0; }
+.card { background:var(--page-soft-surface); border-radius:var(--page-radius); padding:32px; }
+.textLink { display:inline-flex; align-items:center; gap:32px; color:var(--page-text); font-size:19px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+.textLink:hover { text-decoration-color:var(--page-accent); }
+
+@media(max-width:700px) {
+  .page { --page-chapter-radius:32px; --page-section-space:130px; --page-copy-space:44px; }
+  .hero { padding-block:108px 64px; }
+  .heroLead { font-size:29px; }
+  .hero h1 { font-size:clamp(48px,11vw,77px); line-height:1.07; }
+  .chapter { padding-block:36px; }
+  .section h2 { font-size:clamp(43px,10vw,67px); }
+  .prose { font-size:21px; }
+  .label { font-size:10px; }
+  .card { padding:28px; }
+}

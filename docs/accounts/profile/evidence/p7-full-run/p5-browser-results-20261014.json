@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Unknown and uninitialized visitor routes are unavailable 404; footer omitted",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "First required owner Save enables actual visitor; unsaved draft stays private; update/reload reflects Save",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Guest/B identical public allowlist; private data absent from raw HTML, RSC, API, rendered props and metadata",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Guest sign-in return uses actual Auth cookies and returns without auto request; malicious returns rejected",
+      "result": "PASS",
+      "scope": "actual browser/password/Auth/cookie/return; INJECTED CAPTCHA widget only; no provider certification"
+    },
+    {
+      "name": "Visitor send/cancel/accept/decline, self and accepted states reflect database; no private contact lists",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Visitor mutation denies guests, foreign origins, unknown fields and unsupported actions",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Exact retry after committed response loss does not duplicate; typed failure and stale state show no false success",
+      "result": "PASS",
+      "scope": "actual committed mutation, receipts and stale conflict; INJECTED response loss/HTTP 503"
+    },
+    {
+      "name": "Identified blocking denies profile and minimal state; anonymous viewing remains public",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Private media attach/replacement/removal and block authorization are current on subsequent requests",
+      "result": "PASS",
+      "scope": "actual processing/Auth/private Storage/attachment access; moderation approval INJECTED test-only"
+    },
+    {
+      "name": "Saved favourites order, full-library safe stats, deletion, Spotify and manual unverified links",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    },
+    {
+      "name": "Desktop/tablet/320px mobile, maximum text/six cards, dark/light, keyboard tooltip Escape and share fallback",
+      "result": "PASS",
+      "scope": "actual saved maximum content/layout/keyboard/reduced-motion; INJECTED unavailable clipboard capability fallback"
+    },
+    {
+      "name": "Canonical rename works; old URL unavailable; account disabled distinct from real outage/config failure",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/private Storage"
+    }
+  ],
+  "visual": [
+    {
+      "width": 1440,
+      "height": 960,
+      "mode": "light",
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440,
+        "height": 960,
+        "scrollHeight": 960,
+        "title": 332.03125,
+        "bio": 342.03125
+      },
+      "file": "p5-visitor-1440-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mode": "light",
+      "geometry": {
+        "width": 1280,
+        "scroll": 1280,
+        "height": 720,
+        "scrollHeight": 720,
+        "title": 338.03125,
+        "bio": 348.03125
+      },
+      "file": "p5-visitor-1280-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 900,
+      "height": 900,
+      "mode": "light",
+      "geometry": {
+        "width": 900,
+        "scroll": 900,
+        "height": 900,
+        "scrollHeight": 900,
+        "title": 308.9375,
+        "bio": 318.9375
+      },
+      "file": "p5-visitor-900-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "mode": "dark",
+      "geometry": {
+        "width": 320,
+        "scroll": 320,
+        "height": 740,
+        "scrollHeight": 3798,
+        "title": 541.34375,
+        "bio": 565.34375
+      },
+      "file": "p5-visitor-320-dark.png",
+      "method": "stitched 6 settled viewports after real scroll warm-up"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "dark",
+      "file": "p5-visitor-touch-tablet.png",
+      "method": "stitched 3 settled viewports after real scroll warm-up"
+    }
+  ],
+  "moderation": "INJECTED test-only approval; no production moderation/provider certification"
+}

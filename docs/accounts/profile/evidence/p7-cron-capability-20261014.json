@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Read-only existing extension/scheduler capability inspection; no install or schedule",
+  "extensions": [
+    {
+      "name": "pg_cron",
+      "default_version": "1.6.4",
+      "installed_version": "1.6.4"
+    },
+    {
+      "name": "pg_net",
+      "default_version": "0.20.4",
+      "installed_version": null
+    }
+  ],
+  "jobs": {
+    "jobs": 1,
+    "active": 1
+  },
+  "paidChanges": false
+}

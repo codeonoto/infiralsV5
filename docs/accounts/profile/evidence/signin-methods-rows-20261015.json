@@ -1,0 +1,11 @@
+{
+ "date":"2026-10-15",
+ "scope":"Requested three sign-in rows, Notifications-style Discord visibility switch and real Email connect support",
+ "currentAccount":{"discord":"linked","google":"linked","emailPasswordCapability":"available; no password mutation performed"},
+ "ui":{"discordSwitch":"shared Notifications control, accessible label without visible caption","desktopWidth":1920,"mobileWidth":390,"mobileDocumentWidth":390,"emailDialog":"opened and closed without credential input","unlinkDialog":"Escape closes without unlinking"},
+ "checks":{"typecheck":"PASS","lint":"PASS; one pre-existing unrelated warning","webpackBuild":"PASS","focusedNodeTests":22,"disposablePostgres":"PASS; private password capability, subject isolation and no hash in DTO, plus connection privacy regressions"},
+ "backend":"Private boolean capability function applied; see email-signin-db-apply-20261015.json",
+ "limitations":["No real password write","No new Google link or fresh sign-out/sign-in round trip"],
+ "screenshots":["output/signin-methods-final.jpg","output/signin-methods-rows.jpg","output/signin-methods-mobile.jpg","output/signin-email-setup.jpg"],
+ "commitPush":false,"deployment":false
+}

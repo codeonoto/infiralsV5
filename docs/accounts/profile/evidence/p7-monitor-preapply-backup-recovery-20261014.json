@@ -1,0 +1,128 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "infirals-v5 snapshot restored ONLY to fresh loopback PostgreSQL",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p7-recovery-I7Qy91",
+  "port": 55446,
+  "encryptedBundle": "ignored output/qa/p7-release/pre-profile-backup-before-monitor-20261014.p7bak",
+  "archiveSha256": "1877d64982a37b6f374e84ac55b5ca4532c46b102ec6412c15402e1ac2859327",
+  "checks": {
+    "public.account_profiles": {
+      "rows": 3,
+      "fingerprint": "ab5346363915791fdfec0b741cc55483"
+    },
+    "auth.users": {
+      "rows": 3,
+      "fingerprint": "e3bc28bea7814b7a2826162047a995fe"
+    },
+    "auth.identities": {
+      "rows": 3,
+      "fingerprint": "54a701c7df780440aa9602d33e277963"
+    },
+    "storage.buckets": {
+      "rows": 1,
+      "fingerprint": "f7409e65beb785b3aff1268ebff15266"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.assets": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.attachments": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.blocks": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.budgets": {
+      "rows": 1,
+      "fingerprint": "0cae1093155d0499a5462b2dd28d3f3b"
+    },
+    "member_profile.catalog": {
+      "rows": 23,
+      "fingerprint": "f2e4d27ad9943bf09640c1d6ec6cdd74"
+    },
+    "member_profile.content": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.favourites": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.gallery": {
+      "rows": 67,
+      "fingerprint": "d170ff45ad1507fe9c58bcc9097ea2fc"
+    },
+    "member_profile.group_members": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.groups": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.http_receipts": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.library": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.operations": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.overviews": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.preferences": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.proofs": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.region_catalog": {
+      "rows": 35649,
+      "fingerprint": "d99c63766a05e06c789bac1f0cfc38e6"
+    },
+    "member_profile.relationships": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.release_counters": {
+      "rows": 2,
+      "fingerprint": "71ce14a0ebeac86c69fdce6c2f98b999"
+    },
+    "member_profile.release_settings": {
+      "rows": 1,
+      "fingerprint": "f11061199e168a366ebeb6d9f0e664ea"
+    },
+    "member_profile.request_counters": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.state": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.username_reservations": {
+      "rows": 1,
+      "fingerprint": "74aa2bd27846278609fb3cfaf889b997"
+    }
+  },
+  "restoreWarningPresent": false,
+  "platformWideBackup": false,
+  "limitations": "Selected public/auth/storage/member_profile schemas, data, schema ACLs and role names. Not a complete managed-platform backup; provider config, role passwords, outside-schema objects and physical Storage files are excluded.",
+  "hostedRestorePerformed": false,
+  "hostedDataMutated": false
+}

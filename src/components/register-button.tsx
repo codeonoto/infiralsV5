@@ -1,34 +1,35 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon, XIcon, LockKeyIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { useEffect, useRef } from "react";
+import { ArrowUpRightIcon, XIcon, LockKeyIcon } from "@phosphor-icons/react";
 import { discordUrl } from "@/content/site";
 import { useMotionPreference } from "@/lib/motion-preference";
 import styles from "./registration-coming-soon.module.css";
+import Link from "next/link";
+import { accountsEnabled } from "@/lib/accounts";
 
 function RegistrationArt() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotionPreference();
-  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const element = root.current;
     if (!element) return;
     let visible = false;
-    const sync = () => { element.dataset.active = String(motion && !paused && visible && !document.hidden); };
+    const sync = () => { element.dataset.active = String(motion && visible && !document.hidden); };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     observer.observe(element);
     document.addEventListener("visibilitychange", sync);
     sync();
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); delete element.dataset.active; };
-  }, [motion, paused]);
+  }, [motion]);
   return <div className={styles.art} ref={root}>
     <div className={styles.typeWall} aria-hidden="true">{[0,1,2,3].map(row => <div className={styles.typeRow} key={row}><div className={styles.typeTrack}>{[0,1].map(copy => <div className={styles.typeRepeat} key={copy}><span>COMING</span><span>SOON</span><span>COMING</span><span>SOON</span></div>)}</div></div>)}</div>
     <Image src="/assets/registration/welcome-teddy.webp" width={667} height={1000} sizes="(max-width:600px) 165px, 350px" alt="Welcoming teddy waving and holding a mint invitation, wearing the embroidered INFIRALS logo." />
-    {motion && <button type="button" className={styles.motionControl} onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume Coming Soon animation" : "Pause Coming Soon animation"} aria-pressed={paused}>{paused ? <PlayIcon size={14} aria-hidden="true" /> : <PauseIcon size={14} aria-hidden="true" />}</button>}
   </div>;
 }
 export function RegisterButton({className = "", iconOnly = false}: {className?: string; iconOnly?: boolean}) {
+  if (accountsEnabled()) return <Link href="/auth" className={className} aria-label={iconOnly ? "Register now" : undefined}>{iconOnly ? <span className="closing-arrow-loop"><ArrowUpRightIcon size={27} aria-hidden="true"/><ArrowUpRightIcon size={27} aria-hidden="true"/></span> : "Register now"}</Link>;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild><button className={className} aria-label={iconOnly ? "Register now" : undefined}>{iconOnly ? <span className="closing-arrow-loop"><ArrowUpRightIcon size={27} aria-hidden="true"/><ArrowUpRightIcon size={27} aria-hidden="true"/></span> : "Register now"}</button></Dialog.Trigger>

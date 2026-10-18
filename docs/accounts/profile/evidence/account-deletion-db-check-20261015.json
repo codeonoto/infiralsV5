@@ -1,0 +1,13 @@
+{
+  "status": "DRY_RUN_PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "permissions": {
+    "anon": false,
+    "member": false,
+    "adapter": true
+  },
+  "profileContentPreserved": true,
+  "migrationSHA256": "83ca85879e80fb57cd356af76c14c4947e2618c810c75b42d22c985e8b623f04",
+  "deployment": false,
+  "github": false
+}

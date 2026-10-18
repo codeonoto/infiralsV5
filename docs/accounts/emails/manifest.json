@@ -1,0 +1,67 @@
+[
+  {
+    "id": "confirm-sign-up",
+    "subject": "Verify your INFIRALS email",
+    "kind": "code"
+  },
+  {
+    "id": "magic-link-or-otp",
+    "subject": "Your INFIRALS verification code",
+    "kind": "code"
+  },
+  {
+    "id": "reset-password",
+    "subject": "Your INFIRALS password verification code",
+    "kind": "code"
+  },
+  {
+    "id": "reauthentication",
+    "subject": "Confirm your INFIRALS account action",
+    "kind": "code"
+  },
+  {
+    "id": "invite-user",
+    "subject": "Your INFIRALS invitation",
+    "kind": "invite"
+  },
+  {
+    "id": "change-email-address",
+    "subject": "Confirm your INFIRALS email change",
+    "kind": "change"
+  },
+  {
+    "id": "password-changed",
+    "subject": "Your INFIRALS password changed",
+    "kind": "security"
+  },
+  {
+    "id": "email-address-changed",
+    "subject": "Your INFIRALS email address changed",
+    "kind": "security"
+  },
+  {
+    "id": "phone-number-changed",
+    "subject": "Your INFIRALS phone number changed",
+    "kind": "security"
+  },
+  {
+    "id": "sign-in-method-linked",
+    "subject": "A sign-in method was linked to INFIRALS",
+    "kind": "security"
+  },
+  {
+    "id": "sign-in-method-removed",
+    "subject": "A sign-in method was removed from INFIRALS",
+    "kind": "security"
+  },
+  {
+    "id": "mfa-method-added",
+    "subject": "A verification method was added to INFIRALS",
+    "kind": "security"
+  },
+  {
+    "id": "mfa-method-removed",
+    "subject": "A verification method was removed from INFIRALS",
+    "kind": "security"
+  }
+]

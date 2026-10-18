@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "verifiedArchives": 5,
+  "originalWindowsAccountRequired": false,
+  "hostedRestore": false,
+  "plaintextWritten": false,
+  "scope": "Prepared standalone verifier run locally against all five real encrypted archives with authenticated archive-list verification; protected local key loaded privately only for test input. Portable verifier has no DPAPI dependency. Not an off-device copy or hosted restore.",
+  "offDeviceFiles": "BLOCKED: owner copy pending"
+}

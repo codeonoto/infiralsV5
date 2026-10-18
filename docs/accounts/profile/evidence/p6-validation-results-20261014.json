@@ -1,0 +1,458 @@
+{
+  "date": "2026-10-14",
+  "timezone": "Asia/Calcutta",
+  "phase": "P6",
+  "gate": "PASSED_LOCAL_TEST_ONLY",
+  "unresolvedLocalBlockers": [],
+  "acceptance": [
+    {
+      "id": 1,
+      "acceptance": "Existing auth password/session/guards, onboarding/private account/signout/editor; external delivery excluded",
+      "status": "PASS",
+      "evidence": "P6 onboarding/signout groups, P4 owner suite, both existing account suites, P5 actual password return; OAuth/SMTP limits below",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 2,
+      "acceptance": "First Save enables visitor; private unsaved drafts; Cancel/reload and independent saves",
+      "status": "PASS",
+      "evidence": "P4 first Save/library/preferences/groups/cancellation; P5 first Save and saved visitor",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 3,
+      "acceptance": "Owner/guest/B privacy in HTML/RSC/API/metadata",
+      "status": "PASS",
+      "evidence": "P5 projection matrix; P6 asserted raw HTML and Flight content types and secret-value scans",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 4,
+      "acceptance": "Authoritative projection, no invented empty-account content",
+      "status": "PASS",
+      "evidence": "P2 projection/engine permissions, P3 preview parity, P4/P5 real empty accounts",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 5,
+      "acceptance": "Canonical rename/cooldown/reservations, rejected old URL/login, preserved sessions/email",
+      "status": "PASS",
+      "evidence": "P2 engine race/reclaim/service refresh; P3 rename; P6 actual username password handler",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 6,
+      "acceptance": "Friend transitions/remove, accepted/self, blocks/private groups/minimal visitor state",
+      "status": "PASS",
+      "evidence": "P2 relationship races; P3/P4 actions/groups; P5 minimal state/browser actions",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 7,
+      "acceptance": "Validated guest return, redirect rejection and no automatic request",
+      "status": "PASS",
+      "evidence": "P5 actual sign-in/return and relationship-row assertion; account callback regressions",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 8,
+      "acceptance": "Replay/changed-body/stale/race/lost-response/typed-error behavior",
+      "status": "PASS",
+      "evidence": "P2 concurrency; P3 HTTP replay/admission; P4/P5 response-loss/error tests; P6 delayed/offline checks",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 9,
+      "acceptance": "Original-file processing, foreign/staged denial, media replacement/failure/cleanup",
+      "status": "PASS",
+      "evidence": "P3 actual decoder/Storage and injected cleanup failures; P4 original-file controls; P6 visitor character",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 10,
+      "acceptance": "Current media account/block/attachment checks, Storage/optimizer denial, static images",
+      "status": "PASS",
+      "evidence": "P2/P3 direct Storage; P5 optimizer/static image; P6 both attached media kinds and disable/delete/ban/block",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 11,
+      "acceptance": "Six favourites/order/pruning/safe stats/unset metrics/identity/gallery/themes/max content",
+      "status": "PASS",
+      "evidence": "P4 order/private preview; P5 saved six cards and maximum layouts; P6 saved pronouns/location/custom character",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 12,
+      "acceptance": "Supported Spotify saved reference, official opt-in/link, no autoplay/tokens",
+      "status": "PASS",
+      "evidence": "P3 invalid Spotify rejection, P4 shared Save, P5 opt-in iframe/fallback, P6 secret scans",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 13,
+      "acceptance": "Unavailable 404 versus outage/config 503; expired/revoked sessions fail closed",
+      "status": "PASS",
+      "evidence": "P3 expired/refresh/revoked; P4 unavailable/real read failure; P5 route/config/status; P6 availability media",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 14,
+      "acceptance": "No-store/noindex/sitemap exclusion/current canonical Share and fallback",
+      "status": "PASS",
+      "evidence": "P3 headers; P5 metadata/sitemap/share/fallback/rename; P6 raw response headers",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 15,
+      "acceptance": "Desktop/coarse tablet/320px, keyboard/Escape/focus/reduced motion/overflow/recovery",
+      "status": "PASS",
+      "evidence": "P4/P5 browser geometry/screenshots/controls; P6 delayed/offline retained draft and retry",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    },
+    {
+      "id": 16,
+      "acceptance": "Manual links unverified/stats self-reported; later services unavailable",
+      "status": "PASS",
+      "evidence": "P3 rejects forged proof/linked metrics; P4 disabled capabilities/disconnect; P5 labels/future features",
+      "scope": "Isolated local/test only; external/production exclusions documented separately"
+    }
+  ],
+  "permissionMatrix": "P6-DELIVERY-20261014.md: Permission matrix",
+  "counts": {
+    "newP6BrowserGroups": 9,
+    "visitorGroups": 12,
+    "ownerGroups": 22,
+    "apiGroups": 27,
+    "authStorageServiceGroups": 6,
+    "existingAuthAccountTests": 11,
+    "databaseEngineGroups": 27,
+    "boundaryTests": 6,
+    "selectedRegressions": 38
+  },
+  "commands": [
+    {
+      "command": "node scripts/run-profile-p2-services.mjs --p6",
+      "exitCode": 0,
+      "scope": "Fresh post-restart actual Edge/Next/Auth/PostgreSQL/PostgREST/Storage; individually labelled test injections; seven current-code suites",
+      "evidence": "p6-service-environment-20261014.json"
+    },
+    {
+      "command": "node tests/profile-p2-database.test.mjs",
+      "exitCode": 0,
+      "groups": 27,
+      "scope": "Executed independently during P6 before restart; SQL sources/hashes unchanged; additional actual-service DB/permission proof rerun after restart",
+      "evidence": "p6-database-results-20261014.json"
+    },
+    {
+      "command": "node --conditions=react-server --test tests/profile-p3-boundary.test.mjs",
+      "exitCode": 0,
+      "tests": 6
+    },
+    {
+      "command": "node --test tests/account-navigation.test.mjs tests/auth-field-validation.test.mjs tests/auth-view.test.mjs tests/profile-reconciliation.test.mjs tests/profile-identity-interactions.test.mjs tests/owner-dashboard-interactions.test.mjs tests/profile-review-state.test.mjs tests/profile-window-fit.test.mjs tests/profile-game-stat-kind.test.mjs tests/profile-category-shares.test.mjs tests/profile-game-assets.test.mjs tests/motion-preference.test.mjs",
+      "exitCode": 0,
+      "tests": 38
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "postRestart": true
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "postRestart": true
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 1,
+      "postRestart": true,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs unused source"
+    }
+  ],
+  "privacy": {
+    "library": 1,
+    "birthdayWishes": true,
+    "groups": 1,
+    "groupMembers": 1,
+    "blocks": 1,
+    "groupReceipt": 1,
+    "rawGuestAndMemberHTML": 2,
+    "rawGuestAndMemberFlight": 2,
+    "flightContentType": "text/x-component",
+    "servedBrowserChunks": 36,
+    "scope": "Actual private collections/receipts persisted before scans; actual password/access token/refresh token/owner binding and server credential values checked without storing those secrets"
+  },
+  "environment": {
+    "date": "2026-10-14",
+    "passed": true,
+    "phase": "P6",
+    "mode": "full",
+    "suites": [
+      {
+        "file": "profile-p6-acceptance.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "accounts.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "account-profile.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "profile-p5-visitor.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "profile-p4-editor.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "profile-p3-api.spec.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "profile-p2-supabase.spec.mjs",
+        "exitCode": 0
+      }
+    ],
+    "origin": "http://127.0.0.1:3005",
+    "buildOutput": ".next-profile-p6",
+    "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p2-services-g6Rkps",
+    "authCors": "Actual GoTrue configured to allow browser apikey and client transport headers; no mocked Auth",
+    "captcha": "Disabled in disposable Auth; synthetic test token/widget is not production CAPTCHA proof",
+    "versions": {
+      "auth": {
+        "version": "v2.197.0",
+        "commit": "4eee58f",
+        "adaptation": "Removed Linux SO_REUSEPORT socket-startup option for native Windows; authentication logic unchanged"
+      },
+      "postgrest": {
+        "version": "16.4"
+      },
+      "storage": {
+        "version": "v1.81.5",
+        "commit": "03a68fa7d4871ac4c87b46d003863f0bee2b5337",
+        "adaptation": "Disabled unused Windows-incompatible file backend import; S3/HTTP/JWT/RLS logic unchanged"
+      },
+      "objectBackend": {
+        "name": "s3rver",
+        "version": "3.7.1",
+        "purpose": "Test-only local S3-compatible physical object backing store; not a hosted S3/provider test"
+      },
+      "postgres": "17.4"
+    },
+    "ports": {
+      "database": 55439,
+      "gateway": 55440,
+      "auth": 55441,
+      "rest": 55442,
+      "storage": 55443,
+      "s3": 55444,
+      "missingConfiguration": 61395,
+      "featureOff": 61396,
+      "app": 3005
+    },
+    "network": "Service listeners and Auth/database/Storage operations use the disposable loopback stack. Browsers may request public fonts/assets, an official Spotify iframe or test-key CAPTCHA; no hosted Supabase data or provider account configuration/mutations.",
+    "migration": "P2 plus 20261014043709_member_profile_p3_boundary.sql",
+    "cleanup": "Own synthetic Auth users and object removed; all disposable service processes stopped after run",
+    "launchBudgets": "TBD; disposable synthetic values only"
+  },
+  "visual": [
+    {
+      "width": 1440,
+      "height": 960,
+      "mode": "light",
+      "geometry": {
+        "width": 1440,
+        "scroll": 1440,
+        "height": 960,
+        "scrollHeight": 960,
+        "title": 332.03125,
+        "bio": 342.03125
+      },
+      "file": "p5-visitor-1440-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mode": "light",
+      "geometry": {
+        "width": 1280,
+        "scroll": 1280,
+        "height": 720,
+        "scrollHeight": 720,
+        "title": 338.03125,
+        "bio": 348.03125
+      },
+      "file": "p5-visitor-1280-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 900,
+      "height": 900,
+      "mode": "light",
+      "geometry": {
+        "width": 900,
+        "scroll": 900,
+        "height": 900,
+        "scrollHeight": 900,
+        "title": 308.9375,
+        "bio": 318.9375
+      },
+      "file": "p5-visitor-900-light.png",
+      "method": "settled viewport"
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "mode": "dark",
+      "geometry": {
+        "width": 320,
+        "scroll": 320,
+        "height": 740,
+        "scrollHeight": 3798,
+        "title": 541.34375,
+        "bio": 565.34375
+      },
+      "file": "p5-visitor-320-dark.png",
+      "method": "stitched 6 settled viewports after real scroll warm-up"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "dark",
+      "file": "p5-visitor-touch-tablet.png",
+      "method": "stitched 3 settled viewports after real scroll warm-up"
+    }
+  ],
+  "productionPrerequisites": [
+    {
+      "status": "BLOCKED",
+      "scope": "Outside authorized local gate",
+      "item": "Live P2/P3 apply and reviewed adapter provisioning"
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "Production remains fail-closed",
+      "item": "Approved moderation/handling, storage/processing/egress budgets, retention and recurring cleanup ownership"
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "Unavailable external capabilities, no fake pass",
+      "item": "Real OAuth/provider ownership, SMTP/code delivery/recovery, real CAPTCHA enforcement and hosted network certification"
+    },
+    {
+      "status": "BLOCKED",
+      "scope": "Launch remains unauthorized",
+      "item": "Age/region and public-account launch prerequisites"
+    }
+  ],
+  "notApplicable": [
+    "Historical Publish/Unpublish, cover/status/audiences/immutable username/visitor footer requirements",
+    "Unavailable provider sync/verification/import, catalog registration, download, activity sync, chat, XP/rewards, billing and birthday delivery",
+    "P7, live migration, deployment or public launch"
+  ],
+  "injections": "Moderation approval; synthetic CAPTCHA widget/token with disposable Auth CAPTCHA enforcement disabled; response loss/delay, typed HTTP/offline/clipboard and adapter/storage failures are test-only. Auth/database/Storage permission results are actual services.",
+  "restart": "PC restart interrupted an earlier final chain; it was not counted as a pass. Inspected saved work, restored 3001, then completed a wholly fresh stack/full regression run.",
+  "attempts": "p6-attempts-20261014.json",
+  "sourceHashes": [
+    {
+      "file": "src/app/account/profile/route.ts",
+      "sha256": "E39B529B657AF7F20230627DAAF1128F7D0337CFFAD14B96AB54A371A083D545"
+    },
+    {
+      "file": "src/app/auth/callback/route.ts",
+      "sha256": "A4DD0502CEA62246D231E0DF94320D9DAA597AB60EFAFEEB83A7B73DA9088A01"
+    },
+    {
+      "file": "tests/accounts.spec.mjs",
+      "sha256": "57C5E5D2D9C0042733D82C3A331CD36BE4FD4331FAE1C18B4759F5A29D39790D"
+    },
+    {
+      "file": "tests/profile-p6-acceptance.spec.mjs",
+      "sha256": "17A32DE618A95BFEA2434E062283B4709A8507F7800EA2499453EF4AB520AC2E"
+    },
+    {
+      "file": "scripts/run-profile-p2-services.mjs",
+      "sha256": "1C00EFE0109B4279BA741F71867C93615B8E042B37DA9EBEA74CBF25F3142AB9"
+    },
+    {
+      "file": "next.config.ts",
+      "sha256": "44483BF93F7303735803CFF4598F7D8E41082CFC7CDD5F1A7A555BEE628C729E"
+    },
+    {
+      "file": "src/proxy.ts",
+      "sha256": "7C5777E8671376006786C0B9EBECEFB66B3721E9FDA1B85E8A0B24049A8F87A9"
+    },
+    {
+      "file": "src/app/u/[username]/page.tsx",
+      "sha256": "C73B8A12D268C11F2898069A7A3E6004D4A4DE3E0F44D1A77F776D46A47D6917"
+    },
+    {
+      "file": "src/components/account/profile-design/persistent-owner-dashboard.tsx",
+      "sha256": "E56A493FEB6A8EC7FC2B27898B0E3D1F5681A8885E8B01E0E3C80C5A765B9D83"
+    },
+    {
+      "file": "src/components/account/profile-design/persistent-profile-visitor.tsx",
+      "sha256": "2C6ADC9498F4603DB958A76E168EDB2F56AC720517AFA19522866DFC8A8F2D59"
+    },
+    {
+      "file": "src/lib/member-profile/api.mjs",
+      "sha256": "7DB05F002A0A61899A94263942015BCC17E82DE907EDF2522064382AE31774C2"
+    },
+    {
+      "file": "src/lib/member-profile/repository.mjs",
+      "sha256": "91C88CA190BF64BB81B3B9AE6762001B9ECB2FEBF196DDE28B616736A83D366F"
+    },
+    {
+      "file": "src/lib/member-profile/media.mjs",
+      "sha256": "7904A01D6C837B603ADC42BCC9B7F2A48349EE83A29F45756EE6AD8DB108C755"
+    },
+    {
+      "file": "src/lib/member-profile/validation.mjs",
+      "sha256": "7D3B56E5A6612177CAA2EA3AC73BD18F9985D8B366770CD8EF17A9FDD61C0078"
+    },
+    {
+      "file": "src/lib/member-profile/server.ts",
+      "sha256": "F8F3662D3169FE76ECCA5CF29DD7C23A1E251C091EE7D555AD9861056FBD19DA"
+    },
+    {
+      "file": "supabase/migrations/202610110001_account_profiles.sql",
+      "sha256": "A8BD29440048EBA039C7179BF08FE8470BD3AD7750EEED0A0002FAA1A54BE033"
+    },
+    {
+      "file": "supabase/migrations/20261014032728_member_profile_p2.sql",
+      "sha256": "22EBE42F5CD74BBEEB20600CA5B59A16D3464E2076BC75995E93752C56AD7098"
+    },
+    {
+      "file": "supabase/migrations/20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485F64ABEE14B1446EC4CB920FF8504BE749D9BEB5BF9300488A0A3BB4"
+    }
+  ],
+  "stop": "P6 complete. P7/live apply/deployment/provider configuration/public-account launch not started.",
+  "finalHealth": {
+    "websitePort": 3001,
+    "status": 200,
+    "restoredAfterPCRestart": true,
+    "disposableListenerPortsClosed": [
+      3005,
+      55439,
+      55440,
+      55441,
+      55442,
+      55443,
+      55444,
+      55445,
+      61395,
+      61396
+    ],
+    "evidence": "Read-only final native listener check found only the restored 3001 website among the selected ports; all disposable children were stopped."
+  }
+}

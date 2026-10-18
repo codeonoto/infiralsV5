@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Strict-CA TLS hosted read-only transaction; aggregate metadata only",
+  "target": "uvyolagblkpfmagfxskg",
+  "inventory": {
+    "version": "17.11",
+    "auth_users": 3,
+    "onboarding": 3,
+    "buckets": 1,
+    "objects": 0,
+    "profile_schema": true,
+    "database_bytes": "17594035"
+  },
+  "profileRoles": [
+    {
+      "rolname": "member_profile_adapter",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolbypassrls": false
+    }
+  ],
+  "onboardingPermissions": {
+    "anon_select": false,
+    "member_select": true,
+    "member_update": false,
+    "rls": true
+  },
+  "migrationHistory": [
+    {
+      "version": "202610110001"
+    },
+    {
+      "version": "20261014032728"
+    },
+    {
+      "version": "20261014043709"
+    },
+    {
+      "version": "20261014092355"
+    },
+    {
+      "version": "20261014102602"
+    },
+    {
+      "version": "20261014145200"
+    },
+    {
+      "version": "20261014213000"
+    },
+    {
+      "version": "20261014223000"
+    }
+  ],
+  "migrationLedgerColumns": [
+    "version",
+    "statements",
+    "name"
+  ]
+}

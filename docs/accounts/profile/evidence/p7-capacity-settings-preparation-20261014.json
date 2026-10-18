@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-14",
+  "status": "CONFIGURED_HELD_OFF",
+  "mediaGlobalBytes": 500000000,
+  "mediaGlobalDecision": "Owner approved preparation",
+  "mediaPerMemberBytes": 10485760,
+  "mediaEgressBytesMonth": 1000000000,
+  "processingGlobalHour": 100,
+  "ownerRequestsMemberHour": 120,
+  "ownerRequestsGlobalHour": 5000,
+  "publicRequestsHour": 5000,
+  "uploadsMemberDay": 10,
+  "stagingSlotsMember": 3,
+  "stagingTtlHours": 24,
+  "privateDataBytes": 50000000,
+  "receiptBytes": 25000000,
+  "cleanupBatch": 10,
+  "remainingValues": "Stored preparation values under accepted Supabase continuation; production activation/calibration, retention review and operational release gate remain pending",
+  "releaseEnabled": false,
+  "maintenanceEnabled": false,
+  "additionalMigration": {
+    "file": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+    "sha256": "773bdde687fcaeae15c0d297774821435bb2aeb103d622596ff088eb8da0ea70",
+    "hostedApplied": true
+  },
+  "paidServices": "None; no automatic purchase/upgrade",
+  "configurationEvidence": "p7-capacity-hosted-held-apply-20261014.json"
+}

@@ -46,15 +46,7 @@
 .store-bottomline { color:#555; }
 .store-motion-control { display:grid; place-items:center; width:40px; height:40px; border:1px solid #b8b4ad; background:transparent; color:#555; border-radius:50%; }
 @keyframes store-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-/* This variant belongs only to /store. Keep the shared footer geometry. */
-.reference-footer.store-footer { background:#e5e5e5; color:#000; min-height:0; padding-block:70px 40px; }
-.store-footer.reference-footer .wordmark,.store-footer.reference-footer .reference-footer-contact { color:#000; }
-.store-footer .reference-footer-community > span { color:#555; }
-.store-footer.reference-footer nav a,.store-footer.reference-footer-bottom,.store-footer.reference-footer-bottom a { color:#555; }
-.store-footer.reference-footer nav a:hover,.store-footer.reference-footer-bottom .footer-socials a:hover { color:#000; }
-.store-footer .reference-footer-bottom { margin-top:90px; }
-.store-footer.reference-footer .reference-footer-bottom a svg { background:#fff; color:inherit; }
-.store-footer.reference-footer .reference-footer-bottom .footer-socials a svg { background:none; }
+
 @media(max-width:600px) {
   .store-stage { min-height:calc(100svh - 82px); padding:18px 24px 20px; }
   .store-topline { font-size:9px; }
@@ -74,7 +66,6 @@
   .store-bottomline { flex-wrap:wrap; justify-content:center; gap:8px 20px; font-size:8px; }
   .store-bottomline > span:last-child { display:none; }
   .store-socials { margin-bottom:26px; }
-  .store-footer .reference-footer-bottom { margin-top:60px; }
 }
 /* Store typography is explicitly enabled; icon control pauses it without altering other routes. */
 @media(prefers-reduced-motion:reduce) { .store-email button::before,.store-socials a::before { transition:none; } }

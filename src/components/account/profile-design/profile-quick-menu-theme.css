@@ -1,0 +1,19 @@
+/* Only the four profile quick-action menus inherit this treatment. */
+body[data-profile-quick-theme] :is(.notification-menu,.profile-account-dropdown,[role="dialog"][aria-label="Cart"],[role="dialog"][aria-label="INF coins"]) {
+  background:linear-gradient(120deg,color-mix(in srgb,var(--profile-quick-start) 61%,transparent),color-mix(in srgb,var(--profile-quick-end) 41%,transparent))!important;
+  color:var(--profile-quick-text)!important;
+  border-color:color-mix(in srgb,var(--profile-quick-text) 16%,transparent)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.12)!important;
+  backdrop-filter:blur(8px) saturate(1.12)!important;
+  filter:none!important;
+  box-shadow:0 8px 24px -12px #0003,inset 0 1px 0 color-mix(in srgb,var(--profile-quick-text) 12%,transparent)!important;
+  --profile-text-color:var(--profile-quick-text);
+  --profile-control-bg:color-mix(in srgb,var(--profile-quick-start) 55%,transparent);
+  --profile-control-border:color-mix(in srgb,var(--profile-quick-text) 16%,transparent);
+}
+body[data-profile-quick-theme] :is(.notification-menu,.profile-account-dropdown) .desktop-dropdown-tone { display:none!important; }
+@supports not (backdrop-filter:blur(1px)) {
+  body[data-profile-quick-theme] :is(.notification-menu,.profile-account-dropdown,[role="dialog"][aria-label="Cart"],[role="dialog"][aria-label="INF coins"]) {
+    background:linear-gradient(120deg,var(--profile-quick-start),var(--profile-quick-end))!important;
+  }
+}

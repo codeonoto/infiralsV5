@@ -1,0 +1,62 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+Entry [label: "01 / USER ACTIONS", color: "#eee9dc"] {
+  Signup [label: "Email signup\nEmail + password + username\nRequired Terms + Privacy / optional marketing"]
+  Login [label: "Email or username sign-in\nPassword / send code / verify code / recovery"]
+  Social [label: "Google / Discord click\nINFIRALS consent deferred until username setup"]
+  Captcha [label: "Cloudflare Turnstile\nShort-lived token for protected email actions"]
+}
+Identity [label: "02 / MANAGED IDENTITY", color: "#91bd92"] {
+  BrowserAuth [label: "Supabase browser SDK\nsignUp / verify signup OTP\nPublic URL + publishable key"]
+  EmailAPI [label: "POST /auth/email\nOrigin + size + input checks\nResolve identifier on server"]
+  Lookup [label: "Username only: privileged resolver\naccount_profiles -> user_id -> Auth email\nSUPABASE_SECRET_KEY absent locally"]
+  Providers [label: "Google / Discord provider\nProvider sign-in / OAuth redirect"]
+  Callback [label: "GET /auth/callback?code=...\nExchange OAuth code for session\nRedirect /account"]
+  Auth [shape: cylinder, label: "Supabase managed Auth\nusers / identities / credentials / sessions\nEmail OTP + recovery delivery"]
+  Recovery [label: "Verified recovery session\nBrowser auth.updateUser(new password)"]
+}
+Setup [label: "03 / PROFILE + REQUIRED CONSENT", color: "#e9d978"] {
+  Account [label: "/account server request\nauth.getUser + owner profile SELECT"]
+  Exists [shape: diamond, label: "Profile exists?"]
+  Onboarding [label: "/account/onboarding\nUsername / required Terms + Privacy\nOptional marketing / metadata prefill"]
+  ProfileAPI [label: "POST /account/profile\nVerify user from session\nValidate username + consent\nCaller cannot choose user_id"]
+  RPC [label: "complete_account_profile RPC\nauth.uid / consent required\nLowercase unique username / create once"]
+  Profile [shape: cylinder, label: "public.account_profiles\nuser_id FK / username unique\nmarketing preference + timestamp\nterms version + accepted timestamp\nDiscord handle / created_at"]
+  Ready [label: "Account page\nOwner-visible username + marketing choice"]
+}
+Session [label: "04 / RETURN VISIT + FEEDBACK", color: "#b7c6d4"] {
+  Proxy [label: "Next proxy on /auth + /account\ngetClaims / refresh SSR cookies\nPrivate no-store responses"]
+  Cookie [shape: cylinder, label: "Supabase session cookies\nUsed by browser SDK + Next SSR\nSameSite Lax / Secure under HTTPS"]
+  Errors [label: "Validation popovers + themed toast\nTransient UI, no database write\nDuplicate username -> 409 / failures generic"]
+}
+Signup > Captcha: before signup submit
+Captcha > BrowserAuth: captcha token with signup
+Signup > BrowserAuth: credentials + provisional metadata
+BrowserAuth <> Auth: signup / OTP verification
+Login > Captcha: password / send / recovery
+Login > EmailAPI: action + identifier + password or code
+EmailAPI > Lookup: only if identifier is username
+Lookup > Auth: server-only resolved email
+EmailAPI <> Auth: password / OTP / recovery SDK call
+Auth > Recovery: recovery code verified
+Recovery > Auth: update credential
+Social > Providers: signInWithOAuth
+Providers > Callback: return authorization code
+Callback <> Auth: code exchange
+Auth > Cookie: session established
+Cookie > Account: authenticated page request
+Cookie > Proxy: every matched request
+Proxy > Auth: validate / refresh
+Account > Exists: profile query result
+Exists > Ready: yes
+Exists > Onboarding: no
+Onboarding > ProfileAPI: Finish setup after consent
+BrowserAuth > ProfileAPI: verified email signup completion
+ProfileAPI > RPC: verified user + validated fields
+RPC > Profile: authenticated create only
+Profile > Ready: owner-only SELECT / RLS
+ProfileAPI > Errors: invalid / duplicate / unavailable
+EmailAPI > Errors: sign-in or verification failure

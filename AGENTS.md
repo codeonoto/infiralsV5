@@ -38,7 +38,7 @@ Use TypeScript, two-space indentation, PascalCase component names, camelCase fun
 
 ## Icon Guidelines
 
-Use `@phosphor-icons/react` for all UI icons. In Server Components, import from `@phosphor-icons/react/dist/ssr`; in Client Components, import from `@phosphor-icons/react`. Reuse `src/components/icon.tsx` for shared icons. Keep weights and sizes consistent. Mark decorative icons `aria-hidden="true"` and give icon-only controls accessible labels. Replace other icon libraries with Phosphor when editing their components.
+Use `@phosphor-icons/react` for functional UI icons. Third-party brand logos must use `@fortawesome/free-brands-svg-icons` through `src/components/brand-icons.tsx`; never use Phosphor brand marks. This is the owner's project-wide default from 11 October 2026. In Server Components, import from `@phosphor-icons/react/dist/ssr`; in Client Components, import from `@phosphor-icons/react`. Reuse `src/components/icon.tsx` for shared icons. Keep weights and sizes consistent. Mark decorative icons `aria-hidden="true"` and give icon-only controls accessible labels. Replace other functional UI icon libraries with Phosphor when editing their components; keep third-party brand marks in the dedicated brand library.
 
 ## Testing Guidelines
 
@@ -47,6 +47,21 @@ No testing framework or coverage threshold is configured. Add meaningful tests f
 ## Commit & Pull Request Guidelines
 
 No historical commit convention exists. Adopt descriptive prefixes such as `feat:`, `fix:`, and `docs:`. Keep changes focused. PRs should explain the outcome, link relevant issues, record validation, and include screenshots for visual changes.
+
+## Shared footer
+
+Use the homepage `SiteFooter` as the default footer on every existing and new page. It is rendered by the root layout; do not add duplicate page footers or route-specific variants. `/auth` explicitly omits the footer at the owner's request (11 October 2026). `/account/profile/edit` also omits the footer at the owner's request (15 October 2026); its workspace fits the viewport without document scrolling. `/realms` alone uses its existing `RealmsFooter` within that page. Preserve the homepage footer design and the Realms footer design.
+
+## Email design
+
+Use the approved launch-updates email theme for all existing and new emails: cream content, yellow INFIRALS branding, the shared header and dark footer. Reuse `workers/email/brand-email.mjs` for account email chrome, with `workers/notifications/confirmation-email.mjs` as the approved source. Keep email HTML table-based with inline styles and selectable OTP text. Never add a nonfunctional clipboard button or put an OTP into a URL. Account templates and preview instructions are in `docs/accounts/emails/README.md`. Website and Worker deployments remain on hold until the user explicitly requests deployment.
+## Default page design (2026-10-11)
+
+The user selected the existing About Us page (`/about`) as the default for all future pages and requested redesigns, including account screens. Read [docs/design-defaults.md](docs/design-defaults.md) and `src/components/company/company.module.css` before designing. Reuse `src/components/ui/page-design.module.css` for the baseline typography, theme, spacing, cards and links. Body copy and controls use About Us's Arial/Helvetica; headings use the existing display/editorial fonts with the About Us weights and line heights. Do not fall back to unrelated fonts, themes or generic spacing. This default takes precedence over generic skill presets and the original DESIGN.md's substitute-font recommendations. Explicit user/page-specific instructions take precedence. Preserve approved homepage/navbar and Realms treatments unless their redesign is requested.
+
+## Profile card default (2026-10-13)
+
+For all existing and future profile cards, reuse Overview's Game Activities font, theme, colors and content insets. Read `docs/accounts/profile/CARD-DESIGN-DEFAULT.md` and use `ProfileGlassCard` with its default `standard` variant. Overview's Hello hero and Spotify card are the only current custom exceptions. Profile tooltips and controls must follow the same light/dark theme.
 
 ## Content & Motion Rules
 

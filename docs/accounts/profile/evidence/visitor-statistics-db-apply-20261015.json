@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-15T06:16:22.317Z",
+  "status": "APPLIED",
+  "target": "uvyolagblkpfmagfxskg",
+  "verifiedProfiles": 2,
+  "memberInputsAndRevisionsPreserved": true,
+  "publicMetricFields": [
+    "gameId",
+    "title",
+    "category",
+    "hours",
+    "completion"
+  ],
+  "websiteDeployment": false,
+  "githubPush": false
+}

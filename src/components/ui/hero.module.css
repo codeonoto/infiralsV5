@@ -73,8 +73,8 @@
   .doodleRight { top: 0; width: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero .cardPosition, .hero .badgeRing { animation: none; }
-  .hero a, .hero a svg { transition: none; }
+  :global(:root:not([data-motion="on"])) .hero .cardPosition, :global(:root:not([data-motion="on"])) .hero .badgeRing { animation: none; }
+  :global(:root:not([data-motion="on"])) .hero a, :global(:root:not([data-motion="on"])) .hero a svg { transition: none; }
 }
 
 

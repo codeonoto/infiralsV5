@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "infirals-v5 snapshot restored ONLY to fresh loopback PostgreSQL",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p7-recovery-txXzCR",
+  "port": 55446,
+  "encryptedBundle": "ignored output/qa/p7-release/pre-profile-backup-before-apply-20261014.p7bak",
+  "archiveSha256": "e973a98a7ec49585b5d1b7a6f96c47c2d20c77edc385d7ad4491a462b313db7d",
+  "checks": {
+    "public.account_profiles": {
+      "rows": 2,
+      "fingerprint": "842095241f0eb3d4c3ec8f98b35f87d5"
+    },
+    "auth.users": {
+      "rows": 2,
+      "fingerprint": "ade8627ff613a97c98f595b4b4e3a28c"
+    },
+    "auth.identities": {
+      "rows": 2,
+      "fingerprint": "8009a50e10cdd9129196648083e26021"
+    },
+    "storage.buckets": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "restoreWarningPresent": false,
+  "platformWideBackup": false,
+  "limitations": "Selected public/auth/storage/member_profile schemas, data, schema ACLs and role names. Not a complete managed-platform backup; provider config, role passwords, outside-schema objects and physical Storage files are excluded.",
+  "hostedRestorePerformed": false,
+  "hostedDataMutated": false
+}

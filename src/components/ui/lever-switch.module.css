@@ -1,0 +1,20 @@
+/* Red ball, silver stem and grey/green slot from the supplied recording. */
+.container { position:relative; display:inline-block; flex:0 0 44px; width:44px; height:30px; vertical-align:middle; isolation:isolate; }
+.container.container .input { position:absolute; z-index:4; inset:-7px 0; width:44px; height:44px; margin:0; padding:0; border:0; opacity:0; cursor:pointer; appearance:none; }
+.base { position:absolute; z-index:0; left:5px; bottom:3px; width:34px; height:8px; padding:2px; border-radius:9px; background:linear-gradient(#eeeeed,#d4d4d2); box-shadow:0 3px 3px #00000012,0 7px 10px #0000001f,inset 0 1px 1px #fff; }
+.inside { display:block; width:100%; height:100%; border-radius:8px; background:linear-gradient(#a2a2a0,#777876); box-shadow:inset 0 1px 2px #0000001f; transition:background .16s; }
+.handleWrapper { position:absolute; z-index:2; left:4px; bottom:6px; width:16px; height:23px; transform:translateX(0); transition:transform .2s cubic-bezier(.4,0,.2,1); pointer-events:none; }
+.handle { position:absolute; inset:0; display:block; transform-origin:50% 100%; transform:rotate(-24deg); transition:transform .2s cubic-bezier(.4,0,.2,1); }
+.knob { position:absolute; z-index:2; top:0; left:0; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 36% 25%,#ffe1df 0%,#f7b0a9 5%,#dc5a54 12%,#cc3536 38%,#b6262a 64%,#8f282d 87%,#ac3d41 100%); box-shadow:inset 1px 1px 2px #fff5,inset -2px -2px 4px #69151c38,0 1px 2px #6a1b1d20; }
+.barWrapper { position:absolute; left:6px; top:13px; bottom:0; width:4px; border-radius:2px; overflow:hidden; box-shadow:1px 0 1px #0003; }
+.bar { display:block; width:100%; height:100%; background:linear-gradient(90deg,#929694 0%,#e8eae7 25%,#fafbf8 42%,#b5b9b4 65%,#797f79 100%); }
+.input:checked ~ .handleWrapper { transform:translateX(20px); }
+.input:checked ~ .handleWrapper .handle { transform:rotate(24deg); }
+.input:checked ~ .base .inside { background:linear-gradient(#6db965,#48943e); }
+.container:has(.input:focus-visible) { outline:2px solid #65794e; outline-offset:3px; border-radius:10px; }
+.container:has(.input:disabled) { opacity:.45; }
+.container.container .input:disabled { cursor:not-allowed; }
+.container:has(.input[aria-invalid=true]) .base { outline:1px solid #9e2c16; outline-offset:1px; }
+@media(prefers-reduced-motion:reduce) { .handleWrapper,.handle,.inside { transition:none; } }
+:global(html[data-motion=off]) .handleWrapper,:global(html[data-motion=off]) .handle,:global(html[data-motion=off]) .inside { transition:none; }
+@media(forced-colors:active) { .container.container .input { position:relative; opacity:1; appearance:auto; width:32px; height:32px; }.handleWrapper,.base { display:none; } }

@@ -1,0 +1,15 @@
+.card {
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  border-radius:var(--profile-radius,32px);
+  --profile-paint:linear-gradient(145deg,#fffef8 0%,#f4f0df 55%,#e8dfbc 100%);
+  --profile-shadow:#71663d28;
+}
+.card[hidden] { display:none!important; }
+.card[data-profile-card=yellow] { --profile-paint:linear-gradient(135deg,#ffe9a1 0%,#f4ce4c 55%,#dfa932 100%); --profile-shadow:#9b732b36; }
+.card[data-profile-card=charcoal] { --profile-paint:linear-gradient(145deg,#59604b 0%,#363e30 52%,#252c24 100%); --profile-shadow:#27312740; color:#fff9df; }
+.card[data-profile-card=sage] { --profile-paint:linear-gradient(145deg,#edf1de 0%,#d2ddba 55%,#9bac88 100%); --profile-shadow:#43573a2e; }
+.surface,.shadow { position:absolute; inset:0; z-index:-2; pointer-events:none; border-radius:inherit; }
+.surface { background:var(--profile-paint); }
+.shadow { box-shadow:0 20px 38px -24px var(--profile-shadow),0 1px 0 #ffffff80 inset; }

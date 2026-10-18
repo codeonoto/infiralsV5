@@ -1,0 +1,13 @@
+{
+  "status": "APPLIED",
+  "target": "uvyolagblkpfmagfxskg",
+  "permissions": {
+    "anon": false,
+    "member": false,
+    "adapter": true
+  },
+  "profileContentPreserved": true,
+  "migrationSHA256": "021d7a26f2746b3348bee6bf1911a191cde574f46c0be7b9918626ec1490f339",
+  "deployment": false,
+  "github": false
+}

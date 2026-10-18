@@ -1,0 +1,56 @@
+Archived YouTube and SoundCloud editor reference from 16 October 2026.
+SoundCloud is restored in the active editor. YouTube remains disabled.
+Playback components remain in their original files.
+
+"use client";
+
+import { YoutubeLogoIcon, SoundcloudLogoIcon } from "@/components/brand-icons";
+import { MusicNotes } from "@phosphor-icons/react";
+import { ProfileGlassCard } from "@/components/ui/profile-glass-card";
+import { musicReference } from "../../../lib/member-profile/music.mjs";
+import styles from "./profile-music-editor.module.css";
+import { ProfileActionButton } from "./profile-action-button";
+import { ProfileJioSaavnSearch } from "./profile-jiosaavn-search";
+import { ProfileYouTubePlayer } from "./profile-youtube-player";
+
+export function ProfileMusicEditor({ value, savedValue, busy = false, onChange, onSave, onCancel, onRemove }: { value: string; savedValue: string; busy?: boolean; onChange: (value: string) => void; onSave: () => void; onCancel: () => void; onRemove: () => void }) {
+  const dirty = value !== savedValue;
+  const selection = musicReference(value);
+  return <div className={styles.editor}>
+    <div className={styles.options}>
+      <ProfileGlassCard className={styles.option} aria-label="YouTube music">
+        <h3><YoutubeLogoIcon size={19} aria-hidden="true" />YouTube / YouTube Music</h3>
+        <label htmlFor="profile-youtube">Song or playlist link</label>
+        <input id="profile-youtube" type="url" placeholder="https://music.youtube.com/watch?v=…" disabled={busy} value={selection && !selection.kind.startsWith("youtube_") ? "" : value} onChange={event=>onChange(event.target.value)} />
+        {selection?.kind.startsWith("youtube_") && <ProfileYouTubePlayer key={value} kind={selection.kind} id={selection.id} active={!busy} autoPlay={false} />}
+      </ProfileGlassCard>
+      <ProfileGlassCard className={styles.option} aria-label="JioSaavn music">
+        <h3><MusicNotes size={19} aria-hidden="true" />JioSaavn</h3>
+        <ProfileJioSaavnSearch value={value} busy={busy} onChange={onChange} />
+      </ProfileGlassCard>
+      <ProfileGlassCard className={styles.option} aria-label="SoundCloud music">
+        <h3><SoundcloudLogoIcon size={19} aria-hidden="true" />SoundCloud</h3>
+        <label htmlFor="profile-soundcloud">Song or public playlist link</label>
+        <input id="profile-soundcloud" type="url" placeholder="https://soundcloud.com/artist/song" disabled={busy} value={selection && !selection.kind.startsWith("soundcloud_") ? "" : value} onChange={event => onChange(event.target.value)} />
+      </ProfileGlassCard>
+    </div>
+    <div className={styles.footer}>
+      <ProfileActionButton variant="compact" disabled={!dirty || busy} onClick={onSave}>Save changes</ProfileActionButton>
+      <ProfileActionButton variant="compact" disabled={!dirty || busy} onClick={onCancel}>Cancel</ProfileActionButton>
+      <ProfileActionButton variant="compact" disabled={(!value && !savedValue) || busy} onClick={onRemove}>Remove song</ProfileActionButton>
+    </div>
+  </div>;
+}
+
+
+Overview playback branches:
+ if (music?.kind.startsWith("soundcloud_")) return <ProfileGlassCard variant="custom" className={styles.spotify} aria-label="Profile music">
+   <h2><MusicNotes size={18} aria-hidden="true" />Music</h2>
+   {active && <ProfileSoundCloudPlayer key={music.url} url={music.url} />}
+   {!visitor && <div className={styles.musicActions}><button type="button" onClick={onAdd}>Change music</button></div>}
+ </ProfileGlassCard>;
+ if (music?.kind.startsWith("youtube_")) return <ProfileGlassCard variant="custom" className={styles.spotify} aria-label="Profile music" data-youtube-music>
+   <h2><MusicNotes size={18} aria-hidden="true" />Music</h2>
+   {active && <ProfileYouTubePlayer key={music.url} kind={music.kind} id={music.id} />}
+   <div className={styles.musicActions}><a href={music.url} target="_blank" rel="noopener noreferrer nofollow ugc">Open in YouTube</a>{!visitor && <button type="button" onClick={onAdd}>Change music</button>}</div>
+ </ProfileGlassCard>;

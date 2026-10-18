@@ -1,0 +1,10 @@
+.surface {
+  background:linear-gradient(125deg,#fffdf2ed,#f0eadbed)!important;
+  -webkit-backdrop-filter:blur(28px)!important;
+  backdrop-filter:blur(28px)!important;
+}
+.surface[data-profile-theme=dark] { background:linear-gradient(125deg,#30382eed,#252e26ed)!important; }
+@supports not (backdrop-filter:blur(1px)) {
+  .surface { background:#f5f1e5!important; }
+  .surface[data-profile-theme=dark] { background:#293128!important; }
+}

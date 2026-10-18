@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Owner-authorized exact reviewed DOB function change and ledger entry on held hosted target. No member data write/launch/deployment.",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014213000_member_profile_dob_calendar_only.sql",
+  "sha256": "c4080533b454b8f7e24c3443a8ba258e3d5553b4785fa601d43d4a5122d1418c",
+  "backupArchiveSha256": "ff35826fcec2da2d31d87e9f8ab20967917c8157134ad26194ef1c4445379881",
+  "before": {
+    "hold": {
+      "enabled": false,
+      "maintenance_enabled": false
+    },
+    "counts": {
+      "authusers": 3,
+      "onboarding": 3,
+      "profiles": 0,
+      "assets": 0,
+      "objects": 0,
+      "reservations": 1
+    }
+  },
+  "after": {
+    "hold": {
+      "enabled": false,
+      "maintenance_enabled": false
+    },
+    "counts": {
+      "authusers": 3,
+      "onboarding": 3,
+      "profiles": 0,
+      "assets": 0,
+      "objects": 0,
+      "reservations": 1
+    }
+  },
+  "tableFingerprintsPreserved": true,
+  "preservedTables": [
+    "public.account_profiles",
+    "auth.users",
+    "auth.identities",
+    "storage.buckets",
+    "storage.objects",
+    "member_profile.assets",
+    "member_profile.attachments",
+    "member_profile.blocks",
+    "member_profile.budgets",
+    "member_profile.catalog",
+    "member_profile.content",
+    "member_profile.favourites",
+    "member_profile.gallery",
+    "member_profile.group_members",
+    "member_profile.groups",
+    "member_profile.http_receipts",
+    "member_profile.library",
+    "member_profile.operations",
+    "member_profile.overviews",
+    "member_profile.preferences",
+    "member_profile.proofs",
+    "member_profile.region_catalog",
+    "member_profile.relationships",
+    "member_profile.release_counters",
+    "member_profile.release_settings",
+    "member_profile.request_counters",
+    "member_profile.state",
+    "member_profile.username_reservations"
+  ],
+  "changedFunctions": [
+    "member_profile.normalize_profile_before_regions(jsonb,uuid,boolean)"
+  ],
+  "permissions": [
+    {
+      "role": "anon",
+      "execute": false
+    },
+    {
+      "role": "authenticated",
+      "execute": false
+    },
+    {
+      "role": "service_role",
+      "execute": false
+    }
+  ],
+  "probes": {
+    "acceptedSyntheticAges": [
+      10,
+      15,
+      19
+    ],
+    "rejectedCalendarCases": [
+      "missing",
+      "year-zero",
+      "impossible",
+      "future"
+    ],
+    "scope": "Read-only synthetic normalization calls with reference checks disabled; no real member data changed or profile created"
+  },
+  "publicProjectionWhileHeld": null,
+  "releaseEnabled": false,
+  "maintenanceEnabled": false,
+  "noBackfill": true,
+  "noDeletion": true,
+  "noDeployment": true,
+  "noPaidChanges": true,
+  "legalClearance": false
+}

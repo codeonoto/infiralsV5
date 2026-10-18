@@ -1,0 +1,144 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Real SSR cookie owner session and expired-session refresh traverse Next proxy",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Owner GET has no writes; private defaults; anonymous and forged/expired sessions denied",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "First Save/preview share public allowlist and preview leaves no saved draft",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Atomic invalid/DOB/stale writes; normalized stable replay and key/body conflict",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Concurrent mutations admit one revision; durable admission survives failed Save",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Concurrent identical HTTP key/body replays one atomic mutation and original response",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Separate preferences/library revisions; manufactured proof/linked statistics rejected",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Favourite deletion prunes saved/public references; stale draft cannot resurrect",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Canonical rename removes old API/login lookup while real sessions/email/refresh survive",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Friend transitions/private groups enforce ownership and accepted membership",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Real upload normalizes avatar/character; private Storage direct access denied",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Identified blocking denies saved profile/media and prunes groups; anonymous limitation retained",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "MIME spoof/corruption/animation/dimension/crop/size rejection retains saved avatar",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Replacement Save claims/deletes/acknowledges old image; stale attachment fails",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Strict URL/Spotify/provider schemas; disconnect preserves Auth identity",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Friend intent replay survives peer rename without re-resolving old alias",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Cross-origin/unknown/malformed/oversized bodies fail; no raw errors",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Missing budgets and unavailable account fail closed without false missing rows",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "HTTP cancel/decline/remove transitions preserve private group membership rules",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Actual HTTP request quota failure retains admission and saved content",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Concurrent HTTP storage reservations respect global bytes; rejected attempt cannot attach",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "P3 private wrappers/receipts remain unavailable to anonymous/direct member RPCs",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    },
+    {
+      "name": "Injected moderation reject/outage and absent policy retain attachment",
+      "result": "PASS",
+      "scope": "injected policy outcomes; real SQL/Storage"
+    },
+    {
+      "name": "Injected storage upload/finalization failures leave no lost attachment or untracked quota",
+      "result": "PASS",
+      "scope": "injected upload/finalize failures; real SQL/Storage"
+    },
+    {
+      "name": "Injected deletion failure stays delete_pending/charged and retry acknowledges safely",
+      "result": "PASS",
+      "scope": "injected deletion failure; real SQL/Storage retry"
+    },
+    {
+      "name": "Feature-off/missing Auth/DB configuration/outage return truthful unavailable",
+      "result": "PASS",
+      "scope": "injected configuration/backend outage"
+    },
+    {
+      "name": "Revoked actual Auth session cannot read/mutate through P3",
+      "result": "PASS",
+      "scope": "real Next/Auth/SQL/Storage"
+    }
+  ],
+  "environment": "Real Next production server 3002; disposable actual Auth/PostgreSQL/PostgREST/Storage; local S3 backing store",
+  "moderation": "Injected approval/rejection/outage only. No live moderation readiness or provider/SMTP proof.",
+  "cleanup": "Only synthetic members/objects removed; services stopped by harness"
+}

@@ -1,0 +1,4 @@
+.empty { display:flex; flex:1; min-height:0; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; font-family:var(--font-profile-card),Arial,sans-serif; padding:8px; }
+.empty h2 { text-align:center!important; margin:0!important; }
+.empty p { margin:0; font-size:12px; line-height:1.4; color:var(--profile-muted,#737766); }
+.icon { display:flex; color:var(--profile-text-color,#30372a); opacity:.75; }

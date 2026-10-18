@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS_POINT_IN_TIME",
+  "scope": "Authenticated read-only Chrome Supabase organization Usage observation; no settings changes",
+  "targetProject": "uvyolagblkpfmagfxskg",
+  "url": "https://supabase.com/dashboard/org/xobzugznfaizzhualwpo/usage",
+  "plan": "Free",
+  "cycle": "06 Oct 2026 - 06 Nov 2026",
+  "quotaExceeded": false,
+  "summary": {"databaseGB": 0.033, "databaseIncludedGB": 0.5, "storageGB": 0, "storageIncludedGB": 1, "egressGB": 0.001, "egressIncludedGB": 5, "cachedEgressGB": 0, "cachedEgressIncludedGB": 5, "mau": 6, "mauIncluded": 50000, "logIngestionGB": 0.079},
+  "databaseDetailDisplayedMB": 31.36,
+  "sqlDatabaseBytes": 17602227,
+  "meterDifferences": "Different observations/scopes/refresh timings preserved; values not forced equal. Dashboard may take up to 1 hour to refresh; MAU up to 24h.",
+  "paidStorageTransformation": "Unavailable on current plan; not used",
+  "cpuCalibration": "BLOCKED: actual workload not calibrated",
+  "longRunPauseAvailability": "BLOCKED: no long-term proof",
+  "paidChanges": false
+}

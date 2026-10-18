@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-14",
+  "environment": "Explicitly configured disposable loopback Supabase Auth/PostgREST/Storage services",
+  "checks": [
+    {
+      "name": "Real Auth identities onboard; SQL owner contexts isolate records",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual PostgREST public RPC allowlists private fields",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual private Storage denies anon/member writes, reads and lists",
+      "result": "PASS"
+    },
+    {
+      "name": "Forged bearer token cannot impersonate another member through Auth/API/Storage",
+      "result": "PASS"
+    },
+    {
+      "name": "Canonical rename keeps real sessions, refresh and email/password login working",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual block and unavailable public RPC behaviour",
+      "result": "PASS"
+    }
+  ],
+  "passed": true,
+  "limits": "SQL owner probes use auth.uid context from real verified Auth identities; they are not private-schema PostgREST RPC tests. Storage/public/account RPCs and forged-token checks use actual bearer tokens. Local sessions, refresh and email/password login tested; production sessions, SMTP email delivery/recovery and providers not tested."
+}

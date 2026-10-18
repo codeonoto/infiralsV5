@@ -1,0 +1,46 @@
+{
+  "status": "PASS_LOCAL_AND_CONFIGURED_DATABASE",
+  "date": "2026-10-15",
+  "origin": "http://localhost:3001",
+  "schema": "20261015125442_member_profile_sessions_notifications_defaults.sql",
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS: one pre-existing unrelated catalog-script warning",
+    "productionBuild": "PASS: webpack separate output directory",
+    "focusedRouteTests": 7,
+    "disposablePostgres": "PASS: session isolation, revocation, private permissions, default visibility, birthday, recipient notification categories, 28-day cleanup and deletion regression",
+    "nativeAuth": "PASS: actual revoked refresh fails; current and peer refresh survive",
+    "browser": [
+      "desktop and mobile session cards",
+      "birthday auto-save persists after reload",
+      "notification history/category filtering",
+      "owner and visitor Discord placement",
+      "delete button centered and smaller card"
+    ]
+  },
+  "limits": [
+    "Device family and browser are reported; no hardware hostname or geolocation",
+    "Old sessions without agent show Unknown device",
+    "Birthday delivery and mentions remain planned",
+    "Free database quotas still apply",
+    "Production retention/deletion needs persistent worker or authenticated minute scheduler"
+  ],
+  "hostedTesting": {
+    "sessionsRevoked": false,
+    "accountsDeleted": false,
+    "birthdayPreferenceEnabled": true
+  },
+  "git": {
+    "commit": false,
+    "push": false
+  },
+  "deployment": false,
+  "screenshots": [
+    "output/account-sessions-desktop.jpg",
+    "output/account-sessions-mobile.jpg",
+    "output/notifications-history-desktop.jpg",
+    "output/notifications-history-mobile.jpg",
+    "output/overview-discord-connections.jpg",
+    "output/visitor-discord-connections.jpg"
+  ]
+}

@@ -1,0 +1,58 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+Sources [label: "01 / PROJECT CONTENT", color: "#e9d978"] {
+  Content [shape: document, label: "src/content / TS + JSON\nBrand, team, creators, blog, careers, legal, Realms archive"]
+  Assets [shape: document, label: "public/assets\nImages, logos, videos, fonts, generated artwork"]
+  Build [label: "Next.js App Router\nPublic page render / build"]
+}
+Visitors [label: "02 / BROWSER", color: "#eee9dc"] {
+  Pages [label: "Home / About / Realms / Creators / Esports\nBlog / Careers / xStudios / xSkills / Store\nTerms / Privacy"]
+  UI [label: "Client interactions\nGSAP / Motion / Three.js / search + filters\nUI state stays in memory"]
+  Local [shape: cylinder, label: "Browser storage\nPreferences cookie: 180 days\nRealms poll: localStorage\nRefresh geometry: sessionStorage"]
+  Media [label: "External links + opt-in player\nYouTube privacy-enhanced embed on Play\nSocial links / careers mailto"]
+}
+Accounts [label: "03 / ACCOUNTS", color: "#91bd92"] {
+  AuthUI [label: "/auth + /account\nPassword / email code / Google / Discord"]
+  AuthServer [label: "Next server + Supabase SSR\n/auth/email /auth/callback\n/account/profile + protected page checks"]
+  AuthDB [shape: cylinder, label: "Supabase\nManaged Auth users + identities + sessions\naccount_profiles: username + consent"]
+}
+Creators [label: "04 / CREATOR STATS", color: "#c6b4e3"] {
+  StatsUI [label: "Stats card visible + document active\nStart with committed JSON snapshot\nRefresh at most once per hour"]
+  StatsAPI [label: "GET /api/creators/{id}/stats\n1-hour server cache + request deduplication"]
+  YouTube [label: "YouTube Data API\nChannel statistics + upload catalog\nServer-only API key"]
+}
+Updates [label: "05 / LAUNCH UPDATES", color: "#e9d978"] {
+  Notify [label: "Notify form / email action pages\nGET config on mount\nPOST subscribe / confirm / unsubscribe on click"]
+  NotifyProxy [label: "Next /api/notifications/{action}\nSame-origin checks / private no-store\nForwards to notifications.infirals.in"]
+  Worker [label: "Cloudflare Worker\nTurnstile / rate limits / token hashing\nOptional remembered-browser session"]
+  D1 [shape: cylinder, label: "Cloudflare D1\nsubscribers / browser_sessions\nunsubscribe_tokens / send_budget"]
+  Email [label: "Resend -> inbox\nBranded confirmation + unsubscribe links\n24-hour confirmation token / 80 sends per day"]
+}
+Metrics [label: "06 / PRODUCTION METRICS", color: "#b7c6d4"] {
+  Insights [label: "Vercel Analytics + Speed Insights\nProduction only / query + hash removed\nNotification action URLs excluded"]
+}
+Scope [label: "07 / CURRENT LIMITS", color: "#e4aa93"] {
+  Future [label: "Store: coming soon, no checkout\nxStudios + xSkills: marketing pages\nNo live SMP backend / poll is browser-local\nAccount marketing opt-in is separate from D1 list"]
+}
+Content > Build: import authored data
+Assets > Pages: load assets when needed
+Build > Pages: HTML / RSC / client bundles
+Pages > UI: interaction after hydration
+UI > Local: user choice / vote / refresh
+UI > Media: explicit click
+Pages > AuthUI: Register / account navigation
+AuthUI > AuthServer: submit / callback / page request
+AuthServer <> AuthDB: verify session / read profile / RPC write
+Pages > StatsUI: creator card enters viewport
+StatsUI > StatsAPI: visible hourly request
+StatsAPI <> YouTube: cache miss only
+Pages > Notify: open launch-update form
+Notify > NotifyProxy: action + minimum required data
+NotifyProxy > Worker: forward request
+Worker <> D1: read / write subscription state
+Worker > Email: successful subscribe / resend
+Pages > Insights: production page + performance events
+Pages -- Future: public capability boundaries

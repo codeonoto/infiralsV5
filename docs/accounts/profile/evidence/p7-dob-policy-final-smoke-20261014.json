@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-14",
+  "phase": "P7 preparation",
+  "passed": true,
+  "origin": "http://127.0.0.1:3006",
+  "featureOffOrigin": "http://127.0.0.1:50832",
+  "checks": [
+    {
+      "name": "Feature-off preserves real password Auth, onboarding POST and private account",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "DOB purpose icon supports desktop hover/click/keyboard and mobile tap with existing themed popover",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Prepared capacity migration charges actual uploaded bytes after real Storage success",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Enabled candidate persists safe visitor and attached media; no-store and noindex",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Region suggestions require selection, canonical Save/reload, and reject street addresses through API and SQL",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Feature-off denies all profile API families and media; editor exposes no private fields",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Application flag is NOT a direct database/RPC kill switch",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Independent database release hold closes public RPC/media/owner operations while onboarding remains usable",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Calendar-only DOB policy accepts age 10, 15 and 19 through SQL, API and editor without exposing DOB",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Concurrent public admission and monthly media egress caps fail closed without corrupting profile state",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Receipt/data capacity preserves atomicity; inactive-owner cleanup claims only unattached objects",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Transactional recovery rehearsal denies projection/media/functions and preserves rows/receipts/reservations/onboarding",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Unavailable restriction survives frontend feature toggle; same receipt and media remain intact",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    }
+  ],
+  "injections": "Test-only moderation approval and synthetic budgets; disposable Auth CAPTCHA disabled. Real Auth/SQL/Storage. Grant rehearsal is a rolled-back SQL transaction, not hosted recovery."
+}

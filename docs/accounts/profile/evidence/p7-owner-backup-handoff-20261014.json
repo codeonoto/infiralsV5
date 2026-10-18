@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Owner-requested encrypted ZIP copy outside V5, on the same PC/drive; no cloud upload or raw key copy",
+  "folder": "S:/CoreProjects/INFIRALS-P7-Recovery-20261014",
+  "file": "infirals-p7-encrypted-recovery-pack-20261014.zip",
+  "bytes": 1212919,
+  "sha256": "bb66c42cee6dd981d2e2efc2a472cb45d5987a87afcb5006181a114dabf15ef6",
+  "sourceAndCopyHashMatched": true,
+  "existingFilesOverwritten": false,
+  "ownerManualOffDeviceCopy": "PENDING: owner will copy manually; not confirmed",
+  "rawKeyIncluded": false
+}

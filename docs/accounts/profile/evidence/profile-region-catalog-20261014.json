@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-14",
+  "source": "https://download.geonames.org/export/dump/",
+  "license": "CC BY 4.0; GeoNames attribution",
+  "transformation": "Countries, admin1 states/regions, populated-place cities15000 only; no coordinates, streets, buildings or postal codes retained. Labels bounded to 80 characters.",
+  "count": 35649,
+  "hashes": {
+    "cities15000.zip": "2fb16be8fede1f2c4b5d506517106fedf16e9e3d16b2e1c6b8f52c96ea7aa673",
+    "admin1CodesASCII.txt": "1da92a6323a5fec3176f3f743bf4cf4040fd56a876da55e46fbca23c863aa60a",
+    "countryInfo.txt": "c5997ea659df5bcf42509eb937064d172b2a998bb873608603e8421d714a9974"
+  },
+  "catalogSha256": "a7132dba816f335c381150dc38402f58255a79b06b94a4eefa8a1ab931ffa728"
+}

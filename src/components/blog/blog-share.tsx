@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { m } from "motion/react";
 import { useBlogMotionEnabled } from "./blog-ui-motion";
-import { LinkedinLogoIcon, LinkIcon, XLogoIcon } from "@phosphor-icons/react";
+import { LinkIcon } from "@phosphor-icons/react";
+import { LinkedinLogoIcon, XLogoIcon } from "@/components/brand-icons";
 import styles from "./blog.module.css";
 
 export function BlogShare({ slug, title }: { slug: string; title: string }) {

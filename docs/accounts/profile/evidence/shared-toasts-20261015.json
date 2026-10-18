@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-15T05:41:34.621Z",
+  "results": [
+    {
+      "name": "Visitor success toast fills over four seconds and closes while hovered",
+      "result": "PASS"
+    },
+    {
+      "name": "Information uses the same width and manual close works",
+      "result": "PASS"
+    },
+    {
+      "name": "Auth validation uses the same shared error component without submitting credentials",
+      "result": "PASS"
+    },
+    {
+      "name": "Mobile width, clipboard failure recovery and reduced-motion four-second expiry",
+      "result": "PASS"
+    },
+    {
+      "name": "Replacing the same toast restarts both its fill and full four-second lifetime",
+      "result": "PASS"
+    },
+    {
+      "name": "Dark profile uses its saved palette and retains readable toast text",
+      "result": "PASS"
+    },
+    {
+      "name": "Automatic notifications default to top-left on desktop and top-center on mobile",
+      "result": "PASS"
+    }
+  ],
+  "expectedGroups": 7,
+  "passed": true,
+  "scope": "Real local page UI and development-only dark fixture; clipboard failure injected; no member/database mutation",
+  "durationMs": 4000,
+  "fillTintPercent": 16,
+  "progressOpacity": 0.5
+}

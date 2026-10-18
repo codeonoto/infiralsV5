@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Five real encrypted targeted archives verify locally with same owner-verified portable key; no network, hosted restore, key display/transmission or plaintext output",
+  "verifiedArchives": 5,
+  "originalWindowsAccountRequired": false,
+  "hostedRestore": false,
+  "plaintextWritten": false,
+  "keyFingerprint": "b99e7b095e33",
+  "sameOwnerPhoneKey": true,
+  "rawMasterIncluded": false,
+  "windowsDpapiMasterIncluded": false,
+  "preparedFolder": "output/qa/p7-release/portable-recovery-pack-monitor",
+  "offDeviceCopy": "BLOCKED: owner manual copy still unconfirmed"
+}

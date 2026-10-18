@@ -45,9 +45,7 @@ export function EsportsHero() {
   const backgroundDrift = useRef<HTMLDivElement>(null);
   const foregroundDrift = useRef<HTMLDivElement>(null);
   const titleDrift = useRef<HTMLDivElement>(null);
-  const preferredMotion = useMotionPreference();
-  const [override, setOverride] = useState<boolean | null>(null);
-  const motion = override ?? preferredMotion;
+  const motion = useMotionPreference();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -267,10 +265,8 @@ export function EsportsHero() {
   }, [motion]);
 
   return <section ref={root} className={styles.journey} data-nav-tone="dark" aria-label="INFIRALS Esports: the journey to your next win">
-    <div className={styles.stage} role="group" aria-label="Scroll-controlled esports film" tabIndex={0} onKeyDown={event => {
-      if (event.key === "Enter" && event.target === event.currentTarget) { event.preventDefault(); setOverride(!motion); }
-    }}>
-      <p className="sr-only">Scroll down to advance the film, or up to rewind. Page Down and Page Up work too. Press Enter while this journey is focused to {motion ? "pause" : "enable"} video motion.</p>
+    <div className={styles.stage} role="group" aria-label="Scroll-controlled esports film" tabIndex={0}>
+      <p className="sr-only">Scroll down to advance the film, or up to rewind. Page Down and Page Up work too.</p>
       <div ref={camera} className={styles.camera} data-parallax-layer="background">
         <div ref={backgroundDrift} className={styles.drift}>
         <div ref={film} className={styles.film}>

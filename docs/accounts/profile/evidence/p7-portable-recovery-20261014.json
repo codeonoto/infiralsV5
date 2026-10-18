@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Three existing encrypted archives decoded and hash-verified with independent owner key; no DPAPI used for portable archive decoding, no hosted data/network/restore",
+  "keyFingerprint": "b99e7b095e33",
+  "verifiedBundles": [
+    "pre-profile-backup.p7bak",
+    "pre-profile-backup-before-apply-20261014.p7bak",
+    "pre-profile-backup-before-capacity-20261014.p7bak"
+  ],
+  "ownerPhoneKeySave": "OWNER_CONFIRMED_LOCKED_NOTE_AND_FULL_KEY_MATCH",
+  "encryptedEnvelope": "ignored output/qa/p7-release/portable-recovery-envelope.p7keys",
+  "rawKeyIncludedInEnvelope": false,
+  "rawKeyPrinted": false,
+  "keySentToPhoneByAgent": false,
+  "offDeviceBackupFiles": "BLOCKED: owner copy of encrypted files not yet confirmed",
+  "keyPurpose": "Decrypt backup archives, not INFIRALS login; key and files both needed",
+  "paidChanges": false,
+  "ownerHandoffFolder": "S:/CoreProjects/INFIRALS-P7-Recovery-20261014",
+  "ownerHandoff": "PASS: outside-V5 ZIP copy hash verified; same PC/drive"
+}

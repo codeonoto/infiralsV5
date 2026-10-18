@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Authenticated owner loads actual absent profile and empty library; account entry opens the owner dashboard",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "First profile Save persists; reload restores; private names and DOB are excluded from backend preview",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Visitor opens the actual saved public page with no editor preview dialog",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Confirmation controls clear curved edges and cart/bell remain circular at responsive sizes",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    }
+  ],
+  "moderation": "INJECTED approval, isolated test only",
+  "screenshots": [
+    "p4-private-preview.png",
+    "p4-private-preview-mobile.png"
+  ]
+}

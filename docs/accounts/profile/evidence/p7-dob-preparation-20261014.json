@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-14",
+  "scope": "Undeployed local P7 candidate; fresh disposable loopback Auth/PostgreSQL/PostgREST/Storage; synthetic users and moderation approval",
+  "requiredDob": "PASS: retained API/SQL requirement, private DTO exclusion and immutable saved DOB",
+  "purposeNotice": "PASS: desktop 1440px and mobile 320px; actual editor and privacy/terms pages",
+  "correction": "BLOCKED: intake/runbook prepared, privileged correction workflow not implemented",
+  "ageGuardianRegionPolicy": "BLOCKED: final policy unresolved; age-7 candidate floor provisional",
+  "retentionVendorLegalReview": "BLOCKED",
+  "build": "PASS: isolated production build .next-profile-p7 on port 3006",
+  "typecheck": "PASS",
+  "lint": {
+    "status": "PASS",
+    "errors": 0,
+    "existingWarnings": 1
+  },
+  "focusedChecks": {
+    "status": "PASS",
+    "count": 14
+  },
+  "smoke": {
+    "status": "PASS",
+    "count": 11,
+    "evidence": "p7-smoke-results-20261014.json"
+  },
+  "fullRun": "p7-full-service-environment-20261014.json (before disclosure changes)",
+  "productionReleaseGate": "BLOCKED",
+  "websiteDeployment": "NOT EXECUTED; not authorized",
+  "hostedChanges": "No live migrations, DOB corrections or real-data deletion",
+  "preservation": "Existing checkout/website 3001 and earlier output retained; only own disposable synthetic fixtures cleaned",
+  "screenshots": [
+    "p7-dob-notice-320-20261014.png"
+  ],
+  "documents": [
+    "../DOB-PURPOSE-AND-SAFEGUARDS.md",
+    "../P7-READINESS.md"
+  ]
+}

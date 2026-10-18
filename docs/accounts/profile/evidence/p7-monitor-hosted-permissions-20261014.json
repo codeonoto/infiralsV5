@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Actual hosted read-only grant and schema checks for direct app/member roles; no mutations",
+  "results": [
+    {
+      "role": "anon",
+      "cron_schema": false,
+      "cron_schedule_grant": true,
+      "cron_direct_insert": false,
+      "monitor_execute": false,
+      "snapshot_read": false
+    },
+    {
+      "role": "authenticated",
+      "cron_schema": false,
+      "cron_schedule_grant": true,
+      "cron_direct_insert": false,
+      "monitor_execute": false,
+      "snapshot_read": false
+    },
+    {
+      "role": "service_role",
+      "cron_schema": false,
+      "cron_schedule_grant": true,
+      "cron_direct_insert": false,
+      "monitor_execute": false,
+      "snapshot_read": false
+    },
+    {
+      "role": "member_profile_adapter",
+      "cron_schema": false,
+      "cron_schedule_grant": true,
+      "cron_direct_insert": false,
+      "monitor_execute": false,
+      "snapshot_read": false
+    }
+  ],
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "jobs": [
+    {
+      "jobname": "infirals-profile-p7-usage-monitor",
+      "schedule": "0 * * * *",
+      "active": true
+    }
+  ],
+  "serverTimezone": "UTC"
+}

@@ -1,0 +1,14 @@
+.card {
+  position:relative;
+  min-width:0;
+  border:1px solid var(--profile-glass-border,#ffffff8c);
+  border-radius:var(--profile-glass-radius,32px);
+  background:var(--profile-glass-background,linear-gradient(125deg,#ffffff70,#f3eaca50));
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--profile-glass-shadow,0 2px 5px #63583b0d,0 9px 18px -10px #63583b38,0 20px 30px -22px #63583b24,inset 0 1px 0 #ffffffa6);
+}
+@supports not (backdrop-filter:blur(1px)) { .card { background:#f0eadde8; } }
+.card[data-profile-card-style=standard] { padding:14px 16px 10px; color:var(--profile-text-color,#30372a); font-family:var(--font-profile-card),Arial,Helvetica,sans-serif; }
+.card[data-profile-card-style=standard] :is(h1,h2,h3) { font:500 13px/1.2 var(--font-profile-card),Arial,sans-serif; color:var(--profile-text-color,#30372a); letter-spacing:-.035em; text-transform:none; text-align:left; }
+@media(min-width:1600px) { .card[data-profile-card-style=standard] { padding:20px; }.card[data-profile-card-style=standard] :is(h1,h2,h3) { font-size:16px; } }

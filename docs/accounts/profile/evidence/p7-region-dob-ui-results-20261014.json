@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-14",
+  "scope": "Undeployed local candidate; synthetic isolated services only",
+  "status": "PASS",
+  "dobHelp": {
+    "status": "PASS",
+    "interactions": [
+      "desktop hover",
+      "click/keyboard activation",
+      "Escape",
+      "true 320px touch tap/outside dismissal"
+    ],
+    "surface": "Copies actual profile card glass background/border/shadow and profile font/text"
+  },
+  "regionPicker": {
+    "status": "PASS",
+    "catalogLabels": 35649,
+    "examples": [
+      "Bhopal, Madhya Pradesh, India",
+      "Madhya Pradesh, India"
+    ],
+    "checks": [
+      "address-containing city query suggestions",
+      "select replaces typed text",
+      "canonical actual Save/reload",
+      "MP alias keyboard selection",
+      "raw address Save blocked",
+      "Cancel restores saved region",
+      "API/SQL street rejection preserves saved location",
+      "anonymous/foreign Origin/feature-off/DB hold denial",
+      "true mobile suggestion tap; no horizontal overflow",
+      "development endpoint returns 404 in production"
+    ],
+    "externalLookup": "None; authenticated own-server POST; separate development-only static endpoint works at 3001"
+  },
+  "validation": {
+    "productionBuild": "PASS (.next-profile-p7, isolated 3006)",
+    "typecheck": "PASS",
+    "lint": "PASS: zero errors, one existing warning",
+    "focusedChecks": 15,
+    "currentP7SmokeGroups": 12,
+    "fullRegressions": "P2–P6/auth passed before final touch/dev-route/glass refinement; latest P7 smoke verifies refinements"
+  },
+  "migration": {
+    "file": "20261014102602_member_profile_region_selection.sql",
+    "sha256": "742ACFCE9AE0AAAD2B6D0326679C515B2E61534B1AA3B5C2E882C74C580F3578",
+    "hostedApplied": false
+  },
+  "screenshots": [
+    "p7-dob-help-touch-20261014.png",
+    "p7-region-touch-20261014.png"
+  ],
+  "websiteDeployment": "Not executed; not authorized",
+  "productionReleaseGate": "BLOCKED: existing P7 policy/operations/hosted prerequisites unchanged",
+  "overlayFollowup": {
+    "status": "PASS",
+    "idleLocationHelper": "Removed",
+    "inlineGeoNamesCredit": "Moved to Privacy page with attribution link",
+    "blur": "28px backdrop filter; stronger light/dark surface opacity; opaque fallback",
+    "browserVerified": [
+      "DOB popover computed backdrop-filter blur(28px)",
+      "Actual error toast computed backdrop-filter blur(28px)",
+      "Hover/keyboard/Escape/true touch preserved"
+    ],
+    "demonstratedFix": "Production CSS minifier dropped standard backdrop-filter when prefixed property was last; prefix-first order retains both in built CSS",
+    "screenshots": [
+      "p7-dob-help-touch-20261014.png",
+      "p7-profile-toast-blur-20261014.png"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+.badge { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; vertical-align:middle; margin-inline-start:5px; color:var(--profile-accent,#869653); cursor:help; border-radius:5px; line-height:1; }
+.badge svg { display:block; width:20px; height:24px; }
+.neutral { color:var(--profile-muted,#737766); }
+.manual svg { width:12px; height:12px; }
+.badge:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.unverified { display:inline-flex; align-items:center; flex-shrink:0; width:max-content; max-width:100%; padding:2px 6px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:6px; background:var(--profile-control-bg,#ffffff40); font:400 10px/1.4 var(--font-profile-card),Arial,Helvetica,sans-serif; color:var(--profile-muted,#737766); vertical-align:middle; white-space:nowrap; }
+.tooltip { z-index:1200; max-width:min(270px,calc(100vw - 32px)); padding:12px 14px; border:1px solid #ffffffad; border-radius:14px; color:#30372a; box-shadow:0 8px 28px #18201626; font:12px/1.5 var(--font-profile-card),Arial,Helvetica,sans-serif; }
+.tooltip[data-profile-theme=dark] { color:#f4f1e4; border-color:#ffffff25; }
+.tooltip strong { display:block; font-size:12px; font-weight:600; }
+.tooltip p { margin:5px 0 0; font-size:11px; line-height:1.5; }

@@ -1,7 +1,6 @@
 /* Route-scoped newspaper system. Layer order: masthead 40, overlay 60, dialog 61. */
 .realms-page,.realms-header,.realms-footer,.realms-menu { --realms-paper:#e2dedb; --realms-surface:#cdc6be; --realms-ink:#1d1d1b; --realms-accent:#c03f13; color:var(--realms-ink); background:var(--realms-paper); font-family:var(--font-realms-body),Georgia,serif; }
 body:has(.realms-page) { background:#e2dedb; }
-body:has(.realms-page) ::selection { background:#c03f13; color:#e2dedb; }
 .realms-page { padding:0 2.1vw; overflow:clip; position:relative; isolation:isolate; }
 .realms-page::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url('/assets/realms/paper-texture.webp') repeat; background-size:650px; opacity:.38; mix-blend-mode:multiply; }
 .realms-page h1,.realms-page h2,.realms-page h3 { font-family:var(--font-realms-display),Georgia,serif; font-weight:900; line-height:.9; letter-spacing:-.07em; text-transform:uppercase; }

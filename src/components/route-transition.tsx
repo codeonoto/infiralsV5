@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { useMotionPreference } from "@/lib/motion-preference";
+import { isAccountFlowRoute } from "@/lib/accounts/navigation";
 import "./route-transition.css";
 
 const navigationEvent = "infirals:navigate";
@@ -24,16 +25,31 @@ export function RouteTransition() {
   const pending = useRef(false);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousPath = useRef<string | null>(null);
-  const arrivalPending = useRef(pathname !== "/");
+  const arrivalPending = useRef(true);
 
   useLayoutEffect(() => {
     const element = surface.current;
     if (!element) return;
     const changed = previousPath.current !== null && previousPath.current !== pathname;
     previousPath.current = pathname;
+    // A profile reload hands straight to its section skeleton; route entries still use strips.
+    if (!changed && pathname === "/account/profile/edit" && performance.getEntriesByType("navigation").some(entry => (entry as PerformanceNavigationTiming).type === "reload")) {
+      arrivalPending.current = false;
+    }
     if (changed) {
       arrivalPending.current = false;
       document.documentElement.dataset.siteNavigated = "true";
+    }
+    if (isAccountFlowRoute(pathname)) {
+      arrivalPending.current = false;
+      delete document.documentElement.dataset.routeRefresh;
+      tween.current?.kill();
+      if (timeout.current) clearTimeout(timeout.current);
+      timeout.current = null;
+      pending.current = false;
+      gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
+      element.dataset.phase = "idle";
+      return;
     }
     if (!motion) {
       // The hydration snapshot is false; retain the server-painted reload cover.
@@ -48,28 +64,48 @@ export function RouteTransition() {
       return;
     }
     const reveal = () => {
+      if (timeout.current) clearTimeout(timeout.current);
       delete document.documentElement.dataset.routeRefresh;
       element.dataset.phase = "enter";
       const color = transitionColor;
       element.dataset.to = color;
       element.dataset.color = color;
+      const finish = () => {
+        tween.current?.kill();
+        gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
+        pending.current = false;
+        element.dataset.phase = "idle";
+        if (timeout.current) clearTimeout(timeout.current);
+        timeout.current = null;
+      };
+      // A throttled animation frame must never leave a blocking cover behind.
+      timeout.current = setTimeout(finish, 1800);
       tween.current = gsap.to(element.querySelectorAll(".site-transition-tile"), {
         clipPath: "inset(0% 100% 0% 0%)",
         backgroundColor: color,
         duration: tileDuration,
         stagger: tileStagger,
         ease: "power2.inOut",
-        onComplete: () => {
-        pending.current = false;
-        element.dataset.phase = "idle";
-        },
+        onComplete: finish,
       });
     };
     if (!changed) {
-      // Home refresh/preloading stays entirely with its existing loader.
+      // Full reloads, including Home, use the bootstrap-painted strips.
       if (!arrivalPending.current) return;
+      // Direct entries may already be painted before hydration. Never cover them late.
+      if (document.documentElement.dataset.routeRefresh !== "true") {
+        arrivalPending.current = false;
+        return;
+      }
       arrivalPending.current = false;
       pending.current = true;
+      let revealed = false;
+      const completeArrival = () => {
+        if (revealed) return;
+        revealed = true;
+        reveal();
+      };
+      timeout.current = setTimeout(completeArrival, 1800);
       element.dataset.color = transitionColor;
       gsap.set(element, { "--transition-color": element.dataset.color });
       element.dataset.phase = "leave";
@@ -80,9 +116,9 @@ export function RouteTransition() {
         let cancelled = false;
         let frame = 0;
         document.fonts.ready.then(() => {
-          if (!cancelled) frame = requestAnimationFrame(() => { if (!cancelled) reveal(); });
+          if (!cancelled) frame = requestAnimationFrame(() => { if (!cancelled) completeArrival(); });
         });
-        return () => { cancelled = true; cancelAnimationFrame(frame); };
+        return () => { cancelled = true; cancelAnimationFrame(frame); if (timeout.current) clearTimeout(timeout.current); };
       }
       gsap.set(tiles, { clipPath: "inset(0% 100% 0% 0%)", backgroundColor: element.dataset.color });
       tween.current = gsap.to(tiles, {
@@ -90,7 +126,7 @@ export function RouteTransition() {
         duration: tileDuration,
         stagger: tileStagger,
         ease: "power2.inOut",
-        onComplete: reveal,
+        onComplete: completeArrival,
       });
       return;
     }
@@ -120,16 +156,31 @@ export function RouteTransition() {
       element.dataset.color = color;
       gsap.set(element, { "--transition-color": color });
       gsap.set(element.querySelectorAll(".site-transition-tile"), { backgroundColor: color });
-      timeout.current = setTimeout(() => {
+      let committed = false;
+      const completeCover = () => {
+        if (committed) return;
+        committed = true;
+        if (timeout.current) clearTimeout(timeout.current);
+        timeout.current = null;
         tween.current?.kill();
-        tween.current = gsap.to(element.querySelectorAll(".site-transition-tile"), {
-          clipPath: "inset(0% 100% 0% 0%)", duration: tileDuration, stagger: tileStagger,
-          onComplete: () => { pending.current = false; element.dataset.phase = "idle"; },
-        });
-      }, 8000);
+        gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0%)" });
+        element.dataset.phase = "covered";
+        onCovered();
+        // Also release the cover if the destination fails to commit.
+        timeout.current = setTimeout(() => {
+          tween.current?.kill();
+          gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
+          pending.current = false;
+          element.dataset.phase = "idle";
+          timeout.current = null;
+        }, 8000);
+      };
+      // Preserve navigation even when RAF is throttled: the old fallback
+      // cancelled the tween before its router.push callback could run.
+      timeout.current = setTimeout(completeCover, 1800);
       tween.current = gsap.to(element.querySelectorAll(".site-transition-tile"), {
         clipPath: "inset(0% 0% 0% 0%)", duration: tileDuration, stagger: tileStagger, ease: "power2.inOut",
-        onComplete: () => { element.dataset.phase = "covered"; onCovered(); },
+        onComplete: completeCover,
       });
     }
     function navigate(href: string) {
@@ -139,7 +190,7 @@ export function RouteTransition() {
       if (destination.pathname === pathname) { router.push(target); return; }
       if (pending.current) return;
       document.documentElement.dataset.siteNavigated = "true";
-      if (!motion) { router.push(target); return; }
+      if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname)) { router.push(target); return; }
       router.prefetch(target);
       cover(() => router.push(target));
     }
@@ -159,7 +210,24 @@ export function RouteTransition() {
     function handleHistory() {
       if (window.location.pathname === pathname) return;
       document.documentElement.dataset.siteNavigated = "true";
-      if (motion) cover(() => {});
+      if (motion && !isAccountFlowRoute(pathname) && !isAccountFlowRoute(window.location.pathname)) {
+        // History already changed URL; cover synchronously before its destination paints.
+        const element = surface.current;
+        if (!element) return;
+        tween.current?.kill();
+        if (timeout.current) clearTimeout(timeout.current);
+        pending.current = true;
+        element.dataset.phase = "covered";
+        gsap.set(element.querySelectorAll(".site-transition-tile"), {
+          clipPath: "inset(0%)", backgroundColor: transitionColor,
+        });
+        timeout.current = setTimeout(() => {
+          gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
+          pending.current = false;
+          element.dataset.phase = "idle";
+          timeout.current = null;
+        }, 8000);
+      }
     }
     document.addEventListener("click", handleClick, true);
     window.addEventListener(navigationEvent, handleRequest);

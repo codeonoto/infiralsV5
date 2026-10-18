@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-14T16:24:18.095Z",
+  "status": "PASS_READONLY",
+  "scope": "Hosted aggregate snapshot/cadence review; no secret/member rows/object transfer",
+  "target": "uvyolagblkpfmagfxskg",
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "job": {
+    "jobid": "1",
+    "jobname": "infirals-profile-p7-usage-monitor",
+    "schedule": "0 * * * *",
+    "command": "SELECT member_profile.record_operations_monitor();",
+    "active": true,
+    "username": "postgres"
+  },
+  "runs": [
+    {
+      "status": "succeeded",
+      "start_time": "2026-10-14T16:00:00.184Z",
+      "end_time": "2026-10-14T16:00:00.223Z"
+    },
+    {
+      "status": "succeeded",
+      "start_time": "2026-10-14T15:00:00.180Z",
+      "end_time": "2026-10-14T15:00:00.198Z"
+    }
+  ],
+  "snapshot": {
+    "observed_at": "2026-10-14T16:00:00.185Z",
+    "report": {
+      "status": "PASS",
+      "metrics": [
+        {
+          "cap": 50000000,
+          "name": "logical-private",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 500000000,
+          "name": "media-charged",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 1000000000,
+          "name": "media-egress-month",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 500000000,
+          "name": "physical-database",
+          "used": 17602227,
+          "state": "OK"
+        },
+        {
+          "cap": 100,
+          "name": "processing-hour",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 5000,
+          "name": "public-hour",
+          "used": 0,
+          "state": "OK"
+        },
+        {
+          "cap": 25000000,
+          "name": "receipt-subset",
+          "used": 0,
+          "state": "OK"
+        }
+      ],
+      "meterScope": "Logical profile counters and database size; not complete provider egress/Storage/CPU billing usage",
+      "alertDelivery": "NOT_CONFIGURED",
+      "releaseEnabled": false,
+      "cleanupPerformed": false,
+      "cleanupCandidates": 0,
+      "maintenanceEnabled": false
+    }
+  },
+  "inventory": {
+    "database_bytes": "17602227",
+    "storage_objects": 0,
+    "profile_assets": 0,
+    "own_cron_history_rows": 2
+  },
+  "regularHourlyObserved": true,
+  "providerMeters": "BLOCKED: dashboard usage/plan/CPU not read by SQL",
+  "physicalMediaRecovery": "NOT_APPLICABLE_CURRENT_EMPTY_MEDIA; future coherent recovery rehearsal required",
+  "changes": false
+}

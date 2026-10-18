@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-17",
+  "status": "PASS",
+  "target": "infirals-v5 snapshot restored ONLY to fresh loopback PostgreSQL",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p7-recovery-XUzJqO",
+  "port": 55446,
+  "encryptedBundle": "ignored output/qa/p7-release/pre-profile-backup-before-account-email-20261017.p7bak",
+  "archiveSha256": "bfd2e5b06242d1958528a933b10013f8ca766045b310a265feb9293c2ea4a367",
+  "checks": {
+    "public.account_profiles": {
+      "rows": 5,
+      "fingerprint": "8a41602bdc4061f282a586f0864735b8"
+    },
+    "auth.users": {
+      "rows": 5,
+      "fingerprint": "54e88ae3c79818a244b3278bbc74b3c7"
+    },
+    "auth.identities": {
+      "rows": 5,
+      "fingerprint": "c9cb01bdacfc81b26890fd040df88d73"
+    },
+    "storage.buckets": {
+      "rows": 1,
+      "fingerprint": "f7409e65beb785b3aff1268ebff15266"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.account_deletions": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.assets": {
+      "rows": 2,
+      "fingerprint": "e9815c4b2811feb237412fc744367328"
+    },
+    "member_profile.attachments": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.blocks": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.budgets": {
+      "rows": 1,
+      "fingerprint": "0cae1093155d0499a5462b2dd28d3f3b"
+    },
+    "member_profile.catalog": {
+      "rows": 750,
+      "fingerprint": "b172f4eb22bdb712feec2f1cc67df0db"
+    },
+    "member_profile.connection_flows": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.content": {
+      "rows": 5,
+      "fingerprint": "fb5bb84ddbc69c0b2b59d4b40dee8143"
+    },
+    "member_profile.discord_visibility": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.favourites": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.gallery": {
+      "rows": 69,
+      "fingerprint": "6a60ac3b9f4205ac333b624acc2addb6"
+    },
+    "member_profile.group_members": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.groups": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.http_receipts": {
+      "rows": 22,
+      "fingerprint": "79d1ea16229641e89863dabea0b1f3c3"
+    },
+    "member_profile.library": {
+      "rows": 1,
+      "fingerprint": "79c8d005a0d9339f5d0fb409b57cb56f"
+    },
+    "member_profile.manual_connection_counts": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.notification_history": {
+      "rows": 22,
+      "fingerprint": "0cd354a839a49253f8aac76c6535009d"
+    },
+    "member_profile.operations": {
+      "rows": 65,
+      "fingerprint": "bb8872ca1c327f3d9d8d9fd80cf0161f"
+    },
+    "member_profile.operations_monitor": {
+      "rows": 1,
+      "fingerprint": "1435b50bf20d7701a6d7b29f888e4f75"
+    },
+    "member_profile.overviews": {
+      "rows": 5,
+      "fingerprint": "ff8235a1b23af9ac29eae7b222a621ca"
+    },
+    "member_profile.preferences": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.presence": {
+      "rows": 4,
+      "fingerprint": "215b5c7cad1b404ff011ac41c400c1d7"
+    },
+    "member_profile.proofs": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.region_catalog": {
+      "rows": 35649,
+      "fingerprint": "d99c63766a05e06c789bac1f0cfc38e6"
+    },
+    "member_profile.relationships": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.release_counters": {
+      "rows": 35,
+      "fingerprint": "d10c73e6a98a3415e2fd922cf547e72e"
+    },
+    "member_profile.release_settings": {
+      "rows": 1,
+      "fingerprint": "43a2176b7e5e49765275540c6db94b2b"
+    },
+    "member_profile.request_counters": {
+      "rows": 64,
+      "fingerprint": "ab1fc2482d6c7e9a8a2dff96d8b4a2f8"
+    },
+    "member_profile.session_devices": {
+      "rows": 2,
+      "fingerprint": "407f554639c1aeb97f15ac3f6c0c0d82"
+    },
+    "member_profile.state": {
+      "rows": 5,
+      "fingerprint": "127bbd4a8a793386273a1f9004546e7d"
+    },
+    "member_profile.steam_imports": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.username_reservations": {
+      "rows": 7,
+      "fingerprint": "9aa3be6ea40dd61116e49098bb99cbbb"
+    }
+  },
+  "restoreWarningPresent": false,
+  "platformWideBackup": false,
+  "limitations": "Selected public/auth/storage/member_profile schemas, data, schema ACLs and role names. Not a complete managed-platform backup; provider config, role passwords, outside-schema objects and physical Storage files are excluded.",
+  "hostedRestorePerformed": false,
+  "hostedDataMutated": false
+}

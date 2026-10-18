@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS_LOCAL_CANDIDATE",
+  "productionReleaseGate": "BLOCKED",
+  "scope": "Synthetic actual loopback Auth/PostgreSQL/PostgREST/private Storage/Next/browser; no hosted writes or real-child data",
+  "policy": {
+    "minimumAge": null,
+    "dob": "required/private, calendar-valid, non-future, immutable after Save",
+    "guardianStep": "Not added, as owner requested",
+    "audience": "Owner reports mainly minors; legal classification not certified",
+    "futureServiceEligibility": "Independent; not connected"
+  },
+  "migration": {
+    "file": "supabase/migrations/20261014213000_member_profile_dob_calendar_only.sql",
+    "sha256": "C4080533B454B8F7E24C3443A8BA258E3D5553B4785FA601D43D4A5122D1418C",
+    "scope": "Applied only to this fresh disposable local database; hosted-unapplied",
+    "intendedOrder": "After original P2/P3/P7/region and actual-byte capacity package",
+    "trafficEnable": false,
+    "dataBackfill": false,
+    "permissionsExpanded": false
+  },
+  "checks": {
+    "finalP7Smoke": {
+      "status": "PASS",
+      "groups": 13,
+      "evidence": "docs/accounts/profile/evidence/p7-dob-policy-final-smoke-20261014.json"
+    },
+    "fullBeforeYearZeroRefinement": {
+      "status": "PASS",
+      "p7Groups": 12,
+      "authAccountTests": 11,
+      "regressions": [
+        {
+          "phase": "P6",
+          "groups": 9,
+          "status": "PASS",
+          "evidence": "docs/accounts/profile/evidence/p7-full-run/p6-browser-results-20261014.json"
+        },
+        {
+          "phase": "P5",
+          "groups": 12,
+          "status": "PASS",
+          "evidence": "docs/accounts/profile/evidence/p7-full-run/p5-browser-results-20261014.json"
+        },
+        {
+          "phase": "P4",
+          "groups": 22,
+          "status": "PASS",
+          "evidence": "docs/accounts/profile/evidence/p7-full-run/p4-browser-results-20261014.json"
+        },
+        {
+          "phase": "P3",
+          "groups": 27,
+          "status": "PASS",
+          "evidence": "docs/accounts/profile/evidence/p7-full-run/p3-api-results-20261014.json"
+        },
+        {
+          "phase": "P2",
+          "groups": 6,
+          "status": "PASS",
+          "evidence": "docs/accounts/profile/evidence/p7-full-run/p2-supabase-service-results-20261014.json"
+        }
+      ],
+      "evidence": "docs/accounts/profile/evidence/p7-dob-policy-full-service-environment-20261014.json",
+      "scope": "Full run preceded final year-zero rejection; final fresh smoke/production build verifies that refinement with latest capacity migration"
+    },
+    "focused": {
+      "status": "PASS",
+      "groups": 15,
+      "command": "node --conditions=react-server --test tests/profile-p7-boundary.test.mjs tests/profile-p3-boundary.test.mjs tests/profile-reconciliation.test.mjs"
+    },
+    "build": "PASS: both isolated production compilations",
+    "typecheck": "PASS: final npm run typecheck",
+    "lint": "PASS: zero errors, one existing unused source warning in import-profile-game-catalog.mjs",
+    "calendarPolicy": "Synthetic age 10/15/19 accepted by SQL, initial API Save and actual editor Save; public JSON excludes DOB; missing/year-zero/impossible/future DOB and saved-date changes denied; internal normalization EXECUTE denied",
+    "runtime": "Only website3001 remains on relevant ports, /auth HTTP200; disposable test services stopped"
+  },
+  "existingMigrations": [
+    {
+      "file": "supabase/migrations/202610110001_account_profiles.sql",
+      "sha256": "A8BD29440048EBA039C7179BF08FE8470BD3AD7750EEED0A0002FAA1A54BE033",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/20261014032728_member_profile_p2.sql",
+      "sha256": "22EBE42F5CD74BBEEB20600CA5B59A16D3464E2076BC75995E93752C56AD7098",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485F64ABEE14B1446EC4CB920FF8504BE749D9BEB5BF9300488A0A3BB4",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/20261014092355_member_profile_p7_release_operations.sql",
+      "sha256": "B2E7AEC157E5E26EC49F527E84AACC5FC13CE620BAE017B971CBAB8D33785DEF",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/20261014102602_member_profile_region_selection.sql",
+      "sha256": "742ACFCE9AE0AAAD2B6D0326679C515B2E61534B1AA3B5C2E882C74C580F3578",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+      "sha256": "773BDDE687FCAEAE15C0D297774821435BB2AEB103D622596FF088EB8DA0EA70",
+      "unchanged": true
+    }
+  ],
+  "injections": "Synthetic CAPTCHA/budgets and test-only moderation approval; public assets may be requested by browsers. No production CAPTCHA/moderation/guardian proof.",
+  "limits": [
+    "Hosted backend retains prior age-14 SQL; additive candidate migration hosted-unapplied",
+    "No deployed preview/website or public launch",
+    "Children/guardian/region/vendor/DOB-necessity/correction/withdrawal/retention review unresolved",
+    "New policy does not approve a legal exemption or verified age"
+  ],
+  "paidChanges": false,
+  "hostedDataChanged": false
+}

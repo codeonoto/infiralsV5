@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "infirals-v5",
+  "modernServerKey": true,
+  "authAdminRead": true,
+  "storageAdminRead": true,
+  "buckets": 0,
+  "secretValuesExposed": false,
+  "scope": "Read-only key validation; no user data retained, no email or mutation",
+  "websiteDeployment": false
+}

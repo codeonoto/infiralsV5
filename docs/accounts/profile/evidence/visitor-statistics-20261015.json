@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-15",
+  "passed": true,
+  "checks": [
+    "Full-library metrics include non-favourites and exclude private identity/gamertags/row IDs",
+    "Visitor renders shared Overview Stats graph and Game Activities radar without selected favourites",
+    "Desktop and mobile charts render without horizontal overflow",
+    "Removing games refreshes public charts to truthful visitor empty states"
+  ],
+  "scope": "Disposable real Auth/API/Postgres/browser; no hosted member writes"
+}

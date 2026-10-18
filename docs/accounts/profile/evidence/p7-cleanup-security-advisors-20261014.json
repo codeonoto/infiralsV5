@@ -1,0 +1,226 @@
+{
+  "date": "2026-10-14",
+  "scope": "Actual Supabase security advisor scan after held cleanup safety DDL; no provider/security configuration changed",
+  "status": "SCAN_COMPLETE_WARNINGS_REMAIN",
+  "target": "uvyolagblkpfmagfxskg",
+  "lints": [
+    {
+      "name": "rls_enabled_no_policy",
+      "title": "RLS Enabled No Policy",
+      "level": "INFO",
+      "facing": "EXTERNAL",
+      "categories": [
+        "SECURITY"
+      ],
+      "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+      "count": 11,
+      "findings": [
+        {
+          "detail": "Table \\`member_profile.budgets\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "budgets",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.catalog\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "catalog",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.gallery\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "gallery",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.http_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "http_receipts",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.operations_monitor\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "operations_monitor",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.overviews\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "overviews",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.proofs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "proofs",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.region_catalog\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "region_catalog",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.release_counters\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "release_counters",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.request_counters\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "request_counters",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Table \\`member_profile.username_reservations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "username_reservations",
+            "type": "table",
+            "schema": "member_profile"
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        }
+      ]
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "title": "Public Can Execute SECURITY DEFINER Function",
+      "level": "WARN",
+      "facing": "EXTERNAL",
+      "categories": [
+        "SECURITY"
+      ],
+      "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+      "count": 2,
+      "findings": [
+        {
+          "detail": "Function `public.get_member_overview(username text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_member_overview`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+          "metadata": {
+            "name": "get_member_overview",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "username text",
+            "security_definer": true
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Function `public.rls_auto_enable()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+          "metadata": {
+            "name": "rls_auto_enable",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "",
+            "security_definer": true
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        }
+      ]
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+      "level": "WARN",
+      "facing": "EXTERNAL",
+      "categories": [
+        "SECURITY"
+      ],
+      "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+      "count": 3,
+      "findings": [
+        {
+          "detail": "Function `public.complete_account_profile(p_username text, p_marketing_opt_in boolean, p_terms_accepted boolean)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/complete_account_profile`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+          "metadata": {
+            "name": "complete_account_profile",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "p_username text, p_marketing_opt_in boolean, p_terms_accepted boolean",
+            "security_definer": true
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Function `public.get_member_overview(username text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_member_overview`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+          "metadata": {
+            "name": "get_member_overview",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "username text",
+            "security_definer": true
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        },
+        {
+          "detail": "Function `public.rls_auto_enable()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+          "metadata": {
+            "name": "rls_auto_enable",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "",
+            "security_definer": true
+          },
+          "observed_at": "2026-10-14T17:49:51.911Z"
+        }
+      ]
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "title": "Leaked Password Protection Disabled",
+      "level": "WARN",
+      "facing": "EXTERNAL",
+      "categories": [
+        "SECURITY"
+      ],
+      "description": "Leaked password protection is currently disabled.",
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+      "count": 1,
+      "findings": [
+        {
+          "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+          "metadata": {
+            "type": "auth",
+            "entity": "Auth"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": "Private RLS without policy is reviewed as intentional deny-by-default, not blanket permission to add policies. Public sanitized projection/authenticated onboarding are deliberate definer interfaces and remain held/validated. Public rls_auto_enable helper and disabled leaked-password protection remain recorded provider/baseline review items. No claim of zero advisories or production clearance."
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-14",
+  "scope": "Existing localhost:3001 candidate with real hosted Auth; owner-controlled account, secrets not retained",
+  "emailCode": {
+    "status": "PASS",
+    "receipt": "OWNER_CONFIRMED",
+    "signIn": "OWNER_CONFIRMED and browser verified /account, heading and Sign out/profile edit controls"
+  },
+  "google": {
+    "status": "PASS",
+    "scope": "Real hosted Google OAuth -> corrected exact localhost callback -> existing private account",
+    "initialFailure": "Callback query mismatch with exact allowlist fell back to production homepage",
+    "fix": "Normal /account destination omitted from callback query; callback defaults account",
+    "verification": "Owner confirmed return; browser account shows Google sign-in method"
+  },
+  "discord": {
+    "status": "PASS",
+    "scope": "Real Discord OAuth to localhost account",
+    "verification": "Owner confirmed; prior independent browser check showed account controls and Discord method after port 3001 was restored"
+  },
+  "recovery": {
+    "status": "PASS",
+    "verification": "OWNER_CONFIRMED completion of requested recovery and password sign-in step; no independent password replay; password and code not retained"
+  },
+  "captcha": {
+    "status": "NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "hostedPreview": "NOT_DEPLOYED",
+  "passwordMinimum": {
+    "requested": 8,
+    "localStatus": "PASS",
+    "providerStatus": "PASS",
+    "checks": "Nine auth validation/navigation/draft tests passed; typecheck PASS; lint zero errors, one existing warning",
+    "deployment": "Local source only; website not deployed",
+    "providerVerification": "Owner action-time confirmation; saved minimum 8, reloaded and reopened dashboard showed 8 with Save disabled",
+    "screenshot": "output/qa/p7-release/password-minimum-eight-saved.png"
+  }
+}

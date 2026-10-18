@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-16T19:26:51.903Z",
+  "status": "DRY_RUN_PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "migration": "supabase/migrations/20261017201000_member_profile_initial_visibility.sql",
+  "sha256": "63cc246f8861cada88b3a5c299a9d5ee31ea6959b29783e30d4df9b0f7ec1e26",
+  "checks": {
+    "saved_profiles_preserved": true,
+    "all_members_provisioned": true,
+    "private_fields_absent": true,
+    "signup_dates_present_in_editor": true,
+    "trigger_not_public": true,
+    "initialized_profiles": 0,
+    "repaired_dates": 0,
+    "initial_revisions_ready": true,
+    "reported_profile_visible": true
+  },
+  "accountDataAndReleaseSettingsPreserved": true,
+  "websiteDeployment": false,
+  "githubPush": false
+}

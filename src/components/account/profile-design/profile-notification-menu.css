@@ -1,0 +1,151 @@
+.notification-menu {
+  position:relative; isolation:isolate; z-index:1200; width:360px;
+  max-width:calc(100vw - 24px); padding:16px 18px 8px; overflow:hidden;
+  border:0; border-radius:22px;
+  background:var(--profile-glass-background,#fff); color:var(--profile-text-color,#444);
+  box-shadow:0 8px 24px #0000000d,inset 0 0 0 1px color-mix(in srgb,currentColor 8%,transparent);
+  font:14px/1.3 Arial,Helvetica,sans-serif;
+  transform-origin:var(--radix-popover-content-transform-origin);
+  animation:desktop-dropdown-enter .2s ease-out;
+}
+.notification-menu[data-navbar] { font-family:var(--font-body),Arial,sans-serif; }
+.notification-menu-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.notification-menu-heading h2 { margin:0; font:10px/1.4 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.65; }
+.notification-menu-actions { display:flex; gap:2px; }
+.notification-menu-actions :is(button,a,span) { display:grid; place-items:center; width:26px; height:28px; padding:0; border:0; border-radius:7px; background:transparent; color:inherit; cursor:pointer; opacity:.65; }
+.notification-menu-actions :is(button,a):hover { opacity:1; background:color-mix(in srgb,currentColor 7%,transparent); }
+.notification-menu-actions button:disabled { opacity:.25; cursor:default; }
+.notification-menu-filters { display:flex; align-items:center; justify-content:space-between; gap:2px; padding-bottom:10px; border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent); }
+.notification-menu-filters > :is(button,span) { display:flex; align-items:center; justify-content:center; gap:5px; min-height:30px; padding:5px 7px; border:0; border-radius:7px; color:inherit; background:transparent; font:inherit; font-size:13px; line-height:1.3; white-space:nowrap; cursor:pointer; }
+.notification-menu-filters > :is([aria-pressed=true],[data-active]),.notification-menu-filters > button:hover { background:color-mix(in srgb,currentColor 7%,transparent); }
+.notification-filter-dot { display:block; flex-shrink:0; width:5px; height:5px; border-radius:50%; background:var(--notification-category,#df4545); }
+[data-category=requests] { --notification-category:#1eaa62; --notification-category-ink:#fff; }
+[data-category=mentions],[data-category="view all"] { --notification-category:#df4545; --notification-category-ink:#fff; }
+[data-category=system] { --notification-category:#3478dc; --notification-category-ink:#fff; }
+[data-category=mixed] { --notification-category:#fff100; --notification-category-ink:#151515; }
+.notification-menu-scroll { max-height:min(300px,calc(100dvh - 200px)); overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,currentColor 18%,transparent) transparent; }
+.notification-menu-list { margin:0; padding:3px 0; list-style:none; }
+.notification-menu-list li { display:flex; align-items:center; gap:8px; }
+.notification-menu-list li + li { border-top:1px solid color-mix(in srgb,currentColor 8%,transparent); }
+.notification-menu-item { display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0; padding:13px 0; border:0; border-radius:8px; background:transparent; color:inherit; text-decoration:none; text-align:left; font:inherit; cursor:pointer; }
+.notification-menu-item:is(:hover,:focus-visible) { background:color-mix(in srgb,currentColor 5%,transparent); }
+.notification-menu-avatar { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; border-radius:50%; background:color-mix(in srgb,currentColor 8%,transparent); }
+.notification-menu-avatar svg { width:17px; height:17px; }
+.notification-menu-copy { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+.notification-menu-copy strong { font-size:17px; font-weight:400; line-height:1.2; overflow-wrap:anywhere; }
+.notification-menu-copy time { font:10px/1.4 Arial,Helvetica,sans-serif; opacity:.55; }
+.notification-menu-request { margin-top:2px; font:10px/1.3 Arial,Helvetica,sans-serif; opacity:.65; }
+.notification-mark-read { display:grid; place-items:center; flex-shrink:0; width:28px; height:28px; padding:0; border:0; border-radius:7px; color:inherit; background:color-mix(in srgb,currentColor 6%,transparent); cursor:pointer; }
+button.notification-mark-read:hover:not(:disabled) { background:color-mix(in srgb,currentColor 12%,transparent); }
+.notification-mark-read[data-read=true] { background:transparent; opacity:.35; cursor:default; }
+.notification-menu-list li[data-read=false] .notification-menu-avatar { background:var(--notification-category); color:var(--notification-category-ink); }
+.notification-menu-list li[data-read=true] .notification-menu-item { opacity:.45; }
+.notification-menu-empty { min-height:160px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:22px 16px; text-align:center; }
+.notification-menu-empty > svg { opacity:.4; }
+.notification-menu-empty strong { font:inherit; font-size:16px; font-weight:400; }
+.notification-menu-empty p { max-width:250px; margin:0; font:12px/1.5 Arial,Helvetica,sans-serif; opacity:.6; }
+.notification-menu-retry { border:0; border-radius:8px; padding:7px 14px; color:inherit; background:color-mix(in srgb,currentColor 8%,transparent); font:inherit; cursor:pointer; }
+.notification-menu :is(button,a):focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
+.notification-menu-tone { position:absolute; inset:0; padding:inherit; border-radius:inherit; pointer-events:none; clip-path:inset(100%); }
+.notification-bell-trigger { position:relative; }
+.notification-bell-trigger .notification-unread-badge { position:absolute; top:-5px; right:-6px; display:grid; place-items:center; min-width:19px; height:19px; padding:0 5px; border-radius:20px; background:var(--notification-category,#fff100); color:var(--notification-category-ink,#151515); font:700 10px/1 Arial,Helvetica,sans-serif; box-shadow:0 0 0 2px var(--nav-control-bg,var(--profile-glass-background,#fff)); }
+.notification-menu-filters small.notification-count { display:grid; place-items:center; min-width:17px; height:17px; padding:0 4px; border-radius:20px; background:var(--notification-category,#fff100); color:var(--notification-category-ink,#151515); font:700 9px/1 Arial,Helvetica,sans-serif; }
+@media(max-width:480px) {
+  .notification-menu { padding:14px 12px 6px; }
+  .notification-menu-filters > :is(button,span) { gap:4px; padding:5px 4px; min-height:36px; font-size:12px; }
+  .notification-menu-actions :is(button,a,span),.notification-mark-read { min-width:30px; height:34px; }
+  .notification-menu-heading h2 { font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) { .notification-menu { animation:none; } }
+:root[data-motion=off] .notification-menu { animation:none; }
+
+/* Notification menu follows the profile's glass cards and compact controls. */
+.notification-menu { width:420px; padding:18px; border:1px solid var(--profile-glass-border,#ffffffad); border-radius:24px; background:var(--profile-glass-background,#f4f0e6); color:var(--profile-text-color,#30372a); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 16px 48px #30372a24,inset 0 1px 0 #ffffff70; font:12px/1.5 var(--font-profile-card),Arial,Helvetica,sans-serif; }
+.notification-menu-heading { margin-bottom:16px; gap:12px; }
+.notification-menu-heading h2 { font:500 18px/1.2 var(--font-profile-card),Arial,Helvetica,sans-serif; letter-spacing:-.035em; text-transform:none; opacity:1; }
+.notification-menu-actions { gap:5px; }
+.notification-menu-actions :is(button,a,span) { width:30px; height:30px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:10px; background:var(--profile-control-bg,#ffffff40); opacity:1; }
+.notification-menu-actions svg { width:16px; height:16px; }
+.notification-menu-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:4px; margin-bottom:14px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:13px; background:var(--profile-control-bg,#ffffff40); }
+.notification-menu-filters > :is(button,span) { min-width:0; gap:5px; min-height:34px; padding:6px 5px; border-radius:9px; font-size:11px; font-weight:500; }
+.notification-menu-filters > :is([aria-pressed=true],[data-active]) { background:var(--profile-text-color,#30372a); color:var(--profile-theme-start,#fff9e8); }
+.notification-menu-filters > button[aria-pressed=true]:hover { background:var(--profile-text-color,#30372a); }
+.notification-filter-dot { width:5px; height:5px; }
+.notification-menu-scroll { max-height:min(400px,calc(100dvh - 230px)); padding-right:7px; scrollbar-gutter:stable; }
+.notification-menu-list { display:flex; flex-direction:column; gap:9px; padding:2px 0 5px; }
+.notification-menu-list li,.notification-menu-list li + li { position:relative; align-items:center; padding:10px; gap:8px; border:1px solid var(--profile-control-border,#ffffff91); border-radius:16px; background:var(--profile-control-bg,linear-gradient(110deg,#fffef296,#ffffff3d)); }
+.notification-menu-item { align-items:center; gap:11px; padding:3px 0; border-radius:10px; }
+.notification-menu-avatar { width:38px; height:38px; border-radius:12px; }
+.notification-menu-avatar svg { width:19px; height:19px; }
+.notification-menu-list li[data-read=false] .notification-menu-avatar { background:color-mix(in srgb,var(--notification-category) 14%,transparent); color:var(--notification-category); }
+.notification-menu-copy { gap:5px; }
+.notification-menu-copy strong { font:500 13px/1.4 var(--font-profile-card),Arial,Helvetica,sans-serif; letter-spacing:-.015em; }
+.notification-menu-copy time { font:10px/1.4 var(--font-profile-card),Arial,Helvetica,sans-serif; opacity:.6; }
+.notification-menu-request { display:inline-flex; margin-top:2px; padding:3px 7px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:7px; background:var(--profile-control-bg,#ffffff40); font:500 10px/1.3 var(--font-profile-card),Arial,Helvetica,sans-serif; opacity:1; }
+.notification-mark-read { width:28px; height:28px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:9px; background:var(--profile-control-bg,#ffffff40); }
+.notification-mark-read[data-read=true] { border-color:transparent; }
+.notification-menu-list li[data-read=true] .notification-menu-item { opacity:.6; }
+.notification-menu-empty { min-height:210px; padding:28px 16px; gap:12px; border:1px dashed var(--profile-control-border,#ffffffad); border-radius:18px; background:var(--profile-control-bg,#ffffff20); }
+.notification-menu-empty > svg { box-sizing:content-box; padding:13px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:17px; opacity:.75; }
+.notification-menu-empty strong { font:500 15px/1.4 var(--font-profile-card),Arial,Helvetica,sans-serif; }
+.notification-menu-empty p { font-family:inherit; font-size:12px; }
+.notification-menu-retry { border:1px solid var(--profile-control-border,#ffffffad); min-height:32px; border-radius:10px; }
+.notification-menu[data-navbar] { font-family:var(--font-profile-card),Arial,Helvetica,sans-serif; }
+@media(max-width:480px) {
+ .notification-menu { width:calc(100vw - 24px); padding:14px; border-radius:21px; }
+ .notification-menu-heading { margin-bottom:12px; }
+ .notification-menu-heading h2 { font-size:16px; }
+ .notification-menu-actions { gap:4px; }
+ .notification-menu-actions :is(button,a,span) { min-width:30px; height:32px; }
+ .notification-menu-filters > :is(button,span) { min-height:38px; font-size:10px; padding:6px 3px; gap:4px; }
+ .notification-menu-scroll { max-height:min(380px,calc(100dvh - 225px)); padding-right:5px; }
+ .notification-menu-list li { padding:9px; }
+ .notification-menu-copy strong { font-size:12px; }
+ .notification-menu-avatar { width:34px; height:34px; }
+ .notification-mark-read { width:32px; height:36px; }
+}
+.notification-menu-list li:has(.notification-request-actions) { flex-wrap:wrap; }
+.notification-menu-list li:has(.notification-request-actions) .notification-menu-item { flex:1 1 calc(100% - 40px); }
+.notification-request-actions { display:flex; order:3; width:100%; padding-left:49px; align-items:center; gap:6px; }
+.notification-request-actions button,.notification-request-actions > span { display:inline-flex; align-items:center; justify-content:center; height:30px; padding:5px 11px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:9px; background:var(--profile-control-bg,#ffffff40); color:inherit; font:500 11px/1.3 var(--font-profile-card),Arial,Helvetica,sans-serif; cursor:pointer; }
+.notification-request-actions button:first-child,.notification-request-actions > span:first-child { background:var(--profile-text-color,#30372a); color:var(--profile-theme-start,#fff9e8); }
+.notification-request-actions button:disabled { opacity:.45; cursor:wait; }
+/* Public navbar tone layers need their own tokens instead of profile-page defaults. */
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] {
+ --profile-control-bg:color-mix(in srgb,currentColor 5%,transparent);
+ --profile-control-border:color-mix(in srgb,currentColor 14%,transparent);
+}
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-tone {
+ --profile-control-bg:color-mix(in srgb,currentColor 5%,transparent);
+ --profile-control-border:color-mix(in srgb,currentColor 14%,transparent);
+}
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-tone[data-skin=dark] { --notification-selected-bg:#f3f2e8; --notification-selected-ink:#20231e; }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-tone[data-skin=white] { --notification-selected-bg:#30372a; --notification-selected-ink:#fff9e8; }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] { --notification-selected-bg:#30372a; --notification-selected-ink:#fff9e8; }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-list li,
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-empty { background:color-mix(in srgb,currentColor 4%,transparent); border-color:color-mix(in srgb,currentColor 12%,transparent); }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-filters { background:color-mix(in srgb,currentColor 4%,transparent); border-color:color-mix(in srgb,currentColor 12%,transparent); }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-filters > :is([aria-pressed=true],[data-active]),
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-filters > button[aria-pressed=true]:hover,
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-request-actions > :first-child { background:var(--notification-selected-bg); color:var(--notification-selected-ink); }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-actions :is(button,a,span),
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-mark-read,
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-request-actions > :is(button,span) { border-color:color-mix(in srgb,currentColor 14%,transparent); }
+/* The main content may inherit a dark navbar before its clipped layer is painted. */
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar] .notification-menu-tone { font-family:inherit; }
+
+/* Remove only the outer menu edge and tone-layer inset outline. */
+.notification-menu { border:0; box-shadow:0 16px 48px #30372a24; }
+.notification-menu .notification-menu-tone { border:0; box-shadow:none; }
+.notification-menu .notification-menu-list li,
+.notification-menu .notification-menu-filters,
+.notification-menu .notification-menu-empty,
+.notification-menu .notification-menu-actions :is(button,a,span),
+.notification-menu .notification-mark-read,
+.notification-menu .notification-request-actions > :is(button,span),
+.notification-menu .notification-menu-request,
+.notification-menu .notification-menu-retry,
+.notification-menu .notification-menu-empty > svg { border-color:transparent!important; }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar][data-menu-skin=dark] { --notification-selected-bg:#f3f2e8; --notification-selected-ink:#20231e; }
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar][data-menu-skin=white],
+body:not([data-profile-quick-theme]) .notification-menu[data-navbar][data-menu-skin=canvas] { --notification-selected-bg:#30372a; --notification-selected-ink:#fff9e8; }

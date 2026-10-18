@@ -1,0 +1,48 @@
+.card { min-height:0; padding:7px 12px; display:flex; flex-direction:column; justify-content:center; gap:5px; --profile-glass-radius:22px; }
+.card header { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.card h2 { margin:0; font:500 11px/1.2 var(--font-profile-card),Arial,sans-serif; }
+.controls { display:flex; align-items:center; gap:3px; }
+.controls button { display:flex; align-items:center; justify-content:center; gap:3px; min-width:20px; height:20px; padding:0 4px; border:1px solid var(--profile-control-border,#a6a88b40); border-radius:6px; background:var(--profile-control-bg,#ffffff55); color:inherit; font:500 8px var(--font-profile-card),Arial,sans-serif; cursor:pointer; }
+.controls button:disabled { opacity:.3; cursor:default; }
+.controls .save:not(:disabled) { background:var(--profile-accent,#869653); color:#fffdf4; }
+.slots { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; gap:6px; }
+.slots { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.slot { position:relative; justify-self:center; width:34px; height:34px; cursor:grab; }
+.slot:active { cursor:grabbing; }
+.game { width:100%; height:100%; padding:0; overflow:hidden; border:1px solid var(--profile-control-border,#ffffff90); border-radius:9px; background:var(--profile-control-bg,#ffffff50); cursor:inherit; }
+.game img { display:block; width:100%; height:100%; object-fit:contain; }
+.remove { position:absolute; top:-3px; right:-3px; display:grid; place-items:center; width:14px; height:14px; padding:0; border:1px solid var(--profile-control-border,#ddd9c4); border-radius:50%; background:var(--profile-theme-start,#f4f0e6); color:var(--profile-text-color,#30372a); cursor:pointer; }
+.empty { justify-self:center; width:34px; height:34px; border:1px dashed var(--profile-control-border,#a6a88b55); border-radius:9px; background:var(--profile-control-bg,#ffffff18); }
+.status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.card :focus-visible,.picker :focus-visible { outline:2px solid var(--profile-accent,#869653); outline-offset:3px; }
+.picker { z-index:1070; width:240px; max-height:280px; overflow:auto; padding:12px; border:1px solid #d5d4bc; border-radius:18px; background:#f4f0e6; color:#30372a; box-shadow:0 10px 30px #30372a20; font-family:var(--font-profile-card),Arial,sans-serif; }
+.picker > strong { display:block; margin-bottom:8px; font-size:12px; font-weight:500; }
+.picker button { display:flex; align-items:center; gap:9px; width:100%; padding:7px; margin-top:4px; border:0; border-radius:10px; background:#ffffff55; color:inherit; text-align:left; font:500 11px var(--font-profile-card),Arial,sans-serif; cursor:pointer; }
+.picker button span { flex:1; }
+.picker img { border-radius:7px; }
+.picker p { margin:4px 0; font-size:11px; line-height:1.5; opacity:.7; }
+:global(body:has(main[data-profile-theme=dark])) .picker { background:#262e29; border-color:#ffffff25; color:#fff9e8; }
+:global(body:has(main[data-profile-theme=dark])) .picker button { background:#ffffff0c; }
+.card h2 { text-transform:none; }
+.slot[data-dragging=true] { opacity:.8; }
+.slot[data-dragging=true] .game { box-shadow:0 5px 12px #30372a35; }
+.game { touch-action:pan-y; }
+.card { container-type:size; }
+@container(max-height:70px) { .slot,.empty { width:25px; height:25px; }.slots { gap:4px; }.controls button { min-width:17px; padding:0 2px; font-size:7px; }.remove { width:12px; height:12px; } }
+
+.card:has(.slots) .slots { flex:1; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:14px; padding:14px 0; }
+.slots .slot,.slots .empty { width:clamp(40px,4.5vw,68px); height:clamp(40px,4.5vw,68px); }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) { .slots .slot,.slots .empty { width:52px; height:52px; } }
+
+.card:has(.slots) .slots { gap:8px; padding:8px 0; }.slots .slot,.slots .empty { width:min(52px,100%); height:auto; aspect-ratio:1; }
+
+.card:has(.slots) .slots { min-height:0; }
+.slots .slot,.slots .empty { height:min(52px,100%); width:auto; max-width:100%; min-height:0; aspect-ratio:1; }
+
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .card:has(.slots) { container-type:normal; height:auto; min-height:190px; }
+ .card:has(.slots) .slots { flex:none; grid-template-rows:repeat(2,60px); }
+ .slots .slot,.slots .empty { width:52px; height:52px; }
+ .controls button { min-width:44px; height:44px; }
+ .remove { width:24px; height:24px; }
+}

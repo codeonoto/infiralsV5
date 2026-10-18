@@ -1,0 +1,65 @@
+[
+  {
+    "number": "01",
+    "title": "Authentication routes",
+    "type": "UML activity view · Google, Discord, password and email code",
+    "status": "LOCAL CODE / VERIFY E2E",
+    "nodeCount": 16
+  },
+  {
+    "number": "02",
+    "title": "Signup & profile onboarding",
+    "type": "UML activity view · consent, verification and username ownership",
+    "status": "LOCAL CODE / VERIFY E2E",
+    "nodeCount": 12
+  },
+  {
+    "number": "03",
+    "title": "Recovery & session states",
+    "type": "UML state-machine view · secure recovery, refresh and sign-out",
+    "status": "LOCAL CODE / VERIFY E2E",
+    "nodeCount": 7
+  },
+  {
+    "number": "04",
+    "title": "Email-code sign-in sequence",
+    "type": "UML sequence view · API, authentication and delivery roles",
+    "status": "LOCAL CODE / VERIFY E2E",
+    "nodeCount": 5
+  },
+  {
+    "number": "05",
+    "title": "Member service use cases",
+    "type": "UML use-case view · implemented account actions and proposed product scope",
+    "status": "MIXED / LABELLED",
+    "nodeCount": 8
+  },
+  {
+    "number": "06",
+    "title": "Domain relationships",
+    "type": "UML class view · current account record plus conceptual future entities",
+    "status": "MIXED / LABELLED",
+    "nodeCount": 0
+  },
+  {
+    "number": "07",
+    "title": "System components & boundaries",
+    "type": "UML component/deployment view · no credentials or member records shown",
+    "status": "MIXED / LABELLED",
+    "nodeCount": 8
+  },
+  {
+    "number": "08",
+    "title": "Member activities & rewards",
+    "type": "UML activity view · proposed daily loop, fair ranking and coins",
+    "status": "TO DEVELOP",
+    "nodeCount": 12
+  },
+  {
+    "number": "09",
+    "title": "Build, validate, evolve",
+    "type": "Delivery roadmap · product stages, not a formal UML diagram",
+    "status": "TO DEVELOP",
+    "nodeCount": 7
+  }
+]

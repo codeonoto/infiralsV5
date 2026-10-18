@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Read-only restored localhost website; no Auth sign-in/signup or onboarding/profile writes",
+  "authHttp": 200,
+  "passwordInputRendered": true,
+  "profilePublicHttp": 404,
+  "profileErrorCode": "UNAVAILABLE",
+  "profileCacheControl": "private, no-store",
+  "localRuntime": "Previous Next listener/process absent at final check; restored own local port3001 with same checkout/default output. No clean/reset or unrelated process stop.",
+  "profileEnabled": false,
+  "websiteDeployment": false
+}

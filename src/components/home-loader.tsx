@@ -11,8 +11,7 @@ export function HomeLoader() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotionPreference();
   useEffect(() => {
-    if (!root.current || !motion || document.documentElement.dataset.siteNavigated === "true") return;
-    const started = performance.now();
+    if (!root.current || !motion || document.documentElement.dataset.siteNavigated === "true" || performance.getEntriesByType("navigation").some(entry => (entry as PerformanceNavigationTiming).type === "reload")) return;
     let disposed = false;
     let completed = 0;
     const cleanups: (() => void)[] = [];
@@ -39,17 +38,19 @@ export function HomeLoader() {
       completed += 1;
       context.add(() => gsap.to(".home-loader-line",{scaleX:completed / assets.length * .85,duration:.6,ease:"power2.out",overwrite:true}));
     }));
-    Promise.all(readiness).then(() => {
+    let readinessTimeout = 0;
+    const deadline = new Promise<void>(resolve => { readinessTimeout = window.setTimeout(resolve, 8000); });
+    cleanups.push(() => window.clearTimeout(readinessTimeout));
+    Promise.race([Promise.all(readiness), deadline]).then(() => {
       if (disposed) return;
-      context.add(() => gsap.delayedCall(Math.max(0, 4.5 - (performance.now() - started) / 1000), () => {
-        context.add(() => {
+      window.clearTimeout(readinessTimeout);
+      context.add(() => {
           gsap.killTweensOf(".home-loader-line");
           gsap.timeline().to(".home-loader-line",{scaleX:1,duration:.45,ease:"power2.out"})
             .to(".home-loader-line",{scaleY:0,autoAlpha:0,duration:.18,ease:"power2.out"})
-            .to(root.current,{yPercent:-100,duration:1.35,ease:"power3.inOut"},">+.15")
+            .to(root.current,{yPercent:-100,duration:.65,ease:"power3.inOut"})
             .set(root.current,{visibility:"hidden"});
-        });
-      }));
+      });
     });
     return () => { disposed = true; cleanups.forEach(cleanup => cleanup()); context.revert(); };
   },[motion]);

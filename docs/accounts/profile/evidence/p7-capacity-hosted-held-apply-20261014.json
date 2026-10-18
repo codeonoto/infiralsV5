@@ -1,0 +1,175 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Authorized additional migration and capacity configuration on exact hosted target, one transaction; release/maintenance held OFF",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+  "sha256": "773bdde687fcaeae15c0d297774821435bb2aeb103d622596ff088eb8da0ea70",
+  "configuration": {
+    "date": "2026-10-14",
+    "status": "PREPARED_NOT_ACTIVATED",
+    "mediaGlobalBytes": 500000000,
+    "mediaGlobalDecision": "Owner approved preparation",
+    "mediaPerMemberBytes": 10485760,
+    "mediaEgressBytesMonth": 1000000000,
+    "processingGlobalHour": 100,
+    "ownerRequestsMemberHour": 120,
+    "ownerRequestsGlobalHour": 5000,
+    "publicRequestsHour": 5000,
+    "uploadsMemberDay": 10,
+    "stagingSlotsMember": 3,
+    "stagingTtlHours": 24,
+    "privateDataBytes": 50000000,
+    "receiptBytes": 25000000,
+    "cleanupBatch": 10,
+    "remainingValues": "Engineering proposals; require actual hosted calibration and operational approval",
+    "releaseEnabled": false,
+    "maintenanceEnabled": false,
+    "additionalMigration": {
+      "file": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+      "sha256": "773bdde687fcaeae15c0d297774821435bb2aeb103d622596ff088eb8da0ea70",
+      "hostedApplied": false
+    },
+    "paidServices": "None; no automatic purchase/upgrade"
+  },
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "counts": {
+    "auth_users": 3,
+    "onboarding": 3,
+    "profiles": 0,
+    "assets": 0,
+    "objects": 0,
+    "reservations": 1
+  },
+  "permissions": {
+    "anon_finalize": false,
+    "member_finalize": false,
+    "service_finalize": true,
+    "old_direct": false
+  },
+  "publicWhileHeld": null,
+  "preservedDataFingerprints": {
+    "public.account_profiles": {
+      "rows": 3,
+      "fingerprint": "ab5346363915791fdfec0b741cc55483"
+    },
+    "auth.users": {
+      "rows": 3,
+      "fingerprint": "ec0e576748f69cf45dc1f423e2218781"
+    },
+    "auth.identities": {
+      "rows": 3,
+      "fingerprint": "54a701c7df780440aa9602d33e277963"
+    },
+    "storage.buckets": {
+      "rows": 1,
+      "fingerprint": "f7409e65beb785b3aff1268ebff15266"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.assets": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.attachments": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.blocks": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.budgets": {
+      "rows": 1,
+      "fingerprint": "7eecd7c1b5e69942c821c1be11e1e856"
+    },
+    "member_profile.catalog": {
+      "rows": 23,
+      "fingerprint": "f2e4d27ad9943bf09640c1d6ec6cdd74"
+    },
+    "member_profile.content": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.favourites": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.gallery": {
+      "rows": 67,
+      "fingerprint": "d170ff45ad1507fe9c58bcc9097ea2fc"
+    },
+    "member_profile.group_members": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.groups": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.http_receipts": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.library": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.operations": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.overviews": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.preferences": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.proofs": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.region_catalog": {
+      "rows": 35649,
+      "fingerprint": "d99c63766a05e06c789bac1f0cfc38e6"
+    },
+    "member_profile.relationships": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.release_counters": {
+      "rows": 2,
+      "fingerprint": "71ce14a0ebeac86c69fdce6c2f98b999"
+    },
+    "member_profile.release_settings": {
+      "rows": 1,
+      "fingerprint": "c2b79805b5b70b424bf035096f4a448b"
+    },
+    "member_profile.request_counters": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.state": {
+      "rows": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "member_profile.username_reservations": {
+      "rows": 1,
+      "fingerprint": "74aa2bd27846278609fb3cfaf889b997"
+    }
+  },
+  "backupEvidence": "p7-capacity-preapply-backup-recovery-20261014.json",
+  "additionalMigrationHostedApplied": true,
+  "configurationStoredNotFeatureActivated": true,
+  "noBackfill": true,
+  "noRealDataDeleted": true,
+  "noPaidChanges": true,
+  "noWebsiteDeployment": true
+}

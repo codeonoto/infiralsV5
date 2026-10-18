@@ -1,0 +1,287 @@
+{
+  "freeFire": [
+    {
+      "rank": "Bronze I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/1_1.png",
+      "file": "/assets/profile-design/ranks/free-fire-bronze-i.png"
+    },
+    {
+      "rank": "Bronze II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/1_2.png",
+      "file": "/assets/profile-design/ranks/free-fire-bronze-ii.png"
+    },
+    {
+      "rank": "Bronze III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/1_3.png",
+      "file": "/assets/profile-design/ranks/free-fire-bronze-iii.png"
+    },
+    {
+      "rank": "Silver I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/2_1.png",
+      "file": "/assets/profile-design/ranks/free-fire-silver-i.png"
+    },
+    {
+      "rank": "Silver II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/2_2.png",
+      "file": "/assets/profile-design/ranks/free-fire-silver-ii.png"
+    },
+    {
+      "rank": "Silver III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/2_3.png",
+      "file": "/assets/profile-design/ranks/free-fire-silver-iii.png"
+    },
+    {
+      "rank": "Gold I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/3_1.png",
+      "file": "/assets/profile-design/ranks/free-fire-gold-i.png"
+    },
+    {
+      "rank": "Gold II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/3_2.png",
+      "file": "/assets/profile-design/ranks/free-fire-gold-ii.png"
+    },
+    {
+      "rank": "Gold III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/3_3.png",
+      "file": "/assets/profile-design/ranks/free-fire-gold-iii.png"
+    },
+    {
+      "rank": "Gold IV",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/3_4.png",
+      "file": "/assets/profile-design/ranks/free-fire-gold-iv.png"
+    },
+    {
+      "rank": "Platinum I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/4_1.png",
+      "file": "/assets/profile-design/ranks/free-fire-platinum-i.png"
+    },
+    {
+      "rank": "Platinum II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/4_2.png",
+      "file": "/assets/profile-design/ranks/free-fire-platinum-ii.png"
+    },
+    {
+      "rank": "Platinum III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/4_3.png",
+      "file": "/assets/profile-design/ranks/free-fire-platinum-iii.png"
+    },
+    {
+      "rank": "Platinum IV",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/4_4.png",
+      "file": "/assets/profile-design/ranks/free-fire-platinum-iv.png"
+    },
+    {
+      "rank": "Platinum V",
+      "source": "https://dl.dir.freefiremobile.com/common/OB50/CSH/RankIcon/Icon_Rank_Medal_4_5.png",
+      "file": "/assets/profile-design/ranks/free-fire-platinum-v.png"
+    },
+    {
+      "rank": "Diamond I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/5_1.png",
+      "file": "/assets/profile-design/ranks/free-fire-diamond-i.png"
+    },
+    {
+      "rank": "Diamond II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/5_2.png",
+      "file": "/assets/profile-design/ranks/free-fire-diamond-ii.png"
+    },
+    {
+      "rank": "Diamond III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/5_3.png",
+      "file": "/assets/profile-design/ranks/free-fire-diamond-iii.png"
+    },
+    {
+      "rank": "Diamond IV",
+      "source": "https://dl-tata.freefireind.in/common/web_event/rankguide/br/5_4.png",
+      "file": "/assets/profile-design/ranks/free-fire-diamond-iv.png"
+    },
+    {
+      "rank": "Diamond V",
+      "source": "https://dl.dir.freefiremobile.com/common/OB50/CSH/RankIcon/Icon_Rank_Medal_5_5.png",
+      "file": "/assets/profile-design/ranks/free-fire-diamond-v.png"
+    },
+    {
+      "rank": "Heroic I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/a67dccf800ea6618ab46ae1f69330d72.png",
+      "file": "/assets/profile-design/ranks/free-fire-heroic-i.png"
+    },
+    {
+      "rank": "Heroic II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/08bc355ccf72910d5470575d04bf5031.png",
+      "file": "/assets/profile-design/ranks/free-fire-heroic-ii.png"
+    },
+    {
+      "rank": "Elite Heroic I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/dbc8b6ecc0d787f834f671413d5b9816.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-heroic-i.png"
+    },
+    {
+      "rank": "Elite Heroic II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/d8d5492d4cc4e0539ca9ba00a97fa8bf.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-heroic-ii.png"
+    },
+    {
+      "rank": "Elite Heroic III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/fb6ae1bbea4b26d44d23e7111e50fd54.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-heroic-iii.png"
+    },
+    {
+      "rank": "Master I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/ca4356beff1c6709fbf17074fd0e7611.png",
+      "file": "/assets/profile-design/ranks/free-fire-master-i.png"
+    },
+    {
+      "rank": "Master II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/260653b7a68660f9ce0561e8fd50ce4c.png",
+      "file": "/assets/profile-design/ranks/free-fire-master-ii.png"
+    },
+    {
+      "rank": "Elite Master I",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/90bbbdd5ac71fa8803cda826b0e539e4.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-master-i.png"
+    },
+    {
+      "rank": "Elite Master II",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/3e2e440c57e1ad4291880fd9aaef2a51.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-master-ii.png"
+    },
+    {
+      "rank": "Elite Master III",
+      "source": "https://dl-tata.freefireind.in/common/web_event/hash/8868d6b41a970f4ca7de99a341e0de20.png",
+      "file": "/assets/profile-design/ranks/free-fire-elite-master-iii.png"
+    },
+    {
+      "rank": "Grandmaster I",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM1.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-i.png"
+    },
+    {
+      "rank": "Grandmaster II",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM2.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-ii.png"
+    },
+    {
+      "rank": "Grandmaster III",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM3.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-iii.png"
+    },
+    {
+      "rank": "Grandmaster IV",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM4.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-iv.png"
+    },
+    {
+      "rank": "Grandmaster V",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM5.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-v.png"
+    },
+    {
+      "rank": "Grandmaster VI",
+      "source": "https://dl.dir.freefiremobile.com/common/OB54/CSH/GMiconUpdate/updated/BRGM6.png",
+      "file": "/assets/profile-design/ranks/free-fire-grandmaster-vi.png"
+    }
+  ],
+  "codMobile": [
+    {
+      "rank": "Rookie",
+      "source": "https://cdn3.emoji.gg/emojis/27263-mp-rookie-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-rookie.png"
+    },
+    {
+      "rank": "Veteran",
+      "source": "https://cdn3.emoji.gg/emojis/89570-mp-veteran-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-veteran.png"
+    },
+    {
+      "rank": "Elite",
+      "source": "https://cdn3.emoji.gg/emojis/89570-mp-elite-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-elite.png"
+    },
+    {
+      "rank": "Pro",
+      "source": "https://cdn3.emoji.gg/emojis/93798-mp-pro-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-pro.png"
+    },
+    {
+      "rank": "Master",
+      "source": "https://cdn3.emoji.gg/emojis/48069-mp-master-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-master.png"
+    },
+    {
+      "rank": "Legendary",
+      "source": "https://cdn3.emoji.gg/emojis/67987-mp-legendary-rank.png",
+      "file": "/assets/profile-design/ranks/cod-mobile-legendary.png"
+    }
+  ],
+  "codGrandmaster": {
+    "source": "https://img1.gamemad.com/2021/10/28/JUk5BHse.jpg",
+    "file": "/assets/profile-design/ranks/cod-mobile-grandmaster.jpg"
+  },
+  "pubgMobile": {
+    "source": "https://pbs.twimg.com/media/E5szXKuWEAwbcci.jpg",
+    "reference": "https://x.com/PUBG_3RB/status/1412779386475102213",
+    "file": "/assets/profile-design/ranks/pubg-mobile-rank-atlas.jpg",
+    "rectangles": {
+      "bronze": [
+        78,
+        14,
+        120,
+        130
+      ],
+      "silver": [
+        287,
+        8,
+        120,
+        135
+      ],
+      "gold": [
+        490,
+        5,
+        135,
+        140
+      ],
+      "platinum": [
+        686,
+        0,
+        156,
+        148
+      ],
+      "diamond": [
+        882,
+        0,
+        168,
+        147
+      ],
+      "crown": [
+        65,
+        234,
+        150,
+        145
+      ],
+      "ace": [
+        259,
+        233,
+        178,
+        152
+      ],
+      "ace master": [
+        469,
+        230,
+        173,
+        154
+      ],
+      "ace dominator": [
+        682,
+        227,
+        166,
+        158
+      ],
+      "conqueror": [
+        862,
+        223,
+        194,
+        166
+      ]
+    }
+  }
+}

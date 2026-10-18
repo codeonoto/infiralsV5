@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Disposable actual Auth/PostgreSQL/private Storage/Next; own synthetic objects, no hosted writes/deletes or deployed scheduler",
+  "checks": [
+    {
+      "name": "Original SQL reproduces premature future-deadline claim in a rolled-back synthetic transaction",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Prepared minimal role has only settings reads and cleanup RPCs; future deadline denies candidate and direct claim",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Owner repository skips future deadline; owner direct cleanup claim also denies without receipt or charge changes",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Maintenance OFF skips all object access; remote cleanup request rejected",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Actual private object downloads encrypted with private metadata; source objects preserved",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Wrong recovery key and ciphertext tampering reject before restore; archive cannot overwrite",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Recovery restores exact bytes only into new private loopback bucket; latest restriction remains",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Dry-run lists unattached candidate and never deletes; attached image preserved for inactive owner",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Overlapping maintenance cycle skips while advisory lock held",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Failed object removal retains delete_pending and charged bytes; no acknowledgement",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    },
+    {
+      "name": "Successful retry confirms physical absence, then acknowledges; attached object and reservation retained",
+      "status": "PASS",
+      "scope": "Fresh loopback GoTrue/PostgreSQL/Storage/Next and own synthetic files"
+    }
+  ],
+  "encryptedFixtureKey": "Ephemeral test key wiped; archive is a test artifact, not owner disaster recovery",
+  "injections": "Synthetic identities/moderation approval, expired staging timestamp, later unavailable state and deletion outage",
+  "productionScheduler": "NOT_DEPLOYED"
+}

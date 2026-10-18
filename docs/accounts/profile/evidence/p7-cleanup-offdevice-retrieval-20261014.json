@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS_OWNER_REPORTED_ICLOUD_RETRIEVAL_HASH",
+  "scope": "Owner reports downloaded from iCloud; retrieved ZIP independently size/SHA256-matched to the prepared six-archive pack. No cloud login, key read, decryption or restore",
+  "file": "C:\\Users\\onoto\\Downloads\\keyFromIcloud\\infirals-p7-encrypted-recovery-pack-cleanup-20261014.zip",
+  "bytes": 3677091,
+  "sha256": "6fa64e1343660cb3b69f90a2f33795910614516ed2d06b8971cc239ed633e184",
+  "archives": 6,
+  "ownerReportedCloudTransfer": true,
+  "independentLocalHashComparison": true,
+  "keyRead": false,
+  "decrypted": false,
+  "restored": false,
+  "limits": "Point-in-time file identity; permanent cloud availability/account recovery and future nonempty coherent platform backup are not certified"
+}

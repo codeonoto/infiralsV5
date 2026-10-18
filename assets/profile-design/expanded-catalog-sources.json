@@ -1,0 +1,264 @@
+{
+  "updatedAt": "2026-10-16T10:06:11.841Z",
+  "provider": "RAWG API",
+  "awards": [
+    {
+      "year": 2026,
+      "status": "pending",
+      "date": "2026-12-10",
+      "source": "https://thegameawards.com/news/tga-returns-december-10-2026",
+      "winner": null,
+      "nominees": []
+    },
+    {
+      "year": 2025,
+      "status": "complete",
+      "source": "https://thegameawards.com/rewind/year-2025",
+      "nomineeSource": "https://www.supergiantgames.com/blog/hades-ii-wins-best-action-game/",
+      "winner": "Clair Obscur: Expedition 33",
+      "nominees": [
+        "Clair Obscur: Expedition 33",
+        "Death Stranding 2: On the Beach",
+        "Donkey Kong Bananza",
+        "Hades II",
+        "Hollow Knight: Silksong",
+        "Kingdom Come: Deliverance II"
+      ]
+    },
+    {
+      "year": 2024,
+      "status": "complete",
+      "source": "https://thegameawards.com/rewind/year-2024",
+      "nomineeSource": "https://origin-stage.thegameawards.com/news/tga-2024-shatters-viewership-records-154-million-livestreams",
+      "winner": "Astro Bot",
+      "nominees": [
+        "Astro Bot",
+        "Balatro",
+        "Black Myth: Wukong",
+        "Elden Ring: Shadow of the Erdtree",
+        "Final Fantasy VII Rebirth",
+        "Metaphor: ReFantazio"
+      ]
+    },
+    {
+      "year": 2023,
+      "status": "complete",
+      "source": "https://thegameawards.com/rewind/year-2023",
+      "nomineeSource": "https://www.gamespot.com/articles/the-game-awards-2023-nominees-announced-see-them-all-now/1100-6519120/",
+      "winner": "Baldur's Gate 3",
+      "nominees": [
+        "Baldur's Gate 3",
+        "Alan Wake 2",
+        "Marvel's Spider-Man 2",
+        "Resident Evil 4 (2023)",
+        "Super Mario Bros. Wonder",
+        "The Legend of Zelda: Tears of the Kingdom"
+      ]
+    },
+    {
+      "year": 2022,
+      "status": "complete",
+      "source": "https://thegameawards.com/rewind/year-2022",
+      "nomineeSource": "https://store.epicgames.com/uk/news/the-2022-game-awards-nominees-include-108-games-31-categories",
+      "winner": "Elden Ring",
+      "nominees": [
+        "Elden Ring",
+        "A Plague Tale: Requiem",
+        "God of War Ragnarök",
+        "Horizon Forbidden West",
+        "Stray",
+        "Xenoblade Chronicles 3"
+      ]
+    },
+    {
+      "year": 2021,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2021",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "It Takes Two",
+      "nominees": [
+        "It Takes Two",
+        "Deathloop",
+        "Metroid Dread",
+        "Psychonauts 2",
+        "Ratchet & Clank: Rift Apart",
+        "Resident Evil Village"
+      ]
+    },
+    {
+      "year": 2020,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2020",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "The Last of Us Part II",
+      "nominees": [
+        "The Last of Us Part II",
+        "Animal Crossing: New Horizons",
+        "Doom Eternal",
+        "Final Fantasy VII Remake",
+        "Ghost of Tsushima",
+        "Hades"
+      ],
+      "catalogIds": {
+        "Final Fantasy VII Remake": 259801
+      }
+    },
+    {
+      "year": 2019,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2019",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "Sekiro: Shadows Die Twice",
+      "nominees": [
+        "Sekiro: Shadows Die Twice",
+        "Control",
+        "Death Stranding",
+        "Resident Evil 2 (2019)",
+        "Super Smash Bros. Ultimate",
+        "The Outer Worlds"
+      ]
+    },
+    {
+      "year": 2018,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2018",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "God of War (2018)",
+      "nominees": [
+        "God of War (2018)",
+        "Assassin’s Creed Odyssey",
+        "Celeste",
+        "Marvel’s Spider-Man",
+        "Monster Hunter: World",
+        "Red Dead Redemption 2"
+      ]
+    },
+    {
+      "year": 2017,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2017",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "The Legend of Zelda: Breath of the Wild",
+      "nominees": [
+        "The Legend of Zelda: Breath of the Wild",
+        "Horizon Zero Dawn",
+        "Persona 5",
+        "PlayerUnknown’s Battlegrounds",
+        "Super Mario Odyssey"
+      ]
+    },
+    {
+      "year": 2016,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2016",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "Overwatch",
+      "nominees": [
+        "Overwatch",
+        "Doom (2016)",
+        "Inside",
+        "Titanfall 2",
+        "Uncharted 4: A Thief’s End"
+      ]
+    },
+    {
+      "year": 2015,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2015",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "The Witcher 3: Wild Hunt",
+      "nominees": [
+        "The Witcher 3: Wild Hunt",
+        "Bloodborne",
+        "Fallout 4",
+        "Metal Gear Solid V: The Phantom Pain",
+        "Super Mario Maker"
+      ]
+    },
+    {
+      "year": 2014,
+      "status": "complete",
+      "event": "The Game Awards",
+      "source": "https://thegameawards.com/rewind/year-2014",
+      "nomineeSource": "https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year",
+      "winner": "Dragon Age: Inquisition",
+      "nominees": [
+        "Dragon Age: Inquisition",
+        "Bayonetta 2",
+        "Dark Souls II",
+        "Hearthstone",
+        "Middle-earth: Shadow of Mordor"
+      ]
+    },
+    {
+      "year": 2013,
+      "status": "complete",
+      "event": "Spike VGX",
+      "source": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards#2013_awards",
+      "nomineeSource": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards",
+      "winner": "Grand Theft Auto V",
+      "nominees": [
+        "Grand Theft Auto V",
+        "BioShock Infinite",
+        "Super Mario 3D World",
+        "The Last of Us",
+        "Tomb Raider (2013)"
+      ]
+    },
+    {
+      "year": 2012,
+      "status": "complete",
+      "event": "Spike VGA",
+      "source": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards#2012_awards",
+      "nomineeSource": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards",
+      "winner": "The Walking Dead",
+      "nominees": [
+        "The Walking Dead",
+        "Assassin’s Creed III",
+        "Dishonored",
+        "Journey",
+        "Mass Effect 3"
+      ],
+      "catalogIds": {
+        "The Walking Dead": 23027
+      }
+    },
+    {
+      "year": 2011,
+      "status": "complete",
+      "event": "Spike VGA",
+      "source": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards#2011_awards",
+      "nomineeSource": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards",
+      "winner": "The Elder Scrolls V: Skyrim",
+      "nominees": [
+        "The Elder Scrolls V: Skyrim",
+        "Batman: Arkham City",
+        "The Legend of Zelda: Skyward Sword",
+        "Portal 2",
+        "Uncharted 3: Drake’s Deception"
+      ]
+    },
+    {
+      "year": 2010,
+      "status": "complete",
+      "event": "Spike VGA",
+      "source": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards#2010_awards",
+      "nomineeSource": "https://en.wikipedia.org/wiki/Spike_Video_Game_Awards",
+      "winner": "Red Dead Redemption",
+      "nominees": [
+        "Red Dead Redemption",
+        "Call of Duty: Black Ops",
+        "God of War III",
+        "Halo: Reach",
+        "Mass Effect 2"
+      ]
+    }
+  ]
+}

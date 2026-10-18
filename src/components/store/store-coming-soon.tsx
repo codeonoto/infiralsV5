@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { DiscordLogoIcon, YoutubeLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { useEffect, useRef } from "react";
+import { DiscordLogoIcon, YoutubeLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@/components/brand-icons";
 import { discordUrl } from "@/content/site";
 import { setRadialFillOrigin } from "@/components/radial-fill";
 import { NotifyForm } from "@/components/notifications/notify-form";
@@ -32,8 +32,6 @@ const storeContent: ComingSoonContent = {
 
 export function StoreComingSoon({ content = storeContent, coveredBy }: { content?: ComingSoonContent; coveredBy?: string }) {
   const root = useRef<HTMLElement>(null);
-  // Coming-soon motion is explicitly enabled by the user; leave global site preferences alone.
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = root.current;
@@ -45,7 +43,7 @@ export function StoreComingSoon({ content = storeContent, coveredBy }: { content
       cancelAnimationFrame(frame);
       frame = 0;
       const coverTop = cover?.getBoundingClientRect().top ?? Infinity;
-      const canPlay = !paused && !document.hidden;
+      const canPlay = !document.hidden;
       const activeRows = rows.map(row => canPlay && row.dataset.visible === "true" && row.getBoundingClientRect().top < coverTop);
       rows.forEach((row, index) => {
         row.dataset.active = String(activeRows[index]);
@@ -73,10 +71,10 @@ export function StoreComingSoon({ content = storeContent, coveredBy }: { content
       }
       rows.forEach(row => { delete row.dataset.active; delete row.dataset.visible; });
     };
-  }, [paused, coveredBy]);
+  }, [coveredBy]);
 
   return <section ref={root} className="store-stage" data-nav-tone="canvas" aria-labelledby="store-title">
-    <div className="store-topline"><span className="store-status">INFIRALS {content.name.toUpperCase()}</span><button className="store-motion-control" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume background animation" : "Pause background animation"} aria-pressed={paused}>{paused ? <PlayIcon size={15} weight="fill" aria-hidden="true" /> : <PauseIcon size={15} weight="fill" aria-hidden="true" />}</button></div>
+    <div className="store-topline"><span className="store-status">INFIRALS {content.name.toUpperCase()}</span></div>
     <h1 id="store-title" className="sr-only">INFIRALS {content.name}. Coming soon.</h1>
     <div className="store-type-wall" aria-hidden="true">
       {[0, 1, 2, 3].map(row => <div className="store-type-row" key={row}>

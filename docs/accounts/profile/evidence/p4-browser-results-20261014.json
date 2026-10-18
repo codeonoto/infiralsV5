@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-14",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Authenticated owner loads actual absent profile and empty library; account entry opens the owner dashboard",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "First profile Save persists; reload restores; private names and DOB are excluded from backend preview",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "My Games uses separate library revision; favourite slots use actual record IDs and profile Save",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Notification preference Save/Cancel uses independent revision and survives reload",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Grouped notification settings persist and filter real private bell activity",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Public editor stays in its viewport and avatar aligns with socials across desktop and mobile sizes",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Canonical rename updates owner identity, reload and exact cooldown; email login remains valid",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Two tabs reject stale Save without overwrite; latest review retains draft and explicit reload recovers",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Interrupted committed response retains draft and same-key retry replays one mutation",
+      "result": "PASS",
+      "scope": "injected browser response loss after actual service commit"
+    },
+    {
+      "name": "Original avatar crop upload, private preview and Save/reload use normalized private media",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Failed original-file upload preserves working attachment and profile draft",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Received typed Save failure keeps editable draft and old image; a fresh Save recovers",
+      "result": "PASS",
+      "scope": "injected typed HTTP failure; actual subsequent Save/SQL/private media state"
+    },
+    {
+      "name": "Friend send/accept, private group Save, block cleanup and unblock reflect actual backend",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Friend cancel, decline and remove controls follow actual request state",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Stale favourite references cannot resurrect deleted library records",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Custom character upload and Spotify share the atomic profile Save; Cancel and remove preserve saved attachments",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Six favourite slots persist order; keyboard reorder and private preview use server data only",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Separate library Save cannot advance a stale profile draft past another tab edit",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Manual links stay unverified; provider verification disabled; disconnect retains manual details",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "320px mobile and dark theme preserve readable controls without horizontal overflow; Escape and keyboard work",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Unsaved exit prompts Stay/Discard; owner session binding prevents cross-account draft submission; no sensitive drafts in browser storage",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Revoked session blocks UI Save and retains draft with explicit sign-in recovery",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    },
+    {
+      "name": "Missing onboarding and backend/configuration errors do not become empty-profile success",
+      "result": "PASS",
+      "scope": "actual missing onboarding; injected HTTP configuration failure"
+    },
+    {
+      "name": "Actual database read failure shows unavailable recovery and never renders empty account success",
+      "result": "PASS",
+      "scope": "actual browser/Next/Auth/Postgres/Storage"
+    }
+  ],
+  "moderation": "INJECTED approval, isolated test only",
+  "screenshots": [
+    "p4-owner-desktop.png",
+    "p4-owner-mobile-dark.png"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-16T18:51:52.772Z",
+  "status": "DRY_RUN_PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "migration": "supabase/migrations/20261016190000_account_onboarding_birthdate.sql",
+  "sha256": "dd7e15f1fa4f1a7a09c5ea272de927716e8430810d8e22417073833a721c1276",
+  "existingAccountsProfilesAndReleasePreserved": true,
+  "permissions": {
+    "member_allowed": true,
+    "anonymous_allowed": false,
+    "rls_enabled": true
+  },
+  "websiteDeployment": false,
+  "githubPush": false
+}

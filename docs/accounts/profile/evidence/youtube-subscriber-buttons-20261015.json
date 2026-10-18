@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-15",
+  "scope": "localhost:3001, existing saved verified YouTube connection",
+  "result": "PASS",
+  "subscriberCountObserved": 70,
+  "ownerConnectionRow": "INFIRALS, Verified, 70 subscribers",
+  "visitorCard": "YouTube: 70 subscribers",
+  "statistics": {
+    "source": "YouTube Data API channels.list statistics for the saved verified channel URL",
+    "serverOnlyKey": true,
+    "cacheMinutes": 15,
+    "trigger": "Profile request; no background job",
+    "hiddenUnavailableNotZero": true,
+    "statisticsDoNotTriggerAutomaticProfileSave": true,
+    "databaseSchemaChange": false
+  },
+  "buttonGeometry": {
+    "desktopViewport": 1920,
+    "desktopSeparateControls": true,
+    "mobileViewport": 390,
+    "mobileDocumentWidth": 390,
+    "mobileRowBounds": [44, 336],
+    "mobileButtonBounds": [[249,273],[277,301],[305,329]],
+    "controlsInsideRow": true,
+    "textOverflowRemoved": true,
+    "accessibleLabels": ["Disconnect YouTube","Edit YouTube","Remove YouTube"]
+  },
+  "validation": {
+    "focusedTests": "15 passed",
+    "typecheck": "PASS",
+    "lint": "PASS; one existing unrelated unused-variable warning",
+    "productionBuildWebpack": "PASS"
+  },
+  "screenshots": ["output/youtube-subs-buttons-fixed.jpg","output/youtube-subs-buttons-mobile.jpg"],
+  "githubCommitPush": false,
+  "deployment": false
+}

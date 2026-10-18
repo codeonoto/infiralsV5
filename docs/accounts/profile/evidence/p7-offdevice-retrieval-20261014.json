@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-14T17:03:39.4231629+00:00",
+  "status": "PASS_OWNER_CONFIRMED_OFFDEVICE_RETRIEVAL_HASH",
+  "scope": "Owner reports iCloud download; independently compared retrieved current ZIP bytes/SHA256 against original handoff. No cloud login, decryption, key read or restore",
+  "retrievedFolder": "C:\\Users\\onoto\\Downloads\\keyFromIcloud",
+  "file": "infirals-p7-encrypted-recovery-pack-current-20261014.zip",
+  "bytes": 2961846,
+  "sha256": "471f2b350ff2fe7264a81363b4eee631d5390199032fd49d708450c371d35827",
+  "expectedSha256": "471f2b350ff2fe7264a81363b4eee631d5390199032fd49d708450c371d35827",
+  "ownerStatement": "Downloaded from iCloud",
+  "independentHashComparison": true,
+  "keyRead": false,
+  "decrypted": false,
+  "hostedRestore": false,
+  "limits": "Proves retrieved file matches prepared ZIP. Does not prove permanent cloud availability, Apple account recovery or nonempty coherent platform backup."
+}

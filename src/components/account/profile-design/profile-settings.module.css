@@ -1,0 +1,161 @@
+.workspace { margin-top:72px; height:calc(100dvh - 110px); min-height:0; display:flex; flex-direction:column; font-family:var(--font-profile-card),Arial,sans-serif; }
+.usernameHeading { display:flex; align-items:center; gap:8px; margin-bottom:20px; }
+.accountGrid .usernameCard .usernameHeading h2 { margin:0; }
+.workspace .usernameInfo { display:grid; place-items:center; width:28px; height:28px; min-height:28px; padding:0; border:0; background:transparent; border-radius:50%; }
+.usernameDisplay { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:8px 0 16px; text-align:center; }
+.usernameEmblem { display:grid; place-items:center; width:56px; height:56px; flex-shrink:0; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:18px; background:var(--profile-control-bg,#ffffff60); box-shadow:0 5px 16px #30372a08,inset 0 1px 0 #ffffff40; color:var(--profile-accent,#849256); }
+.usernameDisplay strong { max-width:100%; min-width:0; overflow-wrap:anywhere; font-size:clamp(22px,1.8vw,30px); line-height:1.2; font-weight:500; letter-spacing:-.035em; }
+.workspace .usernameDisplay button { display:flex; align-items:center; justify-content:center; gap:8px; min-width:104px; min-height:38px; padding:8px 18px; border-radius:12px; background:var(--profile-control-bg,#ffffff60); box-shadow:0 3px 8px #30372a08; }
+.usernameDisplay button:hover:not(:disabled) { border-color:var(--profile-accent,#849256); }
+.usernameTooltip { max-width:min(300px,calc(100vw - 32px)); padding:14px 16px; color:var(--profile-text-color,#30372a); font:12px/1.6 var(--font-profile-card,Arial),Arial,sans-serif; z-index:1100; }
+.usernameTooltip p { margin:0; }.usernameTooltip p+p { margin-top:8px; }
+.usernameTooltip[data-profile-theme=dark] { color:#fff9e8; }
+.dialog form { margin-top:24px; }.dialog form .field { margin-bottom:18px; }
+.dialog:has(form) { width:560px; }
+.dialog form .actions { justify-content:flex-end; margin-top:24px; padding-top:18px; border-top:1px solid var(--profile-control-border,#a6a88b35); }
+.dialog form .actions button { min-height:42px; }
+.notificationGroups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; flex:1; min-height:0; overflow:auto; align-content:start; }
+.notificationGroups .card { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.notificationGroups h2,.notificationGroups h3 { margin:0; }
+.notificationGroups h3 { font:500 14px/1.3 var(--font-profile-card),Arial,sans-serif; }
+.notificationGroups .noticeHeading { margin:0; }
+.notificationGroups p { font-size:12px; line-height:1.5; margin:10px 0 0; }
+.notificationGroups small { display:block; margin-top:10px; font-size:11px; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) { .notificationGroups { grid-template-columns:1fr; overflow:visible; }.notificationGroups .noticeHeading { gap:10px; }.notificationGroups p { font-size:13px; } }
+.workspace header { margin-bottom:20px; }.workspace h1 { margin:0; font:600 28px/1.2 var(--font-profile-card),Arial,sans-serif; text-transform:none; }.workspace header p { font-size:13px; opacity:.7; margin-top:8px; }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; min-height:0; overflow-y:auto; overflow-x:hidden; align-content:start; margin:-8px; padding:8px 8px 28px; }
+.card { min-width:0; padding:24px; }.workspace h2 { font:500 19px/1.3 var(--font-profile-card),Arial,sans-serif; text-transform:none; margin:0 0 14px; }.workspace p { font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.cardHeading { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }.cardHeading h2 { flex:1; margin:0; }.cardHeading > span { border:1px solid var(--profile-control-border,#a6a88b50); border-radius:20px; padding:4px 8px; font-size:11px; opacity:.7; }
+.card form { margin-top:18px; }.field { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; font-size:13px; }.toggle { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 0; font-size:14px; border-bottom:1px solid var(--profile-control-border,#a6a88b30); }.toggle input { width:18px; height:18px; accent-color:#87924f; flex-shrink:0; }
+.field select,.field input { width:100%; padding:10px 12px; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:12px; background:var(--profile-control-bg,#ffffff40); font:14px var(--font-profile-card),Arial,sans-serif; color:inherit; }.workspace button { border:1px solid var(--profile-control-border,#a6a88b50); border-radius:12px; padding:10px 14px; background:var(--profile-control-bg,#ffffff40); color:inherit; font:13px var(--font-profile-card),Arial,sans-serif; }.workspace button:disabled { opacity:.5; cursor:not-allowed; }.card > button { margin-top:18px; }.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }.actions button { display:flex; align-items:center; gap:6px; }.actions button[type=submit] { background:#30372a!important; color:#fff9e8!important; }.card [role=status] { font-size:12px; margin-top:12px; opacity:.7; }
+.workspace :focus-visible { outline:2px solid #9b8736; outline-offset:3px; }
+@media(max-width:850px) { .cards { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:700px) { .workspace { margin-top:128px; height:calc(100dvh - 204px); }.workspace h1 { font-size:24px; }.card { padding:18px; } }
+.workspace { height:calc(100dvh - 145px); }.workspace header { margin-bottom:18px; }.accountGrid { display:grid; grid-template-columns:minmax(230px,.85fr) minmax(0,1.7fr); grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr); gap:16px; flex:1; min-height:0; }.usernameCard { grid-column:1; grid-row:1; }.authCard { grid-column:2; grid-row:1/3; }.sessionsCard { grid-column:1; grid-row:2; }.accountGrid .card { padding:20px; min-height:0; display:flex; flex-direction:column; }.accountGrid .card h2 { margin-bottom:8px; }.accountGrid .card p { font-size:11px; line-height:1.5; margin:8px 0; }.accountGrid .card form { margin-top:8px; }.accountGrid .field { margin-bottom:8px; }.accountGrid .actions { margin-top:12px; }.accountGrid .card h2,.subcard h3 { display:flex; align-items:center; gap:8px; }
+.authSubcards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1.5fr) minmax(0,1fr); gap:12px; flex:1; min-height:0; margin-top:12px; }.authSubcards > :first-child { grid-column:1/3; }.subcard { padding:16px; background:var(--profile-control-bg,#ffffff35); border:1px solid var(--profile-control-border,#ffffff70); border-radius:20px; min-width:0; }.subcard h3 { margin:0 0 8px; font-size:14px; font-weight:500; }.subcard > span { font-size:11px; opacity:.65; }.loginMethods { display:flex; flex-direction:column; gap:8px; margin-top:14px; }.loginMethods > div { display:flex; gap:10px; align-items:center; padding:8px 10px; border-radius:12px; background:var(--profile-control-bg,#ffffff35); }.loginMethods > div > span { flex:1; min-width:0; }.loginMethods strong,.loginMethods small { display:block; font-size:12px; }.loginMethods small { font-size:10px; opacity:.6; }.loginMethods button { padding:7px 10px; font-size:11px; }.empty { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; flex:1; padding:12px; min-height:70px; }.empty span { font-size:11px; opacity:.6; }.accountTabs { display:none; }
+.accountGrid { max-height:560px; }.subcard h3 { text-transform:none; font-family:var(--font-profile-card),Arial,sans-serif; }.notificationGrid { max-height:480px; }
+.notificationForm { display:flex; flex-direction:column; flex:1; min-height:0; }.notificationGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:16px; flex:1; min-height:0; }.noticeHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }.noticeHeading h2 { margin:0; font-size:17px; }.notificationGrid .card { display:flex; flex-direction:column; }.notificationGrid .card:last-child { grid-column:1/-1; }.notificationGrid .subcard { flex:1; }.notificationForm > .actions { align-items:center; }.notificationForm > .actions p { margin:0; }
+.overlay { position:fixed; inset:0; z-index:1050; background:#1c1e1b70; backdrop-filter:blur(5px); }.dialog { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1051; max-width:calc(100vw - 32px); width:420px; padding:24px; border:1px solid #fff9e8b0; border-radius:28px; background:linear-gradient(140deg,#f7f6ec,#f5eccb); color:#30372a; font:13px/1.6 var(--font-profile-card),Arial,sans-serif; }.dialogHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; }.dialogHeading h2 { margin:0; font-size:21px; font-weight:500; }.dialog button { padding:9px 12px; border:1px solid #a6a88b50; border-radius:12px; background:#ffffff40; color:inherit; font:inherit; }.dialogHeading button { display:grid; place-items:center; padding:6px; }.dialog > p { opacity:.7; }.dialog :focus-visible { outline:2px solid #9b8736; outline-offset:3px; }
+:global(body:has(main[data-profile-theme=dark])) .dialog { background:#30372a; color:#fff9e8; border-color:#ffffff25; }
+@media(max-height:760px) and (min-width:701px) { .accountGrid .card { padding:15px; }.authSubcards { gap:8px; margin-top:6px; }.subcard { padding:12px; }.loginMethods { gap:4px; margin-top:7px; }.loginMethods > div { padding:5px 8px; }.authSubcards { grid-template-rows:minmax(0,1.3fr) minmax(0,1fr); }.accountGrid .card form { margin-top:0; }.accountGrid .actions { margin-top:8px; } }
+@media(max-width:700px) { .workspace { height:calc(100dvh - 224px); }.accountTabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:12px; }.accountTabs button { padding:8px; font-size:11px; }.accountTabs button[aria-pressed=true] { background:var(--profile-track,#dfe4c6a6); }.accountGrid { display:block; }.accountGrid .card { display:none; height:100%; }.workspace[data-account-pane=username] .usernameCard,.workspace[data-account-pane=sign-in] .authCard,.workspace[data-account-pane=sessions] .sessionsCard { display:flex; }.authSubcards { display:flex; flex-direction:column; overflow:auto; }.authSubcards > :first-child { flex-shrink:0; }.subcard { padding:12px; }.notificationGrid { grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(4,minmax(0,1fr)); gap:8px; }.notificationGrid .card { padding:12px; border-radius:18px; }.notificationGrid .subcard { padding:0; border:0; background:transparent; }.notificationGrid .subcard > span { display:none; }.notificationGrid p { margin:0; font-size:10px; line-height:1.4; }.noticeHeading { margin-bottom:5px; }.noticeHeading h2 { font-size:12px; }.notificationForm > .actions { margin-top:12px; gap:6px; }.notificationForm > .actions button { font-size:11px; padding:8px; } }
+.securityTabs { display:none; }
+@media(max-width:700px) { .securityTabs { display:flex; gap:5px; margin-top:8px; }.securityTabs button { flex:1; font-size:10px; padding:7px 4px; }.securityTabs button[aria-pressed=true] { background:var(--profile-track,#dfe4c6a6); }.authSubcards { overflow:visible; }.authSubcards .subcard { display:none; height:100%; }.authSubcards[data-security-pane=methods] .authMethods,.authSubcards[data-security-pane=password] .authPassword,.authSubcards[data-security-pane=two-factor] .authTwoFactor { display:flex; flex-direction:column; }.loginMethods { flex:1; justify-content:center; }.authMethods h3 { margin-bottom:4px; }.accountGrid .authMethods p { margin:4px 0; }.accountGrid .authMethods .loginMethods { margin-top:8px; }.loginMethods > div { padding:7px 8px; }.subcard > button { align-self:flex-start; margin-top:10px; } }
+
+@media(min-width:768px) { .workspace { margin:0; height:100%; }.accountGrid,.notificationGrid { max-height:none; }.cards { overflow:visible; }.accountGrid { display:grid; grid-template-columns:minmax(230px,.85fr) minmax(0,1.7fr); grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr); }.accountTabs,.securityTabs { display:none; }.accountGrid .card { display:flex; }.authSubcards { display:grid; overflow:visible; }.authSubcards .subcard { display:flex; flex-direction:column; }.notificationGrid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); } }
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .workspace { margin:0; height:auto; min-height:0; }.workspace header { margin-bottom:14px; }.cards { display:grid; grid-template-columns:1fr; overflow:visible; margin:0; padding:0; gap:16px; }.accountTabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:14px; }.accountTabs button { min-height:44px; font-size:11px; }.accountGrid { display:block; max-height:none; }.accountGrid .card { display:none; height:auto; min-height:300px; }.workspace[data-account-pane=username] .usernameCard,.workspace[data-account-pane=sign-in] .authCard,.workspace[data-account-pane=sessions] .sessionsCard { display:flex; }.authSubcards { display:flex; flex-direction:column; overflow:visible; }.authSubcards .subcard { display:none; min-height:240px; height:auto; }.securityTabs { display:flex; gap:6px; margin:12px 0; }.securityTabs button { min-height:40px; flex:1; }.authSubcards[data-security-pane=methods] .authMethods,.authSubcards[data-security-pane=password] .authPassword,.authSubcards[data-security-pane=two-factor] .authTwoFactor { display:flex; }.notificationGrid { display:grid; grid-template-columns:1fr; grid-template-rows:none; max-height:none; gap:14px; }.notificationGrid .card { min-height:140px; }.notificationGrid .subcard > span { display:block; }.notificationGrid p { font-size:12px; }.notificationForm > .actions { margin-top:16px; flex-wrap:wrap; }.noticeHeading { margin-bottom:12px; }.workspace input { min-height:44px; font-size:16px; }.workspace button { min-height:40px; }.actions button { min-height:44px; }.dialog { max-height:calc(100dvh - 32px); overflow:auto; } }
+
+.billingGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:16px; flex:1; min-height:0; }.paymentCard { grid-column:1 / -1; }.billingGrid > section { display:flex; flex-direction:column; min-height:0; }.historyCard h2 { margin-bottom:14px; }.billingGrid .empty { flex:1; }
+@media(min-width:768px) {
+ .notificationForm { flex:0 0 auto; width:100%; max-width:760px; }
+ .notificationGrid { grid-template-columns:1fr; grid-template-rows:none; grid-auto-rows:auto; flex:0 0 auto; gap:12px; max-height:none; }
+ .workspace .notificationGrid .card { padding:14px 16px!important; min-height:0; }
+ .notificationGrid .noticeHeading { margin-bottom:6px; }
+ .workspace .notificationGrid h2 { font-size:14px; margin:0; }
+ .notificationGrid .subcard { padding:0; border:0; background:none; flex:0; }
+ .notificationGrid p { font-size:12px; margin:0; line-height:1.4; }
+ .notificationGrid .subcard > span { display:none; }
+ .notificationForm > .actions { margin-top:14px; }
+}
+@media(max-width:767px), (max-width:1023px) and (pointer:coarse) { .billingGrid { grid-template-columns:1fr; grid-template-rows:none; }.billingGrid > section { min-height:190px; }.paymentCard { grid-column:1; } }
+
+.notificationForm { max-width:none; flex:1; min-height:0; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) { .notificationForm { flex:0 0 auto; } }
+
+.connectedMethods { gap:8px; }
+.connectedMethods > div { min-height:48px; }
+.connectedMethods > div > svg { flex-shrink:0; }
+.connectedMethods > div > span { overflow:hidden; }
+.connectedMethods small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.methodActions { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.methodActions input { min-height:0; }
+.methodRefresh { display:flex; justify-content:flex-end; margin-top:10px; }
+.methodRefresh button { padding:5px 8px; font-size:10px; }
+.emailSetup { margin-top:16px; }
+.emailSetup small { opacity:.7; }
+
+.methodDetails { flex:1; min-width:0; }
+.methodRowActions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.loginMethods .emailIcon { display:grid; place-items:center; width:32px; height:32px; min-height:32px; padding:0; flex-shrink:0; }
+.emailAddress { overflow-wrap:anywhere; user-select:text; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.connectedMethods > .discordMethod { min-height:96px; padding-top:12px; padding-bottom:12px; }
+.accountGrid .discordNote { margin:7px 0 0; max-width:430px; }
+.discordNote strong { font-size:11px; font-weight:700; line-height:1.5; }
+.discordMethod .methodActions { flex-direction:column; gap:10px; align-items:center; }
+.dangerButton.dangerButton { display:inline-flex; align-items:center; justify-content:center; gap:7px; color:#9c342e; border-color:#9c342e45; }
+.deleteCard > button { align-self:flex-start; margin-top:auto; }
+.deletionCountdown { display:flex; flex-direction:column; gap:4px; margin:16px 0; }
+.deletionCountdown strong { font-size:30px; font-weight:600; font-variant-numeric:tabular-nums; }
+.deletionCountdown span { font-size:12px; color:var(--profile-muted,#747868); }
+.deletionPage { min-height:75svh; display:grid; align-items:center; padding:144px 24px 64px; color:#30372a; background:#f3f0df; font-family:var(--font-profile-card),Arial,sans-serif; }
+.deletionRecovery { width:min(100%,640px); margin:auto; padding:28px; }
+.deletionRecovery h2 { font-size:24px; font-weight:500; margin:0 0 12px; }
+.deletionRecovery p { font-size:14px; line-height:1.6; }
+.deletionRecovery button { padding:10px 14px; border:1px solid #a6a88b50; border-radius:12px; background:#ffffff40; font:13px var(--font-profile-card),Arial,sans-serif; }
+.deletionRecovery button:disabled { opacity:.5; cursor:not-allowed; }
+:global(body:has(main[data-profile-theme=dark])) .dangerButton { color:#ffb4a2; border-color:#ffb4a250; }
+@media(min-width:768px) {
+ .accountGrid { grid-template-rows:minmax(0,1.1fr) minmax(0,.75fr) minmax(0,.65fr); }
+ .authCard { grid-row:1/4; }
+ .deleteCard { grid-column:1; grid-row:3; }
+ .accountGrid .deleteCard { padding:16px 20px; }
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .accountTabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .workspace[data-account-pane=delete-account] .deleteCard { display:flex; }
+ .accountGrid .deleteCard { min-height:180px; }
+ .discordNote strong { font-size:11px; }
+ .methodActions { gap:8px; }
+ .deletionRecovery { padding:20px; }
+}
+
+.deleteCard > button { align-self:center; }
+.accountGrid .deleteCard { padding:12px 16px; }
+.sessionHeading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.sessionHeading h2 { margin:0!important; }
+.sessionHeading > div { display:flex; gap:5px; }
+.workspace .sessionIconButton { display:grid; place-items:center; width:30px; height:30px; min-height:30px; padding:0; flex-shrink:0; border-radius:10px; }
+.sessionGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; flex:1; min-height:0; }
+.sessionGrid > p { grid-column:1/-1; align-self:center; text-align:center; }
+.sessionDevice { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:10px 6px; min-width:0; border:1px solid var(--profile-control-border,#ffffff70); border-radius:16px; background:var(--profile-control-bg,#ffffff35); }
+.sessionDevice > svg { flex-shrink:0; }
+.sessionDevice strong { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:600; }
+.sessionDevice > span,.sessionDevice small,.sessionDevice time { font-size:10px; line-height:1.3; color:var(--profile-muted,#747868); }
+.sessionDevice small { color:var(--profile-text-color,#30372a); }
+.workspace .sessionDevice button { font-size:10px; padding:5px 9px; margin-top:3px; min-height:28px; }
+.sessionPagination { display:flex; gap:5px; align-items:center; justify-content:flex-end; margin-top:8px; font-size:10px; }
+.sessionPagination > span { margin-right:auto; }
+@media(min-width:768px) { .accountGrid { grid-template-rows:minmax(0,1fr) minmax(0,1.1fr) minmax(140px,.5fr); } }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) { .accountGrid .sessionsCard { min-height:300px; }.sessionGrid { grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); flex:none; }.sessionDevice { min-height:180px; }.workspace .sessionDevice button { min-height:44px; padding:7px; }.workspace .sessionIconButton { width:44px; height:44px; } }
+
+.notificationLayout { display:grid; grid-template-columns:minmax(280px,.85fr) minmax(0,1.35fr); gap:16px; flex:1; min-height:0; }
+.notificationLayout .card { display:flex; flex-direction:column; min-height:0; padding:20px; }
+.preferencesPanel { gap:12px; overflow-y:auto; }
+.notificationLayout h2 { margin:0; }
+.notificationLayout p { margin:0; color:var(--profile-muted,#747868); font-size:12px; }
+.notificationLayout .subcard h3 { margin:0; font-size:14px; font-weight:500; }
+.notificationLayout .noticeHeading { margin:0 0 8px; }
+.birthdayPreference { margin-top:16px; padding-top:14px; border-top:1px solid var(--profile-control-border,#ffffff70); }
+.preferenceSaving { font-size:11px; color:var(--profile-muted,#747868); }
+.historyHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.historyHeading > span { font-size:11px; color:var(--profile-muted,#747868); }
+.historyFilters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.workspace .historyFilters button { padding:7px 10px; font-size:11px; }
+.historyFilters button[aria-pressed=true] { background:var(--profile-track,#dfe4c6a6); }
+.historyScroll { overflow-y:auto; flex:1; min-height:0; scrollbar-width:thin; }
+.historyScroll ul { display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0; }
+.historyScroll li { min-width:0; }
+.workspace .historyScroll li > button { display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:100%; text-align:left; padding:12px; border-radius:15px; }
+.historyScroll strong { font-size:13px; font-weight:500; }
+.historyScroll time { font-size:11px; color:var(--profile-muted,#747868); }
+.historyCategory { font-size:10px; text-transform:capitalize; }
+.historyCategory[data-category=requests] { color:#477446; }.historyCategory[data-category=mentions] { color:#8463a5; }.historyCategory[data-category=system] { color:#92742b; }
+.historyEmpty { min-height:150px; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; padding:20px; text-align:center; }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) {
+ .notificationLayout { display:flex; flex-direction:column; flex:0 0 auto; }
+ .notificationLayout .card { padding:16px; overflow:visible; }
+ .notificationLayout .historyPanel { min-height:350px; }
+ .historyScroll { max-height:520px; }
+ .workspace .historyFilters button { min-height:36px; padding:7px 9px; }
+ .preferencesPanel { gap:12px; }
+}

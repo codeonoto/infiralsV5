@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Real restricted session-pooler login, strict CA TLS; credentials ignored env only",
+  "target": "uvyolagblkpfmagfxskg",
+  "permissions": {
+    "rolname": "member_profile_adapter",
+    "superuser": false,
+    "inherit": false,
+    "bypassrls": false,
+    "implicit_onboarding_read": false
+  },
+  "authenticatedRoleSwitch": true,
+  "serviceRoleSwitch": true,
+  "publicProjectionWhileHeld": null,
+  "releaseHold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "credentialExposed": false,
+  "adminRuntimeUsed": false,
+  "websiteDeployment": false
+}

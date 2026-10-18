@@ -1,9 +1,8 @@
 "use client";
 import Image from "next/image";
 import type { BufferGeometry } from "three";
-import { useMotionPreference, setMotionPreference } from "@/lib/motion-preference";
+import { useMotionPreference } from "@/lib/motion-preference";
 import { useEffect, useRef } from "react";
-import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
 /** Generated character art staged inside a live, depth-aware Three.js arena. */
 export function GamingScene() {
@@ -69,5 +68,5 @@ export function GamingScene() {
     }).catch(()=>{});
     return ()=>{disposed=true;cleanup?.();};
   },[]);
-  return <div className="gaming-scene-wrap"><div className="gaming-scene" ref={mount} role="img" aria-label="Esports character in a live three-dimensional mint-lit arena"><Image className="scene-fallback" src="/assets/landing/gaming/champion.webp" alt="" fill sizes="(max-width: 767px) 100vw, 55vw" priority /></div><button type="button" className="scene-control" onClick={()=>setMotionPreference(!enabled)} aria-label={enabled?"Pause all animations":"Enable animations"}>{enabled?<PauseIcon aria-hidden="true"/>:<PlayIcon aria-hidden="true"/>}{enabled?"Pause motion":"Enable animations"}</button><span className="scene-caption">PLAY / CREATE / COMPETE</span></div>;
+  return <div className="gaming-scene-wrap"><div className="gaming-scene" ref={mount} role="img" aria-label="Esports character in a live three-dimensional mint-lit arena"><Image className="scene-fallback" src="/assets/landing/gaming/champion.webp" alt="" fill sizes="(max-width: 767px) 100vw, 55vw" priority /></div><span className="scene-caption">PLAY / CREATE / COMPETE</span></div>;
 }

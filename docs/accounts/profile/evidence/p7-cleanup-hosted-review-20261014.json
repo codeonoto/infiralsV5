@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "target": "uvyolagblkpfmagfxskg",
+  "artifact": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+  "sha256": "03d1379141c4953247bc808d2451de951377074ca7d02bac4c506caf92eafe83",
+  "ledger": [
+    "202610110001",
+    "20261014032728",
+    "20261014043709",
+    "20261014092355",
+    "20261014102602",
+    "20261014145200",
+    "20261014213000",
+    "20261014223000"
+  ],
+  "hold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "cliVersion": "2.121.0",
+  "applyOrder": "Requires all eight existing versions; new CLI timestamp sorts after quota and before independent DOB/monitor for fresh replay. No old migration renumbering."
+}

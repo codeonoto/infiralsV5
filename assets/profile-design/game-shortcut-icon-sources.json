@@ -1,0 +1,235 @@
+{
+  "fetchedAt": "2026-10-13T11:08:16.825Z",
+  "note": "Native largest ICO frame; no upscaling. SteamCMD metadata service is community-operated; Steam artwork is supplied by publishers through Valve's CDN. VALORANT icon is from Riot's own launcher configuration and CDN.",
+  "icons": [
+    {
+      "id": "apex",
+      "appid": 1172470,
+      "file": "apex-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1172470",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1172470/8986dd626da56db5f3fe09bc1b8871739de8b00d.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "cs2",
+      "appid": 730,
+      "file": "cs2-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/730",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/730/324b323045b09bace182f928f4104dfcd93cb7f3.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "cyberpunk",
+      "appid": 1091500,
+      "file": "cyberpunk-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1091500",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1091500/6897c3848f3e0350d512f59d5bae174a1e3739f9.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "dark-souls-3",
+      "appid": 374320,
+      "file": "dark-souls-3-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/374320",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/374320/e9bb44e88f49a1491db1664ec765e90e7debc3ea.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "dead-cells",
+      "appid": 588650,
+      "file": "dead-cells-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/588650",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/588650/4937672451bb8f5abedd20852eed355fd82ec1a3.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "destiny",
+      "appid": 1085660,
+      "file": "destiny-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1085660",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1085660/9f2d65473912e04aea5b63378def39dc71be2485.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "elden",
+      "appid": 1245620,
+      "file": "elden-ring-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1245620",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1245620/2e048bfc2073ca30804ed5b8c454a9ca0e2f98de.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "god-of-war",
+      "appid": 1593500,
+      "file": "god-of-war-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1593500",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1593500/13a56d5a2f9248b14f6d2cc0486e2b05b19d9554.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "hades",
+      "appid": 1145360,
+      "file": "hades-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1145360",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1145360/c2af83dde08c0636a1cd511abd0f9290913e6249.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "halo",
+      "appid": 1240440,
+      "file": "halo-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1240440",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1240440/f02816fc405709ccfa88ba3afa0943a190554486.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "hollow-knight",
+      "appid": 367520,
+      "file": "hollow-knight-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/367520",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/367520/29492c0a65a3d03943a8f4ab786c93a95a150a56.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "no-mans-sky",
+      "appid": 275850,
+      "file": "no-mans-sky-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/275850",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/275850/46266eaec5fdccb672f5fd8728268bb19d53876d.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "overwatch",
+      "appid": 2357570,
+      "file": "overwatch-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/2357570",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/2357570/c05905cbf26020ffefcae9b39038d9ad523e2d68.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "rainbow-six",
+      "appid": 359550,
+      "file": "rainbow-six-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/359550",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/359550/0f02b60c4e54a254f99ce6d38f16e6fadb504e54.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "rdr",
+      "appid": 1174180,
+      "file": "red-dead-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/1174180",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1174180/5bf6edd7efb1110b457da905e7ac696c6c619ed1.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "sekiro",
+      "appid": 814380,
+      "file": "sekiro-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/814380",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/814380/06f5400c9d524f8f6434b7b81ff1e780a691b297.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "skyrim",
+      "appid": 489830,
+      "file": "skyrim-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/489830",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/489830/88cb2e524522d50d1a9e0c4c40bdd8234c88f323.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "stardew",
+      "appid": 413150,
+      "file": "stardew-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/413150",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/413150/913064b27b4b25e2c03cbd261a8b03fd67da693c.ico",
+      "width": 32,
+      "height": 32,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "terraria",
+      "appid": 105600,
+      "file": "terraria-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/105600",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/105600/a4ce7b163832f35ffcbf560ca40974bccd5d4cd5.ico",
+      "width": 128,
+      "height": 128,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "the-finals",
+      "appid": 2073850,
+      "file": "the-finals-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/2073850",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/2073850/c81ad4f42ddf1ac3ab65e06ecb343cdb74576abf.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "valorant",
+      "file": "valorant-icon.webp",
+      "metadataUrl": "https://clientconfig.rpg.riotgames.com/api/v1/config/public?namespace=keystone.products",
+      "source": "https://valorant.secure.dyn.riotcdn.net/channels/public/rccontent/theme/valorant.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Riot Windows shortcut icon"
+    },
+    {
+      "id": "warframe",
+      "appid": 230410,
+      "file": "warframe-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/230410",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/230410/3b8ddd969a289cdf233fafe0a77ca70655b9b2e1.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    },
+    {
+      "id": "witcher-3",
+      "appid": 292030,
+      "file": "witcher-3-icon.webp",
+      "metadataUrl": "https://api.steamcmd.net/v1/info/292030",
+      "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/292030/7b52d11edee478d652ef4e7103e00644bed2c74c.ico",
+      "width": 256,
+      "height": 256,
+      "kind": "official Steam desktop shortcut icon"
+    }
+  ]
+}

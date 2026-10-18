@@ -1,13 +1,12 @@
 // Only geometry is saved: no content or user data. Used solely for full reloads.
 export const refreshLayoutBootstrap = `
-if (location.pathname !== "/") {
-  let motion;
-  try { motion = localStorage.getItem("infirals-motion"); } catch {}
-  if (motion === "on" || (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+{
+  {
     document.documentElement.dataset.motion = "on";
     const navigation = performance.getEntriesByType("navigation")[0];
-    if (navigation?.type === "reload") {
+    if (navigation?.type === "reload" && !location.pathname.startsWith("/auth/") && location.pathname !== "/account" && !location.pathname.startsWith("/account/")) {
       document.documentElement.dataset.routeRefresh = "true";
+      if (location.pathname === "/") document.documentElement.dataset.siteNavigated = "true";
       setTimeout(() => delete document.documentElement.dataset.routeRefresh, 5000);
     }
     try {

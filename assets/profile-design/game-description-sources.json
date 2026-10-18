@@ -1,0 +1,98 @@
+{
+  "fetchedAt": "2026-10-13T11:31:57.802Z",
+  "note": "Current five descriptions are concise authored summaries from publisher information. Other publisher short-description excerpts contain at most 22 words; all display with a two-line clamp.",
+  "sources": [
+    {
+      "id": "valorant",
+      "url": "https://playvalorant.com/en-us/"
+    },
+    {
+      "id": "cyberpunk",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1091500&l=english"
+    },
+    {
+      "id": "cs2",
+      "url": "https://store.steampowered.com/api/appdetails?appids=730&l=english"
+    },
+    {
+      "id": "apex",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1172470&l=english"
+    },
+    {
+      "id": "dark-souls-3",
+      "url": "https://store.steampowered.com/api/appdetails?appids=374320&l=english"
+    },
+    {
+      "id": "destiny",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1085660&l=english"
+    },
+    {
+      "id": "dead-cells",
+      "url": "https://store.steampowered.com/api/appdetails?appids=588650&l=english"
+    },
+    {
+      "id": "elden",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1245620&l=english"
+    },
+    {
+      "id": "hades",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1145360&l=english"
+    },
+    {
+      "id": "god-of-war",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1593500&l=english"
+    },
+    {
+      "id": "halo",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1240440&l=english"
+    },
+    {
+      "id": "no-mans-sky",
+      "url": "https://store.steampowered.com/api/appdetails?appids=275850&l=english"
+    },
+    {
+      "id": "hollow-knight",
+      "url": "https://store.steampowered.com/api/appdetails?appids=367520&l=english"
+    },
+    {
+      "id": "rdr",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1174180&l=english"
+    },
+    {
+      "id": "rainbow-six",
+      "url": "https://store.steampowered.com/api/appdetails?appids=359550&l=english"
+    },
+    {
+      "id": "overwatch",
+      "url": "https://store.steampowered.com/api/appdetails?appids=2357570&l=english"
+    },
+    {
+      "id": "sekiro",
+      "url": "https://store.steampowered.com/api/appdetails?appids=814380&l=english"
+    },
+    {
+      "id": "stardew",
+      "url": "https://store.steampowered.com/api/appdetails?appids=413150&l=english"
+    },
+    {
+      "id": "skyrim",
+      "url": "https://store.steampowered.com/api/appdetails?appids=489830&l=english"
+    },
+    {
+      "id": "terraria",
+      "url": "https://store.steampowered.com/api/appdetails?appids=105600&l=english"
+    },
+    {
+      "id": "warframe",
+      "url": "https://store.steampowered.com/api/appdetails?appids=230410&l=english"
+    },
+    {
+      "id": "the-finals",
+      "url": "https://store.steampowered.com/api/appdetails?appids=2073850&l=english"
+    },
+    {
+      "id": "witcher-3",
+      "url": "https://store.steampowered.com/api/appdetails?appids=292030&l=english"
+    }
+  ]
+}

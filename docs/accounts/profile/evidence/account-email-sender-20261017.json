@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-17T05:33:02.482Z",
+  "status": "DELIVERED_SIMULATION",
+  "scope": "Official Resend simulated-delivery addresses only",
+  "realMemberMailSent": false,
+  "events": [
+    {
+      "kind": "scheduled",
+      "id": "01a14859-62a9-79f0-b223-df60b3ab7fa6",
+      "accepted": true,
+      "delivered": true
+    },
+    {
+      "kind": "cancelled",
+      "id": "01a14859-6420-7536-ada7-b1fa72504e96",
+      "accepted": true,
+      "delivered": true
+    },
+    {
+      "kind": "deleted",
+      "id": "01a14859-6550-77e3-ba83-6b636222b0ea",
+      "accepted": true,
+      "delivered": true
+    }
+  ],
+  "verification": "All three message statuses retrieved from Resend; no real member inbox tested."
+}

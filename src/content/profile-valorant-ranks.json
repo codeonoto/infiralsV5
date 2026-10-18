@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Unranked",
+    "level": 0,
+    "icon": "/assets/profile-design/ranks/valorant-0.webp"
+  },
+  {
+    "name": "Iron 1",
+    "level": 3,
+    "icon": "/assets/profile-design/ranks/valorant-3.webp"
+  },
+  {
+    "name": "Iron 2",
+    "level": 4,
+    "icon": "/assets/profile-design/ranks/valorant-4.webp"
+  },
+  {
+    "name": "Iron 3",
+    "level": 5,
+    "icon": "/assets/profile-design/ranks/valorant-5.webp"
+  },
+  {
+    "name": "Bronze 1",
+    "level": 6,
+    "icon": "/assets/profile-design/ranks/valorant-6.webp"
+  },
+  {
+    "name": "Bronze 2",
+    "level": 7,
+    "icon": "/assets/profile-design/ranks/valorant-7.webp"
+  },
+  {
+    "name": "Bronze 3",
+    "level": 8,
+    "icon": "/assets/profile-design/ranks/valorant-8.webp"
+  },
+  {
+    "name": "Silver 1",
+    "level": 9,
+    "icon": "/assets/profile-design/ranks/valorant-9.webp"
+  },
+  {
+    "name": "Silver 2",
+    "level": 10,
+    "icon": "/assets/profile-design/ranks/valorant-10.webp"
+  },
+  {
+    "name": "Silver 3",
+    "level": 11,
+    "icon": "/assets/profile-design/ranks/valorant-11.webp"
+  },
+  {
+    "name": "Gold 1",
+    "level": 12,
+    "icon": "/assets/profile-design/ranks/valorant-12.webp"
+  },
+  {
+    "name": "Gold 2",
+    "level": 13,
+    "icon": "/assets/profile-design/ranks/valorant-13.webp"
+  },
+  {
+    "name": "Gold 3",
+    "level": 14,
+    "icon": "/assets/profile-design/ranks/valorant-14.webp"
+  },
+  {
+    "name": "Platinum 1",
+    "level": 15,
+    "icon": "/assets/profile-design/ranks/valorant-15.webp"
+  },
+  {
+    "name": "Platinum 2",
+    "level": 16,
+    "icon": "/assets/profile-design/ranks/valorant-16.webp"
+  },
+  {
+    "name": "Platinum 3",
+    "level": 17,
+    "icon": "/assets/profile-design/ranks/valorant-17.webp"
+  },
+  {
+    "name": "Diamond 1",
+    "level": 18,
+    "icon": "/assets/profile-design/ranks/valorant-18.webp"
+  },
+  {
+    "name": "Diamond 2",
+    "level": 19,
+    "icon": "/assets/profile-design/ranks/valorant-19.webp"
+  },
+  {
+    "name": "Diamond 3",
+    "level": 20,
+    "icon": "/assets/profile-design/ranks/valorant-20.webp"
+  },
+  {
+    "name": "Ascendant 1",
+    "level": 21,
+    "icon": "/assets/profile-design/ranks/valorant-21.webp"
+  },
+  {
+    "name": "Ascendant 2",
+    "level": 22,
+    "icon": "/assets/profile-design/ranks/valorant-22.webp"
+  },
+  {
+    "name": "Ascendant 3",
+    "level": 23,
+    "icon": "/assets/profile-design/ranks/valorant-23.webp"
+  },
+  {
+    "name": "Immortal 1",
+    "level": 24,
+    "icon": "/assets/profile-design/ranks/valorant-24.webp"
+  },
+  {
+    "name": "Immortal 2",
+    "level": 25,
+    "icon": "/assets/profile-design/ranks/valorant-25.webp"
+  },
+  {
+    "name": "Immortal 3",
+    "level": 26,
+    "icon": "/assets/profile-design/ranks/valorant-26.webp"
+  },
+  {
+    "name": "Radiant",
+    "level": 27,
+    "icon": "/assets/profile-design/ranks/valorant-27.webp"
+  }
+]

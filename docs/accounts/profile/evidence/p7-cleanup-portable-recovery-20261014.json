@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "6 real encrypted targeted archives verify locally with same owner-verified portable key; no network, hosted restore, key display/transmission or plaintext output",
+  "verifiedArchives": 6,
+  "originalWindowsAccountRequired": false,
+  "hostedRestore": false,
+  "plaintextWritten": false,
+  "keyFingerprint": "b99e7b095e33",
+  "sameOwnerPhoneKey": true,
+  "rawMasterIncluded": false,
+  "windowsDpapiMasterIncluded": false,
+  "preparedFolder": "output/qa/p7-release/portable-recovery-pack-cleanup",
+  "offDeviceCopy": "New pack copy not confirmed; earlier five-archive off-device retrieval remains verified for that older snapshot"
+}

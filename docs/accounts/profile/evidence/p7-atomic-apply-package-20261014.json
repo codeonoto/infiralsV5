@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-14",
+  "status": "PREPARED_NOT_APPLIED",
+  "scope": "P2/P3/P7/region artifact bodies in one transaction; original files preserved, only outer transaction wrappers removed",
+  "artifacts": [
+    {
+      "file": "20261014032728_member_profile_p2.sql",
+      "sha256": "22ebe42f5cd74bbeeb20600ca5b59a16d3464e2076bc75995e93752c56ad7098"
+    },
+    {
+      "file": "20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485f64abee14b1446ec4cb920ff8504be749d9beb5bf9300488a0a3bb4"
+    },
+    {
+      "file": "20261014092355_member_profile_p7_release_operations.sql",
+      "sha256": "b2e7aec157e5e26ec49f527e84aacc5fc13ce620bae017b971cbab8d33785def"
+    },
+    {
+      "file": "20261014102602_member_profile_region_selection.sql",
+      "sha256": "742acfce9ae0aaad2b6d0326679c515b2e61534b1aa3b5c2e882c74c580f3578"
+    }
+  ],
+  "bundleSha256": "20496e42a27d63a34ee7901bfb861d25b1aaee04be235648c11b0da3c0c03605",
+  "bundle": "ignored output/qa/p7-release/reviewed-held-profile-apply.sql",
+  "excluded": "Existing onboarding migration; owner data backfill; runtime credentials; release enable; website deployment",
+  "postcondition": "DB release and maintenance gates remain false",
+  "hostedApplied": false
+}

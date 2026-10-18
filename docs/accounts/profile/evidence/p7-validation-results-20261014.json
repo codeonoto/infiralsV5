@@ -1,0 +1,316 @@
+{
+  "date": "2026-10-14",
+  "timezone": "Asia/Calcutta",
+  "phase": "P7",
+  "preparation": "DELIVERED; additional production work IN PROGRESS/BLOCKED as recorded",
+  "productionReleaseGate": "BLOCKED",
+  "fullP7Exit": "NOT_MET",
+  "environment": {
+    "date": "2026-10-14",
+    "passed": true,
+    "phase": "P7",
+    "mode": "preparation-smoke",
+    "suites": [
+      {
+        "file": "profile-p7-readiness.spec.mjs",
+        "exitCode": 0
+      }
+    ],
+    "origin": "http://127.0.0.1:3006",
+    "buildOutput": ".next-profile-p7",
+    "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p2-services-ojImd4",
+    "authCors": "Actual GoTrue configured to allow browser apikey and client transport headers; no mocked Auth",
+    "captcha": "Disabled in disposable Auth; synthetic test token/widget is not production CAPTCHA proof",
+    "versions": {
+      "auth": {
+        "version": "v2.197.0",
+        "commit": "4eee58f",
+        "adaptation": "Removed Linux SO_REUSEPORT socket-startup option for native Windows; authentication logic unchanged"
+      },
+      "postgrest": {
+        "version": "16.4"
+      },
+      "storage": {
+        "version": "v1.81.5",
+        "commit": "03a68fa7d4871ac4c87b46d003863f0bee2b5337",
+        "adaptation": "Disabled unused Windows-incompatible file backend import; S3/HTTP/JWT/RLS logic unchanged"
+      },
+      "objectBackend": {
+        "name": "s3rver",
+        "version": "3.7.1",
+        "purpose": "Test-only local S3-compatible physical object backing store; not a hosted S3/provider test"
+      },
+      "postgres": "17.4"
+    },
+    "ports": {
+      "database": 55439,
+      "gateway": 55440,
+      "auth": 55441,
+      "rest": 55442,
+      "storage": 55443,
+      "s3": 55444,
+      "missingConfiguration": 58552,
+      "featureOff": 58553,
+      "app": 3006
+    },
+    "network": "Service listeners and Auth/database/Storage operations use the disposable loopback stack. Browsers may request public fonts/assets, an official Spotify iframe or test-key CAPTCHA; no hosted Supabase data or provider account configuration/mutations.",
+    "migration": "P2 plus 20261014043709_member_profile_p3_boundary.sql",
+    "cleanup": "Own synthetic Auth users and object removed; all disposable service processes stopped after run",
+    "launchBudgets": "TBD; disposable synthetic values only"
+  },
+  "sourceReconciliation": {
+    "identical": 16,
+    "expectedP7Changes": [
+      "scripts/run-profile-p2-services.mjs",
+      "next.config.ts"
+    ],
+    "evidence": "p7-source-reconciliation-20261014.json"
+  },
+  "commands": [
+    {
+      "command": "node scripts/run-profile-p2-services.mjs --p7",
+      "exitCode": 0,
+      "groups": 6,
+      "scope": "Fresh disposable local stack; final strengthened populated reservation/physical-media checks"
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 1,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs unused source"
+    },
+    {
+      "command": "node --conditions=react-server --test tests/profile-p3-boundary.test.mjs",
+      "exitCode": 0,
+      "tests": 6
+    },
+    {
+      "command": "node --test tests/account-navigation.test.mjs tests/auth-field-validation.test.mjs tests/auth-view.test.mjs tests/profile-reconciliation.test.mjs tests/profile-identity-interactions.test.mjs tests/owner-dashboard-interactions.test.mjs tests/profile-review-state.test.mjs tests/profile-window-fit.test.mjs tests/profile-game-stat-kind.test.mjs tests/profile-category-shares.test.mjs tests/profile-game-assets.test.mjs tests/motion-preference.test.mjs",
+      "exitCode": 0,
+      "tests": 38
+    }
+  ],
+  "build": {
+    "status": "PASS",
+    "scope": "Isolated production compile, then production start and successful smoke",
+    "logSha256": "13CB4AEB64CEF5DE579F3A707E2A73C91DC242DB12749963360462B0D6FAC61B",
+    "compiled": true,
+    "staticGeneration": true,
+    "output": ".next-profile-p7"
+  },
+  "checks": [
+    {
+      "name": "Feature-off preserves real password Auth, onboarding POST and private account",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Enabled candidate persists safe visitor and attached media; no-store and noindex",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Feature-off denies all profile API families and media; editor exposes no private fields",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Application flag is NOT a direct database/RPC kill switch",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Transactional recovery rehearsal denies projection/media/functions and preserves rows/receipts/reservations/onboarding",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    },
+    {
+      "name": "Unavailable restriction survives frontend feature toggle; same receipt and media remain intact",
+      "status": "PASS",
+      "scope": "Disposable Next/Edge/Auth/PostgreSQL/PostgREST/Storage only"
+    }
+  ],
+  "finalHealth": {
+    "date": "2026-10-14",
+    "websiteStatus": 200,
+    "listeners": [
+      {
+        "port": 3001,
+        "open": true
+      },
+      {
+        "port": 3006,
+        "open": false
+      },
+      {
+        "port": 55439,
+        "open": false
+      },
+      {
+        "port": 55440,
+        "open": false
+      },
+      {
+        "port": 55441,
+        "open": false
+      },
+      {
+        "port": 55442,
+        "open": false
+      },
+      {
+        "port": 55443,
+        "open": false
+      },
+      {
+        "port": 55444,
+        "open": false
+      },
+      {
+        "port": 55445,
+        "open": false
+      },
+      {
+        "port": 64779,
+        "open": false
+      },
+      {
+        "port": 64780,
+        "open": false
+      }
+    ],
+    "scope": "Host-process loopback probe after disposable services stop. Restricted sandbox probe could not reach host listeners; no website process changes."
+  },
+  "productionBlockers": [
+    "Unapplied live P2/P3 and unverified hosted migration/grant/version inventory",
+    "Target adapter provisioning/TLS/session connection/credential ownership",
+    "No real moderation adapter/abuse/appeal/escalation owner",
+    "Age/region/privacy/support decisions TBD",
+    "NULL durable production quotas; no approved processing/egress ceiling",
+    "Retention/retry horizon/recurring inactive-owner cleanup not configured",
+    "Backup/restore/on-call/monitoring/RPO-RTO ownership not established",
+    "Actual intended-origin OAuth/SMTP/recovery/CAPTCHA certification absent",
+    "Hosted preview undeployed/unverified; deployment/public-account approval absent"
+  ],
+  "limits": [
+    "P6 full seven-suite run preserved and hash-reconciled, not rerun in P7",
+    "No new hosted project queries or writes; no actual hosted backup recovery",
+    "Test-only moderation/synthetic budgets/disposable CAPTCHA disabled/local S3 backing store",
+    "App flag cannot revoke independent DB/RPC permissions; rolled-back local ACL hold tested",
+    "No UI redesign or new production product behavior"
+  ],
+  "stop": "Preparation finished; no live apply/deployment/provider/public-account launch authorized",
+  "latestContinuation": {
+    "date": "2026-10-14",
+    "scope": "Undeployed local P7 candidate; fresh disposable loopback Auth/PostgreSQL/PostgREST/Storage; synthetic users and moderation approval",
+    "requiredDob": "PASS: retained API/SQL requirement, private DTO exclusion and immutable saved DOB",
+    "purposeNotice": "PASS: desktop 1440px and mobile 320px; actual editor and privacy/terms pages",
+    "correction": "BLOCKED: intake/runbook prepared, privileged correction workflow not implemented",
+    "ageGuardianRegionPolicy": "BLOCKED: final policy unresolved; age-7 candidate floor provisional",
+    "retentionVendorLegalReview": "BLOCKED",
+    "build": "PASS: isolated production build .next-profile-p7 on port 3006",
+    "typecheck": "PASS",
+    "lint": {
+      "status": "PASS",
+      "errors": 0,
+      "existingWarnings": 1
+    },
+    "focusedChecks": {
+      "status": "PASS",
+      "count": 14
+    },
+    "smoke": {
+      "status": "PASS",
+      "count": 11,
+      "evidence": "p7-smoke-results-20261014.json"
+    },
+    "fullRun": "p7-full-service-environment-20261014.json (before disclosure changes)",
+    "productionReleaseGate": "BLOCKED",
+    "websiteDeployment": "NOT EXECUTED; not authorized",
+    "hostedChanges": "No live migrations, DOB corrections or real-data deletion",
+    "preservation": "Existing checkout/website 3001 and earlier output retained; only own disposable synthetic fixtures cleaned",
+    "screenshots": [
+      "p7-dob-notice-320-20261014.png"
+    ],
+    "documents": [
+      "../DOB-PURPOSE-AND-SAFEGUARDS.md",
+      "../P7-READINESS.md"
+    ]
+  },
+  "latestUiAmendment": {
+    "date": "2026-10-14",
+    "scope": "Undeployed local candidate; synthetic isolated services only",
+    "status": "PASS",
+    "dobHelp": {
+      "status": "PASS",
+      "interactions": [
+        "desktop hover",
+        "click/keyboard activation",
+        "Escape",
+        "true 320px touch tap/outside dismissal"
+      ],
+      "surface": "Copies actual profile card glass background/border/shadow and profile font/text"
+    },
+    "regionPicker": {
+      "status": "PASS",
+      "catalogLabels": 35649,
+      "examples": [
+        "Bhopal, Madhya Pradesh, India",
+        "Madhya Pradesh, India"
+      ],
+      "checks": [
+        "address-containing city query suggestions",
+        "select replaces typed text",
+        "canonical actual Save/reload",
+        "MP alias keyboard selection",
+        "raw address Save blocked",
+        "Cancel restores saved region",
+        "API/SQL street rejection preserves saved location",
+        "anonymous/foreign Origin/feature-off/DB hold denial",
+        "true mobile suggestion tap; no horizontal overflow",
+        "development endpoint returns 404 in production"
+      ],
+      "externalLookup": "None; authenticated own-server POST; separate development-only static endpoint works at 3001"
+    },
+    "validation": {
+      "productionBuild": "PASS (.next-profile-p7, isolated 3006)",
+      "typecheck": "PASS",
+      "lint": "PASS: zero errors, one existing warning",
+      "focusedChecks": 15,
+      "currentP7SmokeGroups": 12,
+      "fullRegressions": "P2–P6/auth passed before final touch/dev-route/glass refinement; latest P7 smoke verifies refinements"
+    },
+    "migration": {
+      "file": "20261014102602_member_profile_region_selection.sql",
+      "sha256": "742ACFCE9AE0AAAD2B6D0326679C515B2E61534B1AA3B5C2E882C74C580F3578",
+      "hostedApplied": false
+    },
+    "screenshots": [
+      "p7-dob-help-touch-20261014.png",
+      "p7-region-touch-20261014.png"
+    ],
+    "websiteDeployment": "Not executed; not authorized",
+    "productionReleaseGate": "BLOCKED: existing P7 policy/operations/hosted prerequisites unchanged",
+    "overlayFollowup": {
+      "status": "PASS",
+      "idleLocationHelper": "Removed",
+      "inlineGeoNamesCredit": "Moved to Privacy page with attribution link",
+      "blur": "28px backdrop filter; stronger light/dark surface opacity; opaque fallback",
+      "browserVerified": [
+        "DOB popover computed backdrop-filter blur(28px)",
+        "Actual error toast computed backdrop-filter blur(28px)",
+        "Hover/keyboard/Escape/true touch preserved"
+      ],
+      "demonstratedFix": "Production CSS minifier dropped standard backdrop-filter when prefixed property was last; prefix-first order retains both in built CSS",
+      "screenshots": [
+        "p7-dob-help-touch-20261014.png",
+        "p7-profile-toast-blur-20261014.png"
+      ]
+    }
+  }
+}

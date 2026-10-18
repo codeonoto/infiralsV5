@@ -1,5 +1,9 @@
 node_modules/
 .next/
+.next-profile-p4/
+.next-profile-p5/
+.next-profile-p6/
+.next-profile-p7/
 out/
 .env*
 !.env.example
@@ -7,3 +11,4 @@ out/
 .vercel/
 docs/launch/cloudflare-before.json
 output/qa/
+output/

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-14",
+  "status": "PASS",
+  "scope": "Authorized exact-target backend apply in one transaction, release and maintenance OFF; no deployment/public launch",
+  "target": "uvyolagblkpfmagfxskg",
+  "bundleSha256": "20496e42a27d63a34ee7901bfb861d25b1aaee04be235648c11b0da3c0c03605",
+  "artifacts": [
+    {
+      "file": "20261014032728_member_profile_p2.sql",
+      "sha256": "22ebe42f5cd74bbeeb20600ca5b59a16d3464e2076bc75995e93752c56ad7098"
+    },
+    {
+      "file": "20261014043709_member_profile_p3_boundary.sql",
+      "sha256": "098777485f64abee14b1446ec4cb920ff8504be749d9beb5bf9300488a0a3bb4"
+    },
+    {
+      "file": "20261014092355_member_profile_p7_release_operations.sql",
+      "sha256": "b2e7aec157e5e26ec49f527e84aacc5fc13ce620bae017b971cbab8d33785def"
+    },
+    {
+      "file": "20261014102602_member_profile_region_selection.sql",
+      "sha256": "742acfce9ae0aaad2b6d0326679c515b2e61534b1aa3b5c2e882c74c580f3578"
+    }
+  ],
+  "releaseHold": {
+    "enabled": false,
+    "maintenance_enabled": false
+  },
+  "onboardingPreserved": {
+    "rows": 2,
+    "fingerprint": "842095241f0eb3d4c3ec8f98b35f87d5"
+  },
+  "publicProbe": null,
+  "migrationLedgerRecorded": true,
+  "onboardingBaselineHistory": "Recorded already-applied 202610110001 as history only; no SQL rerun",
+  "paidServices": false,
+  "realDataDeleted": false,
+  "backup": "p7-preapply-backup-recovery-20261014.json"
+}

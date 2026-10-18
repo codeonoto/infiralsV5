@@ -1,0 +1,90 @@
+[
+  {
+    "appid": 578080,
+    "name": "PUBG: BATTLEGROUNDS",
+    "names": [
+      "PUBG: BATTLEGROUNDS",
+      "PUBG Battlegrounds",
+      "PlayerUnknown’s Battlegrounds"
+    ],
+    "icon": "/assets/profile-design/games/current-578080-14e73af2a0f3.png",
+    "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/578080/f962202b06de547cf47c156bdd7aaa5bf7f2cdbb.ico",
+    "width": 256,
+    "height": 256,
+    "fetchedAt": "2026-10-16T06:53:36.760Z"
+  },
+  {
+    "appid": 1623730,
+    "name": "Palworld",
+    "names": [
+      "Palworld"
+    ],
+    "icon": "/assets/profile-design/games/current-1623730-4831dc9c787c.png",
+    "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1623730/22a20bdaa6d782f60caa45eb7b02fc2411dcd988.ico",
+    "width": 128,
+    "height": 128,
+    "fetchedAt": "2026-10-16T06:53:36.944Z"
+  },
+  {
+    "appid": 714010,
+    "name": "Aimlabs",
+    "names": [
+      "Aimlabs",
+      "Aim Lab"
+    ],
+    "icon": "/assets/profile-design/games/current-714010-95b84e2d2554.png",
+    "source": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/714010/b28ac4f62c64f8b22ee08f05165e76afc20bbae0.ico",
+    "width": 64,
+    "height": 64,
+    "fetchedAt": "2026-10-16T06:53:37.146Z"
+  },
+  {
+    "appid": 1938090,
+    "name": "Call of Duty",
+    "names": [],
+    "icon": "/assets/profile-design/games/current-1938090-7f5931701941.png",
+    "source": "https://cdn2.steamgriddb.com/icon/181a0d2ed102a9890eb4ec1880ae649d.png",
+    "width": 256,
+    "height": 256,
+    "fetchedAt": "2026-10-16T08:35:37.570Z",
+    "iconTone": "dark"
+  },
+  {
+    "name": "Battlegrounds Mobile India",
+    "names": [
+      "Battlegrounds Mobile India",
+      "BGMI"
+    ],
+    "icon": "/assets/profile-design/games/current-mobile-bgmi-8b756a547eeb.png",
+    "source": "https://play-lh.googleusercontent.com/Yn_MSg1BJIQrTJI_nIxX7EaZ1ha_ICXsxw5QKBPBv96OAnwen98qu0hdEZ7zQsu-QzY7ceH0cshq-vQ8rBxSgg=s0-br30",
+    "storePage": "https://play.google.com/store/apps/details?id=com.pubg.imobile&hl=en&gl=IN",
+    "width": 512,
+    "height": 512,
+    "fetchedAt": "2026-10-16T10:37:14.427Z"
+  },
+  {
+    "name": "Free Fire MAX",
+    "names": [
+      "Free Fire MAX",
+      "Garena Free Fire MAX"
+    ],
+    "icon": "/assets/profile-design/games/current-mobile-free-fire-max-c4435470c604.png",
+    "source": "https://play-lh.googleusercontent.com/M_l-dWl4q9FLX3IgYu8lrSPAs6WrMiL2gPxzYwehWAsfFpOVOSG-APyLkUkJn8Og_uHXw_qv5K351Dyy4pmqoQ=s0-br30",
+    "storePage": "https://play.google.com/store/apps/details?id=com.dts.freefiremax&hl=en&gl=IN",
+    "width": 512,
+    "height": 512,
+    "fetchedAt": "2026-10-16T10:37:15.040Z"
+  },
+  {
+    "name": "PUBG Mobile",
+    "names": [
+      "PUBG Mobile"
+    ],
+    "icon": "/assets/profile-design/games/current-mobile-pubg-mobile-a7a3c7462edf.png",
+    "source": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s0-br30",
+    "storePage": "https://play.google.com/store/apps/details?id=com.tencent.ig&hl=en&gl=US",
+    "width": 512,
+    "height": 512,
+    "fetchedAt": "2026-10-16T10:37:15.703Z"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-15",
+  "scope": "Owner-authorized real localhost:3001 connection UI and backend; provider setup pending",
+  "databaseMigration": "20261015124500_member_profile_connection_flows.sql",
+  "databaseApplyEvidence": "connections-db-apply-20261015.json",
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS, one pre-existing unrelated unused-variable warning",
+    "focusedNodeChecks": "12 PASS including existing P3 boundary checks",
+    "disposablePostgres": "PASS: state cancellation/replay, owner/browser binding, atomic proof save, idempotent retry, collision rollback, pending/expiry rejection, sanitized visitor DTO and table permissions",
+    "productionBuildWebpack": "PASS",
+    "productionBuildTurbopack": "FAIL: local CSS worker process startup panic",
+    "sideBrowser": "Signed in to owner-provided local account; YouTube direct-connect card and setup-pending state confirmed; Escape restores focus; Steam creates a real provider sign-in tab",
+    "responsiveViewport": "Requested viewport override was not reflected by the in-app surface; observed width remained 651px. Exact 390px and 1440px verification not claimed."
+  },
+  "externalProviderAuthorizationCompleted": false,
+  "ongoingStatsSyncImplemented": false,
+  "pending": [
+    "Owner creates/configures each supported developer app and local server secrets",
+    "Real provider consent, callback, save, reload and visitor proof with the owner's provider accounts",
+    "Instagram, LinkedIn, Riot, Epic, Xbox and PlayStation integrations remain unavailable pending implementation/eligibility",
+    "Deployment-specific HTTPS callback registrations, environment configuration and provider review"
+  ],
+  "screenshots": ["output/profile-steam-direct-connect.jpg"],
+  "githubCommitPush": false,
+  "websiteDeployment": false
+}

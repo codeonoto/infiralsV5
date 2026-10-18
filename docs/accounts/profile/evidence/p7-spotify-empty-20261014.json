@@ -1,0 +1,8 @@
+{
+  "scope": "Local development-only fixture, synthetic content, desktop and 320px",
+  "passed": true,
+  "headingCentered": true,
+  "noHeadingOverlap": true,
+  "mobileOverflow": false,
+  "publicDeployment": false
+}

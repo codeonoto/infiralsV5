@@ -3,14 +3,13 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setMotionPreference, useMotionPreference } from "@/lib/motion-preference";
+import { useMotionPreference } from "@/lib/motion-preference";
 import { saveRefreshLayout } from "@/lib/refresh-layout";
 
 // About has enabled motion by request; the shared preference still serves other routes.
-export function CompanyMotion({ children, chapterScroll, chapterScrub = 1.15, pinUntilCovered = false, forceMotion = true }: { children: ReactNode; chapterScroll?: number; chapterScrub?: number | boolean; pinUntilCovered?: boolean; forceMotion?: boolean }) {
+export function CompanyMotion({ children, chapterScroll, chapterScrub = 1.15, pinUntilCovered = false }: { children: ReactNode; chapterScroll?: number; chapterScrub?: number | boolean; pinUntilCovered?: boolean; forceMotion?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const enabled = useMotionPreference();
-  useLayoutEffect(() => { if (forceMotion) setMotionPreference(true); }, [forceMotion]);
   useLayoutEffect(() => {
     const element = root.current;
     document.getElementById("infirals-refresh-layout")?.remove();
@@ -30,7 +29,9 @@ export function CompanyMotion({ children, chapterScroll, chapterScrub = 1.15, pi
     }, element);
     const refresh = () => {
       ScrollTrigger.refresh();
-      chapterTween?.scrollTrigger?.getTween()?.progress(1);
+      // Direct scrubbing returns 0 rather than a tween (xSkills/xStudios).
+      const scrubTween = chapterTween?.scrollTrigger?.getTween();
+      if (scrubTween) scrubTween.progress(1);
       chapterTween?.progress(chapterTween.scrollTrigger?.progress ?? 0);
     };
     window.addEventListener("pageshow", refresh);

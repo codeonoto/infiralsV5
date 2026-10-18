@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-14",
+  "phase": "P6",
+  "notAcceptancePasses": [
+    {
+      "issue": "Initial sandbox native service startup failed",
+      "resolution": "Authorized native Windows/loopback execution; no application workaround"
+    },
+    {
+      "issue": "Authenticated same-origin onboarding returned 403",
+      "resolution": "Exact incoming protocol/Host origin comparison; foreign Origin regression retained"
+    },
+    {
+      "issue": "Browser Sign out failed local Auth CORS preflight",
+      "resolution": "Configure actual disposable GoTrue middleware to allow apikey/client transport headers; product Sign out unchanged"
+    },
+    {
+      "issue": "Required existing auth callback regression redirected 127.0.0.1 to localhost",
+      "resolution": "Preserve incoming website origin on callback success/failure; add external destination/invalid code/forwarded-host regression"
+    },
+    {
+      "issue": "PC restart interrupted the final chain during visitor checks; PostgreSQL connection reset",
+      "resolution": "Saved source/evidence inspected, no listeners found; restored website 3001 and initialized a fresh disposable full run. Interrupted run is not a gate pass; old disposable temp files were not treated as a live environment or removed with broad cleanup."
+    }
+  ]
+}

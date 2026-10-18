@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "date": "2026-10-17T05:31:06.103Z",
+  "migration": "20261017051928",
+  "sha256": "6d63472f758ffe69764e217985a1e0a17fc2e72962ce82810cfb7e2b0ba0786a",
+  "before": {
+    "users": 5,
+    "pending": 0,
+    "existing": null
+  },
+  "after": {
+    "users": 5,
+    "pending": 0,
+    "events": 0
+  },
+  "checks": {
+    "rls": true,
+    "anon_read": false,
+    "member_read": false,
+    "service_direct_read": false,
+    "service_claim": true,
+    "member_claim": false
+  },
+  "existingAccountsChanged": false
+}

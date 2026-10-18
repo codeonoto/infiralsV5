@@ -1,0 +1,54 @@
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+Browser [color: "#eee9dc", label: "01 / BROWSER ACTIONS"] {
+  Form [label: "Notify form mounts\nGET config: enabled + public Turnstile key"]
+  Submit [label: "Subscribe click\nemail + consent + Turnstile token\nhoneypot + optional remember"]
+  Link [label: "Open email link\n/notifications/confirm or unsubscribe\nMutation only after action button"]
+  Preferences [label: "Cookie Preferences\nFunctional choice stored 180 days"]
+  Status [label: "Functional memory enabled\nGET status on load + window focus"]
+}
+Server [color: "#e9d978", label: "02 / NEXT + CLOUDFLARE"] {
+  Proxy [label: "Next /api/notifications/{action}\nSame-origin proxy / 4KB limit\nPrivate no-store"]
+  Worker [label: "Cloudflare notifications Worker\nValidate consent + email + Turnstile\n60s resend / 3 attempts per hour\n80 emails per day global budget"]
+  Tokens [label: "Generate random tokens\nStore SHA-256 hashes only\nConfirmation expires after 24h"]
+}
+Database [color: "#91bd92", label: "03 / D1 TABLES"] {
+  Subscribers [shape: cylinder, label: "subscribers\nUUID + unique email + status\nconsent time/version + token hashes\nresend counters / expiry"]
+  Sessions [shape: cylinder, label: "browser_sessions\nhash PK / subscriber_id FK\nverified + expires"]
+  Unsub [shape: cylinder, label: "unsubscribe_tokens\nhash PK / subscriber_id FK\nPreviously issued opt-out tokens"]
+  Budget [shape: cylinder, label: "send_budget\nday PK + send count"]
+}
+Delivery [color: "#c6b4e3", label: "04 / EMAIL + REMEMBERED STATE"] {
+  Resend [label: "Resend API -> user inbox\nConfirmation and opt-out links\nBranded cream / yellow / dark email"]
+  Cookie [label: "infirals_notify cookie\nOpaque token / HttpOnly / Secure\nSameSite Lax / 90 days if remembered"]
+  Masked [label: "Browser receives masked email + status\nnone / pending / confirmed / unsubscribed"]
+  Forget [label: "Disable functional memory\nDELETE session + expire cookie\nDoes not unsubscribe email"]
+  Confirm [label: "Confirm: pending -> confirmed\nClear confirmation hash / remove URL token"]
+  OptOut [label: "Unsubscribe: status -> unsubscribed\nDelete remembered sessions / expire cookie"]
+}
+Form > Proxy: GET config
+Submit > Proxy: POST subscribe
+Link > Proxy: POST confirm / unsubscribe with token
+Status > Proxy: GET status with cookie
+Proxy > Worker: forward action
+Worker > Tokens: subscribe / resend
+Tokens > Subscribers: pending subscription
+Tokens > Unsub: opt-out hash history
+Worker <> Budget: reserve daily send
+Worker > Resend: accepted subscribe / resend
+Resend > Link: user opens delivered link
+Worker > Confirm: valid unused confirmation token
+Confirm > Subscribers: confirmed state
+Worker > OptOut: valid unsubscribe hash
+OptOut > Subscribers: stop announcements
+OptOut > Sessions: remove sessions
+Worker > Sessions: optional remembered browser
+Sessions > Cookie: raw token only in cookie
+Cookie > Status: next visit / focus
+Worker > Masked: limited status response
+Preferences > Status: functional enabled
+Preferences > Forget: functional disabled
+Forget > Proxy: DELETE session
+Forget > Sessions: remove matching hash

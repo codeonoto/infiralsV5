@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowClockwiseIcon, YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon, XLogoIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon } from "@phosphor-icons/react";
+import { YoutubeLogoIcon, InstagramLogoIcon, DiscordLogoIcon, XLogoIcon, GithubLogoIcon, LinkedinLogoIcon } from "@/components/brand-icons";
 import type { TeamMember } from "@/content/team";
 import { useMotionPreference } from "@/lib/motion-preference";
 import { BrandLogo } from "@/components/brand-logo";

@@ -1,0 +1,27 @@
+{
+  "generator": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "wukong-library.png",
+      "prompt": "Full body transparent cutout of the Destined One from Black Myth Wukong in polished 3D game style, bronze armor, extending open hand toward image left presenting the game library, no staff, text, background or floor shadow."
+    },
+    {
+      "file": "jett-down.png",
+      "prompt": "Full body transparent cutout of Valorant Jett in polished 3D game style, white bun, teal vest, both index fingers pointing down toward the level and music cards, no weapons, text, background or floor shadow."
+    },
+    {
+      "file": "wukong-library-v2.png",
+      "reference": "public/assets/profile-design/visitor/jett-down.webp",
+      "prompt": "Destined One from Black Myth Wukong matching the supplied Jett smooth stylized Valorant/Fortnite 3D render, simplified bronze and teal armor, clean broad surfaces and expressive face, full body, open hand extended toward image left, transparent background, no weapons or shadows."
+    },
+    {
+      "file": "wukong-library-v3.png",
+      "generator": "Built-in image_gen",
+      "references": [
+        "User supplied Wukong pointing render",
+        "Assassins Creed Fortnite cutout"
+      ],
+      "prompt": "Preserve supplied mature Wukong face, hair, circlet, bronze armor, cape and staff. Point extended index finger horizontally toward image LEFT. Match AC reference clean polished game character render. Full body transparent PNG, no floor shadow, no text."
+    }
+  ]
+}

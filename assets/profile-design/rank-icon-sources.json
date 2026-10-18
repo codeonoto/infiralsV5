@@ -1,0 +1,425 @@
+{
+  "fetchedAt": "2026-10-16T08:21:54.443Z",
+  "sources": [
+    {
+      "system": "cs2",
+      "rank": "Silver III",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup3.svg",
+      "file": "cs2-3.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Silver IV",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup4.svg",
+      "file": "cs2-4.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Silver I",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup1.svg",
+      "file": "cs2-1.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Unranked",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup0.svg",
+      "file": "cs2-0.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Silver II",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup2.svg",
+      "file": "cs2-2.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Silver Elite",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup5.svg",
+      "file": "cs2-5.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Silver Elite Master",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup6.svg",
+      "file": "cs2-6.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Gold Nova II",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup8.svg",
+      "file": "cs2-8.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Gold Nova I",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup7.svg",
+      "file": "cs2-7.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Gold Nova Master",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup10.svg",
+      "file": "cs2-10.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Master Guardian I",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup11.svg",
+      "file": "cs2-11.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Master Guardian Elite",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup13.svg",
+      "file": "cs2-13.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Distinguished Master Guardian",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup14.svg",
+      "file": "cs2-14.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Legendary Eagle",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup15.svg",
+      "file": "cs2-15.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Gold Nova III",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup9.svg",
+      "file": "cs2-9.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Global Elite",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup18.svg",
+      "file": "cs2-18.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Legendary Eagle Master",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup16.svg",
+      "file": "cs2-16.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Master Guardian II",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup12.svg",
+      "file": "cs2-12.svg"
+    },
+    {
+      "system": "cs2",
+      "rank": "Supreme Master First Class",
+      "url": "https://csst.at/assets/images/skillgroups/skillgroup17.svg",
+      "file": "cs2-17.svg"
+    },
+    {
+      "system": "apex",
+      "rank": "Rookie",
+      "url": "https://api.mozambiquehe.re/assets/ranks/rookie4.png",
+      "file": "apex-rookie.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Bronze",
+      "url": "https://api.mozambiquehe.re/assets/ranks/bronze4.png",
+      "file": "apex-bronze.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Diamond",
+      "url": "https://api.mozambiquehe.re/assets/ranks/diamond4.png",
+      "file": "apex-diamond.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Platinum",
+      "url": "https://api.mozambiquehe.re/assets/ranks/platinum4.png",
+      "file": "apex-platinum.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Silver",
+      "url": "https://api.mozambiquehe.re/assets/ranks/silver4.png",
+      "file": "apex-silver.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Gold",
+      "url": "https://api.mozambiquehe.re/assets/ranks/gold4.png",
+      "file": "apex-gold.png"
+    },
+    {
+      "system": "apex",
+      "rank": "Master",
+      "url": "https://api.mozambiquehe.re/assets/ranks/master.png",
+      "file": "apex-master.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Bronze 3",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Bronze-3.png",
+      "file": "pubg-bronze-3.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Bronze 4",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Bronze-4.png",
+      "file": "pubg-bronze-4.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Silver 5",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Silver-5.png",
+      "file": "pubg-silver-5.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Bronze 5",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Bronze-5.png",
+      "file": "pubg-bronze-5.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Bronze 1",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Bronze-1.png",
+      "file": "pubg-bronze-1.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Bronze 2",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Bronze-2.png",
+      "file": "pubg-bronze-2.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Silver 3",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Silver-3.png",
+      "file": "pubg-silver-3.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Silver 1",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Silver-1.png",
+      "file": "pubg-silver-1.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Gold 4",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Gold-4.png",
+      "file": "pubg-gold-4.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Gold 5",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Gold-5.png",
+      "file": "pubg-gold-5.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Silver 2",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Silver-2.png",
+      "file": "pubg-silver-2.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Silver 4",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Silver-4.png",
+      "file": "pubg-silver-4.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Platinum 3",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Platinum-3.png",
+      "file": "pubg-platinum-3.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Platinum 4",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Platinum-4.png",
+      "file": "pubg-platinum-4.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Gold 3",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Gold-3.png",
+      "file": "pubg-gold-3.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Platinum 5",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Platinum-5.png",
+      "file": "pubg-platinum-5.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Gold 2",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Gold-2.png",
+      "file": "pubg-gold-2.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Gold 1",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Gold-1.png",
+      "file": "pubg-gold-1.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Diamond 2",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Diamond-2.png",
+      "file": "pubg-diamond-2.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Platinum 2",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Platinum-2.png",
+      "file": "pubg-platinum-2.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Diamond 3",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Diamond-3.png",
+      "file": "pubg-diamond-3.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Diamond 5",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Diamond-5.png",
+      "file": "pubg-diamond-5.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Platinum 1",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Platinum-1.png",
+      "file": "pubg-platinum-1.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Diamond 4",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Diamond-4.png",
+      "file": "pubg-diamond-4.png"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Silver",
+      "url": "https://static.stats.cc/siege/ranks/v7-silver-i-small.webp",
+      "file": "rainbow-silver.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Copper",
+      "url": "https://static.stats.cc/siege/ranks/v7-copper-i-small.webp",
+      "file": "rainbow-copper.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Bronze",
+      "url": "https://static.stats.cc/siege/ranks/v7-bronze-i-small.webp",
+      "file": "rainbow-bronze.webp"
+    },
+    {
+      "system": "pubg",
+      "rank": "Master",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Master.png",
+      "file": "pubg-master.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Unranked",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Unranked.png",
+      "file": "pubg-unranked.png"
+    },
+    {
+      "system": "pubg",
+      "rank": "Diamond 1",
+      "url": "https://raw.githubusercontent.com/pubg/api-assets/HEAD/Assets/Icons/Insignias/Diamond-1.png",
+      "file": "pubg-diamond-1.png"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Diamond",
+      "url": "https://static.stats.cc/siege/ranks/v7-diamond-i-small.webp",
+      "file": "rainbow-diamond.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Unranked",
+      "url": "https://static.stats.cc/siege/ranks/v7-unranked-small.webp",
+      "file": "rainbow-unranked.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Gold",
+      "url": "https://static.stats.cc/siege/ranks/v7-gold-i-small.webp",
+      "file": "rainbow-gold.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Platinum",
+      "url": "https://static.stats.cc/siege/ranks/v7-platinum-i-small.webp",
+      "file": "rainbow-platinum.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Emerald",
+      "url": "https://static.stats.cc/siege/ranks/v7-emerald-i-small.webp",
+      "file": "rainbow-emerald.webp"
+    },
+    {
+      "system": "rainbow",
+      "rank": "Champion",
+      "url": "https://static.stats.cc/siege/ranks/v7-champion-i-small.webp",
+      "file": "rainbow-champion.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Gold",
+      "url": "https://assets.codmunity.gg/optimized/Gold_CODMunity.webp",
+      "file": "cod-gold.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Silver",
+      "url": "https://assets.codmunity.gg/optimized/silver_CODMunity.webp",
+      "file": "cod-silver.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Bronze",
+      "url": "https://assets.codmunity.gg/optimized/Bronze_CODMunity.webp",
+      "file": "cod-bronze.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Platinum",
+      "url": "https://assets.codmunity.gg/optimized/Platinium_CODMunity.webp",
+      "file": "cod-platinum.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Crimson",
+      "url": "https://assets.codmunity.gg/optimized/Crimson_CODMunity.webp",
+      "file": "cod-crimson.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Diamond",
+      "url": "https://assets.codmunity.gg/optimized/Diamond_CODMunity.webp",
+      "file": "cod-diamond.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Top 250",
+      "url": "https://assets.codmunity.gg/optimized/top250_CODMunity.webp",
+      "file": "cod-top-250.webp"
+    },
+    {
+      "system": "cod",
+      "rank": "Iridescent",
+      "url": "https://assets.codmunity.gg/optimized/Irridescent_CODMunity.webp",
+      "file": "cod-iridescent.webp"
+    }
+  ]
+}

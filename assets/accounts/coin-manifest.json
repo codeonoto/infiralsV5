@@ -1,0 +1,13 @@
+{
+  "asset": "INFIRALS coin carbon/yellow",
+  "date": "2026-10-11",
+  "tool": "built-in image_gen",
+  "editTarget": "S:/CoreProjects/infiralsV3/public/infiralscoin.png",
+  "prompt": "Use case: precise-object-edit. Edit target: supplied INFIRALS purple coin PNG. Recolor this exact coin to the INFIRALS DESIGN.md palette. Preserve the coin silhouette, three-quarter angle, ridged thickness, central infinity symbol intertwined with the peacock feather including its fine details, and top-left sparkle placement. Change the purple coin body to matte carbon black #000000 and graphite #2f2f2f with believable subtle neutral shading. Recolor the white infinity-feather emblem and thin outer front rim to voltage yellow #fff100, with a small paper-white sparkle #ffffff. Premium clean game reward icon, crisp at small sizes. Keep the original composition with generous transparent margin. Actual transparent alpha background, no white rectangle, no text, no extra objects, no invented emblem, no purple. Return one square high-resolution PNG asset.",
+  "original": "assets/accounts/infirals-coin-carbon-yellow-original.png",
+  "exports": [
+    "public/assets/accounts/infirals-coin-carbon-yellow.png",
+    "public/assets/accounts/infirals-coin-carbon-yellow.webp"
+  ],
+  "notes": "Transparent 1254px source; 512px PNG/WebP exports. Approved recolor request; not wired into live UI."
+}

@@ -1,0 +1,1 @@
+Built-in imagegen. Reference: user-supplied hands holding landscape mobile. Prompt: compact flat cartoon hands holding landscape smartphone, dark olive outlines, warm cream screen, INFIRALS yellow and olive game blocks, peach hands. No text or backing, transparent background, readable at 28px.

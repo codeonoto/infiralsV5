@@ -1,3 +1,11 @@
+# Active default: About Us (2026-10-11)
+
+The owner selected the existing `/about` design as the default for new pages and requested redesigns: fonts, theme, spacing, cards and interactions. Follow [docs/design-defaults.md](docs/design-defaults.md), using `src/components/company/company.module.css` as the actual reference and `src/components/ui/page-design.module.css` as the reusable starting point. Explicit route-specific instructions remain authoritative.
+
+The original Dayos reference below is retained for the approved homepage. Its generic font substitutes, sizing and spacing are not the default for new pages.
+
+---
+
 # AI for Business — Style Reference
 > Brutalist editorial showroom on warm gray
 
