@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import ts from 'typescript';
+const source=fs.readFileSync('src/proxy.ts','utf8');const start=source.indexOf('async function visitorStatus'),end=source.indexOf('export async function proxy',start);const compiled=ts.transpileModule(source.slice(start,end),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+function status(){return new Function('NextResponse','fetch',compiled+';return visitorStatus;')(class extends Response{},()=>{throw Error('VISITOR_PREFLIGHT_MUST_NOT_FETCH');});}
+test('visitor shell is not held behind a second profile fetch, while no-index and configuration gates remain',async()=>{
+ const keys=['MEMBER_PROFILE_ENABLED','MEMBER_PROFILE_DATABASE_URL','MEMBER_PROFILE_AUTH_URL','MEMBER_PROFILE_AUTH_KEY','MEMBER_PROFILE_ORIGIN'],previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+ try{for(const key of keys)process.env[key]=key==='MEMBER_PROFILE_ENABLED'?'true':'configured';const request={nextUrl:{pathname:'/u/member'}};const response=new Response();assert.equal(await status()(request,response),response);assert.equal(response.headers.get('X-Robots-Tag'),'noindex, nofollow, noarchive');delete process.env.MEMBER_PROFILE_DATABASE_URL;assert.equal((await status()(request,new Response())).status,503);}finally{for(const key of keys)if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}
+});

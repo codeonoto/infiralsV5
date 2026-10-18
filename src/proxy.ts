@@ -7,14 +7,9 @@ async function visitorStatus(request: NextRequest, response: NextResponse) {
   if (!request.nextUrl.pathname.startsWith("/u/")) return response;
   response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   if (process.env.MEMBER_PROFILE_ENABLED !== "true") return response;
-  let unavailable = !process.env.MEMBER_PROFILE_DATABASE_URL || !process.env.MEMBER_PROFILE_AUTH_URL || !process.env.MEMBER_PROFILE_AUTH_KEY || !process.env.MEMBER_PROFILE_ORIGIN;
-  if (!unavailable && /^\/u\/[a-z0-9][a-z0-9_]{2,23}$/.test(request.nextUrl.pathname)) {
-    try {
-      // Same configured app origin only. API independently verifies Auth/availability.
-      const result = await fetch(new URL(`/api/member-profile/public/${request.nextUrl.pathname.slice(3)}`, process.env.MEMBER_PROFILE_ORIGIN), { headers: { cookie: request.cookies.toString(), ...(request.headers.has("authorization") ? { authorization: request.headers.get("authorization")! } : {}) }, cache: "no-store", signal: AbortSignal.timeout(15000) });
-      unavailable = result.status >= 500 || result.status === 401;
-    } catch { unavailable = true; }
-  }
+  const unavailable = !process.env.MEMBER_PROFILE_DATABASE_URL || !process.env.MEMBER_PROFILE_AUTH_URL || !process.env.MEMBER_PROFILE_AUTH_KEY || !process.env.MEMBER_PROFILE_ORIGIN;
+  // Stream the visitor shell immediately. The page and public API enforce visibility
+  // and render their own recovery state; a second profile fetch here delays every card.
   // Preserve the product recovery page while transmitting the truthful HTTP status.
   return unavailable ? new NextResponse(null, { status: 503, headers: response.headers }) : response;
 }
