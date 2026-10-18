@@ -5,6 +5,7 @@ import { ProfileRankBadge } from "./profile-rank-badge";
 
 import { useProfileRuntime } from "./profile-runtime";
 import { profileFetch, ProfileClientError } from "@/lib/member-profile/client";
+import {mobileGames} from "@/lib/member-profile/mobile-games.mjs";
 import discoveryCatalog from "@/content/profile-discovery-catalog.json";
 import {gameAccountProvider} from "@/lib/member-profile/game-provider.mjs";
 import { expandGameSearch } from "@/lib/member-profile/game-discovery.mjs";
@@ -31,6 +32,8 @@ import { gameRanks, libraryGame, profileGameCatalog, rankScore, suggestedGames, 
 import type { ProfileConnectionMap } from "./profile-editor-model";
 import ownerStyles from "./profile-owner-panels.module.css";
 import styles from "./profile-my-games.module.css";
+
+const mobileSnapshot = {games: mobileGames as LibraryGame[], hasMore:false};
 
 type GameGroupId = "story" | "fps";
 type GroupFilters = { favorites: boolean; category: string; sort: string };
@@ -98,10 +101,10 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
   const [draft, setDraft] = useState<LibraryRecord | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [remoteResults, setRemoteResults] = useState<LibraryGame[]>([]);
-  const seeded = !query.trim() && browsePage === 1 ? (discoveryCatalog.snapshots as unknown as Record<string,{games:LibraryGame[];hasMore:boolean}>)[browseCollection] : undefined;
+  const seeded = !query.trim() && browsePage === 1 ? (browseCollection === "mobile" ? mobileSnapshot : (discoveryCatalog.snapshots as unknown as Record<string,{games:LibraryGame[];hasMore:boolean}>)[browseCollection]) : undefined;
   const [searchState, setSearchState] = useState("");
   useEffect(() => {
-    if (!open || picked) return;
+    if (!open || picked || (seeded && !query.trim() && browsePage === 1)) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       if(!seeded)setSearchState("Searching games…");
@@ -173,7 +176,7 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
     finally { setRefreshingSteam(false); }
   }
   function toggleFavorite(record: LibraryRecord) { onRecordsChange(records.map(item => item.gameId === record.gameId ? { ...item, favorite: !item.favorite } : item)); }
-  function addGame() { setCatalogTab("games"); setSteamPreview(false);steamSaveKey.current=null; editorTrigger.current = document.activeElement as HTMLElement; setPicked(null); setDraft(null); setEditingId(null); setQuery(""); setBrowseCollection("all"); setBrowsePage(1); setHasMore(false); setRemoteResults([]); setSearchState("Searching games…"); setOpen(true); }
+  function addGame() { setCatalogTab("games"); setSteamPreview(false);steamSaveKey.current=null; editorTrigger.current = document.activeElement as HTMLElement; setPicked(null); setDraft(null); setEditingId(null); setQuery(""); setBrowseCollection("all"); setBrowsePage(1); setHasMore(false); setRemoteResults([]); setSearchState(""); setOpen(true); }
   function pick(game: LibraryGame) { setPicked(game); setDraft({ gameId: game.id, game, username: usesGamertag(game) ? ((runtime ? "" : readPreviewGamertags()[game.id]) || displayName.replace(/\s+/g, "")) : "", mode: "manual", provider: game.provider, hours: 0, completion: usesGameRank(game) ? null : 0, rank: usesGameRank(game) ? "Unranked" : "", status: "Playing" }); }
   function edit(record: LibraryRecord) { setSteamPreview(false);steamSaveKey.current=null;editorTrigger.current = document.activeElement as HTMLElement; setPicked(libraryGame(record)!); setDraft({ ...record }); setEditingId(record.gameId); setOpen(true); }
   async function save(event: FormEvent) {
@@ -193,7 +196,7 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
       setFilters(value => ({ ...value, [target]: { favorites: false, category: "all", sort: "playtime" } }));
       setGroupPages(value => ({ ...value, [target]: 0 }));
     }
-    onRecordsChange(editingId ? records.map(record => record.gameId === editingId ? added : record) : [...records, added]); if(editingId)setOpen(false);else {setPicked(null);setDraft(null);} if (!runtime) profileToast.success(editingId ? "Game updated in your local library." : "Game added to your local library.");
+    onRecordsChange(editingId ? records.map(record => record.gameId === editingId ? added : record) : [...records, added]); setOpen(false);setPicked(null);setDraft(null); if (!runtime) profileToast.success(editingId ? "Game updated in your local library." : "Game added to your local library.");
   }
   return <section ref={workspaceRef} className={styles.workspace} data-game-layout="split" aria-label="My Games">
     <div className={styles.body}>

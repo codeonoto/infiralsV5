@@ -33,10 +33,10 @@ export function ProfileForm({ username = "", marketing = false }: { username?: s
     try {
       const response = await fetch("/account/profile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: name, dob, marketingOptIn: updates, termsAccepted: terms }) });
       const result = await response.json();
-      if (!response.ok) setError(result.error || "Couldn’t save your profile.");
-      else { router.replace("/account"); router.refresh(); }
-    } catch { setError("Connection interrupted. Please try again."); }
-    finally { setBusy(false); }
+      if (!response.ok) { setError(result.error || "Couldn’t save your profile."); setBusy(false); }
+      else { router.replace("/account/profile/edit"); return; }
+    } catch { setError("Connection interrupted. Please try again."); setBusy(false); }
+    finally { /* Keep setup mounted until navigation completes after success. */ }
   }
   return <div className="accounts-reference-form accounts-onboarding-form" aria-busy={busy}><h1>Choose your username</h1><p className="accounts-subtitle">Your name in the INFIRALS community. It can be different from your Google or Discord name.</p><form noValidate onSubmit={save}>
     <label htmlFor="profile-username"><span>Username <strong className="accounts-required-mark" aria-hidden="true">*</strong></span><input id="profile-username" name="username" {...accessibility("username")} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Choose your username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" value={name} disabled={busy} onChange={event => setName(event.target.value)} /></label>

@@ -41,7 +41,7 @@ test('callback without browser binding cannot exchange or store a proof',async()
  const response=await connectionRequest(api,new Request(redirect+'?state='+'a'.repeat(43)),'connections/youtube/callback','member');
  assert.equal(response.status,303);assert.equal(called,false);
  const target=new URL(response.headers.get('location'));
- assert.equal(target.pathname,'/account/profile/edit');
+ assert.equal(target.pathname,'/account/connection-complete');
  assert.equal(target.searchParams.get('panel'),'connections');
  assert.equal(target.searchParams.get('connectionResult'),'failed');
  assert.equal(response.headers.get('referrer-policy'),'no-referrer');

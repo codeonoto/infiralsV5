@@ -12,7 +12,7 @@ function browserKey(request) {
   return /^[A-Za-z0-9_-]{43}$/.test(value ?? '') ? value : null;
 }
 export function connectionReturnResponse(origin,provider,flowId=null) {
-  const target=new URL('/account/profile/edit',origin);
+  const target=new URL('/account/connection-complete',origin);
   target.searchParams.set('section','public-profile');
   target.searchParams.set('panel','connections');
   target.searchParams.set('connectionProvider',provider);

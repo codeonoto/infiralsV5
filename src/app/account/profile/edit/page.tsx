@@ -23,7 +23,8 @@ export default async function ProfileEditPage() {
   // No private owner fields are serialized into the page payload on an error.
   const request = new Request("http://localhost/api/member-profile", { headers: await headers() });
   const result = await profileRequest(request, "");
-  const body = result.ok ? null : await result.json();
+  const payload = await result.json();
+  const body = result.ok ? null : payload;
   if (body?.error?.code === "SESSION_EXPIRED") redirect("/auth");
-  return <PersistentOwnerDashboard cardFontClassName={cardFont.variable} initialError={body ? errorMessage(body.error?.reason ?? body.error?.code) : ""} />;
+  return <PersistentOwnerDashboard cardFontClassName={cardFont.variable} initialOwner={result.ok ? payload : undefined} initialError={body ? errorMessage(body.error?.reason ?? body.error?.code) : ""} />;
 }

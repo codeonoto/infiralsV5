@@ -4,6 +4,7 @@ import { ProfileDialogContent, ProfileDialogOverlay } from "./profile-dialog";
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { X, LockSimple } from "@phosphor-icons/react";
@@ -17,13 +18,14 @@ import { ProfileSocialRail } from "./profile-social-rail";
 import { ProfilePublicProfile } from "./profile-public-profile";
 import { ProfileGlassOverview } from "./profile-glass-overview";
 import { ProfileGameCollections } from "./profile-game-collections";
-import { ProfileMyGames } from "./profile-my-games";
+const ProfileMyGames = dynamic(() => import("./profile-my-games").then(module => module.ProfileMyGames));
 import { ProfileSettings } from "./profile-settings";
 import { ProfileSocials, type SocialDirectory } from "./profile-socials";
 import { isProfileSettingsId } from "./profile-settings-model";
 import { ProfileRuntimeContext, type Crop, type FriendAction, type NotificationPreferences } from "./profile-runtime";
 import { fromBackend, toBackend, libraryFromBackend, libraryToBackend, type Owner, type Contacts, type BackendRecord } from "./profile-backend-model";
 import { automaticFields, automaticProfileKey, profileSaveCandidate, sameCharacter } from "./profile-save-scopes";
+import { acknowledgeSnapshot } from "./profile-save-acknowledgement";
 import { mergeProfileDraft, type DraftChoices } from "./profile-draft-merge";
 import { identityError, musicReference, type ProfileDraft } from "./profile-save-model";
 import type { LibraryRecord } from "./profile-games-model";
@@ -42,7 +44,8 @@ function directoryFrom(contacts: Contacts): SocialDirectory {
   const name = (id: string) => contacts.friends.find(friend => friend.targetId === id)?.username ?? contacts.blocks.find(block => block.targetId === id)?.username ?? id;
   return { avatars: Object.fromEntries([...contacts.friends, ...contacts.blocks].filter(member => member.avatarURL).map(member => [name(member.targetId), member.avatarURL!])), friends: contacts.friends.filter(friend => friend.status === "accepted").map(friend => friend.username), requests: contacts.friends.filter(friend => friend.status === "pending").map(friend => ({ username: friend.username, direction: friend.direction })), blocked: contacts.blocks.map(block => name(block.targetId)), groups: contacts.groups.map(group => ({ id: group.id, name: group.name, members: group.friendIds.map(name) })) };
 }
-export function PersistentOwnerDashboard({ cardFontClassName = "", initialError = "" }: { cardFontClassName?: string; initialError?: string }) {
+export function PersistentOwnerDashboard({ cardFontClassName = "", initialError = "", initialOwner }: { cardFontClassName?: string; initialError?: string; initialOwner?: Owner }) {
+  const initialOwnerRef = useRef(initialOwner);
   const [owner, setOwner] = useState<Owner | null>(null);
   const [draft, setDraft] = useState<ProfileDraft | null>(null);
   const [records, setRecords] = useState<LibraryRecord[]>([]);
@@ -68,6 +71,8 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   const [conflictChoices, setConflictChoices] = useState<DraftChoices>({});
   const pending = useRef<Pending | null>(null);
   const running = useRef(false);
+  const [backgroundSave, setBackgroundSave] = useState(false);
+  const failedLibraryKey = useRef<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   useRememberProfileLoadingTheme(draft?.theme);
   const staged = useRef(new Set<string>());
@@ -91,7 +96,9 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   const load = useCallback(async function loadSavedProfile() {
     setLoading(true); setError("");
     try {
-      const next = await profileFetch<Owner>();
+      const cached = initialOwnerRef.current;
+      initialOwnerRef.current = undefined;
+      const next = cached ?? await profileFetch<Owner>();
       const [people, metadata] = await Promise.all([profileFetch<Contacts>("/groups", "GET", undefined, next.ownerKey), profileFetch<typeof catalog>("/catalog", "GET", undefined, next.ownerKey)]);
       setCatalog(metadata);
       setNotifications(next.preferences.notifications);
@@ -115,11 +122,11 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   }, [dirty]);
   async function execute(operation: Pending) {
     if (running.current) return;
-    running.current = true; pending.current = operation; setBusy(true); setError(""); setMessage(operation.label + "…");
+    running.current = true; pending.current = operation; setBusy(true); setBackgroundSave(["Automatic profile save", "My Games Save"].includes(operation.label)); setError(""); setMessage(operation.label + "…");
     try {
       const result = await operation.run();
       await operation.apply(result as never); pending.current = null; setUncertain(false); setMessage(operation.label + " confirmed.");
-      profileToast.success(operation.label === "Automatic profile save" ? "Profile customization saved." : operation.label.endsWith(" upload") ? operation.label === "Character upload" ? "Character uploaded. Save character to apply it." : "Photo uploaded. Save profile to apply it." : operation.label + " confirmed.");
+      if (!["Automatic profile save", "My Games Save"].includes(operation.label)) profileToast.success(operation.label === "Automatic profile save" ? "Profile customization saved." : operation.label.endsWith(" upload") ? operation.label === "Character upload" ? "Character uploaded. Save character to apply it." : "Photo uploaded. Save profile to apply it." : operation.label + " confirmed.");
       return result;
     } catch (error) {
       const code = error instanceof ProfileClientError ? error.code : "UNKNOWN_OUTCOME";
@@ -142,7 +149,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
       }
       reportError(error instanceof Error ? error.message : "Could not confirm the save. Your changes are retained.", code);
       setMessage(""); throw error;
-    } finally { running.current = false; setBusy(false); }
+    } finally { running.current = false; setBusy(false); setBackgroundSave(false); }
   }
   async function mutate<T>(label: string, path: string, method: string, body: object | FormData, apply: (value: T) => void | Promise<void>) {
     if (pending.current || running.current) throw new ProfileClientError("UNKNOWN_OUTCOME");
@@ -198,7 +205,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   const profileExists = Boolean(owner?.exists);
   useEffect(() => {
     if (!profileExists || !automaticDirty || locked || error) return;
-    const timer = window.setTimeout(() => void automaticSave(), 700);
+    const timer = window.setTimeout(() => void automaticSave(), 250);
     return () => window.clearTimeout(timer);
   }, [automaticKey, automaticDirty, locked, error, profileExists]);
   async function saveProfile() {
@@ -257,15 +264,24 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
         // with a revision whose identity/content this editor has never loaded.
         profileRevision: next.profileRevision === current.profileRevision + 1 || next.profileRevision === current.profileRevision ? next.profileRevision : current.profileRevision,
         profile: { ...current.profile, favouriteGameIds: next.favouriteGameIds } } : current);
-      setRecords(libraryFromBackend(next.records));
+      failedLibraryKey.current = null;
+      setRecords(current => acknowledgeSnapshot(current, nextRecords, libraryFromBackend(next.records)));
       setDraft(current => current ? { ...current, favorites: current.favorites.filter(id => next.records.some(record => record.gameId === id)) } : current);
     });
   }
   function updateLibrary(nextRecords: LibraryRecord[]) {
-    if (running.current || pending.current || locked) return;
+    if (uncertain || latest) return;
+    failedLibraryKey.current = null;
     setRecords(nextRecords);
-    void saveLibrary(nextRecords).catch(() => {});
   }
+  const libraryKey = JSON.stringify(records);
+  useEffect(() => {
+    if (!libraryDirty || busy || uncertain || latest || error || failedLibraryKey.current === libraryKey) return;
+    const timer = window.setTimeout(() => { if (running.current || pending.current) return; void saveLibrary(records).catch(() => { failedLibraryKey.current = libraryKey; }); }, 250);
+    return () => window.clearTimeout(timer);
+    // The snapshot and current revisions are read on each render after the previous save completes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [libraryKey, libraryDirty, busy, uncertain, latest, error, owner?.libraryRevision]);
   async function refreshContacts(discardGroups = false) {
     const next = await profileFetch<Contacts>("/groups", "GET", undefined, owner?.ownerKey);
     if (groupsDirty && !discardGroups) {
@@ -364,7 +380,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
   return <ProfileRuntimeContext.Provider value={runtime}><ProfileWorkspace theme={draft.theme} cardFontClassName={cardFontClassName}>
     <div className={styles.shell} data-profile-shell data-panel={active}><ProfileSidebar reduceEffects={false} activeNav={active} onNavigate={navigate} /><div ref={contentRef} className={`${styles.content} ${live.revealContent}`} data-profile-content>
       <span className={live.screenReaderStatus} role="status" aria-live="polite">{message}</span>
-      <ProfilePanelStack disabled={locked}>
+      <ProfilePanelStack disabled={uncertain || Boolean(latest) || (busy && !backgroundSave)}>
         {active === "overview" && <div className={styles.ownerView} data-owner-panel="overview"><ProfileGlassOverview onAdd={navigate} completedWebsiteTasks={[]} quote={draft.identity.bio} displayName={draft.identity.displayName} spotify={fromBackend(owner).spotify} records={libraryFromBackend(owner.library)} character={draft.character} socialConnections={publicSocials} active reduceEffects={false} /><ProfileGameCollections onAdd={navigate} onEditGame={() => navigate("favourites")} displayName={owner.username} selectedIds={draft.favorites} socialConnections={publicSocials} connections={draft.gaming} onConnectionsChange={value => updateDraft({ gaming: value })} records={libraryFromBackend(owner.library)} /></div>}
         {active === "public-profile" && <div className={styles.ownerView}><ProfilePublicProfile savedSpotify={fromBackend(owner).spotify} musicBusy={locked} onMusicSave={() => safe(() => saveMusic())} onMusicCancel={cancelMusic} onMusicRemove={() => safe(() => saveMusic(true))} characterDirty={characterDirty} onCharacterSave={() => safe(saveCharacter)} onCharacterCancel={cancelCharacter} editorTab={editorTab} records={libraryFromBackend(owner.library)} selectedIds={draft.favorites} onFavoritesSave={value => updateDraft({ favorites: value })} username={owner.username} identity={draft.identity} reviewState="Populated" onProfileSave={value => updateDraft({ identity: value })} spotify={draft.spotify} onSpotifyChange={value => updateDraft({ spotify: value })} dirty={identityDirty} dobCorrectionsAvailable={owner.dobCorrectionsAvailable ?? false} dobChangesUsed={owner.dobChangesUsed ?? 0} savedDob={owner.exists ? owner.profile.dob : ""} onSave={() => safe(saveProfile)} onCancel={cancelProfile} exists={owner.exists} visitorHref={`/u/${encodeURIComponent(owner.username)}`} theme={draft.theme} onThemeChange={value => updateDraft({ theme: value })} character={draft.character} onCharacterChange={value => updateDraft({ character: value })} socialConnections={draft.socials} gameConnections={draft.gaming} onSocialChange={value => updateDraft({ socials: value })} onGameChange={value => updateDraft({ gaming: value })} /></div>}
         {active === "favourites" && <div className={styles.ownerView}><ProfileMyGames selectedIds={draft.favorites} records={records} onRecordsChange={updateLibrary} connections={draft.gaming} displayName={owner.username} /></div>}

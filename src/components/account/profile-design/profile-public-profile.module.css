@@ -114,3 +114,6 @@
  .profileCard :is(input,textarea,[role=combobox]) { flex-shrink:0; }
 }
 
+
+/* Fixed contrast for the primary action, including custom profile text themes. */
+.editorShell .identityActions button:last-child { background:#30372a!important; color:#fff9e8!important; -webkit-text-fill-color:#fff9e8; }

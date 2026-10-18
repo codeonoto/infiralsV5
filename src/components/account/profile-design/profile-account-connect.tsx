@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowSquareOut, Check, ShieldCheck } from "@phosphor-icons/react";
 import { errorMessage, profileFetch } from "@/lib/member-profile/client";
 import { useProfileRuntime } from "./profile-runtime";
@@ -10,6 +10,7 @@ import styles from "./profile-owner-panels.module.css";
 type Flow = { status: string; identity?: { label: string; url: string }; errorCode?: string };
 export function ProfileAccountConnect({ provider, name, logo, onSaved, initialFlowId = "", authorizationFailed = false }: { provider: string; name: string; logo: ReactNode; onSaved: () => void; initialFlowId?: string; authorizationFailed?: boolean }) {
   const runtime = useProfileRuntime();
+  const authorizationWindow = useRef<Window | null>(null);
   const ownerKey = runtime?.ownerKey;
   const [availability, setAvailability] = useState<{ available: boolean; reason: string } | null>(null);
   const [flowId, setFlowId] = useState(initialFlowId);
@@ -33,7 +34,7 @@ export function ProfileAccountConnect({ provider, name, logo, onSaved, initialFl
         if (!active) return;
         setFlow(next);
         if (next.status === "failed") { setFailure(errorMessage(next.errorCode ?? "PROVIDER_UNAVAILABLE")); return; }
-        if (next.status === "authorized" || next.status === "saved") return;
+        if (next.status === "authorized" || next.status === "saved") { authorizationWindow.current?.close(); authorizationWindow.current = null; window.focus(); return; }
         timer = setTimeout(() => { void poll(); }, 2000);
       } catch (error) { if (active) setFailure(error instanceof Error ? error.message : "Connection unavailable."); }
     }
@@ -46,6 +47,8 @@ export function ProfileAccountConnect({ provider, name, logo, onSaved, initialFl
     const authorization = window.open("about:blank", "_blank");
     if (!authorization) { profileToast.error("Allow a new tab for INFIRALS, then connect again."); return; }
     authorization.opener = null;
+    authorizationWindow.current?.close();
+    authorizationWindow.current = authorization;
     setWorking(true); setFailure(""); setFlow(null); setFlowId("");
     try {
       const next = await profileFetch<{ url: string; flowId: string }>(`/connections/${provider}/start`, "POST", {}, runtime.ownerKey);
