@@ -16,7 +16,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  if(!value)return {title:"Member profile",robots:{index:false,follow:false,noarchive:true},openGraph:null,twitter:null};
  const title=`${value.displayName} (@${value.username}) | INFIRALS`;
  const description=value.bio.trim().replace(/\s+/g," ").slice(0,180)||`Explore ${value.displayName}'s games, favorites and connected profiles on INFIRALS.`;
- return {title:{absolute:title},description,robots:{index:false,follow:false,noarchive:true},alternates:{canonical:`https://infirals.in/u/${value.username}`},openGraph:{title,description,type:"profile",url:`https://infirals.in/u/${value.username}`,siteName:"INFIRALS",images:[{url:`/u/${value.username}/opengraph-image/${profileShareImageId(value)}`,width:600,height:600,alt:`${value.displayName}'s INFIRALS profile`}]},twitter:{card:"summary",title,description,images:[`/u/${value.username}/opengraph-image/${profileShareImageId(value)}`]}};
+ return {title:{absolute:title},description,robots:{index:false,follow:false,noarchive:true},alternates:{canonical:`https://infirals.in/u/${value.username}`},openGraph:{title,description,type:"profile",url:`https://infirals.in/u/${value.username}`,siteName:"INFIRALS",images:[{url:`/u/${value.username}/opengraph-image/${profileShareImageId()}`,width:600,height:600,alt:`${value.displayName}'s INFIRALS profile`}]},twitter:{card:"summary",title,description,images:[`/u/${value.username}/opengraph-image/${profileShareImageId()}`]}};
 }
 async function VisitorContent({username}:{username:string}){
  const {status,value,isOwnProfile}=await publicPage(username);

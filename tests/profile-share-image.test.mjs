@@ -24,6 +24,8 @@ test('WebP profile photos are converted and visibly rendered inside the social c
  global.fetch=async()=>new Response(webp,{headers:{'content-type':'image/webp'}});
  try{const response=await image({displayName:'Member',username:'member',bio:'Public bio',avatarURL:'/api/profile-media/10000000-0000-4000-8000-000000000001'})({params:Promise.resolve({username:'member'})});const bytes=Buffer.from(await response.arrayBuffer());fs.writeFileSync('output/qa/share-photo-test.png',bytes);const pixel=await sharp(bytes).extract({left:300,top:300,width:1,height:1}).raw().toBuffer();assert.ok(pixel[0]>180&&pixel[1]<100,'avatar photo must be visible, not a blank circle');}finally{global.fetch=original;}
 });
-test('share image URLs change when the public photo changes',()=>{const a={avatarURL:'/photo-a',displayName:'Member',bio:'Public bio'};assert.equal(profileShareImageId(a),profileShareImageId({...a}));assert.notEqual(profileShareImageId(a),profileShareImageId({...a,avatarURL:'/photo-b'}));});
+test("thumbnail enumeration does not depend on a second profile lookup",async()=>{assert.equal((await imageModule(null,503).generateImageMetadata({params:{username:"member"}}))[0].id,profileShareImageId());});
 
 test("build-time image enumeration never reads request data for unresolved usernames",async()=>{assert.deepEqual(await imageModule(null).generateImageMetadata({params:{}}),[]);});
+
+test("temporary public data failures still deliver the brand thumbnail",async()=>{assert.equal((await image(null,503)({params:Promise.resolve({username:"member"})})).status,200);});
