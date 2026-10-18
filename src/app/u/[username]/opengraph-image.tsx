@@ -9,7 +9,7 @@ export const alt="INFIRALS member profile";
 export const size={width:1200,height:630};
 export const contentType="image/png";
 export async function generateImageMetadata({params}:{params:{username:string}|Promise<{username:string}>}){
- const {username}=await params;if(!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username))return [];
+ const {username}=(await params)??{};if(typeof username!=="string"||!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username))return [];
  const {value}=await publicPage(username);return value?[{id:profileShareImageId(value),size,contentType,alt:`${value.displayName}'s INFIRALS profile`}]:[];
 }
 export default async function ProfileImage({params}:{params:Promise<{username:string}>}){
