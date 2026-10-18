@@ -1,4 +1,5 @@
 import {withPublicGameDetails} from './public-game-details.mjs';
+import {readProgress} from './progress.mjs';
 import 'server-only';
 import {createHash,randomUUID} from 'node:crypto';
 import {inputHash} from './repository.mjs';
@@ -52,6 +53,14 @@ export class ProfileApi {
       // Bind in-memory editor drafts to the authenticated account that loaded them.
       // Prevent a different account signed in in another tab from receiving an old draft.
       if (request.headers.has('x-profile-owner') && request.headers.get('x-profile-owner') !== createHash('sha256').update(subject ?? '').digest('hex')) throw new ProfileError('FORBIDDEN');
+      if(path==='progress/claim' && request.method==='POST') {
+        v.keys(await v.body(request,128),[]);
+        return json(await this.repository.transaction(subject,'service_role',async db=>{
+          await this.repository.member(db);
+          await db.query('select member_profile.claim_daily_xp($1)',[subject]);
+          return readProgress(db,subject);
+        },'read committed'));
+      }
       if (['steam-import/preview','steam-import/commit','steam-import/refresh'].includes(path) && request.method==='POST') return await steamImportRequest(this,request,path,subject);
       if(path==='game-categories'&&request.method==='POST'){
         const input=await v.body(request,4096);v.keys(input,['gameIds']);const ids=v.list(input.gameIds,8,id=>v.text(id,1,160));
@@ -144,6 +153,7 @@ export class ProfileApi {
           const owner=(await db.query('select user_id from public.account_profiles where username=$1',[name])).rows[0]?.user_id;
           isOwnProfile=Boolean(subject && owner===subject);
           result.avatarURL ||= defaultProfileAvatar(owner);
+          result.progress=await readProgress(db,owner,true);
           return readManualCounts(db,await withPublicGameDetails(db,result,owner),owner);
         });
         const response=json(new URL(request.url).searchParams.get("profilePhase") === "base" ? publicResult : await withConnectionStatistics(publicResult));
@@ -247,7 +257,7 @@ export class ProfileApi {
         key = v.uuid(input.requestKey); name = 'save_profile'; args = [JSON.stringify(v.profile(input.profile)),v.revision(input.expectedRevision),key];
       } else if (path === 'library' && request.method === 'PATCH') {
         v.keys(input,['records','expectedRevision','requestKey']); key = v.uuid(input.requestKey); name = 'save_library'; args = [JSON.stringify(v.library(input.records)),v.revision(input.expectedRevision),key];
-        select = async db => { const owner = await r.snapshot(db,subject); return {records:owner.library,revision:owner.libraryRevision,profileRevision:owner.profileRevision,favouriteGameIds:owner.profile.favouriteGameIds}; };
+        select = async db => { const owner = await r.snapshot(db,subject); return {progress:owner.progress,records:owner.library,revision:owner.libraryRevision,profileRevision:owner.profileRevision,favouriteGameIds:owner.profile.favouriteGameIds}; };
       } else if (path === 'preferences' && request.method === 'PATCH') {
         v.keys(input,input.notifications === undefined ? ['birthdayWishes','expectedRevision','requestKey'] : ['birthdayWishes','expectedRevision','requestKey','notifications']); if (typeof input.birthdayWishes !== 'boolean') v.invalid();
         key = v.uuid(input.requestKey); name = 'save_preferences'; args = [input.birthdayWishes,v.revision(input.expectedRevision),key];

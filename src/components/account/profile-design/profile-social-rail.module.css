@@ -142,3 +142,13 @@
 .addFriendRail { margin-top:auto; display:grid; place-items:center; flex-shrink:0; width:40px; height:40px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:13px; background:var(--profile-control-bg,#ffffff40); color:inherit; cursor:pointer; }
 .socialPanel .group { gap:19px; }
 .socialPanel .group .avatar { flex-shrink:0; }
+
+/* Cream and olive side-wing frames: level 0, 10, 25, 50, 100. */
+.ownerAvatar>.levelBadge[data-level-tier]{border-radius:8px;min-width:46px;height:20px;border:1px solid var(--profile-glass-border,#ffffffad);isolation:isolate;overflow:visible}
+.ownerAvatar>.levelBadge[data-level-tier]::before{content:"";position:absolute;inset:-3px -13px;z-index:-1;pointer-events:none;background:var(--level-frame) center/100% 100% no-repeat}
+.ownerAvatar>.levelBadge[data-level-tier="0"]{--level-frame:url('/assets/profile/level-frames-wings/tier-0.webp')}
+.ownerAvatar>.levelBadge[data-level-tier="1"]{--level-frame:url('/assets/profile/level-frames-wings/tier-1.webp')}
+.ownerAvatar>.levelBadge[data-level-tier="2"]{--level-frame:url('/assets/profile/level-frames-wings/tier-2.webp')}
+.ownerAvatar>.levelBadge[data-level-tier="3"]{--level-frame:url('/assets/profile/level-frames-wings/tier-3.webp')}
+.ownerAvatar>.levelBadge[data-level-tier="4"]{--level-frame:url('/assets/profile/level-frames-wings/tier-4-upward.webp')}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse){.topbar .ownerAvatar>.levelBadge[data-level-tier]{min-width:42px;height:18px}}

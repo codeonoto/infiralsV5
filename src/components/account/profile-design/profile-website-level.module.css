@@ -9,13 +9,13 @@
 .center span { font-size:8px; opacity:.65; }.center strong { font-size:22px; font-weight:600; line-height:1; }
 .legend { display:flex; justify-content:center; gap:9px; flex-shrink:0; }
 .legend button { display:flex; align-items:flex-start; gap:3px; padding:3px 0; border:0; background:none; color:inherit; font:8px/1.2 var(--font-profile-card),Arial,sans-serif; cursor:pointer; }
-.legend button:first-child > svg { color:#c6a947; }.legend button:last-child > svg { color:#859b69; }
+.legend button:first-child > svg { color:#c6a947; }
 .legend strong { display:block; margin-top:2px; font-weight:600; font-size:9px; }
 .legend button:focus-visible { outline:2px solid var(--profile-accent,#869653); outline-offset:2px; border-radius:4px; }
 .tooltip { position:absolute; left:50%; top:0; transform:translateX(-50%); width:max-content; max-width:100%; padding:5px 7px; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:8px; background:var(--profile-theme-start,#fffdf4); font-size:8px; pointer-events:none; z-index:4; box-shadow:0 4px 10px #30372a15; }.tooltip strong,.tooltip span { display:block; }.tooltip span { margin-top:3px; opacity:.7; }
 @media(min-width:1600px) { .card { padding:20px; }.chart svg { max-height:155px; }.center strong { font-size:28px; }.legend button { font-size:10px; }.legend strong { font-size:12px; } }
-.legend { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; margin-top:5px; }
-.legend button { align-items:center; justify-content:center; gap:5px; padding:5px 6px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:10px; background:var(--profile-control-bg,#ffffff40); text-align:left; }
+.legend { display:grid; grid-template-columns:minmax(0,1fr); justify-content:center; gap:6px; margin-top:5px; }
+.legend button { align-items:center; justify-content:center; gap:5px; padding:5px 6px; border:1px solid var(--profile-control-border,#ffffffad); border-radius:10px; background:var(--profile-control-bg,#ffffff40); text-align:center; }
 .legend button > svg { flex-shrink:0; }.legend button > span { min-width:0; }
 .tooltip { padding:8px 10px; border-radius:12px; background:var(--profile-theme-start,#f1f1ed); color:var(--profile-text-color,#30372a); border-color:var(--profile-control-border,#ffffffad); box-shadow:var(--profile-glass-shadow,0 4px 12px #30372a20); font:10px/1.4 var(--font-profile-card),Arial,sans-serif; }
 .tooltip strong { font-weight:500; }.tooltip span { color:var(--profile-muted,#747c65); }

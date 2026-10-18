@@ -3,7 +3,7 @@ import {usesGameRank} from "./profile-game-stat-kind";
 import {mobileGames} from "@/lib/member-profile/mobile-games.mjs";
 import { musicURL } from "../../../lib/member-profile/music.mjs";
 
-import { MemberAvatar } from "@/components/accounts/member-avatar";
+import { ProfileMenu } from "@/components/accounts/profile-menu";
 import { Chewy, Style_Script } from "next/font/google";
 import { useState, useEffect, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
@@ -87,7 +87,7 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
     <SiteHeader profilePreview />
     <main id="main" className={styles.content}>
       <div className={styles.initialViewport}>
-      <header className={styles.identity}><MemberAvatar className={styles.initialsAvatar} username={value.username} avatar={value.avatarURL} alt={`${value.displayName} profile photo`} /><div className={styles.identityName}><h1>{value.displayName}</h1><div className={styles.identityMeta}><span className={styles.identityTag}>@{value.username}</span>{value.pronouns && value.pronouns !== "none" && <span className={styles.identityPronouns}>{value.pronouns}</span>}</div></div><div className={styles.actions}>
+      <header className={styles.identity}><div className={styles.visitorAvatar}><ProfileMenu decorative displayName={value.displayName} avatar={value.avatarURL} level={value.progress?.level ?? 0} xpFill={value.progress?.fill ?? 0} /></div><div className={styles.identityName}><h1>{value.displayName}</h1><div className={styles.identityMeta}><span className={styles.identityTag}>@{value.username}</span>{value.pronouns && value.pronouns !== "none" && <span className={styles.identityPronouns}>{value.pronouns}</span>}</div></div><div className={styles.actions}>
         {pending ? <button disabled={busy} onClick={() => mutate(pending.action)}>Retry friend action</button> : <>
           {(friend?.state === "signed-out" || friend?.state === "none") && <button disabled={busy} onClick={() => mutate("send")}><UserPlus size={16} aria-hidden="true" />Add friend</button>}
           {friend?.state === "outgoing" && <button disabled={busy} onClick={() => mutate("cancel")}><X size={16} aria-hidden="true" />Cancel request</button>}
@@ -97,7 +97,7 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
         <button type="button" onClick={() => profileToast.info("Profile download is not available yet.")}><DownloadSimple size={16} aria-hidden="true" />Download</button>
       </div></header>
       {fallback && <label className={styles.status}>Profile link <input aria-label="Profile link" value={fallback} readOnly onFocus={event => event.target.select()} /></label>}
-      <div className={styles.overview}><ProfileGlassOverview quote={value.bio} displayName={value.displayName} completedWebsiteTasks={[]} records={statisticsRecords} character={value.characterURL ? { id: "custom", name: "Custom", category: "Custom", src: value.characterURL } : profileCharacters.find(item => item.id === value.character?.galleryId) ?? { id: "none", name: "No character", category: "Others", src: null }} socialConnections={connections(false)} spotify={musicURL(value.spotify)} visitor active onAdd={() => {}} />
+      <div className={styles.overview}><ProfileGlassOverview progress={value.progress} quote={value.bio} displayName={value.displayName} completedWebsiteTasks={[]} records={statisticsRecords} character={value.characterURL ? { id: "custom", name: "Custom", category: "Custom", src: value.characterURL } : profileCharacters.find(item => item.id === value.character?.galleryId) ?? { id: "none", name: "No character", category: "Others", src: null }} socialConnections={connections(false)} spotify={musicURL(value.spotify)} visitor active onAdd={() => {}} />
         <ProfileGameCollections displayName={value.displayName} socialConnections={connections(false)} connections={connections(true)} selectedIds={value.favourites.map(game => game.gameId)} records={records} visitor onConnectionsChange={() => {}} onEditGame={() => {}} onAdd={() => {}} />
       </div>
       </div>

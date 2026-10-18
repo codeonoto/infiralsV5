@@ -1,3 +1,4 @@
+import type { MemberProgress } from "@/lib/member-profile/progress.mjs";
 import { defaultProfileTheme, profileCharacters, type ProfileConnection, type ProfileConnectionMap } from "./profile-editor-model";
 import { emptyIdentity } from "./profile-identity-model";
 import { selectedBlockAvatar, profileAvatarBlocks } from "@/lib/profile-avatar.mjs";
@@ -16,7 +17,7 @@ export type Content = {
   favouriteGameIds: string[]; spotify: { kind: string; id: string } | null;
 };
 export type BackendRecord = { id: string; gameId: string; game?: LibraryGame; provider: string; gamertag: string; mode: "manual" | "linked"; source?: "steam"; steamImportAvailable?: boolean; completionStatus?: LibraryRecord["completionStatus"]; importedAt?: string; achievementsUnlocked?: number | null; achievementsTotal?: number | null; status: LibraryRecord["status"]; hours: number | null; completion: number | null; rank: string; favorite: boolean };
-export type Owner = { defaultAvatarURL?: string; emailPasswordEnabled?: boolean; discord?: DiscordAccount | null; dobChangesUsed?: number; dobCorrectionsAvailable?: boolean; ownerKey: string; exists: boolean; username: string; nextRenameAt: string | null; profileRevision: number; libraryRevision: number; groupsRevision: number; profile: Content; library: BackendRecord[]; preferences: { birthdayWishes: boolean; notifications: NotificationPreferences; revision: number }; connections: { provider: string; label: string; url: string; displayName?: string; verifiedAt: string }[] };
+export type Owner = { progress: MemberProgress; defaultAvatarURL?: string; emailPasswordEnabled?: boolean; discord?: DiscordAccount | null; dobChangesUsed?: number; dobCorrectionsAvailable?: boolean; ownerKey: string; exists: boolean; username: string; nextRenameAt: string | null; profileRevision: number; libraryRevision: number; groupsRevision: number; profile: Content; library: BackendRecord[]; preferences: { birthdayWishes: boolean; notifications: NotificationPreferences; revision: number }; connections: { provider: string; label: string; url: string; displayName?: string; verifiedAt: string }[] };
 export type Contacts = { revision: number; friends: { targetId: string; username: string; avatarURL?: string; status: string; direction: "incoming" | "outgoing" }[]; blocks: { targetId: string; username?: string; avatarURL?: string }[]; groups: { id: string; name: string; friendIds: string[] }[] };
 export function media(id: string | null) { return id ? "/api/profile-media/" + id : ""; }
 export function assetId(url: string) { return /^\/api\/profile-media\/([0-9a-f-]{36})$/.exec(url)?.[1] ?? null; }

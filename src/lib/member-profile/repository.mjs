@@ -1,5 +1,6 @@
 import 'server-only';
 import pg from 'pg';
+import {readProgress} from './progress.mjs';
 import {defaultProfileAvatar} from '../profile-avatar.mjs';
 import {createHash} from 'node:crypto';
 import {ProfileError} from './errors.mjs';
@@ -9,6 +10,10 @@ import {steamImportState} from './steam-import-state.mjs';
 import {withCurrentGameIcon} from './current-game-icons.mjs';
 import {syncCatalogRanks} from './catalog-ranks.mjs';
 import {defaultProfileAppearance} from './appearance.mjs';
+
+// Route bundles and Next dev reloads share one bounded pool per connection config.
+const poolRegistryKey=Symbol.for('infirals.profile.pg-pools.v1');
+const pools=globalThis[poolRegistryKey]??=new Map();
 
 export function operationKey(owner,key,stage) {
   const h = createHash('sha256').update(owner+'\0'+key+'\0'+stage).digest('hex');
@@ -21,10 +26,20 @@ export function inputHash(value) {
 export class Repository {
   /** @param {string} url @param {import('node:tls').ConnectionOptions | undefined} ssl */
   constructor(url,ssl = undefined) {
-    this.pool = new pg.Pool({connectionString:url,ssl,max:4,connectionTimeoutMillis:5000,idleTimeoutMillis:10000,statement_timeout:10000});
-    this.pool.on('error', () => {}); // No raw driver messages/secrets in application logs.
+    this.poolKey=createHash('sha256').update(JSON.stringify([url,ssl])).digest('hex');
+    let entry=pools.get(this.poolKey);
+    if(!entry) {
+      const pool=new pg.Pool({connectionString:url,ssl,max:2,connectionTimeoutMillis:10000,idleTimeoutMillis:5000,statement_timeout:10000});
+      pool.on('error',()=>{}); // Never log raw driver messages or credentials.
+      entry={pool,users:0};pools.set(this.poolKey,entry);
+    }
+    entry.users++;this.pool=entry.pool;this.closed=false;
   }
-  async close() { await this.pool.end(); }
+  async close() {
+    if(this.closed)return;this.closed=true;
+    const entry=pools.get(this.poolKey);
+    if(entry&&--entry.users===0){pools.delete(this.poolKey);await entry.pool.end();}
+  }
   async transaction(subject,role,fn,isolation = 'repeatable read') {
     const db = await this.pool.connect();
     try {
@@ -76,7 +91,7 @@ export class Repository {
     const discord = (await db.query('select member_profile.get_discord_account() value')).rows[0].value;
     const emailPasswordEnabled = (await db.query('select member_profile.has_email_password() value')).rows[0].value;
     for(const link of row.data?.socialLinks??[])if(!connections.some(item=>item.provider===link.provider&&item.label===link.label&&item.url===link.url))connections.push({...link,verifiedAt:null});
-    return readManualCounts(db,{ownerKey:createHash('sha256').update(subject).digest('hex'),defaultAvatarURL:defaultProfileAvatar(subject,row.data?.avatarPreference),exists:Boolean(row.data),profileRevision:Number(row.profile_revision ?? 0),libraryRevision:Number(row.library_revision ?? 0),groupsRevision:Number(row.groups_revision ?? 0),username:row.username,
+    return readManualCounts(db,{progress:await readProgress(db,subject),ownerKey:createHash('sha256').update(subject).digest('hex'),defaultAvatarURL:defaultProfileAvatar(subject,row.data?.avatarPreference),exists:Boolean(row.data),profileRevision:Number(row.profile_revision ?? 0),libraryRevision:Number(row.library_revision ?? 0),groupsRevision:Number(row.groups_revision ?? 0),username:row.username,
       dobChangesUsed:Number(row.dob_changes),dobCorrectionsAvailable:Boolean(row.dob_corrections_available),usernameChangedAt:row.username_changed_at,nextRenameAt:row.username_changed_at ? new Date(new Date(row.username_changed_at).getTime()+90*86400000).toISOString() : null,
       profile:row.data ? {...row.data,dob:row.data.dob || row.onboarding_dob || ''} : {displayName:row.username,firstName:'',lastName:'',dob:row.onboarding_dob ?? '',bio:'',pronouns:'none',location:'',avatarAssetId:null,avatarPreference:'initials',character:{kind:'none',galleryId:null,assetId:null},appearance:{...defaultProfileAppearance},socialLinks:[],gamingLinks:[],favouriteGameIds:[],spotify:null},
       library,preferences:{birthdayWishes:preference?.birthdayWishes ?? true,notifications:preference?.notifications ?? {community:true,games:true,requests:true,mentions:true,system:true},revision:Number(preference?.revision ?? 0)},connections,discord,emailPasswordEnabled},subject);

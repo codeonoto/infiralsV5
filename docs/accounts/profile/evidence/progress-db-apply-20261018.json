@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-18T07:53:36.152Z",
+  "status": "APPLIED",
+  "events": 54,
+  "xp": 5050,
+  "checks": [
+    "profile-fields",
+    "favourites-300",
+    "remove-readd",
+    "duplicate-claim",
+    "service-role",
+    "public-allowlist",
+    "permissions"
+  ],
+  "deployment": false
+}

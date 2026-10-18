@@ -642,3 +642,6 @@
   .overviewStats[data-stats-variant=overview] .summaryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(58px,1fr)); }
   .overviewStats[data-stats-variant=overview] .summaryGrid strong { font-size:15px; }
 }
+
+.radar[data-category-radar] .radarGrid{stroke:var(--profile-muted,#737766);stroke-width:1;opacity:.48}.radar[data-category-radar] .radarGuide{stroke-width:1;opacity:.6}.radar[data-category-radar] .radarArea,.radar[data-category-radar] .radarHours{stroke-width:2.2}
+

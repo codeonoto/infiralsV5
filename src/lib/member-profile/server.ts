@@ -38,6 +38,9 @@ function boundary() {
       const url = new URL(database);
       if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) repository = new Repository(database);
       else if (url.hostname.endsWith(".pooler.supabase.com") && url.username === "member_profile_adapter.uvyolagblkpfmagfxskg") {
+        // Every repository operation scopes role/JWT state inside its transaction.
+        // Transaction pooling prevents serverless instances exhausting session slots.
+        url.port = "6543";
         for (const key of ["sslmode", "sslcert", "sslkey", "sslrootcert"]) url.searchParams.delete(key);
         repository = new Repository(url.toString(), profileDatabaseTLS());
       }

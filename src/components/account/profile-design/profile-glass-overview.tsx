@@ -1,4 +1,6 @@
 "use client";
+import type { PublicProgress } from "@/lib/member-profile/progress.mjs";
+import { ProfileWebsiteLevel } from "./profile-website-level";
 
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
@@ -35,7 +37,7 @@ const socialCatalog = [
   { id: "linkedin", name: "LinkedIn", metric: "Followers", count: "4.8K", progress: 68, color: "#0a86c3", Icon: LinkedinLogoIcon },
   { id: "twitch", name: "Twitch", metric: "Followers", color: "#9146ff", Icon: TwitchLogoIcon },
 ];
-export function ProfileGlassOverview({ quote, displayName, records, character, socialConnections, active, reduceEffects = false, empty = false, spotify = "", visitor = false, onAdd, statsPanel, activityPanel }: { quote: string; displayName: string; completedWebsiteTasks: string[]; records: LibraryRecord[]; character: ProfileCharacter; socialConnections: ProfileConnectionMap; active: boolean; reduceEffects?: boolean; empty?: boolean; spotify?: string; visitor?: boolean; onAdd: (section: string) => void; statsPanel?: ReactNode; activityPanel?: ReactNode }) {
+export function ProfileGlassOverview({ quote, displayName, records, character, socialConnections, active, reduceEffects = false, empty = false, spotify = "", visitor = false, onAdd, statsPanel, activityPanel, progress }: { progress?: PublicProgress; quote: string; displayName: string; completedWebsiteTasks: string[]; records: LibraryRecord[]; character: ProfileCharacter; socialConnections: ProfileConnectionMap; active: boolean; reduceEffects?: boolean; empty?: boolean; spotify?: string; visitor?: boolean; onAdd: (section: string) => void; statsPanel?: ReactNode; activityPanel?: ReactNode }) {
   const systemReducedMotion = useReducedMotion();
   const reducedMotion = reduceEffects || systemReducedMotion;
   const [page, setPage] = useState(0);
@@ -107,7 +109,7 @@ export function ProfileGlassOverview({ quote, displayName, records, character, s
           <span className={styles.srOnly} role="status">Social page {currentPage + 1} of {pageCount}</span>
         </ProfileGlassCard>
       </ProfileGlassCard>
-      <div className={styles.musicRow}><ProfileGlassCard className={styles.levelPending} aria-label="Website level"><h2>Website level</h2><p>Coming soon</p></ProfileGlassCard><ProfileSpotifyCard active={active} spotify={empty ? "" : spotify} visitor={visitor} onAdd={() => onAdd("public-profile:music")} /></div>
+      <div className={styles.musicRow}><ProfileWebsiteLevel progress={progress} /><ProfileSpotifyCard active={active} spotify={empty ? "" : spotify} visitor={visitor} onAdd={() => onAdd("public-profile:music")} /></div>
       <div className={styles.activityRow}>
         {statsPanel ?? (visitor && !records.length ? <ProfileGlassCard><ProfileVisitorEmpty title="Stats" message="No games added." icon={<ChartBar size={28} />} /></ProfileGlassCard> : <ProfileStoryStats records={records} variant="overview" onAdd={() => onAdd("favourites")} />)}
         {activityPanel ?? (visitor && !records.length ? <ProfileGlassCard><ProfileVisitorEmpty title="Game activities" message="No games added." icon={<GameController size={28} />} /></ProfileGlassCard> : <ProfileGameActivityCard records={records} onAdd={() => onAdd("favourites")} />)}

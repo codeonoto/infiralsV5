@@ -40,7 +40,7 @@ try {
   const chargeSql=await fs.readFile(chargeFile,'utf8');await db.query(chargeSql);
   // The current Repository snapshot also reads post-P7 connection/preferences
   // tables. Install those dependencies in this disposable database only.
-  for(const file of ['20261015060000_member_profile_notifications_gallery.sql','20261015124500_member_profile_connection_flows.sql','20261015160000_member_profile_discord_signin_visibility.sql','20261015120407_member_profile_email_signin_capability.sql','20261015121526_member_profile_account_deletion.sql','20261015125442_member_profile_sessions_notifications_defaults.sql','20261015161000_member_profile_manual_counts.sql']) {
+  for(const file of ['20261015060000_member_profile_notifications_gallery.sql','20261015124500_member_profile_connection_flows.sql','20261015160000_member_profile_discord_signin_visibility.sql','20261015120407_member_profile_email_signin_capability.sql','20261015121526_member_profile_account_deletion.sql','20261015125442_member_profile_sessions_notifications_defaults.sql','20261015161000_member_profile_manual_counts.sql','20261018090000_member_profile_progress.sql']) {
     await db.query(await fs.readFile('supabase/migrations/'+file,'utf8'));
   }
   result.preparedAdditionalMigration={file:chargeFile,sha256:createHash('sha256').update(chargeSql).digest('hex'),hostedApplied:false};

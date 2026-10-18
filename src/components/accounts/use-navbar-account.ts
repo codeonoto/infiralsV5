@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 
 export function useNavbarAccount() {
   const pathname = usePathname();
-  const [account, setAccount] = useState<{ displayName: string; avatar: string } | null | undefined>(undefined);
+  const [account, setAccount] = useState<{ displayName: string; avatar: string; level:number; xpFill:number } | null | undefined>(undefined);
   useEffect(() => {
     if (!accountsEnabled()) return;
     let generation = 0;
@@ -21,7 +21,7 @@ export function useNavbarAccount() {
         const response = await fetch("/account/navigation", { cache: "no-store", signal: controller.signal });
         const body = await response.json();
         if (!disposed && current === generation) {
-          if (response.ok && body.signedIn) setAccount({ displayName: body.displayName, avatar: body.avatar });
+          if (response.ok && body.signedIn) setAccount({ displayName: body.displayName, avatar: body.avatar, level:body.level??0, xpFill:body.xpFill??0 });
           else if (response.ok || response.status === 401 || response.status === 404) setAccount(null);
         }
       } catch { /* A transient connection failure does not imply sign-out. */ }

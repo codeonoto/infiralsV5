@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-18T09:53:21.464Z",
+  "status": "DRY_RUN_PASS",
+  "events": 66,
+  "xp": 6200,
+  "checks": [
+    "profile-fields",
+    "favourites-300",
+    "remove-readd",
+    "duplicate-claim",
+    "service-role",
+    "public-allowlist",
+    "permissions"
+  ],
+  "deployment": false
+}

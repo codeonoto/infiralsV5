@@ -4,8 +4,8 @@ import { Bell, Coins, CreditCard, GearSix, Gift, House, SquaresFour, Trophy, Use
 export const profileNavigationGroups = [
   { label: "Dashboard", items: [
     { id: "overview", label: "Overview", mobileLabel: "Home", Icon: House },
-    { id: "public-profile", label: "Public profile", mobileLabel: "Profile", Icon: UserCircle },
     { id: "progress", label: "Progress", mobileLabel: "Progress", Icon: Trophy },
+    { id: "public-profile", label: "Public profile", mobileLabel: "Profile", Icon: UserCircle },
     { id: "favourites", label: "My Games", mobileLabel: "Games", Icon: SquaresFour },
   ] },
   { label: "Community and profile", items: [

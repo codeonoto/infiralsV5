@@ -6,6 +6,7 @@ import {defaultProfileAppearance} from '../src/lib/member-profile/appearance.mjs
 const subject='00000000-0000-4000-8000-000000000001';
 async function snapshot(data,onboardingDOB='2000-02-29') {
   const db={query:async sql=>{
+    if(sql.includes("next_reset"))return {rows:[{today:'2026-10-18',next_reset:'2026-10-18T18:30:00Z'}]};
     if(sql.includes('as onboarding_dob'))return {rows:[{username:'member_test',onboarding_dob:onboardingDOB,data,dob_changes:0,dob_corrections_available:true}]};
     if(sql.includes('get_discord_account()')||sql.includes('has_email_password()'))return {rows:[{value:null}]};
     return {rows:[]};
