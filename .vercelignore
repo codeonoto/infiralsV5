@@ -8,3 +8,7 @@
 .env*
 !.env.example
 /output/
+/.next*/
+/node_modules/
+/*.tsbuildinfo
+/supabase/
