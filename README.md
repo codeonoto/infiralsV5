@@ -1,126 +1,163 @@
 <p align="center">
-  <img src="public/brand/infirals-mark.svg" alt="INFIRALS" width="96" />
+  <a href="https://infirals.in">
+    <img src="public/brand/infirals-mark.svg" alt="INFIRALS" width="88" />
+  </a>
 </p>
 
-<h1 align="center">INFIRALS V5</h1>
-<p align="center">The INFIRALS website and member experience for gaming, creators and community.</p>
+<h1 align="center">INFIRALS</h1>
+
+<p align="center"><strong>A home for gaming, creators and community.</strong></p>
+<p align="center">The official INFIRALS website and member platform, built with expressive design, connected profiles and a shared love of games.</p>
+
 <p align="center">
-  <a href="https://infirals.in">Website</a> ·
-  <a href="https://infirals.in/privacy">Privacy</a> ·
-  <a href="https://infirals.in/terms">Terms</a>
+  <a href="https://infirals.in"><strong>Explore the website ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#getting-started">Get started</a>
+  &nbsp; · &nbsp;
+  <a href="docs/README.md">Documentation</a>
 </p>
 
-## About the project
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Supabase-1C4935?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+</p>
 
-INFIRALS V5 brings the brand's public pages, creator and esports content, historical Realms archive and member profiles into one Next.js application. The visual experience combines editorial layouts, interactive artwork and motion with responsive layouts and reduced-motion support.
+---
 
-Store, xStudios and xSkills are presented as planned offerings. Their marketing pages do not provide checkout, course delivery or a separate application backend. Historical Minecraft servers are identified as closed or archived.
+## Built around the community
 
-## What is included
+INFIRALS V5 brings the brand's public website and member experience into one application. Visitors can explore creators, esports and the history of Realms. Members can build a public identity around their games, interests and connected accounts.
 
-- Public pages for Home, Realms, Creators, Esports, About, Blog, Careers and planned platforms.
-- Account authentication, verified signup, username and private date-of-birth onboarding.
-- Automatic member-profile creation after signup, with a separate owner workspace and sanitized public visitor view.
-- Profile images, character artwork, bios, regional information and supported external links.
-- Provider-based ownership verification where configured, with distinct unverified links and manually entered statistics.
-- Game libraries, favourites, provider-supported Steam imports, ranks, playtime, completion and category charts.
-- Supported music links and players, session controls, account notifications, blocking and account-deletion workflows.
-- Optional launch announcements with email confirmation, unsubscribe controls and separate browser-memory preferences.
+The experience combines editorial layouts, interactive artwork and considered motion with responsive interfaces and reduced-motion support.
 
-Provider configuration, approval, account eligibility and privacy settings determine which integrations are available. A listed integration is not a guarantee of universal provider access. Billing, coin and progression screens must not be interpreted as an active payment or rewards service where the interface marks them unavailable or coming soon.
+| Explore | Make it yours | Stay connected |
+| --- | --- | --- |
+| Brand stories, creators and esports | Customizable member profiles | Supported social and gaming accounts |
+| The historical Realms archive | Game libraries, favorites and category charts | Provider-based ownership verification |
+| News and ecosystem updates | Character artwork, profile images and music | Community tools and account notifications |
+
+> **Product scope:** Store, xStudios and xSkills introduce planned offerings. Checkout, course delivery and separate applications are not provided by those marketing pages. Historical Minecraft servers are identified as closed or archived. Features marked “Coming soon” remain unavailable.
+
+## The member experience
+
+**A profile from the start.** Required signup and onboarding create the member profile automatically. The owner workspace and public visitor page serve different purposes, with private account information kept outside the public view.
+
+**Games with context.** Members can organize a library, choose favorites and record supported ranks, playtime and completion. Steam import is available where configured. Category charts account for games that belong to multiple categories.
+
+**Connections with clear meaning.** Provider-authorized accounts, unverified links and manually entered statistics are represented distinctly. Availability depends on provider configuration, approval, account eligibility and privacy settings.
+
+**Control over the account.** Session controls, blocking, notifications and verified deletion workflows support account management. Confirmed deletion requests deactivate the profile and become eligible for permanent deletion after 24 hours. Members can cancel before the deadline or complete the verified immediate-deletion action. Inactivity alone does not trigger deletion.
 
 ## Technology
 
-| Area | Implementation |
+| Layer | Tools |
 | --- | --- |
-| Application | Next.js App Router, React, TypeScript |
-| Interface | Tailwind CSS, CSS Modules, Radix/shadcn primitives |
-| Motion | GSAP, Motion, Three.js and scoped browser effects |
-| Icons | Phosphor for interface icons, Font Awesome for brand marks |
-| Accounts and data | Supabase Auth, PostgreSQL and private Storage |
-| Delivery | Vercel website hosting, Cloudflare Workers and transactional email services |
-| Safety | Server-side validation, owner/session checks, database access policies and image screening |
+| Application | Next.js App Router · React · TypeScript |
+| Interface | Tailwind CSS · CSS Modules · Radix/shadcn primitives |
+| Motion and graphics | GSAP · Motion · Three.js |
+| Iconography | Phosphor interface icons · Font Awesome brand marks |
+| Identity and persistence | Supabase Auth · PostgreSQL · private Storage |
+| Hosting and operations | Vercel · Cloudflare Workers · transactional email services |
 
-## Local development
+## Getting started
 
-Use Node.js 24 and npm. Keep `package-lock.json` as the package-manager lockfile.
+### 1. Install dependencies
+
+Use **Node.js 24** and **npm**. The repository uses `package-lock.json`.
 
 ```sh
 npm ci
 ```
 
-Copy `.env.example` to `.env.local` and configure only the services you need. The example contains variable names and feature gates, without credentials. Public pages can be developed with account features disabled. Full profile functionality needs the configured Auth, database, Storage and relevant provider services.
+### 2. Configure your environment
+
+Copy [`.env.example`](.env.example) to `.env.local`, then configure the services needed for your work. The example documents variable names and feature gates without credentials.
+
+Public pages can be developed with account features disabled. The complete member experience requires Auth, PostgreSQL, Storage and the relevant provider services. Start with the [profile setup guide](docs/accounts/PROFILE-SETUP.md) and [provider setup notes](docs/accounts/SETUP-STATUS.md).
+
+### 3. Start the application
 
 ```sh
 npm run dev
 ```
 
-The development server listens on port **3001**. For account flows, use the hostname configured in `MEMBER_PROFILE_ORIGIN` consistently. Switching between `localhost` and `127.0.0.1` can change the browser's cookie scope. Spotify's local loopback callback has a dedicated return handler.
+Open **[127.0.0.1:3001](http://127.0.0.1:3001)**.
 
-## Checks and builds
+For account and provider flows, use the hostname configured in `MEMBER_PROFILE_ORIGIN` consistently. `localhost` and `127.0.0.1` have different cookie scopes. Provider callbacks must match their registered URLs.
 
-```sh
-npm run lint
-npm run typecheck
-npm run test:unit
-npm run build
-```
+## Development commands
 
-If the Windows mapped-drive environment prevents a Turbopack production build, the supported local fallback is:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Run the development server on port 3001 |
+| `npm run lint` | Check source code with ESLint |
+| `npm run typecheck` | Validate TypeScript without emitting files |
+| `npm run test:unit` | Run Node tests with the required client/server conditions |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+
+If the Windows mapped-drive environment prevents a Turbopack build, use:
 
 ```sh
 npm run build -- --webpack
 ```
 
-Focused tests use Node's test runner. Server-only modules require the React server condition:
+Some tests provision disposable PostgreSQL instances. Broader service harnesses require isolated Auth, REST and Storage services. Review their prerequisites before running them. Local test results, real provider authorization and production verification are separate forms of evidence.
 
-```sh
-node --conditions=react-server --test tests/profile-connections.test.mjs tests/profile-category-radar.test.mjs
-node --test tests/account-onboarding-birthdate-db.test.mjs
-```
-
-The second command provisions a disposable local PostgreSQL instance. Broader service harnesses use isolated Auth, REST and Storage services; read their prerequisites before running them. A passing disposable test is separate from a live provider or production verification.
-
-## Repository map
+## Inside the repository
 
 ```text
-src/app/             Pages, route handlers and shared application styles
-src/components/      Site sections, account screens and reusable UI
-src/content/         Brand, legal and catalog content
-src/lib/             Account, profile, provider and validation boundaries
-public/              Served brand and optimized media assets
-assets/              Source artwork and generation manifests
-supabase/migrations/ Versioned database changes
-workers/             Notifications, account email templates and deletion scheduler
-scripts/             Catalog preparation, diagnostics and operational tooling
-tests/               Unit, database and isolated service checks
-docs/                Design, setup, architecture and release documentation
+src/
+├── app/                 Routes, layouts and API handlers
+├── components/          Site sections, account screens and shared UI
+├── content/             Brand, legal and catalog content
+└── lib/                 Account, profile, provider and validation logic
+
+public/                  Served brand assets and optimized media
+assets/                  Source artwork and generation manifests
+supabase/migrations/     Versioned database changes
+workers/                 Email services and the account-deletion scheduler
+scripts/                 Catalog preparation and operational tooling
+tests/                   Unit, database and isolated service checks
+docs/                    Architecture, setup, design and release guides
 ```
 
-## Data and security boundaries
+## Privacy and security
 
-The public profile is a saved, sanitized projection. Email, date of birth, private names, session information and internal account records do not belong in visitor responses. Keep authorization in the server/database boundary rather than relying on hidden interface controls.
+Public profiles use a saved, sanitized projection. Email addresses, dates of birth, private names, sessions and internal account records must remain outside visitor responses. Authorization belongs in the server and database boundaries.
 
-Privileged database credentials, provider secrets, moderation keys and email keys stay in server-only environment settings. Never place them in `NEXT_PUBLIC_*`, committed files, examples or logs. Public/publishable client keys are distinct from privileged service keys. Uploaded profile media uses private storage and application access checks.
+- **Secrets stay server-side.** Privileged database credentials, provider secrets, moderation keys and email keys belong in private environment settings. Never place them in `NEXT_PUBLIC_*`, source files or logs.
+- **Media stays controlled.** Profile uploads use private storage and application access checks.
+- **Source stays clean.** Environment files, database exports, recovery keys, private captures and user records do not belong in Git.
+- **Verification stays explicit.** A manual link or count is not proof of account ownership. Passing tests does not establish absolute security.
 
-Environment files, build output, local verification captures and recovery material are excluded from normal source publication. Do not commit database exports, recovery keys, private screenshots or user records.
+Read the published [Privacy Policy](https://infirals.in/privacy) and [Terms of Service](https://infirals.in/terms).
 
-## Deployment
+## Deployment and operations
 
-The website is linked to the existing Vercel project. Production needs its own canonical origin, environment variables, trusted database CA and approved provider callback URLs. Local test overrides must remain disabled on hosting.
+The website deploys through the existing Vercel project. Production requires the canonical origin, server environment settings, a trusted database CA and approved provider callback URLs. Keep local test overrides disabled on hosting.
 
-Account deletion requires a reliable production scheduler. The dedicated Cloudflare Worker is documented in [workers/account-deletion](workers/account-deletion/README.md); an in-process development timer is not a production serverless scheduler. Never invoke the deletion worker as a health probe, because it processes due, confirmed deletion requests.
+Website releases, database migrations and Worker activation are separate operations. Check the intended target and current release record before making changes.
 
-Website deployment, database migration and Worker activation are separate operations. Verify their exact target and current release status before changing them. Preserve account data and the independently controlled media-maintenance gates.
+The dedicated [account-deletion Worker](workers/account-deletion/README.md) checks for due, confirmed requests once per minute. A development process timer is not a replacement for production scheduling. Its protected processing endpoint performs deletions and must never be used as a health probe. Profile-media maintenance has independent controls.
 
-## Project guides
+## Further reading
 
-- [Documentation index](docs/README.md)
-- [Account implementation](docs/accounts/IMPLEMENTATION.md)
-- [Profile setup](docs/accounts/PROFILE-SETUP.md)
-- [Provider setup](docs/accounts/SETUP-STATUS.md)
-- [Architecture and data flow](docs/architecture/data-map.md)
-- [Profile design baseline](docs/accounts/profile/CARD-DESIGN-DEFAULT.md)
-- [Account email templates](docs/accounts/emails/README.md)
+| Guide | What it covers |
+| --- | --- |
+| [Documentation index](docs/README.md) | Starting points across the project |
+| [Account implementation](docs/accounts/IMPLEMENTATION.md) | Account behavior and implementation |
+| [Profile setup](docs/accounts/PROFILE-SETUP.md) | Member-profile configuration |
+| [Provider setup](docs/accounts/SETUP-STATUS.md) | Integration requirements and availability |
+| [Architecture and data flow](docs/architecture/data-map.md) | Application boundaries and data movement |
+| [Profile design baseline](docs/accounts/profile/CARD-DESIGN-DEFAULT.md) | Shared profile design conventions |
+| [Account emails](docs/accounts/emails/README.md) | Approved templates and preview instructions |
 
-INFIRALS branding and supplied third-party media retain their respective rights. This repository does not grant permission to reuse third-party assets or imply an affiliation with their owners.
+---
+
+<p align="center"><strong>INFIRALS</strong><br />Gaming, creators and community.</p>
+<p align="center"><a href="https://infirals.in">Website</a> · <a href="https://infirals.in/privacy">Privacy</a> · <a href="https://infirals.in/terms">Terms</a></p>
+
+<sub>INFIRALS branding and supplied third-party media retain their respective rights. This repository does not grant permission to reuse third-party assets or imply affiliation with their owners.</sub>
