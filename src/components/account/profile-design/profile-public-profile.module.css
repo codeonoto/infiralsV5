@@ -117,3 +117,5 @@
 
 /* Fixed contrast for the primary action, including custom profile text themes. */
 .editorShell .identityActions button:last-child { background:#30372a!important; color:#fff9e8!important; -webkit-text-fill-color:#fff9e8; }
+
+.editorShell .profileCard textarea[id="public-profile-bio"]{min-height:144px;height:144px;max-height:240px;overflow-y:auto;resize:vertical;}

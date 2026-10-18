@@ -1,2 +1,3 @@
+import {ProfileLoadingIndicator} from "./profile-panel-states";
 import styles from "./profile-visitor-loading.module.css";
-export function ProfileVisitorLoading(){return <main id="main" className={styles.page} aria-busy="true" aria-label="Loading member profile"><header><strong>INFIRALS</strong><span>Member profile</span></header><div className={styles.identity}/><div className={styles.grid}><section className={styles.hero}><span>Loading profile…</span></section><section/><section/><section/></div></main>;}
+export function ProfileVisitorLoading(){return <main id="main" className={styles.page} aria-busy="true"><ProfileLoadingIndicator label="Loading profile…"/></main>;}

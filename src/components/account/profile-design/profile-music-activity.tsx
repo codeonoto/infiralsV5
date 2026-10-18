@@ -1,6 +1,8 @@
 "use client";
 import { SpotifyLogoIcon } from "@/components/brand-icons";
-import { MusicNotes } from "@phosphor-icons/react";
+import {Dialog} from "radix-ui";
+import {ProfileDialogContent,ProfileDialogOverlay} from "./profile-dialog";
+import { MusicNotes, ArrowsOut, X } from "@phosphor-icons/react";
 import { musicReference } from "../../../lib/member-profile/music.mjs";
 import { ProfileJioSaavnPlayer } from "./profile-jiosaavn-player";
 import { ProfileSoundCloudPlayer } from "./profile-soundcloud-player";
@@ -25,7 +27,7 @@ export function ProfileSpotifyCard({ active = true, spotify = "", visitor = fals
 }
 export function ProfileGameActivityCard({ records, onAdd }: { records: LibraryRecord[]; onAdd: () => void }) {
  if (!records.length) return <ProfileGlassCard className={styles.activity} aria-label="Game activities"><ProfileEmptyContent title="Game activities" action="Add games" onAction={onAdd} /></ProfileGlassCard>;
- return <ProfileGlassCard className={styles.activity} aria-labelledby="glass-activity-title"><h2 id="glass-activity-title">Game activities</h2><div className={styles.sharedRadar}><CategoryRadar records={records} /></div></ProfileGlassCard>;
+ return <Dialog.Root><ProfileGlassCard className={styles.activity} aria-labelledby="glass-activity-title"><div className={styles.activityHeading}><h2 id="glass-activity-title">Game activities</h2><Dialog.Trigger asChild><button type="button" className={styles.expandActivity} aria-label="Expand game activities" title="Expand game activities"><ArrowsOut size={17} aria-hidden="true"/></button></Dialog.Trigger></div><div className={styles.sharedRadar}><CategoryRadar records={records}/></div></ProfileGlassCard><Dialog.Portal><ProfileDialogOverlay/><ProfileDialogContent className={styles.activityDialog}><div className={styles.activityHeading}><Dialog.Title>Game activities</Dialog.Title><Dialog.Close aria-label="Close game activities"><X size={18} aria-hidden="true"/></Dialog.Close></div><Dialog.Description>Games and playtime across your game categories. Playtime reaches full scale at 1,000 hours.</Dialog.Description><div className={styles.expandedRadar}><CategoryRadar records={records}/></div></ProfileDialogContent></Dialog.Portal></Dialog.Root>;
 }
 
 
