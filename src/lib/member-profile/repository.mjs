@@ -1,6 +1,6 @@
 import 'server-only';
 import pg from 'pg';
-import {readProgress} from './progress.mjs';
+import {readProgress,levelProgress} from './progress.mjs';
 import {defaultProfileAvatar} from '../profile-avatar.mjs';
 import {createHash} from 'node:crypto';
 import {ProfileError} from './errors.mjs';
@@ -97,6 +97,20 @@ export class Repository {
       library,preferences:{birthdayWishes:preference?.birthdayWishes ?? true,notifications:preference?.notifications ?? {community:true,games:true,requests:true,mentions:true,system:true},revision:Number(preference?.revision ?? 0)},connections,discord,emailPasswordEnabled},subject);
   }
   async owner(subject) { return withConnectionStatistics(await this.transaction(subject,'service_role',db => this.snapshot(db,subject))); }
+  async navigation(subject) {
+    return this.transaction(subject,'service_role',async db=>{
+      const row=(await db.query(`select a.username,c.data->>'displayName' as display_name,
+        c.data->>'avatarAssetId' as avatar_id,c.data->>'avatarPreference' as avatar_preference,
+        (select coalesce(sum(x.xp),0) from member_profile.xp_events x where x.owner_id=a.user_id) as xp
+        from public.account_profiles a left join member_profile.content c on c.owner_id=a.user_id
+        where a.user_id=$1`,[subject])).rows[0];
+      if(!row)return {signedIn:false};
+      await this.member(db);
+      const {level,fill}=levelProgress(row.xp);
+      return {signedIn:true,displayName:row.display_name||row.username,
+        avatar:row.avatar_id?`/api/profile-media/${row.avatar_id}`:defaultProfileAvatar(subject,row.avatar_preference),level,xpFill:fill};
+    });
+  }
   async relationship(subject,username) {
     return this.transaction(subject,'service_role',async db => {
       const value = (await db.query('select public.get_member_overview($1) result',[username])).rows[0].result;

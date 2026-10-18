@@ -53,6 +53,7 @@ export class ProfileApi {
       // Bind in-memory editor drafts to the authenticated account that loaded them.
       // Prevent a different account signed in in another tab from receiving an old draft.
       if (request.headers.has('x-profile-owner') && request.headers.get('x-profile-owner') !== createHash('sha256').update(subject ?? '').digest('hex')) throw new ProfileError('FORBIDDEN');
+      if(path==='navigation' && request.method==='GET')return json(await this.repository.navigation(subject));
       if(path==='progress/claim' && request.method==='POST') {
         v.keys(await v.body(request,128),[]);
         return json(await this.repository.transaction(subject,'service_role',async db=>{
