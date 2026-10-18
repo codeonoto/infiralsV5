@@ -139,12 +139,16 @@ export class ProfileApi {
         if (parts[1]) return json(await this.repository.relationship(subject,name));
         const discord = await this.repository.transaction(subject,'service_role',async db => (await db.query('select member_profile.public_discord($1) value',[name])).rows[0].value);
         result.connections = [...result.connections.filter(connection => connection.provider !== 'discord'),...(discord ? [discord] : [])];
+        let isOwnProfile=false;
         const publicResult=await this.repository.transaction(subject,'service_role',async db=>{
           const owner=(await db.query('select user_id from public.account_profiles where username=$1',[name])).rows[0]?.user_id;
+          isOwnProfile=Boolean(subject && owner===subject);
           result.avatarURL ||= defaultProfileAvatar(owner);
           return readManualCounts(db,await withPublicGameDetails(db,result,owner),owner);
         });
-        return json(new URL(request.url).searchParams.get("profilePhase") === "base" ? publicResult : await withConnectionStatistics(publicResult));
+        const response=json(new URL(request.url).searchParams.get("profilePhase") === "base" ? publicResult : await withConnectionStatistics(publicResult));
+        response.headers.set("X-Profile-Self",String(isOwnProfile));
+        return response;
       }
       if (isPublic && request.method === 'POST' && /^public\/[a-z0-9_]+\/friend$/.test(path)) {
         const name = v.username(path.split('/')[1]);

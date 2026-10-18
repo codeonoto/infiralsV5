@@ -20,11 +20,12 @@ export async function GET(request: Request) {
   if (profile && process.env.MEMBER_PROFILE_ENABLED === "true") {
     const result = await profileRequest(request, "");
     if (result.status === 401) return reply({ signedIn: false }, 401);
+    if (!result.ok) return reply({error:"Profile temporarily unavailable."},503);
     if (result.ok) {
       const owner = await result.json();
       displayName = owner.profile.displayName || owner.username;
       avatar = owner.defaultAvatarURL || avatar;
-      if (owner.profile.avatarAssetId && (["custom", "provider"].includes(owner.profile.avatarPreference) || owner.profile.avatarPreference.startsWith("custom:"))) avatar = `/api/profile-media/${owner.profile.avatarAssetId}`;
+      if (owner.profile.avatarAssetId) avatar = `/api/profile-media/${owner.profile.avatarAssetId}`;
     }
   }
   // Navbar receives only its own display fields, never the private owner DTO.

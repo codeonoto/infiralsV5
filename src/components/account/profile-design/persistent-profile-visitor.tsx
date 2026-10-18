@@ -5,7 +5,7 @@ import { musicURL } from "../../../lib/member-profile/music.mjs";
 
 import { MemberAvatar } from "@/components/accounts/member-avatar";
 import { Chewy, Style_Script } from "next/font/google";
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart, Check, DownloadSimple, ShareNetwork, UserPlus, X } from "@phosphor-icons/react";
 import { SiteHeader } from "@/components/site-header";
@@ -33,17 +33,16 @@ type Action = "send" | "cancel" | "accept" | "decline";
 export function PersistentProfileVisitor({ value:initialValue, relationship, fontClass }: { value: ProfilePreview; relationship: Relationship | null; fontClass: string }) {
   const router = useRouter();
   const [value,setValue]=useState(initialValue);
-  useEffect(()=>{const controller=new AbortController();void profileFetch<ProfilePreview>(`/public/${initialValue.username}`,"GET",undefined,undefined,controller.signal).then(setValue).catch(()=>{});return()=>controller.abort();},[initialValue.username]);
+  useEffect(()=>{let controller:AbortController|null=null;const refresh=()=>{controller?.abort();const current=new AbortController();controller=current;void profileFetch<ProfilePreview>(`/public/${initialValue.username}`,"GET",undefined,undefined,current.signal).then(value=>{if(!current.signal.aborted)setValue(value);}).catch(()=>{});};refresh();window.addEventListener("focus",refresh);window.addEventListener("infirals:profile-updated",refresh);const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("infirals:profile-updated"):null;if(channel)channel.onmessage=refresh;return()=>{controller?.abort();window.removeEventListener("focus",refresh);window.removeEventListener("infirals:profile-updated",refresh);channel?.close();};},[initialValue.username]);
   const [friend, setFriend] = useState(relationship);
-  const relationshipErrorShown=useRef(false);
   useEffect(()=>{
     if(relationship)return;
     const controller=new AbortController();
     let running=false;
     const load=async()=>{
       if(running||controller.signal.aborted)return;running=true;
-      try{const next=await profileFetch<Relationship>(`/public/${value.username}/relationship`,"GET",undefined,undefined,controller.signal);if(!controller.signal.aborted){setFriend(next);relationshipErrorShown.current=false;}}
-      catch(error){if(!controller.signal.aborted&&!relationshipErrorShown.current){relationshipErrorShown.current=true;profileToast.error(error instanceof ProfileClientError&&error.code==="SESSION_EXPIRED"?"Sign in again to use friend controls.":"Friend controls could not load. Return to this tab to retry.");}}
+      try{const next=await profileFetch<Relationship>(`/public/${value.username}/relationship`,"GET",undefined,undefined,controller.signal);if(!controller.signal.aborted){setFriend(next);}}
+      catch{/* Background relationship checks stay silent; explicit actions report their own failures. */}
       finally{running=false;}
     };
     void load();window.addEventListener("focus",load);

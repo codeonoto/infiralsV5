@@ -1,5 +1,6 @@
 "use client";
 
+import {profileUpdatedEvent} from "./profile-updated";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { accountsEnabled } from "@/lib/accounts";
@@ -32,7 +33,10 @@ export function useNavbarAccount() {
     });
     const focus = () => { void refresh(); };
     window.addEventListener("focus", focus);
-    return () => { disposed = true; controller?.abort(); subscription.unsubscribe(); window.removeEventListener("focus", focus); };
+    window.addEventListener(profileUpdatedEvent,focus);
+    const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel(profileUpdatedEvent):null;
+    if(channel)channel.onmessage=focus;
+    return () => { disposed = true; controller?.abort(); subscription.unsubscribe(); window.removeEventListener("focus", focus);window.removeEventListener(profileUpdatedEvent,focus);channel?.close(); };
   }, [pathname]);
   return accountsEnabled() ? account : null;
 }

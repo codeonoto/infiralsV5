@@ -1,6 +1,7 @@
 "use client";
 import type {UploadProgress} from "@/lib/member-profile/client";
 
+import {publishProfileUpdated} from "@/components/accounts/profile-updated";
 import { ProfileDialogContent, ProfileDialogOverlay } from "./profile-dialog";
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
@@ -222,7 +223,7 @@ export function PersistentOwnerDashboard({ cardFontClassName = "", initialError 
     }
     const snapshot = draft.identity;
     const body = { contractVersion: "member-profile-v2", profile: toBackend(profileSaveCandidate({ ...draft, identity: snapshot }, fromBackend(owner), "identity"), owner), expectedRevision: owner.profileRevision, requestKey: crypto.randomUUID() };
-    await mutate<Owner>("Profile Save", "", "PATCH", body, next => { setOwner(next); setDraft(current => current ? { ...current, identity: JSON.stringify(current.identity) === JSON.stringify(snapshot) ? fromBackend(next).identity : current.identity } : current); });
+    await mutate<Owner>("Profile Save", "", "PATCH", body, next => { publishProfileUpdated();setOwner(next); setDraft(current => current ? { ...current, identity: JSON.stringify(current.identity) === JSON.stringify(snapshot) ? fromBackend(next).identity : current.identity } : current); });
   }
   async function saveMusic(remove = false) {
     if (!owner || !draft || locked || running.current || pending.current) return;

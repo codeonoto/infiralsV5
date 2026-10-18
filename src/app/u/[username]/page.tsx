@@ -18,9 +18,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  return {title:{absolute:title},description,robots:{index:false,follow:false,noarchive:true},alternates:{canonical:`https://infirals.in/u/${value.username}`},openGraph:{title,description,type:"profile",url:`https://infirals.in/u/${value.username}`,siteName:"INFIRALS",images:[{url:`/u/${value.username}/opengraph-image`,width:1200,height:630,alt:`${value.displayName}'s INFIRALS profile`}]},twitter:{card:"summary_large_image",title,description,images:[`/u/${value.username}/opengraph-image`]}};
 }
 async function VisitorContent({username}:{username:string}){
- const {status,value}=await publicPage(username);
+ const {status,value,isOwnProfile}=await publicPage(username);
  if([400,404].includes(status))notFound();
  if(!value)return <VisitorUnavailable fontClass={cardFont.variable} service/>;
- return <PersistentProfileVisitor key={value.username} value={value} relationship={null} fontClass={cardFont.variable}/>;
+ return <PersistentProfileVisitor key={value.username} value={value} relationship={isOwnProfile ? {state:"self"} : null} fontClass={cardFont.variable}/>;
 }
 export default async function VisitorPage({params}:Props){const {username}=await params;if(!/^[a-z0-9][a-z0-9_]{2,23}$/.test(username))notFound();return <Suspense fallback={<ProfileVisitorLoading/>}><VisitorContent username={username}/></Suspense>;}
