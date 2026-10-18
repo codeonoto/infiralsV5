@@ -55,6 +55,10 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useNavbarPanelTone(open, navbar);
   const generation = useRef(0);
+  const openRef = useRef(false);
+  const refreshing = useRef(false);
+  const loaded = useRef(false);
+  const refreshedAt = useRef(0);
   const { unread } = notificationDisplay(items, read);
   // Freeze ordering and retention for this opening; read controls only dim rows.
   const { displayed } = notificationDisplay(items, sessionRead);
@@ -70,19 +74,19 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
     let disposed = false;
     
     if (!enabled) return;
-    const refresh=()=>{ const current = ++generation.current; return void profileFetch<{ ownerKey: string; items: Item[] }>("/notifications", "GET", undefined, runtimeOwnerKey).then(result => {
+    const refresh=()=>{ if(refreshing.current)return;refreshing.current=true;const current = ++generation.current; return void profileFetch<{ ownerKey: string; items: Item[] }>("/notifications", "GET", undefined, runtimeOwnerKey).then(result => {
       if (disposed || current !== generation.current) return;
       setOwnerKey(result.ownerKey);
       const saved = readIds(result.ownerKey);
-      setRead(saved); if (!open) setSessionRead(saved);
-      setItems(result.items); setLoading(false); setError("");
+      setRead(saved); if (!openRef.current || !loaded.current) setSessionRead(saved);
+      setItems(result.items); loaded.current=true;refreshedAt.current=Date.now();setLoading(false); setError("");
       window.dispatchEvent(new Event("infirals:contacts-refresh"));
-    }).catch(() => { /* Opening the panel exposes a retryable error. */ }); };
+    }).catch(() => { if(current===generation.current){setLoading(false);if(openRef.current&&!loaded.current)setError("Notifications couldn’t be loaded. Please try again.");} }).finally(()=>{if(current===generation.current)refreshing.current=false;}); };
     const visibleRefresh = () => { if (!document.hidden) refresh(); };
     visibleRefresh(); const timer = window.setInterval(visibleRefresh,15000);
     window.addEventListener("focus",visibleRefresh);window.addEventListener("infirals:notifications-updated",refresh);
-    return () => { disposed = true;clearInterval(timer);window.removeEventListener("focus",visibleRefresh);window.removeEventListener("infirals:notifications-updated",refresh); };
-  }, [enabled, runtimeOwnerKey, open]);
+    return () => { disposed = true;refreshing.current=false;clearInterval(timer);window.removeEventListener("focus",visibleRefresh);window.removeEventListener("infirals:notifications-updated",refresh); };
+  }, [enabled, runtimeOwnerKey]);
 
   useEffect(() => {
     if (!ownerKey) return;
@@ -99,18 +103,21 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
 
   async function load() {
     if (!runtime && !navbar) return;
+    if(refreshing.current){setLoading(!loaded.current);return;}
+    if(loaded.current&&Date.now()-refreshedAt.current<15000)return;
+    refreshing.current=true;
     const current = ++generation.current;
-    setLoading(true); setError("");
+    setLoading(!loaded.current); setError("");
     try {
       const result = await profileFetch<{ ownerKey: string; items: Item[] }>("/notifications", "GET", undefined, runtime?.ownerKey);
       if (current === generation.current) {
         const saved = readIds(result.ownerKey);
-        setOwnerKey(result.ownerKey); setRead(saved); if (!open) setSessionRead(saved); setItems(result.items);
+        setOwnerKey(result.ownerKey); setRead(saved); if (!openRef.current || !loaded.current) setSessionRead(saved); setItems(result.items);loaded.current=true;refreshedAt.current=Date.now();
       }
     } catch {
-      if (current === generation.current) setError("Notifications couldn’t be loaded. Please try again.");
+      if (current === generation.current && !loaded.current) setError("Notifications couldn’t be loaded. Please try again.");
     } finally {
-      if (current === generation.current) setLoading(false);
+      if (current === generation.current) {setLoading(false);refreshing.current=false;}
     }
   }
 
@@ -166,12 +173,13 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
   </>;
 
   return <Popover.Root open={open} onOpenChange={value => {
+    openRef.current=value;
     if (value && trigger.current) {
       const computed = getComputedStyle(trigger.current);
       setTheme(Object.fromEntries(["--profile-glass-background", "--profile-text-color", "--profile-glass-border", "--font-profile-card"].map(key => [key, computed.getPropertyValue(key)])) as CSSProperties);
       void load();
     }
-    if (!value) ++generation.current;
+    if(value)setSessionRead(readIds(ownerKey));
     setOpen(value);
   }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={theme} className="notification-menu" data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
     {content()}

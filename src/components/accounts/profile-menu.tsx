@@ -1,4 +1,5 @@
 "use client";
+import {notify} from "@/components/ui/site-toaster";
 
 import { MemberAvatar } from "./member-avatar";
 import Link from "next/link";
@@ -18,7 +19,6 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, decorative =
   const [error, setError] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useNavbarPanelTone(open, navbar);
-  const [cartOpen, setCartOpen] = useState(false);
   const [theme, setTheme] = useState<CSSProperties>({});
   const arc = Math.max(0, Math.min(100, xpFill)) * .75;
   const angle = 135 + arc * 3.6;
@@ -31,11 +31,10 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, decorative =
       setTheme(Object.fromEntries(["--profile-glass-background", "--profile-text-color", "--profile-glass-border"].map(key => [key, computed.getPropertyValue(key)])) as CSSProperties);
     }
     setOpen(next);
-    if (!next) setCartOpen(false);
   }}><Popover.Trigger ref={trigger} className={`${styles.ownerAvatar} profile-menu-avatar`} aria-label="Open profile menu. Website XP coming soon" title={displayName}>{contents}</Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={theme} data-navbar={navbar || undefined} className="desktop-dropdown profile-account-dropdown" align="end" sideOffset={22} collisionPadding={16} aria-label="Your profile">
     <p className="desktop-dropdown-heading">Your profile</p>
     <Popover.Close asChild>{onMyProfile ? <button type="button" className="desktop-dropdown-link" onClick={onMyProfile}><span>My Profile</span><ArrowUpRightIcon size={20} aria-hidden="true" /></button> : <Link href="/account/profile/edit" className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20} aria-hidden="true" /></Link>}</Popover.Close>
-    {navbar && <><button type="button" className="desktop-dropdown-link" aria-expanded={cartOpen} onClick={() => setCartOpen(value => !value)}><span>Cart</span><ShoppingCartIcon size={20} aria-hidden="true" /></button>{cartOpen && <div className="profile-menu-cart"><p>The INFIRALS Store is coming soon.</p><Popover.Close asChild><Link href="/store">Visit Store</Link></Popover.Close></div>}</>}
+    {navbar && <Popover.Close asChild><button type="button" className="desktop-dropdown-link" onClick={()=>notify.info("The INFIRALS Store is coming soon.")}><span>Cart</span><ShoppingCartIcon size={20} aria-hidden="true"/></button></Popover.Close>}
     <button type="button" className="desktop-dropdown-link" disabled={busy} onClick={async () => {
       if (onBeforeSignOut && !onBeforeSignOut()) return;
       setBusy(true); setError("");
@@ -47,7 +46,7 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, decorative =
       finally { setBusy(false); }
     }}><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20} aria-hidden="true" /></button>
     {error && <p role="alert">{error}</p>}
-    {navbar && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span>{cartOpen && <div className="profile-menu-cart"><p>The INFIRALS Store is coming soon.</p><span>Visit Store</span></div>}<span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
+    {navbar && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span><span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
   </Popover.Content></Popover.Portal></Popover.Root>;
 }
 
