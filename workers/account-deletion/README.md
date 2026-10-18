@@ -2,7 +2,7 @@
 
 This dedicated Worker calls the existing protected account-deletion endpoint on `https://infirals.in`. It has no public execution route and is separate from profile-media maintenance. The endpoint processes only due, user-confirmed deletion requests and retries queued lifecycle emails. Local persistent Node servers use the existing one-minute timer instead.
 
-The checked-in configuration is intentionally dormant until the website containing these routes and the private email outbox is deployed: no Cron and `ACCOUNT_DELETION_SCHEDULE_ENABLED=false`. A dry-run bundle was verified on 17 October 2026. No hosted scheduler has been deployed or activated.
+The owner authorised activation on 18 October 2026 after clarifying that this scheduler processes confirmed deletion requests, never inactivity. The private endpoint secret is configured, the scheduled binding is true, and Cron checks once per minute. A confirmed request deactivates the profile immediately and becomes eligible for permanent deletion after 24 hours. Explicit verified Delete now requests run immediately. Cancellation remains available before the deadline.
 
 At website rollout:
 
