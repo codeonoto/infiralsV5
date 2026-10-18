@@ -1,4 +1,4 @@
--- Record the current notice for new signups without rewriting historical consent.
+-- Hosted version 20261018051718. Historical consent records are not rewritten.
 do $$
 declare definition text;
 begin

@@ -34,7 +34,7 @@ test('onboarding DOB saves atomically, remains owner-only and survives retries',
     // legacy RPC entrypoints preserves the DOB-aware definer's nested call.
     await db.query("create function public.rls_auto_enable() returns event_trigger language plpgsql security definer as $$ begin null; end $$");
     await db.query(await fs.readFile(new URL('../supabase/migrations/20261018042845_account_function_execution_hardening.sql', import.meta.url), 'utf8'));
-    await db.query(await fs.readFile(new URL('../supabase/migrations/20261018060000_account_terms_revision.sql', import.meta.url), 'utf8'));
+    await db.query(await fs.readFile(new URL('../supabase/migrations/20261018051718_account_terms_revision.sql', import.meta.url), 'utf8'));
     const grants=(await db.query("select has_function_privilege('anon','public.rls_auto_enable()','EXECUTE') helper_anon,has_function_privilege('authenticated','public.rls_auto_enable()','EXECUTE') helper_member,has_function_privilege('authenticated','public.complete_account_profile(text,boolean,boolean)','EXECUTE') legacy_member,has_function_privilege('authenticated','public.complete_account_profile(text,boolean,boolean,date)','EXECUTE') current_member")).rows[0];
     assert.deepEqual(grants,{helper_anon:false,helper_member:false,legacy_member:false,current_member:true});
     const a = randomUUID(), b = randomUUID();
