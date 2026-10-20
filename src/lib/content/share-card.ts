@@ -3,9 +3,20 @@ import { publicContent } from "./registry";
 import { blogPosts } from "@/content/blog";
 import { topicLabels } from "./types";
 
+const palettes = {
+  minecraft: { colour: "#255b56", soft: "#d9e8d7", line: "#a6b6a8", ink: "#273d37", muted: "#53615b" },
+  creator: { colour: "#315f85", soft: "#d4e4ef", line: "#9fb7c8", ink: "#273b4b", muted: "#526574" },
+  esports: { colour: "#9d4935", soft: "#f1d1c6", line: "#d7a998", ink: "#4a342e", muted: "#70605a" },
+  wellbeing: { colour: "#72518d", soft: "#e8dbf2", line: "#c5acd8", ink: "#44384e", muted: "#706177" },
+  education: { colour: "#956322", soft: "#f6dfb7", line: "#d8b57b", ink: "#4e3e2c", muted: "#76654f" },
+};
+
 export function shareCardArticle(id: string) {
   const article = [...publicContent.list("guide"), ...publicContent.list("news")].find(article => article.id === id);
-  if (article) return { id, title: article.title, path: article.path, image: article.hero?.src ?? null, topic: topicLabels[article.topic], kind: article.kind === "guide" ? "Guide" : "News", colour: article.topic === "minecraft" ? "#255b56" : article.topic === "creator" ? "#285c8f" : "#a33f2c" };
+  if (article) return { id, title: article.title, summary: article.summary, path: article.path, image: article.hero?.src ?? null, topic: topicLabels[article.topic], kind: article.kind === "guide" ? "Guide" : "News", author: article.contributors.map(c => c.name).join(", "), portrait: article.contributors.some(c => c.name.includes("BEAST")) ? "/assets/team/beast.webp" : "/assets/team/sblock-author-hands.webp", illustration: id === "N-ES-BMSD-2026" ? article.media.find(m => m.id === "illustration-n-es-bmsd-2026-team-v2")?.src ?? null : null, ...palettes[article.topic] };
   const post = blogPosts.find(post => "BLOG-" + post.slug === id);
-  return post ? { id, title: post.title, path: "/blog/" + post.slug, image: post.image, topic: post.topic, kind: "Blog", colour: post.topic === "Esports" ? "#a33f2c" : post.topic === "Minecraft" ? "#255b56" : ["Creators", "Creator"].includes(post.topic) ? "#285c8f" : "#75509a" } : null;
+  const topic = post?.topic === "Creators" || post?.topic === "Creator" ? "creator" : post?.topic.toLowerCase();
+  return post ? { id, title: post.title, summary: post.excerpt, path: "/blog/" + post.slug, image: post.image, topic: post.topic, kind: "Blog", author: post.author, portrait: "/assets/team/sblock-author-hands.webp", illustration: null, ...palettes[topic as keyof typeof palettes] ?? palettes.wellbeing } : null;
 }
+
+export type ShareCardArticle = NonNullable<ReturnType<typeof shareCardArticle>>;

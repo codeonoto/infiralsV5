@@ -575,6 +575,38 @@ test('article copy sharing reports success only after clipboard completion and e
 test("guide cards omit dates and BMSD card displays its 18 October edition",()=>{const {ContentCardView}=load("@/components/content/catalog");const {publicContent}=load("@/lib/content/registry");for(const card of publicContent.cards("guide")){const markup=renderToStaticMarkup(React.createElement(ContentCardView,{card}));assert.doesNotMatch(markup,/<time/);}const news=renderToStaticMarkup(React.createElement(ContentCardView,{card:publicContent.cards("news")[0]}));assert.match(news,/datetime="2026-10-18"/i);assert.match(news,/18 Oct 2026/);});
 test("share cards are eligible public articles only and display credits are suppressed",()=>{const {shareCardArticle}=load("@/lib/content/share-card");assert.equal(shareCardArticle("G-MC-01").kind,"Guide");assert.equal(shareCardArticle("BLOG-gaming-stress-and-finding-balance").kind,"Blog");assert.equal(shareCardArticle("UNKNOWN"),null);const {publicContent}=load("@/lib/content/registry");assert.ok(publicContent.list("guide").every(a=>a.media.every(m=>m.credit!=="INFIRALS · AI-assisted illustration")));});
 
+test('approved share cards use public summaries and bylines with BMSD-only artwork', () => {
+  const { shareCardArticle } = load('@/lib/content/share-card');
+  const { publicContent } = load('@/lib/content/registry');
+  for (const article of [...publicContent.list('guide'), ...publicContent.list('news')]) {
+    const card = shareCardArticle(article.id);
+    assert.equal(card.summary, article.summary);
+    assert.equal(card.author, article.contributors.map(c => c.name).join(', '));
+    assert.equal(Boolean(card.illustration), article.id === 'N-ES-BMSD-2026');
+  }
+  const { blogPosts } = load('@/content/blog');
+  for (const post of blogPosts) {
+    const card = shareCardArticle('BLOG-' + post.slug);
+    assert.equal(card.summary, post.excerpt);
+    assert.equal(card.author, post.author);
+    assert.equal(card.illustration, null);
+  }
+  assert.equal(shareCardArticle('../G-MC-01'), null);
+});
+
+test('frosted Story renderer includes the BMSD scene without adding illustrations elsewhere', () => {
+  const { ShareCardImage } = load('@/components/content/share-card-image');
+  const { shareCardArticle } = load('@/lib/content/share-card');
+  for (const id of ['G-MC-01', 'N-ES-BMSD-2026']) {
+    const article = shareCardArticle(id);
+    const html = renderToStaticMarkup(React.createElement(ShareCardImage, { article, cover: '/cover.png', portrait: '/author.png', logo: '/logo.svg', illustration: article.illustration ? '/scene.png' : null, story: true }));
+    assert.equal(html.includes('src="/scene.png"'), id === 'N-ES-BMSD-2026');
+    assert.ok(html.includes('Archivo Narrow'));
+    assert.ok(html.includes('rgba(255,255,255,0.55)'));
+    assert.ok(html.includes(article.author));
+  }
+});
+
 for (const mode of ['download', 'native', 'cancel']) test(`story card sharing respects ${mode} behaviour`, async () => {
   const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator'), originalDocument = globalThis.document, originalFetch = globalThis.fetch;
   const downloads = [], notices = []; let shared, copied;

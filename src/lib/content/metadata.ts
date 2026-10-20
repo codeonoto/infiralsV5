@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/metadata";
 import type { ContentCard } from "./types";
 
 export function contentMetadata(path: string, title: string, description: string, article?: ContentCard): Metadata {
-  const shareImage = article ? `${siteUrl}/share/article/${encodeURIComponent(article.id)}` : null;
+  const shareImage = article ? `${siteUrl}/share/article/${encodeURIComponent(article.id)}?v=2` : null;
   return {
     title, description, alternates: { canonical: `${siteUrl}${path}` },
     robots: { index: true, follow: true },

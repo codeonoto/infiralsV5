@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
-  return { title:post.title, description:post.excerpt, authors:[{name:blogAuthor.name}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",type:"article",title:post.title,description:post.excerpt,publishedTime:post.published,authors:[blogAuthor.name],images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}`,width:1200,height:630,alt:post.title}]}, twitter:{card:"summary_large_image",title:post.title,description:post.excerpt,images:[`${siteUrl}/share/article/BLOG-${post.slug}`]} };
+  return { title:post.title, description:post.excerpt, authors:[{name:blogAuthor.name}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",type:"article",title:post.title,description:post.excerpt,publishedTime:post.published,authors:[blogAuthor.name],images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}?v=2`,width:1200,height:630,alt:post.title}]}, twitter:{card:"summary_large_image",title:post.title,description:post.excerpt,images:[`${siteUrl}/share/article/BLOG-${post.slug}?v=2`]} };
 }
 
 export default async function BlogArticlePage({params}: Props) {
