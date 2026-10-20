@@ -10,7 +10,7 @@ export function ArticleShare({ articleId, title, url }: { articleId: string; tit
   const label = useId();
   const [busy, setBusy] = useState(false);
   const storyFile = useRef<Promise<File> | null>(null);
-  const storyUrl = "/share/article/" + encodeURIComponent(articleId) + "?format=story";
+  const storyUrl = "/share/article/" + encodeURIComponent(articleId) + "?v=2&format=story";
   function prepareStory() {
     return storyFile.current ??= fetch(storyUrl).then(async response => {
       if (!response.ok || !response.headers.get("Content-Type")?.includes("image/png")) throw new Error("Story card unavailable");
