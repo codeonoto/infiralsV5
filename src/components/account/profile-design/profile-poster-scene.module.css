@@ -90,6 +90,6 @@
 .scene[data-profile-theme=dark] .brand img { filter:brightness(0) invert(1); }
 .scene .connections[data-profile-card-style=standard] { position:absolute; display:flex; flex-direction:column; align-items:center; padding:12px 10px; border-radius:999px; color:var(--profile-accent); }
 .connections > span { display:grid; place-items:center; width:40px; height:42px; flex-shrink:0; }
-.connections svg { color:var(--profile-text-color); }
+.scene[data-profile-theme] .connections svg { color:var(--profile-text-color); fill:currentColor; }
 .connections img { width:28px; height:28px; object-fit:contain; filter:brightness(0); }
 .scene[data-profile-theme=dark] .connections img { filter:brightness(0) invert(1); }
