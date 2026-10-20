@@ -8,6 +8,7 @@ import type { LibraryGame, LibraryRecord } from "./profile-games-model";
 import type { NotificationPreferences, DiscordAccount } from "./profile-runtime";
 
 export type Content = {
+  posterLayout?: import("@/lib/member-profile/poster-layout.mjs").PosterLayout | null;
   displayName: string; firstName: string; lastName: string; dob: string; bio: string; pronouns: string; location: string;
   avatarAssetId: string | null; avatarPreference: string;
   character: { kind: string; galleryId: string | null; assetId: string | null };
@@ -17,7 +18,7 @@ export type Content = {
   favouriteGameIds: string[]; spotify: { kind: string; id: string } | null;
 };
 export type BackendRecord = { id: string; gameId: string; libraryGroup?: LibraryRecord["libraryGroup"]; platform?: LibraryRecord["platform"]; game?: LibraryGame; provider: string; gamertag: string; mode: "manual" | "linked"; source?: "steam"; steamImportAvailable?: boolean; completionStatus?: LibraryRecord["completionStatus"]; importedAt?: string; achievementsUnlocked?: number | null; achievementsTotal?: number | null; status: LibraryRecord["status"]; hours: number | null; completion: number | null; rank: string; favorite: boolean };
-export type Owner = { progress: MemberProgress; defaultAvatarURL?: string; emailPasswordEnabled?: boolean; discord?: DiscordAccount | null; dobChangesUsed?: number; dobCorrectionsAvailable?: boolean; ownerKey: string; exists: boolean; username: string; nextRenameAt: string | null; profileRevision: number; libraryRevision: number; groupsRevision: number; profile: Content; library: BackendRecord[]; preferences: { birthdayWishes: boolean; notifications: NotificationPreferences; revision: number }; connections: { provider: string; label: string; url: string; displayName?: string; verifiedAt: string }[] };
+export type Owner = { posterLayoutsAvailable?: boolean; progress: MemberProgress; defaultAvatarURL?: string; emailPasswordEnabled?: boolean; discord?: DiscordAccount | null; dobChangesUsed?: number; dobCorrectionsAvailable?: boolean; ownerKey: string; exists: boolean; username: string; nextRenameAt: string | null; profileRevision: number; libraryRevision: number; groupsRevision: number; profile: Content; library: BackendRecord[]; preferences: { birthdayWishes: boolean; notifications: NotificationPreferences; revision: number }; connections: { provider: string; label: string; url: string; displayName?: string; verifiedAt: string }[] };
 export type Contacts = { revision: number; friends: { targetId: string; username: string; avatarURL?: string; status: string; direction: "incoming" | "outgoing" }[]; blocks: { targetId: string; username?: string; avatarURL?: string }[]; groups: { id: string; name: string; friendIds: string[] }[] };
 export function media(id: string | null) { return id ? "/api/profile-media/" + id : ""; }
 export function assetId(url: string) { return /^\/api\/profile-media\/([0-9a-f-]{36})$/.exec(url)?.[1] ?? null; }
@@ -38,6 +39,7 @@ export function fromBackend(owner: Owner): ProfileDraft {
     socials: connections(p.socialLinks), gaming: connections(p.gamingLinks),
     favorites: p.favouriteGameIds.flatMap(id => { const record = owner.library.find(item => item.id === id); return record ? [record.gameId] : []; }),
     spotify: musicURL(p.spotify),
+    posterLayout: p.posterLayout ?? null,
   };
 }
 export function toBackend(draft: ProfileDraft, owner: Owner): Content {
@@ -54,6 +56,7 @@ export function toBackend(draft: ProfileDraft, owner: Owner): Content {
     // A deleted record is never recreated from a profile draft.
     favouriteGameIds: draft.favorites.flatMap(id => { const record = owner.library.find(item => item.gameId === id); return record ? [record.id] : []; }),
     spotify: music ? { kind: music.kind, id: music.id } : null,
+    ...(draft.posterLayout != null || Object.hasOwn(owner.profile, "posterLayout") ? { posterLayout: draft.posterLayout ?? null } : {}),
   };
 }
 

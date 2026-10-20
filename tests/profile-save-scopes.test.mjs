@@ -34,6 +34,13 @@ test('Music saves separately and never triggers automatic profile saves',()=>{
   assert.equal(profileSaveCandidate(draft,saved,'character').spotify,saved.spotify);
   assert.deepEqual(profileSaveCandidate({...draft,spotify:''},saved,'music'),{...saved,spotify:''});
 });
+
+test('Poster layout saves only its layout and stays out of identity, character, music and automatic saves',()=>{
+  const baseline={...saved,posterLayout:{version:1,layers:['saved']}},changed={...draft,posterLayout:{version:1,layers:['draft']}};
+  assert.deepEqual(profileSaveCandidate(changed,baseline,'poster'),{...baseline,posterLayout:changed.posterLayout});
+  assert.equal(automaticProfileKey({...baseline,posterLayout:changed.posterLayout}),automaticProfileKey(baseline));
+  for(const scope of ['identity','character','music','automatic'])assert.equal(profileSaveCandidate(changed,baseline,scope).posterLayout,baseline.posterLayout);
+});
 test('Custom replacements differ by asset URL; no-character category navigation is not a mutation',()=>{
   assert.equal(sameCharacter({id:'custom',src:'/old'},{id:'custom',src:'/new'}),false);
   assert.equal(sameCharacter({id:'none',src:null,category:'Custom'},{id:'none',src:null,category:'Others'}),true);

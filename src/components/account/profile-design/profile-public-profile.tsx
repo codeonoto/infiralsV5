@@ -1,7 +1,7 @@
 "use client";
 import { profileDateDisplay } from "./profile-date-display";
 import { useLegacyBlockAvatar } from "./profile-legacy-block-avatar";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Popover } from "radix-ui";
 import overlay from "./profile-overlay.module.css";
 import { ProfileTooltip } from "./profile-tooltip";
@@ -29,6 +29,7 @@ import styles from "./profile-public-profile.module.css";
 import { useProfileRuntime } from "./profile-runtime";
 import { ProfileActionButton } from "./profile-action-button";
 type Props = {
+  posterEditor?: ReactNode;
   savedSpotify: string; musicBusy?: boolean; onMusicSave: () => void; onMusicCancel: () => void; onMusicRemove: () => void;
   characterDirty?: boolean; onCharacterSave?: () => void; onCharacterCancel?: () => void;
   dobChangesUsed?: number;
@@ -71,7 +72,7 @@ export function ProfilePublicProfile(props: Props) {
     </div><div className={styles.identityActions}><button type="button" disabled={!props.dirty || Boolean(runtime?.busy)} onClick={() => { props.onCancel(); setMessage(""); profileToast.info("Profile details discarded."); }}>Cancel</button><button type="button" disabled={!props.dirty || Boolean(runtime?.busy)} onClick={save}><Check size={16} aria-hidden="true" />Save profile</button></div><p className={styles.identityStatus} role="status">{status}</p></ProfileGlassCard>;
   const musicPanel = <ProfileGlassCard className={styles.musicEditor} aria-label="Profile music"><h2>Profile music</h2><ProfileMusicEditor sourceHelp={<ProfileFieldHelp label="Help with music sources" theme={props.theme}><p>If JioSaavn isn’t working, try SoundCloud instead. Switch to SoundCloud, paste a song link, then save your changes.</p></ProfileFieldHelp>} value={props.spotify} savedValue={props.savedSpotify} busy={props.musicBusy} onChange={props.onSpotifyChange} onSave={props.onMusicSave} onCancel={props.onMusicCancel} onRemove={props.onMusicRemove} /></ProfileGlassCard>;
   const visitorAction = props.visitorHref ? <Link href={props.visitorHref} target="_blank" rel="noopener noreferrer"><Eye size={16} aria-hidden="true" />Visitor</Link> : <button type="button" onClick={props.onVisitor}><Eye size={16} aria-hidden="true" />Visitor</button>;
-  return <div className={styles.editorShell}><ProfileCustomization characterDirty={props.characterDirty} onCharacterSave={props.onCharacterSave} onCharacterCancel={props.onCharacterCancel} key={props.editorTab} initialTab={props.editorTab} theme={props.theme} onThemeChange={props.onThemeChange} character={props.character} onCharacterChange={props.onCharacterChange} profilePanel={profilePanel} connectionsPanel={<ProfileConnectionSettings embedded socialConnections={props.socialConnections} gameConnections={props.gameConnections} onSocialChange={props.onSocialChange} onGameChange={props.onGameChange} />} favoritePanel={<ProfileTopGames records={props.records} selectedIds={props.selectedIds} onSave={props.onFavoritesSave} controlled />} musicPanel={musicPanel} headingAction={<><button type="button" onClick={async () => { try { const url = new URL(props.visitorHref || `/u/${encodeURIComponent(props.username)}`, window.location.origin); await navigator.clipboard.writeText(url.href); profileToast.success("Profile link copied."); } catch { profileToast.error("Could not copy the profile link. Please try again."); } }}><ShareNetwork size={16} aria-hidden="true" />Share profile</button>{visitorAction}</>} /></div>;
+  return <div className={styles.editorShell} data-has-poster-editor={Boolean(props.posterEditor)}><ProfileCustomization characterDirty={props.characterDirty} onCharacterSave={props.onCharacterSave} onCharacterCancel={props.onCharacterCancel} key={props.editorTab} initialTab={props.editorTab} theme={props.theme} onThemeChange={props.onThemeChange} character={props.character} onCharacterChange={props.onCharacterChange} profilePanel={profilePanel} connectionsPanel={<ProfileConnectionSettings embedded socialConnections={props.socialConnections} gameConnections={props.gameConnections} onSocialChange={props.onSocialChange} onGameChange={props.onGameChange} />} favoritePanel={<ProfileTopGames records={props.records} selectedIds={props.selectedIds} onSave={props.onFavoritesSave} controlled />} musicPanel={musicPanel} headingAction={<>{props.posterEditor}<button type="button" onClick={async () => { try { const url = new URL(props.visitorHref || `/u/${encodeURIComponent(props.username)}`, window.location.origin); await navigator.clipboard.writeText(url.href); profileToast.success("Profile link copied."); } catch { profileToast.error("Could not copy the profile link. Please try again."); } }}><ShareNetwork size={16} aria-hidden="true" />Share profile</button>{visitorAction}</>} /></div>;
 }
 
 

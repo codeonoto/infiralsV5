@@ -4,7 +4,7 @@ import { ProfileWebsiteLevel } from "./profile-website-level";
 
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import { Style_Script } from "next/font/google";
+import { profileSocialCountFont as socialCountFont } from "./profile-social-count-font";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, ChartBar, GameController, Globe, UsersThree } from "@phosphor-icons/react";
 import { KickLogoIcon, TwitchLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, XLogoIcon, YoutubeLogoIcon } from "@/components/brand-icons";
@@ -28,7 +28,6 @@ const subscribeMobileOverview = (notify: () => void) => {
 };
 const isMobileOverview = () => window.matchMedia(mobileOverviewQuery).matches;
 const desktopOverview = () => false;
-const socialCountFont = Style_Script({ preload: false, subsets: ["latin"], weight: "400", display: "swap" });
 
 const socialCatalog = [
   { id: "youtube", name: "YouTube", metric: "Subscribers", count: "12.4K", progress: 76, color: "#ff4545", Icon: YoutubeLogoIcon },

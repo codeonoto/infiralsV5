@@ -4,6 +4,7 @@ import {validProfileDob} from './age.mjs';
 import {validRegion} from './regions.mjs';
 import {validMusic} from './music.mjs';
 import {selectedBlockAvatar} from '../profile-avatar.mjs';
+import {parsePosterLayout} from './poster-layout.mjs';
 
 export const providers = ['youtube','instagram','x','github','discord','linkedin','website','twitch','kick','riot','steam','epic','xbox','playstation','spotify'];
 export function invalid() { throw new ProfileError('FIELD_INVALID'); }
@@ -56,7 +57,7 @@ export function link(provider, value, optional = false) {
   return url.href;
 }
 export function profile(value) {
-  keys(value,['displayName','firstName','lastName','dob','bio','pronouns','location','avatarAssetId','avatarPreference','character','appearance','socialLinks','gamingLinks','favouriteGameIds','spotify']);
+  keys(value,['displayName','firstName','lastName','dob','bio','pronouns','location','avatarAssetId','avatarPreference','character','appearance','socialLinks','gamingLinks','favouriteGameIds','spotify',...(Object.hasOwn(value??{},'posterLayout')?['posterLayout']:[])]);
   const result = {...value,displayName:text(value.displayName,3,60),firstName:text(value.firstName,0,60),lastName:text(value.lastName,0,60),dob:text(value.dob,10,10),bio:text(value.bio,0,250,true),location:text(value.location,0,80)};
   if (result.bio.split(/\s+/u).filter(Boolean).length > 50 || !/^\d{4}-\d{2}-\d{2}$/.test(result.dob)) invalid();
   const date = new Date(result.dob+'T00:00:00Z');
@@ -83,6 +84,9 @@ export function profile(value) {
   }
   result.favouriteGameIds = list(value.favouriteGameIds,6,uuid); unique(result.favouriteGameIds);
   if (value.spotify !== null) { keys(value.spotify,['kind','id']); if (!validMusic(value.spotify)) invalid(); }
+  if (Object.hasOwn(value,'posterLayout')) {
+    try { result.posterLayout=parsePosterLayout(value.posterLayout); } catch { invalid(); }
+  }
   return result;
 }
 export function library(value) {

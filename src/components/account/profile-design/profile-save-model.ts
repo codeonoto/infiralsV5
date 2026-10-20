@@ -6,7 +6,7 @@ export { musicReference } from "../../../lib/member-profile/music.mjs";
 import { validProfileDob } from "../../../lib/member-profile/age.mjs";
 import type { ProfileCharacter, ProfileConnectionMap, ProfileTheme } from "./profile-editor-model";
 
-export type ProfileDraft = { identity: ProfileIdentity; theme: ProfileTheme; character: ProfileCharacter; socials: ProfileConnectionMap; gaming: ProfileConnectionMap; favorites: string[]; spotify: string };
+export type ProfileDraft = { identity: ProfileIdentity; theme: ProfileTheme; character: ProfileCharacter; socials: ProfileConnectionMap; gaming: ProfileConnectionMap; favorites: string[]; spotify: string; posterLayout?: import("@/lib/member-profile/poster-layout.mjs").PosterLayout | null };
 
 export function spotifyReference(value: string): { url: string; embed: string } | null {
   try {

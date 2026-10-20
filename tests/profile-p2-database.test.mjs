@@ -59,7 +59,7 @@ try {
   const a=await connect('authenticated',A), b=await connect('authenticated',B), c=await connect('authenticated',C), anon=await connect('anon'), server=await connect('service_role',A);
   for(const [client,name] of [[a,'member_a'],[b,'member_b'],[c,'member_c']]) await client.query('select public.complete_account_profile($1,false,true)',[name]);
   await admin.query(await fs.readFile(new URL('../supabase/migrations/20261014032728_member_profile_p2.sql',import.meta.url),'utf8'));
-  if(process.argv.includes('--game-catalog')||process.argv.includes('--steam-import')||process.argv.includes('--mobile-ranks')) await admin.query(await fs.readFile(new URL('../supabase/migrations/20261016090000_member_profile_game_catalog.sql',import.meta.url),'utf8'));
+  if(process.argv.includes('--game-catalog')||process.argv.includes('--steam-import')||process.argv.includes('--mobile-ranks')||process.argv.includes('--game-preferences')) await admin.query(await fs.readFile(new URL('../supabase/migrations/20261016090000_member_profile_game_catalog.sql',import.meta.url),'utf8'));
   if(process.argv.includes('--steam-import')) await admin.query(await fs.readFile(new URL('../supabase/migrations/20261016100000_member_profile_steam_imports.sql',import.meta.url),'utf8'));
   if(process.argv.includes('--steam-import')) await admin.query(await fs.readFile(new URL('../supabase/migrations/20261016103000_member_profile_steam_completion_status.sql',import.meta.url),'utf8'));
   if(process.argv.includes('--mobile-ranks'))await admin.query(await fs.readFile(new URL('../supabase/migrations/20261016091534_member_profile_catalog_categories.sql',import.meta.url),'utf8'));
@@ -89,6 +89,47 @@ try {
     assert.equal(dto.stats.games,0); assert.equal(dto.xp,'Coming soon');
   });
   await save(b,profile(),0);
+  if(process.argv.includes('--hearts')) {
+    // This harness starts from P2. Install the exact P3 member-check adapter.
+    const boundary=await fs.readFile(new URL('../supabase/migrations/20261014043709_member_profile_p3_boundary.sql',import.meta.url),'utf8');
+    const memberAdapter=boundary.slice(boundary.indexOf('create function member_profile.verify_member()'),boundary.indexOf('create function member_profile.verify_session('));
+    await admin.query(memberAdapter);
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261018134344_member_profile_hearts.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261018141159_member_profile_self_hearts.sql',import.meta.url),'utf8'));
+    const {Repository}=await import('../src/lib/member-profile/repository.mjs');
+    const {profileHearts}=await import('../src/lib/member-profile/hearts.mjs');
+    const repository=new Repository(`postgresql://postgres:${password}@127.0.0.1:${port}/postgres`);
+    try {
+      await check('Hearts persist, retries deduplicate, multiple viewers count and removal is idempotent',async()=>{
+        assert.deepEqual(await profileHearts(repository,null,'member_a'),{hearted:false,state:'signed-out'});
+        await Promise.all(Array.from({length:5},()=>profileHearts(repository,B,'member_a',true)));
+        assert.deepEqual(await profileHearts(repository,B,'member_a'),{hearted:true,state:'member'});
+        assert.equal((await profileHearts(repository,C,'member_a',true)).hearted,true);
+        assert.equal((await admin.query('select count(*)::int count from member_profile.profile_hearts where profile_id=$1',[A])).rows[0].count,2);
+        assert.deepEqual(await profileHearts(repository,null,'member_a'),{hearted:false,state:'signed-out'});
+        await profileHearts(repository,B,'member_a',false);
+        assert.equal((await profileHearts(repository,B,'member_a',false)).hearted,false);
+        await profileHearts(repository,C,'member_a',false);
+        assert.equal((await admin.query('select count(*)::int count from member_profile.profile_hearts where profile_id=$1',[A])).rows[0].count,0);
+      });
+      await check('Self hearts save once and remove; unavailable, blocked and unauthenticated writes fail; rows stay private',async()=>{
+        await profileHearts(repository,A,'member_a',true);
+        assert.deepEqual(await profileHearts(repository,A,'member_a',true),{hearted:true,state:'self'});
+        assert.equal((await profileHearts(repository,A,'member_a')).hearted,true);
+        await profileHearts(repository,A,'member_a',false);
+        await assert.rejects(profileHearts(repository,null,'member_a',true));
+        await assert.rejects(profileHearts(repository,B,'missing_member',true),/UNAVAILABLE/);
+        for(const client of [anon,a,b])for(const operation of ['select * from','delete from'])await fails(client,`${operation} member_profile.profile_hearts`,[],/permission denied/);
+        await fails(a,'insert into member_profile.profile_hearts(profile_id,viewer_id) values($1,$2)',[A,B],/permission denied/);
+        await admin.query('insert into member_profile.blocks(owner_id,target_id) values($1,$2)',[A,B]);
+        try {
+          await assert.rejects(profileHearts(repository,B,'member_a'),/UNAVAILABLE/);
+          await assert.rejects(profileHearts(repository,B,'member_a',true),/UNAVAILABLE/);
+        } finally {await admin.query('delete from member_profile.blocks where owner_id=$1 and target_id=$2',[A,B]);}
+        assert.equal((await admin.query('select count(*)::int count from member_profile.profile_hearts')).rows[0].count,0);
+      });
+    } finally {await repository.close();}
+  }
   await check('Same normalized key/body retry replays; changed body conflicts',async()=>{
     const same={...p,displayName:'  Test Member  '}; assert.equal((await save(a,same,0,key)).profileRevision,1);
     await assert.rejects(save(a,{...p,bio:'Different'},1,key),/REQUEST_KEY_REUSED/);
@@ -150,6 +191,37 @@ try {
     assert.equal((await read(anon,'member_a')).favourites[0].title,'Hades');
     assert.equal(JSON.stringify(await read(anon,'member_a')).includes('Private tag'),false);
     await assert.rejects(save(b,{...p,favouriteGameIds:[gameId]},await revision(B)),/FIELD_INVALID/);
+  });
+  if(process.argv.includes('--game-preferences'))await check('Ten manual games save atomically with independent placement, platform and progress',async()=>{
+    for(const migration of ['20261019090000_member_profile_progress_choice.sql','20261019090000_member_profile_progress_choice.sql','20261019093000_member_profile_library_preferences.sql']) await admin.query(await fs.readFile(new URL('../supabase/migrations/'+migration,import.meta.url),'utf8'));
+    const items=Array.from({length:10},(_,index)=>({...record,id:randomUUID(),gameId:'batch-game-'+index,provider:'manual',hours:index*15,completion:index*10,rank:'',libraryGroup:index%2?'fps':'story',platform:index%2?'pc':'mobile'}));
+    for(const item of items)await admin.query("insert into member_profile.catalog(game_id,provider,title,category,ranks) values($1,'manual',$1,'FPS',array['Unranked'])",[item.gameId]);
+    await a.query('begin');try{
+      const key=randomUUID();
+      await call(a,'save_library',[JSON.stringify([record,...items]),1,key]);
+      await call(a,'save_library',[JSON.stringify([record,...items]),1,key]);
+      const rows=(await a.query("select game_id,hours,completion,library_group,platform from member_profile.library where game_id like 'batch-game-%' order by game_id")).rows;
+      assert.equal(rows.length,10);
+      rows.forEach((row,index)=>{assert.equal(Number(row.hours),index*15);assert.equal(Number(row.completion),index*10);assert.equal(row.library_group,items[index].libraryGroup);assert.equal(row.platform,items[index].platform);});
+      await a.query('savepoint invalid_batch');
+      await assert.rejects(call(a,'save_library',[JSON.stringify([record,...items.map((item,index)=>index===9?{...item,platform:'console'}:item)]),2,randomUUID()]),/FIELD_INVALID/);
+      await a.query('rollback to invalid_batch');
+      assert.equal((await a.query("select count(*)::int count from member_profile.library where game_id like 'batch-game-%'")).rows[0].count,10);
+      await call(a,'save_library',[JSON.stringify([record,...items.map(item=>({...item,libraryGroup:item.libraryGroup==='fps'?'story':'fps',platform:item.platform==='pc'?'mobile':'pc'}))]),2,randomUUID()]);
+      assert.equal((await a.query("select platform from member_profile.library where game_id='batch-game-0'")).rows[0].platform,'pc');
+    }finally{await a.query('rollback');}
+  });
+  if(process.argv.includes('--game-preferences'))await check('Bundled Far Cry selections register and save together without a prior remote search',async()=>{
+    const {registerBundledLibraryGames}=await import('../src/lib/member-profile/bundled-library-games.mjs');
+    const gameIds=['rawg-19560','rawg-19600','rawg-3497','rawg-463723','rawg-2767','rawg-274767'];
+    await admin.query('begin');try{
+      await admin.query("select set_config('request.jwt.claim.sub',$1,true)",[A]);
+      await registerBundledLibraryGames(admin,gameIds);
+      const batch=gameIds.map((gameId,index)=>({...record,id:randomUUID(),gameId,provider:'manual',rank:'',completion:75,hours:10+index,libraryGroup:'story',platform:'pc'}));
+      await call(admin,'save_library',[JSON.stringify([record,...batch]),1,randomUUID()]);
+      const saved=(await admin.query('select game_id,completion,library_group from member_profile.library where owner_id=$1 and game_id=any($2::text[])',[A,gameIds])).rows;
+      assert.equal(saved.length,6);assert.ok(saved.every(item=>Number(item.completion)===75&&item.library_group==='story'));
+    }finally{await admin.query('rollback');}
   });
   if(process.argv.includes('--mobile-ranks'))await check('Mobile peak ranks persist and replay while unsupported ranks remain rejected',async()=>{
     const {gameRankNames}=await import('../src/lib/member-profile/game-rank-system.mjs');
@@ -444,13 +516,68 @@ try {
       assert.equal((await a.query('select dob_changes from member_profile.content')).rows[0].dob_changes,2);
     });
   }
+  if(process.argv.includes('--poster-layout')) {
+    await admin.query('create table auth.sessions(id uuid primary key,user_id uuid,not_after timestamptz)');
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261014043709_member_profile_p3_boundary.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021100000_member_profile_poster_layout.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140000_member_profile_poster_controls.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140001_member_profile_poster_pattern.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140002_member_profile_poster_visibility_gradient.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140003_member_profile_poster_connections.sql',import.meta.url),'utf8'));
+    const {defaultPosterLayout,parsePosterLayout}=await import('../src/lib/member-profile/poster-layout.mjs');
+    const D='40000000-0000-4000-8000-000000000004';
+    await admin.query('insert into auth.users(id,email) values($1,$2)',[D,'synthetic-poster@example.invalid']);
+    const posterMember=await connect('authenticated',D),posterServer=posterMember,otherServer=await connect('authenticated',D);
+    await posterMember.query('select public.complete_account_profile($1,false,true)',['poster_member']);
+    await admin.query('update member_profile.budgets set requests_per_member_hour=10000,requests_global_hour=100000');
+    const initial=profile(),initialKey=randomUUID();
+    await check('Poster migration keeps legacy retries and exposes only numeric public layout data',async()=>{
+      const edge=defaultPosterLayout();Object.assign(edge.layers.find(l=>l.id==='socials'),{x:-244.5,y:1124.5,rotation:-14.25});
+      assert.deepEqual((await admin.query('select member_profile.normalize_poster_layout($1) value',[JSON.stringify(edge)])).rows[0].value,parsePosterLayout(edge));
+      const legacy={version:1,layers:defaultPosterLayout().layers.filter(layer=>layer.id!=='connections').map(({id,x,y,rotation})=>({id,x,y,rotation}))};
+      legacy.layers.find(layer=>layer.id==='socials').x=615;
+      legacy.layers.find(layer=>layer.id==='socials').y=905;
+      const {patternOpacity: _pattern,gradient: _gradient,...previous}=defaultPosterLayout();previous.version=2;previous.layers=previous.layers.filter(layer=>layer.id!=='connections').map(({hidden,...layer})=>layer);
+      previous.layers.find(layer=>layer.id==='socials').y=905;
+      const {gradient: _oldGradient,...v3}=defaultPosterLayout();v3.version=3;v3.layers=v3.layers.filter(layer=>layer.id!=='connections').map(({hidden,...layer})=>layer);
+      const v4={...defaultPosterLayout(),version:4};v4.layers=v4.layers.filter(l=>l.id!=='connections');
+      for(const older of [legacy,previous,v3,v4]) assert.deepEqual((await admin.query('select member_profile.normalize_poster_layout($1) value',[JSON.stringify(older)])).rows[0].value,parsePosterLayout(older));
+      await save(posterServer,initial,0,initialKey);
+      await save(posterServer,initial,0,initialKey);
+      const arranged=defaultPosterLayout();arranged.layers.reverse();arranged.layers[0].x=400;arranged.layers[0].rotation=-12;arranged.theme="dark";arranged.patternOpacity=16;arranged.gradient={start:"#123456",end:"#abcdef"};arranged.layers[0].hidden=true;arranged.layers[0].locked=true;arranged.layers[0].opacity=28;
+      await save(posterServer,{...initial,posterLayout:arranged},1);
+      const dto=await read(anon,'poster_member');assert.deepEqual(dto.posterLayout,arranged);assert.ok(!JSON.stringify(dto).includes('PRIVATE_'));
+      const stored=(await admin.query('select data from member_profile.content where owner_id=$1',[D])).rows[0].data;
+      assert.equal(stored.firstName,initial.firstName);assert.equal(stored.dob,initial.dob);
+      await save(posterServer,{...initial,bio:'Legacy edit preserves arrangement'},2);
+      assert.deepEqual((await read(anon,'poster_member')).posterLayout,arranged);
+    });
+    await check('Poster layout rejects unknown fields, layers and bounds atomically; other members cannot change its layout',async()=>{
+      const rev=await revision(D),saved=(await read(anon,'poster_member')).posterLayout;
+      for(const mutate of [l=>l.layers.pop(),l=>l.layers[0].id='socials',l=>l.layers[0].id='html',l=>l.layers[0].x=10000,l=>l.layers[0].rotation=46,l=>l.layers[0].privateData='PRIVATE_CANARY',l=>l.layers[0].locked='yes',l=>l.layers[0].opacity=101,l=>l.theme='css',l=>l.patternOpacity=101,l=>l.patternOpacity='4',l=>l.layers[0].hidden='yes',l=>l.gradient={start:'red',end:'#aabbcc'},l=>l.gradient={start:'#aabbcc',end:'#ddeeff',css:'CANARY'}]) {
+        const bad=defaultPosterLayout();mutate(bad);await assert.rejects(save(posterServer,{...initial,posterLayout:bad},rev));
+      }
+      assert.equal(await revision(D),rev);assert.deepEqual((await read(anon,'poster_member')).posterLayout,saved);
+      await fails(posterMember,'update member_profile.content set data=data||$1::jsonb where owner_id=$2',[JSON.stringify({posterLayout:null}),D],/permission denied/);
+      assert.equal((await b.query('select * from member_profile.content where owner_id=$1',[D])).rowCount,0);
+      await fails(anon,'select member_profile.normalize_poster_layout($1)',[JSON.stringify(saved)],/permission denied/);
+    });
+    await check('Concurrent poster saves honor revision checks and exact retries; reset restores the default choice',async()=>{
+      const rev=await revision(D),first={...initial,posterLayout:defaultPosterLayout()},second=structuredClone(first);second.posterLayout.layers[0].rotation=17;
+      const keys=[randomUUID(),randomUUID()];
+      const attempts=await Promise.allSettled([save(posterServer,first,rev,keys[0]),save(otherServer,second,rev,keys[1])]);
+      assert.equal(attempts.filter(r=>r.status==='fulfilled').length,1);assert.match(attempts.find(r=>r.status==='rejected').reason.message,/REVISION_CONFLICT/);
+      const winner=attempts[0].status==='fulfilled'?0:1;await save(posterServer,[first,second][winner],rev,keys[winner]);assert.equal(await revision(D),rev+1);
+      await save(posterServer,{...initial,posterLayout:null},rev+1);assert.equal((await read(anon,'poster_member')).posterLayout,null);
+    });
+  }
   console.log(`Verified ${results.length} database groups. Full service verification is recorded separately in p2-supabase-service-results-20261014.json.`);
 } catch(error) {
   console.error('FAIL:',error?.message??String(error)); failed=true; process.exitCode=1;
 } finally {
-  const evidence={environment:'Disposable embedded PostgreSQL 17.4; Supabase auth/storage schema fixtures; role context simulation',date:'2026-10-14',results,passed:!failed,scope:'Database engine evidence only; real service/JWT/object evidence is recorded separately',serviceEvidence:'p2-supabase-service-results-20261014.json',laterReleasePrerequisites:['Production auth/session regression','SMTP email delivery/recovery','Launch budgets/egress/retention configuration']};
+  const evidence={environment:'Disposable embedded PostgreSQL 17.4; Supabase auth/storage schema fixtures; role context simulation',date:process.argv.includes('--poster-layout')?'2026-10-21':process.argv.includes('--hearts')?'2026-10-18':'2026-10-14',results,passed:!failed,scope:'Database engine evidence only; real service/JWT/object evidence is recorded separately',serviceEvidence:'p2-supabase-service-results-20261014.json',laterReleasePrerequisites:['Production auth/session regression','SMTP email delivery/recovery','Launch budgets/egress/retention configuration']};
   await fs.mkdir(new URL('../docs/accounts/profile/evidence/',import.meta.url),{recursive:true});
-  const evidenceFile=process.argv.includes('--steam-import')?'steam-import-database-results-20261016.json':process.argv.includes('--game-catalog')?'game-catalog-database-results-20261016.json':process.argv.includes('--upload-quota')?'upload-quota-database-results-20261015.json':process.argv.includes('--dob-policy')?'dob-corrections-database-results-20261015.json':'p2-database-results-20261014.json';
+  const evidenceFile=process.argv.includes('--poster-layout')?'profile-poster-layout-database-results-20261021.json':process.argv.includes('--hearts')?'profile-hearts-database-results-20261018.json':process.argv.includes('--steam-import')?'steam-import-database-results-20261016.json':process.argv.includes('--game-catalog')?'game-catalog-database-results-20261016.json':process.argv.includes('--upload-quota')?'upload-quota-database-results-20261015.json':process.argv.includes('--dob-policy')?'dob-corrections-database-results-20261015.json':'p2-database-results-20261014.json';
   if(process.argv.includes('--game-catalog'))evidence.date='2026-10-16';
   if(process.argv.includes('--steam-import'))evidence.date='2026-10-16';
   if(process.argv.includes('--dob-policy')||process.argv.includes('--upload-quota'))evidence.date='2026-10-15';

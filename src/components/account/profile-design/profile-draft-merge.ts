@@ -10,6 +10,7 @@ function describe(value: unknown): string {
   if (Array.isArray(value)) return value.join(", ") || "None";
   if (typeof value === "object") {
     const item = value as Record<string, unknown>;
+    if (Array.isArray(item.layers)) return (item.layers as { id: string; x: number; y: number; rotation: number }[]).map(layer => `${layer.id}: ${layer.x}, ${layer.y}, ${layer.rotation}°`).join("; ");
     return String(item.username || item.name || item.blockAvatar || item.avatar || (item.start ? `${item.mode}: ${item.start} / ${item.end}` : "None"));
   }
   return String(value);
@@ -46,6 +47,7 @@ export function mergeProfileDraft(base: ProfileDraft, mine: ProfileDraft, saved:
     theme: pick("theme", "Profile colors", base.theme, mine.theme, saved.theme),
     character: pick("character", "Character", base.character, mine.character, saved.character, (a, b) => equal(a && { id: (a as ProfileDraft["character"]).id, src: (a as ProfileDraft["character"]).src }, b && { id: (b as ProfileDraft["character"]).id, src: (b as ProfileDraft["character"]).src })),
     spotify: pick("spotify", "Music", base.spotify, mine.spotify, saved.spotify),
+    posterLayout: pick("posterLayout", "Download image layout", base.posterLayout ?? null, mine.posterLayout ?? null, saved.posterLayout ?? null),
     favorites: pick("favorites", "Favorite games", base.favorites, mine.favorites, saved.favorites),
     socials: connections("socials"), gaming: connections("gaming"),
   };

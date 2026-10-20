@@ -23,6 +23,6 @@ export function ProfileJioSaavnPlayer({ kind, id, active = true, autoPlay = true
   },[kind,id,attempt]);
   if (error) return <div className={styles.musicRecovery}><p className={styles.musicHint} role="alert">{error}</p><button type="button" onClick={() => { setError(""); setData(null); setAttempt(value => value + 1); }}>Retry music</button>{onChangeMusic && <button type="button" onClick={onChangeMusic}>Change music</button>}</div>;
   if (!data) return <p className={styles.musicHint} role="status">Loading music…</p>;
-  return <div className={styles.jiosaavnBody}><MusicPlayer key={`${kind}:${id}`} tracks={data.tracks} active={active} autoPlay={autoPlay} allowUploads={false} compact onChangeMusic={onChangeMusic} sourceURL={data.url || "https://www.jiosaavn.com"} /></div>;
+  return <div className={styles.jiosaavnBody} data-profile-music-source={`jiosaavn:${kind.slice(9)}:${id}`} data-profile-music-title={data.tracks[0]?.title} data-profile-music-artist={data.tracks[0]?.artist} data-profile-music-artwork={data.tracks[0]?.artwork??undefined} data-profile-music-provider="JioSaavn"><MusicPlayer key={`${kind}:${id}`} tracks={data.tracks} active={active} autoPlay={autoPlay} allowUploads={false} compact onChangeMusic={onChangeMusic} sourceURL={data.url || "https://www.jiosaavn.com"} /></div>;
 }
 

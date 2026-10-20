@@ -4,6 +4,14 @@ import {mergeProfileDraft} from '../src/components/account/profile-design/profil
 
 const base={identity:{displayName:'Member',firstName:'',lastName:'',bio:'Original',dob:'2000-01-01',pronouns:'none',location:'',avatar:''},theme:{mode:'light',start:'#ffffff',end:'#eeeeee',text:'#111111'},character:{id:'none',name:'None',category:'Others',src:null},socials:{},gaming:{},favorites:[],spotify:''};
 const copy=()=>structuredClone(base);
+
+test('poster layout conflicts are explicit and other saves do not drop local arrangement changes',()=>{
+  const mine=copy(),saved=copy();mine.posterLayout={version:1,layers:['mine']};saved.posterLayout={version:1,layers:['other']};
+  assert.deepEqual(mergeProfileDraft(base,mine,saved).conflicts.map(c=>c.key),['posterLayout']);
+  assert.deepEqual(mergeProfileDraft(base,mine,saved,{posterLayout:'saved'}).draft.posterLayout,saved.posterLayout);
+  delete saved.posterLayout;saved.identity.bio='Remote bio';
+  const merged=mergeProfileDraft(base,mine,saved);assert.deepEqual(merged.conflicts,[]);assert.equal(merged.draft.identity.bio,'Remote bio');assert.deepEqual(merged.draft.posterLayout,mine.posterLayout);
+});
 test('different fields combine without losing either tab or mutating its inputs',()=>{
   const mine=copy(),saved=copy();mine.identity.bio='My draft';saved.identity.displayName='Saved name';
   const before=JSON.stringify([base,mine,saved]);

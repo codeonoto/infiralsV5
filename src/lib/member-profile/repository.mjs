@@ -62,7 +62,7 @@ export class Repository {
   }
   async snapshot(db,subject) {
     await this.member(db);
-    const row = (await db.query(`select a.username,to_jsonb(a)->>'date_of_birth' as onboarding_dob,s.profile_revision,s.library_revision,s.groups_revision,s.username_changed_at,c.data,coalesce((to_jsonb(c)->>'dob_changes')::int,0) as dob_changes,(to_jsonb(c) ? 'dob_changes') as dob_corrections_available
+    const row = (await db.query(`select a.username,(to_regprocedure('member_profile.normalize_poster_layout(jsonb)') is not null) as poster_layouts_available,to_jsonb(a)->>'date_of_birth' as onboarding_dob,s.profile_revision,s.library_revision,s.groups_revision,s.username_changed_at,c.data,coalesce((to_jsonb(c)->>'dob_changes')::int,0) as dob_changes,(to_jsonb(c) ? 'dob_changes') as dob_corrections_available
       from public.account_profiles a left join member_profile.state s on s.owner_id=a.user_id left join member_profile.content c on c.owner_id=a.user_id where a.user_id=$1`,[subject])).rows[0];
     const library = (await db.query(`select id,game_id as "gameId",provider,gamertag,mode,status,hours::float8,completion::float8,rank,favorite,to_jsonb(library)->>'library_group' as "libraryGroup",to_jsonb(library)->>'platform' as platform from member_profile.library where owner_id=$1 order by id`,[subject])).rows;
     const dynamicIds=library.map(record=>record.gameId);
@@ -93,7 +93,7 @@ export class Repository {
     const emailPasswordEnabled = (await db.query('select member_profile.has_email_password() value')).rows[0].value;
     for(const link of row.data?.socialLinks??[])if(!connections.some(item=>item.provider===link.provider&&item.label===link.label&&item.url===link.url))connections.push({...link,verifiedAt:null});
     return readManualCounts(db,{progress:await readProgress(db,subject),ownerKey:createHash('sha256').update(subject).digest('hex'),defaultAvatarURL:defaultProfileAvatar(subject,row.data?.avatarPreference),exists:Boolean(row.data),profileRevision:Number(row.profile_revision ?? 0),libraryRevision:Number(row.library_revision ?? 0),groupsRevision:Number(row.groups_revision ?? 0),username:row.username,
-      dobChangesUsed:Number(row.dob_changes),dobCorrectionsAvailable:Boolean(row.dob_corrections_available),usernameChangedAt:row.username_changed_at,nextRenameAt:row.username_changed_at ? new Date(new Date(row.username_changed_at).getTime()+90*86400000).toISOString() : null,
+      posterLayoutsAvailable:Boolean(row.poster_layouts_available),dobChangesUsed:Number(row.dob_changes),dobCorrectionsAvailable:Boolean(row.dob_corrections_available),usernameChangedAt:row.username_changed_at,nextRenameAt:row.username_changed_at ? new Date(new Date(row.username_changed_at).getTime()+90*86400000).toISOString() : null,
       profile:row.data ? {...row.data,dob:row.data.dob || row.onboarding_dob || ''} : {displayName:row.username,firstName:'',lastName:'',dob:row.onboarding_dob ?? '',bio:'',pronouns:'none',location:'',avatarAssetId:null,avatarPreference:'initials',character:{kind:'none',galleryId:null,assetId:null},appearance:{...defaultProfileAppearance},socialLinks:[],gamingLinks:[],favouriteGameIds:[],spotify:null},
       library,preferences:{birthdayWishes:preference?.birthdayWishes ?? true,notifications:preference?.notifications ?? {community:true,games:true,requests:true,mentions:true,system:true},revision:Number(preference?.revision ?? 0)},connections,discord,emailPasswordEnabled},subject);
   }

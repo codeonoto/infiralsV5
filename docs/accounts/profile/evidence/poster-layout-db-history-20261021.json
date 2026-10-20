@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-20T19:39:07.267Z",
+  "target": "uvyolagblkpfmagfxskg",
+  "status": "ALREADY_APPLIED",
+  "migration": "supabase/migrations/20261021100000_member_profile_poster_layout.sql",
+  "sha256": "a0c97ee468241e9df91afdc165fa1f4e20c2938a471bdfc75936a24b6d4204c6",
+  "beforeFunctionsSha256": "d66036158191656618e78de5938992717c3b66530d0b243413f15f3d70abc982",
+  "checks": {
+    "functionBodiesMatch": true,
+    "functionsOwnedByPostgres": true,
+    "helperPermissionsPrivate": true,
+    "layoutRoundTrip": true,
+    "invalidLayoutRejected": true,
+    "publicFieldsPreserved": true,
+    "savedRowsAndReleaseSettingsUnchanged": true
+  },
+  "profilesChecked": 11,
+  "verifiedAfterCommit": true,
+  "migrationHistoryRecorded": true,
+  "migrationHistoryAdded": true,
+  "memberRowsModified": false,
+  "publicRowsRebuilt": false,
+  "websiteDeployment": false,
+  "githubPush": false
+}

@@ -1,0 +1,13 @@
+export type PosterLayerId = 'favourites' | 'music' | 'character' | 'stats' | 'activities' | 'levels' | 'identity' | 'socials' | 'connections';
+export type PosterLayer = { id: PosterLayerId; x: number; y: number; rotation: number; locked: boolean; opacity: number; hidden: boolean };
+export type PosterGradient = { start: string; end: string };
+export type PosterLayout = { version: 5; theme: 'inherit' | 'light' | 'dark'; gradient: PosterGradient | null; patternOpacity: number; layers: PosterLayer[] };
+export const posterLayerDefaults: Record<PosterLayerId, { name: string; x: number; y: number; width: number; height: number; rotation: number; opacity: number }>;
+export function defaultPosterLayout(): PosterLayout;
+export function posterSocialSize(count: number): { width: number; height: number };
+export function posterConnectionsSize(count: number): { width: number; height: number };
+export function posterAppearance<T extends { mode: 'light' | 'dark'; start: string; end: string }>(appearance: T, layout: PosterLayout): T;
+export function randomPosterGradient(mode: 'light' | 'dark', current: PosterGradient): PosterGradient;
+export function posterPosition(id: PosterLayerId, x: number, y: number, rotation: number): Pick<PosterLayer, 'x' | 'y' | 'rotation'>;
+export function parsePosterLayout(value: unknown): PosterLayout | null;
+export function resolvePosterLayout(value: unknown): PosterLayout;

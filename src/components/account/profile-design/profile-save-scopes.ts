@@ -9,10 +9,11 @@ export function automaticProfileKey(draft: ProfileDraft) {
   return snapshotKey({ ...automaticFields(draft), socials: identities(draft.socials), gaming: identities(draft.gaming) });
 }
 
-export function profileSaveCandidate(draft: ProfileDraft, saved: ProfileDraft, scope: "identity" | "character" | "music" | "automatic") {
+export function profileSaveCandidate(draft: ProfileDraft, saved: ProfileDraft, scope: "identity" | "character" | "music" | "poster" | "automatic") {
   if (scope === "identity") return { ...saved, identity: draft.identity };
   if (scope === "character") return { ...saved, character: draft.character };
   if (scope === "music") return { ...saved, spotify: draft.spotify };
+  if (scope === "poster") return { ...saved, posterLayout: draft.posterLayout ?? null };
   return { ...saved, ...automaticFields(draft) };
 }
 
