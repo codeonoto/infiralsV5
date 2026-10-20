@@ -1,11 +1,12 @@
 "use client";
 import { SpotifyLogoIcon } from "@/components/brand-icons";
+import dynamic from "next/dynamic";
 import {Dialog} from "radix-ui";
 import {ProfileDialogContent,ProfileDialogOverlay} from "./profile-dialog";
 import { MusicNotes, ArrowsOut, X } from "@phosphor-icons/react";
 import { musicReference } from "../../../lib/member-profile/music.mjs";
-import { ProfileJioSaavnPlayer } from "./profile-jiosaavn-player";
-import { ProfileSoundCloudPlayer } from "./profile-soundcloud-player";
+
+
 import { ProfileGlassCard } from "@/components/ui/profile-glass-card";
 import { useState } from "react";
 import { spotifyReference } from "./profile-save-model";
@@ -14,6 +15,8 @@ import { ProfileEmptyContent } from "./profile-panel-states";
 import { CategoryRadar } from "./profile-game-widgets";
 import type { LibraryRecord } from "./profile-games-model";
 import styles from "./profile-music-activity.module.css";
+const ProfileJioSaavnPlayer=dynamic(()=>import("./profile-jiosaavn-player").then(module=>module.ProfileJioSaavnPlayer));
+const ProfileSoundCloudPlayer=dynamic(()=>import("./profile-soundcloud-player").then(module=>module.ProfileSoundCloudPlayer));
 export function ProfileSpotifyCard({ active = true, spotify = "", visitor = false, onAdd }: { active?: boolean; spotify?: string; visitor?: boolean; onAdd: () => void }) {
  const ref = spotifyReference(spotify);
  const selectedMusic = musicReference(spotify);

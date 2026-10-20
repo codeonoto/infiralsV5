@@ -1,4 +1,4 @@
-import {gameUsesRank} from './game-rank-system.mjs';
+import {recordUsesRank} from './game-rank-system.mjs';
 import {gameCategories} from './game-catalog.mjs';
 
 /** Each game and its full playtime contribute once to every assigned category. */
@@ -29,7 +29,7 @@ export function libraryStatistics(records,resolveGame,rankOptions) {
   for(const record of records) {
     const game=resolveGame(record);if(!game)continue;
     const hours=typeof record.hours==='number'&&Number.isFinite(record.hours)&&record.hours>=0?record.hours:null;
-    const completion=gameUsesRank(game)?rankCompletion(record.rank,rankOptions(game)):record.completion;
+    const completion=recordUsesRank(record,game)?rankCompletion(record.rank,rankOptions(game)):record.completion;
     const progress=typeof completion==='number'&&Number.isFinite(completion)?Math.max(0,Math.min(100,completion)):null;
     if(hours===null&&progress===null)continue;
     if(hours!==null){totalHours+=hours;hourCount++;}

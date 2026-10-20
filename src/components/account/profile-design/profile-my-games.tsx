@@ -1,4 +1,6 @@
 "use client";
+import {gameEntryReviewKey,nextUnreviewedGame} from "@/lib/member-profile/game-batch-review.mjs";
+import {recordUsesRank} from "@/lib/member-profile/game-rank-system.mjs";
 import {ProfileSaveStatus} from "./profile-save-status";
 
 import { ProfileDialogContent, ProfileDialogOverlay } from "./profile-dialog";
@@ -6,14 +8,14 @@ import { ProfileRankBadge } from "./profile-rank-badge";
 
 import { useProfileRuntime } from "./profile-runtime";
 import { profileFetch, ProfileClientError } from "@/lib/member-profile/client";
-import {mobileGames} from "@/lib/member-profile/mobile-games.mjs";
+import {isMobileGame, mobileGames} from "@/lib/member-profile/mobile-games.mjs";
 import discoveryCatalog from "@/content/profile-discovery-catalog.json";
 import {gameAccountProvider} from "@/lib/member-profile/game-provider.mjs";
 import { expandGameSearch } from "@/lib/member-profile/game-discovery.mjs";
 import {needsCategoryCheck} from "@/lib/member-profile/game-categories.mjs";
 import { gameCategories, gameNameKey, hasLibraryGame } from "@/lib/member-profile/game-catalog.mjs";
 import { ProfileGameCategories } from "./profile-game-categories";
-import { minecraftPriority, usesGamertag, usesGameRank } from "./profile-game-stat-kind";
+import { gameLibraryGroup, minecraftPriority, usesGameRank } from "./profile-game-stat-kind";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import {ProfileGameImage} from "./profile-game-image";
@@ -26,7 +28,6 @@ import { SteamLogoIcon, EpicGamesLogoIcon, XboxLogoIcon, PlaystationLogoIcon } f
 import { ProfileSelect, stringOptions } from "./profile-form-controls";
 import { ProfileEmptyContent } from "./profile-panel-states";
 import { CategoryRadar, ProfileLibraryGameCard, ProfileSuggestedGameCard, ProfileStoryStats } from "./profile-game-widgets";
-import { readPreviewGamertags } from "./profile-gamertags";
 import { profileToast } from "./profile-toast";
 import { ProfileGlassCard } from "@/components/ui/profile-glass-card";
 import { gameRanks, libraryGame, profileGameCatalog, rankScore, suggestedGames, type LibraryGame, type LibraryRecord } from "./profile-games-model";
@@ -38,7 +39,7 @@ const mobileSnapshot = {games: mobileGames as LibraryGame[], hasMore:false};
 
 type GameGroupId = "story" | "fps";
 type GroupFilters = { favorites: boolean; category: string; sort: string };
-function matchesGroup(game: LibraryGame, group: GameGroupId) { return usesGameRank(game) === (group === "fps"); }
+function matchesGroup(game: LibraryGame, group: GameGroupId) { return gameLibraryGroup(game) === group; }
 function ProgressSlider({ id, value, max, onChange }: { id: string; value: number; max: number; onChange: (value: number) => void }) {
   return <div className={styles.thinkingSlider} data-milestone={id === "library-hours" ? value >= 1000 : value === 100} style={{ "--slider-fill": value / max * 100 + "%" } as CSSProperties}><input id={id} aria-label={id === "library-hours" ? "Playtime" : "Completion"} type="range" min="0" max={max} step="1" value={value} onChange={event => onChange(Number(event.target.value))} /><div className={styles.sliderTicks} aria-hidden="true">{[0, 1, 2, 3, 4].map(tick => <span key={tick} />)}</div></div>;
 }
@@ -100,6 +101,9 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
   const steamPreviewRequest=useRef(0);
   const [picked, setPicked] = useState<LibraryGame | null>(null);
   const [draft, setDraft] = useState<LibraryRecord | null>(null);
+  const [gamertags, setGamertags] = useState<Record<string, boolean>>({});
+  const [reviewedGames,setReviewedGames] = useState<Record<string,string>>({});
+  const [batch, setBatch] = useState<LibraryRecord[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [remoteResults, setRemoteResults] = useState<LibraryGame[]>([]);
   const seeded = !query.trim() && browsePage === 1 ? (browseCollection === "mobile" ? mobileSnapshot : (discoveryCatalog.snapshots as unknown as Record<string,{games:LibraryGame[];hasMore:boolean}>)[browseCollection]) : undefined;
@@ -177,11 +181,25 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
     finally { setRefreshingSteam(false); }
   }
   function toggleFavorite(record: LibraryRecord) { onRecordsChange(records.map(item => item.gameId === record.gameId ? { ...item, favorite: !item.favorite } : item)); }
-  function addGame() { setCatalogTab("games"); setSteamPreview(false);steamSaveKey.current=null; editorTrigger.current = document.activeElement as HTMLElement; setPicked(null); setDraft(null); setEditingId(null); setQuery(""); setBrowseCollection("all"); setBrowsePage(1); setHasMore(false); setRemoteResults([]); setSearchState(""); setOpen(true); }
-  function pick(game: LibraryGame) { setPicked(game); setDraft({ gameId: game.id, game, username: usesGamertag(game) ? ((runtime ? "" : readPreviewGamertags()[game.id]) || displayName.replace(/\s+/g, "")) : "", mode: "manual", provider: game.provider, hours: 0, completion: usesGameRank(game) ? null : 0, rank: usesGameRank(game) ? "Unranked" : "", status: "Playing" }); }
-  function edit(record: LibraryRecord) { setSteamPreview(false);steamSaveKey.current=null;editorTrigger.current = document.activeElement as HTMLElement; setPicked(libraryGame(record)!); setDraft({ ...record }); setEditingId(record.gameId); setOpen(true); }
+  function addGame() { setReviewedGames({}); setGamertags({}); setBatch([]); setCatalogTab("games"); setSteamPreview(false);steamSaveKey.current=null; editorTrigger.current = document.activeElement as HTMLElement; setPicked(null); setDraft(null); setEditingId(null); setQuery(""); setBrowseCollection("all"); setBrowsePage(1); setHasMore(false); setRemoteResults([]); setSearchState(""); setOpen(true); }
+  function newDraft(game: LibraryGame): LibraryRecord { return { gameId: game.id, game, libraryGroup: gameLibraryGroup(game), platform: isMobileGame(game) ? "mobile" : "pc", username: "", mode: "manual", provider: game.provider, hours: 0, completion: usesGameRank(game) ? null : 0, rank: usesGameRank(game) ? "Unranked" : "", status: "Playing" }; }
+  function toggleBatch(game: LibraryGame) {
+    setReviewedGames(current=>{const next={...current};delete next[game.id];return next;});
+    setBatch(current => current.some(record=>record.gameId===game.id) ? current.filter(record=>record.gameId!==game.id) : current.length < 10 ? [...current,newDraft(game)] : current);
+  }
+  function openBatchRecord(record: LibraryRecord) {
+    if (draft) setBatch(current=>current.map(item=>item.gameId===draft.gameId?draft:item));
+    setPicked(libraryGame(record)!); setDraft(record);
+  }
+  function batchRecords() { return batch.map(record=>record.gameId===draft?.gameId?draft:record); }
+  function edit(record: LibraryRecord) { setReviewedGames({}); setGamertags({[record.gameId]:Boolean(record.username)}); setBatch([]); setSteamPreview(false);steamSaveKey.current=null;editorTrigger.current = document.activeElement as HTMLElement; setPicked(libraryGame(record)!); setDraft({ ...record }); setEditingId(record.gameId); setOpen(true); }
   async function save(event: FormEvent) {
     event.preventDefault(); if (!draft || !picked || savingSteam || refreshingSteam || (!steamPreview && editingId && JSON.stringify(draft) === JSON.stringify(records.find(record => record.gameId === editingId)))) return;
+    if(batch.length){
+      const next=nextUnreviewedGame(batchRecords(),draft.gameId,reviewedGames);
+      setReviewedGames(current=>({...current,[draft.gameId]:gameEntryReviewKey(draft)}));
+      if(next){openBatchRecord(next);return;}
+    }
     if(draft.mode==="linked"&&steamPreview&&runtime?.importSteam) {
       const appid=/\/app\/(\d+)(?:\/|$)/.exec(picked.storeUrl)?.[1];if(!appid)return;
       steamSaveKey.current??=crypto.randomUUID();setSavingSteam(true);
@@ -190,15 +208,17 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
       finally{setSavingSteam(false);}
       return;
     }
-    const added = draft.mode === "linked" ? (draft.source === "steam" ? { ...draft } : { ...draft, hours: null, completion: null, rank: "", username: connections[draft.provider]?.username || draft.username }) : { ...draft, steamImportAvailable: draft.steamImportAvailable || draft.source === "steam", source: undefined, importedAt: undefined, username: draft.username.trim(), hours: Math.max(0, draft.hours ?? 0), rank: usesGameRank(picked) ? draft.rank.trim() || "Unranked" : "", completion: usesGameRank(picked) ? null : Math.max(0, Math.min(100, draft.completion ?? 0)) };
-    if (!usesGamertag(picked)) added.username = "";
+    const added = draft.mode === "linked" ? (draft.source === "steam" ? { ...draft } : { ...draft, hours: null, completion: null, rank: "", username: connections[draft.provider]?.username || draft.username }) : { ...draft, steamImportAvailable: draft.steamImportAvailable || draft.source === "steam", source: undefined, importedAt: undefined, username: draft.username.trim(), hours: Math.max(0, draft.hours ?? 0), rank: draft.rank ? draft.rank.trim() || "Unranked" : "", completion: draft.rank ? null : Math.max(0, Math.min(100, draft.completion ?? 0)) };
     if (!editingId) {
-      const target: GameGroupId = usesGameRank(picked) ? "fps" : "story";
+      const target: GameGroupId = draft.libraryGroup ?? gameLibraryGroup(picked);
       setFilters(value => ({ ...value, [target]: { favorites: false, category: "all", sort: "playtime" } }));
       setGroupPages(value => ({ ...value, [target]: 0 }));
     }
-    onRecordsChange(editingId ? records.map(record => record.gameId === editingId ? added : record) : [...records, added]); setOpen(false);setPicked(null);setDraft(null); if (!runtime) profileToast.success(editingId ? "Game updated in your local library." : "Game added to your local library.");
+    const additions = batch.length ? batchRecords().map(record=>({...record, mode:"manual" as const, source:undefined, importedAt:undefined, username:record.username.trim(), hours:Math.max(0,record.hours??0), rank:record.rank.trim(), completion:record.rank?null:Math.max(0,Math.min(100,record.completion??0))})) : [added];
+    if(batch.length){setFilters({story:{favorites:false,category:"all",sort:"playtime"},fps:{favorites:false,category:"all",sort:"playtime"}});setGroupPages({story:0,fps:0});}
+    onRecordsChange(editingId ? records.map(record => record.gameId === editingId ? added : record) : [...records, ...additions]); setBatch([]); setOpen(false);setPicked(null);setDraft(null); if (!runtime) profileToast.success(editingId ? "Game updated in your local library." : "Game added to your local library.");
   }
+  const nextBatchGame = draft ? nextUnreviewedGame(batchRecords(),draft.gameId,reviewedGames) : null;
   return <section ref={workspaceRef} className={styles.workspace} data-game-layout="split" aria-label="My Games">
     <div className={styles.body}>
       <ProfileGlassCard className={styles.library}>
@@ -215,22 +235,29 @@ export function ProfileMyGames({ records: savedRecords, onRecordsChange, connect
       </div>
     </div>
     <Dialog.Root open={open} onOpenChange={value=>{if(savingSteam)return;if(!value){steamPreviewRequest.current++;setRefreshingSteam(false);}setOpen(value);}}><Dialog.Portal><ProfileDialogOverlay className={styles.overlay}/><ProfileDialogContent className={`${styles.editor} ${!picked ? pickerStyles.catalogDialog : ""}`} data-game-picker={!picked} data-game-picked={Boolean(picked)} onCloseAutoFocus={event=>{event.preventDefault();if(editorTrigger.current?.isConnected)editorTrigger.current.focus({preventScroll:true});}} aria-describedby={undefined}>
-      <div className={styles.editorHeading}><Dialog.Title>{editingId?"Edit game":picked?"Add game":"Add a game"}</Dialog.Title><Dialog.Close disabled={savingSteam} aria-label="Close game editor"><X size={19} aria-hidden="true"/></Dialog.Close></div>
-      {!picked?<ProfileGamePicker catalogTab={catalogTab} onTab={setCatalogTab} query={query} onQuery={value=>{setQuery(value);setBrowsePage(1);setRemoteResults([]);setHasMore(false);setSearchState("Searching games…");}} collection={browseCollection} onCollection={value=>{setBrowseCollection(value);setBrowsePage(1);setQuery("");setRemoteResults([]);setHasMore(false);setSearchState("Searching games…");}} games={results} status={seeded ? "" : searchState} onPick={pick} isAdded={game=>hasLibraryGame(game,records,profileGameCatalog)} hasMore={hasMore || Boolean(seeded?.hasMore)} onMore={()=>{setBrowsePage(page=>page+1);setSearchState("Searching games…");}}/>:draft&&<form onSubmit={save} className={styles.gameForm}>
-        <div className={styles.selectedGame}><ProfileGameImage game={picked} size={64}/><div><strong>{picked.name}</strong><ProfileGameCategories game={picked}/></div>{!editingId&&<button type="button" onClick={()=>{setPicked(null);setDraft(null);}}>Change</button>}</div>
+      <div className={styles.editorHeading}><Dialog.Title>{editingId?"Edit game":picked?"Add game":"Add a game"}</Dialog.Title>{draft&&batch.length>1&&<span className={styles.batchProgress} role="status">Game {batch.findIndex(record=>record.gameId===draft.gameId)+1} of {batch.length}<span>{batchRecords().filter(record=>reviewedGames[record.gameId]===gameEntryReviewKey(record)).length} confirmed</span></span>}<Dialog.Close disabled={savingSteam} aria-label="Close game editor"><X size={19} aria-hidden="true"/></Dialog.Close></div>
+      {!picked?<><ProfileGamePicker catalogTab={catalogTab} onTab={setCatalogTab} query={query} onQuery={value=>{setQuery(value);setBrowsePage(1);setRemoteResults([]);setHasMore(false);setSearchState("Searching games…");}} collection={browseCollection} onCollection={value=>{setBrowseCollection(value);setBrowsePage(1);setQuery("");setRemoteResults([]);setHasMore(false);setSearchState("Searching games…");}} games={results} status={seeded ? "" : searchState} onPick={toggleBatch} selectedIds={batch.map(record=>record.gameId)} selectionLimit={10} isAdded={game=>hasLibraryGame(game,records,profileGameCatalog)} hasMore={hasMore || Boolean(seeded?.hasMore)} onMore={()=>{setBrowsePage(page=>page+1);setSearchState("Searching games…");}}/><footer className={styles.batchFooter}><span role="status">{batch.length} / 10 games selected</span><button type="button" disabled={!batch.length} onClick={()=>openBatchRecord(batch[0])}>Edit selected games <ArrowRight size={16} aria-hidden="true"/></button></footer></>:draft&&<form onSubmit={save} className={styles.gameForm}>
+        {batch.length>0&&<nav className={styles.batchTabs} aria-label="Selected games">{batchRecords().map((record,index)=><button type="button" key={record.gameId} aria-pressed={draft.gameId===record.gameId} onClick={event=>{openBatchRecord(record);event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});}}><ProfileGameImage game={libraryGame(record)!} size={28}/><span>{libraryGame(record)?.name}</span><small>{reviewedGames[record.gameId]===gameEntryReviewKey(record)?<Check size={12} aria-label="Confirmed"/>:index+1}</small></button>)}</nav>}
+        <div className={styles.selectedGame}><ProfileGameImage game={picked} size={64}/><div><strong>{picked.name}</strong><ProfileGameCategories game={picked}/></div>{!editingId&&<button type="button" onClick={()=>{if(batch.length)setBatch(batchRecords());setPicked(null);setDraft(null);}}>Change</button>}</div>
         {(draft.steamImportAvailable||draft.source==="steam")&&<div className={styles.modeOptions}><button type="button" aria-pressed={draft.mode==="linked"} disabled={refreshingSteam||savingSteam||runtime?.busy} onClick={()=>{if(draft.mode==="linked")return;if(runtime)void refreshSteam();else setDraft({...draft,mode:"linked"});}}><SteamLogoIcon size={16}/>Steam</button><button type="button" aria-pressed={draft.mode==="manual"} disabled={refreshingSteam||savingSteam} onClick={()=>setDraft({...draft,mode:"manual"})}><PencilSimple size={16} aria-hidden="true"/>Manual</button></div>}
+        <div className={styles.editorColumns}>
+          <div className={styles.identityColumn}><div className={styles.classificationFields}><fieldset className={styles.choiceField}><legend>Show in</legend><div className={styles.choiceButtons}>{[{value:"story",label:"Variety games"},{value:"fps",label:"FPS games"}].map(option=><button type="button" key={option.value} aria-pressed={(draft.libraryGroup??gameLibraryGroup(picked))===option.value} onClick={()=>setDraft({...draft,libraryGroup:option.value as GameGroupId})}>{option.label}</button>)}</div></fieldset><fieldset className={styles.choiceField}><legend>Platform</legend><div className={styles.choiceButtons}>{[{value:"pc",label:"PC"},{value:"mobile",label:"Mobile"}].map(option=><button type="button" key={option.value} aria-pressed={(draft.platform??(isMobileGame(picked)?"mobile":"pc"))===option.value} onClick={()=>setDraft({...draft,platform:option.value as "mobile"|"pc"})}>{option.label}</button>)}</div></fieldset></div>
+            {draft.mode!=="linked"&&<div className={styles.gamertagField}><div className={styles.gamertagHeading}><label htmlFor="library-gamertag-enabled">Add gamertag</label><button id="library-gamertag-enabled" type="button" role="switch" aria-checked={gamertags[draft.gameId]??Boolean(draft.username)} aria-controls="library-username" onClick={()=>{const enabled=!(gamertags[draft.gameId]??Boolean(draft.username));setGamertags(current=>({...current,[draft.gameId]:enabled}));if(!enabled)setDraft({...draft,username:""});}}><span aria-hidden="true"/></button></div>{(gamertags[draft.gameId]??Boolean(draft.username))&&<div className={styles.playerNameRow}><input id="library-username" aria-label="Gamertag" autoComplete="off" placeholder={displayName.replace(/\s+/g, "")} value={draft.username} maxLength={60} onChange={event=>setDraft({...draft,username:event.target.value})}/><div className={styles.accountShortcuts}>{accountShortcuts.filter(account=>account.id===gameAccountProvider(picked)&&connections[account.id]?.username).map(({id,name,Icon})=><button type="button" key={id} aria-label={"Use "+name+" gamertag"} onClick={()=>setDraft({...draft,username:connections[id].username,provider:picked.provider})}><Icon size={20}/></button>)}</div></div>}</div>}
+          </div>
+          <div className={styles.statisticsColumn}>
         {draft.mode==="linked"?<div className={styles.importedStats}>
           <div><span>Playtime</span><strong data-milestone={(draft.hours??0)>=1000}>{draft.hours??"—"}<small> h</small></strong></div>
-          <div><span>{usesGameRank(picked)?"Rank":"Completion"}</span><strong data-milestone={!usesGameRank(picked)&&draft.completion===100}>{usesGameRank(picked)?"Unavailable":draft.completion===null?"N/A":draft.completion+"%"}</strong></div>
+          <div><span>{recordUsesRank(draft,picked)?"Rank":"Completion"}</span><strong data-milestone={!recordUsesRank(draft,picked)&&draft.completion===100}>{recordUsesRank(draft,picked)?"Unavailable":draft.completion===null?"N/A":draft.completion+"%"}</strong></div>
           <button type="button" className={styles.refreshSteam} disabled={refreshingSteam||savingSteam} onClick={()=>setDraft({...draft,mode:"manual"})}><PencilSimple size={15} aria-hidden="true"/>Enter custom playtime</button>
           {draft.completionStatus==="private"&&<p className={styles.syncError}>Steam profile or Game details are private.</p>}
           {draft.source==="steam"&&<button type="button" className={styles.refreshSteam} disabled={refreshingSteam||savingSteam||runtime?.busy} onClick={()=>void refreshSteam()}><ArrowClockwise size={15} aria-hidden="true"/>{refreshingSteam?"Refreshing…":"Refresh Steam stats"}</button>}
-        </div>:<>
-          {usesGamertag(picked)&&<div className={styles.formField}><label htmlFor="library-username">Gamertag</label><div className={styles.playerNameRow}><input id="library-username" value={draft.username} required maxLength={60} onChange={event=>setDraft({...draft,username:event.target.value})}/><div className={styles.accountShortcuts}>{accountShortcuts.filter(account=>account.id===gameAccountProvider(picked)&&connections[account.id]?.username).map(({id,name,Icon})=><button type="button" key={id} aria-label={"Use "+name+" gamertag"} onClick={()=>setDraft({...draft,username:connections[id].username,provider:picked.provider})}><Icon size={20}/></button>)}</div></div></div>}
+        </div>:<div className={styles.manualStats}>
           <div className={styles.statField}><div className={styles.fieldHeading}><label htmlFor="library-hours-number">Playtime</label><div className={styles.numberField} data-milestone={(draft.hours??0)>=1000}><input id="library-hours-number" aria-describedby="library-hours-hint" inputMode="decimal" placeholder="e.g. 2500" type="number" min="0" max="100000" step="0.01" value={draft.hours??0} onChange={event=>setDraft({...draft,hours:Math.max(0,Math.min(100000,Number(event.target.value)))})}/><span>h</span></div></div><p id="library-hours-hint" className={styles.hoursHint}>Type your exact hours, including 1000+.</p><ProgressSlider id="library-hours" max={Math.max(1000,Math.ceil((draft.hours??0)/1000)*1000)} value={draft.hours??0} onChange={hours=>setDraft({...draft,hours})}/></div>
-          {usesGameRank(picked)?<div className={styles.formField}><label htmlFor="library-rank">Peak rank</label>{picked.rankSystem?<ProfileSelect id="library-rank" label="Peak rank" bold value={draft.rank||"Unranked"} onChange={value=>setDraft({...draft,rank:value})} options={gameRanks(picked).map(rank=>({value:rank.name,label:rank.name,icon:<ProfileRankBadge game={picked} rank={rank.name} size={22}/>}))}/>:<input id="library-rank" value={draft.rank} placeholder="Unranked" maxLength={60} onChange={event=>setDraft({...draft,rank:event.target.value})}/>}</div>:<div className={styles.statField}><div className={styles.fieldHeading}><label htmlFor="library-completion-number">Completion</label><div className={styles.numberField} data-milestone={draft.completion===100}><input id="library-completion-number" type="number" min="0" max="100" value={draft.completion??0} onChange={event=>setDraft({...draft,completion:Math.max(0,Math.min(100,Number(event.target.value)))})}/><span>%</span></div></div><ProgressSlider id="library-completion" max={100} value={draft.completion??0} onChange={completion=>setDraft({...draft,completion})}/></div>}
-        </>}
-        <footer className={styles.formFooter}><button type="button" disabled={savingSteam} onClick={()=>{if(editingId){steamPreviewRequest.current++;setRefreshingSteam(false);setOpen(false);}else {setPicked(null);setDraft(null);}}}>{editingId?"Cancel":"Back"}</button><button className={ownerStyles.panelButton} type="submit" disabled={savingSteam||refreshingSteam||Boolean(!steamPreview&&editingId&&JSON.stringify(draft)===JSON.stringify(records.find(record=>record.gameId===editingId)))}><Check size={16} aria-hidden="true"/>{savingSteam?"Saving…":editingId?"Save changes":"Add game"}</button></footer>
+          <div className={styles.progressFields}><div className={styles.formField}><label htmlFor="library-progress-type">Track progress</label><ProfileSelect id="library-progress-type" label="Track progress" value={draft.rank ? "rank" : "completion"} onChange={value=>setDraft({...draft,rank:value==="rank"?"Unranked":"",completion:value==="rank"?null:draft.completion??0})} options={[...(usesGameRank(picked)?[{value:"rank",label:"Rank"}]:[]),{value:"completion",label:"Completion"}]}/></div>
+          {draft.rank?<div className={styles.formField}><label htmlFor="library-rank">Peak rank</label>{picked.rankSystem?<ProfileSelect id="library-rank" label="Peak rank" bold value={draft.rank||"Unranked"} onChange={value=>setDraft({...draft,rank:value})} options={gameRanks(picked).map(rank=>({value:rank.name,label:rank.name,icon:<ProfileRankBadge game={picked} rank={rank.name} size={22}/>}))}/>:<input id="library-rank" value={draft.rank} placeholder="Unranked" maxLength={60} onChange={event=>setDraft({...draft,rank:event.target.value})}/>}</div>:<div className={styles.statField}><div className={styles.fieldHeading}><label htmlFor="library-completion-number">Completion</label><div className={styles.numberField} data-milestone={draft.completion===100}><input id="library-completion-number" type="number" min="0" max="100" value={draft.completion??0} onChange={event=>setDraft({...draft,completion:Math.max(0,Math.min(100,Number(event.target.value)))})}/><span>%</span></div></div><ProgressSlider id="library-completion" max={100} value={draft.completion??0} onChange={completion=>setDraft({...draft,completion})}/></div>}
+          </div></div>}          </div>
+        </div>
+        <footer className={styles.formFooter}><button type="button" disabled={savingSteam} onClick={()=>{if(editingId){steamPreviewRequest.current++;setRefreshingSteam(false);setOpen(false);}else {const index=batch.findIndex(record=>record.gameId===draft.gameId);if(index>0){openBatchRecord(batchRecords()[index-1]);}else {if(batch.length)setBatch(batchRecords());setPicked(null);setDraft(null);}}}}>{editingId?"Cancel":batch.findIndex(record=>record.gameId===draft.gameId)>0?"Previous":"Back"}</button><button className={ownerStyles.panelButton} type="submit" disabled={savingSteam||refreshingSteam||Boolean(!steamPreview&&editingId&&JSON.stringify(draft)===JSON.stringify(records.find(record=>record.gameId===editingId)))}><>{nextBatchGame?<ArrowRight size={16} aria-hidden="true"/>:<Check size={16} aria-hidden="true"/>}</>{savingSteam?"Saving…":editingId?"Save changes":nextBatchGame?"Next":batch.length?`Add ${batch.length} ${batch.length===1?"game":"games"}`:"Add game"}</button></footer>
       </form>}
     </ProfileDialogContent></Dialog.Portal></Dialog.Root>
     {steamOpen && <ProfileSteamImport connected={Boolean(connections.steam?.verified)} records={records} onClose={()=>setSteamOpen(false)} />}

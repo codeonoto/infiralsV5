@@ -13,8 +13,8 @@
 .workspace button,.dialog button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px; padding:8px 12px; border:1px solid var(--profile-control-border,#a6a88b50); border-radius:11px; background:var(--profile-control-bg,#ffffff40); color:inherit; font:500 12px/1.3 var(--font-profile-card),Arial,sans-serif; cursor:pointer; flex-shrink:0; }
 .workspace button:hover:not(:disabled),.dialog button:hover:not(:disabled) { background:var(--profile-track,#dfe4c6a6); }
 .workspace button:disabled,.dialog button:disabled { opacity:.4; cursor:not-allowed; }
-.workspace button.primary,.dialog button.primary { background:var(--profile-text-color,#30372a); color:var(--profile-theme-start,#fff9e8); border-color:transparent; }
-.workspace button.primary:hover:not(:disabled),.dialog button.primary:hover:not(:disabled) { background:var(--profile-text-color,#30372a); opacity:.85; }
+.workspace button.primary,.dialog button.primary { background:var(--social-solid-bg,#30372a); color:var(--social-solid-text,#fff9e8); border-color:transparent; }
+.workspace button.primary:hover:not(:disabled),.dialog button.primary:hover:not(:disabled) { background:var(--social-solid-bg,#30372a); opacity:.85; }
 .search { display:flex; align-items:center; gap:10px; min-height:42px; padding:0 12px; border:1px solid var(--profile-control-border); background:var(--profile-control-bg); border-radius:12px; flex-shrink:0; }
 .search > svg { flex-shrink:0; color:var(--profile-muted); }
 .search input { width:100%; min-width:0; border:0; outline:0; padding:10px 0; color:inherit; background:transparent; font:12px/1.4 var(--font-profile-card),Arial,sans-serif; }
@@ -39,8 +39,8 @@
 .requestList { flex:1; min-height:0; overflow:auto; }
 .requestCategories { display:flex; gap:4px; padding:4px; border:1px solid var(--profile-control-border); border-radius:13px; background:var(--profile-control-bg); flex-shrink:0; }
 .requestCategories button { flex:1; min-width:0; border-color:transparent; background:transparent; }
-.requestCategories button[aria-pressed=true] { background:var(--profile-text-color,#30372a); color:var(--profile-theme-start,#fff9e8); }
-.requestCategories button[aria-pressed=true]:hover { background:var(--profile-text-color,#30372a); }
+.requestCategories button[aria-pressed=true] { background:var(--social-solid-bg,#30372a); color:var(--social-solid-text,#fff9e8); }
+.requestCategories button[aria-pressed=true]:hover { background:var(--social-solid-bg,#30372a); }
 .requestCategories span { font-size:10px; opacity:.7; font-variant-numeric:tabular-nums; }
 .requestRow { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 0; border-bottom:1px solid var(--profile-control-border); }
 .requestRow:first-child { padding-top:0; }
@@ -74,7 +74,7 @@
   .friends,.requests,.team { padding:16px !important; }
   .tabs { display:flex; gap:8px; }
   .tabs button { flex:1; min-height:44px; }
-  .tabs button[aria-pressed=true] { background:var(--profile-text-color,#30372a); color:var(--profile-theme-start,#fff9e8); }
+  .tabs button[aria-pressed=true] { background:var(--social-solid-bg,#30372a); color:var(--social-solid-text,#fff9e8); }
   .tabs span { font-size:11px; opacity:.7; }
   .workspace[data-social-pane=friends] .team { display:none; }
   .workspace[data-social-pane=team] .friends,.workspace[data-social-pane=team] .requests { display:none; }
@@ -375,4 +375,17 @@
   .workspace .friendRows,.workspace .requestList,.workspace .blockedList,
   .workspace[data-social-pane=requests] .requestList { padding-right:12px; scrollbar-gutter:stable; box-sizing:border-box; }
   .workspace .friend,.workspace .requestRow,.workspace .blockedRow { width:100%; max-width:100%; box-sizing:border-box; }
+}
+
+/* Filled Socials controls keep a contrasting label even with a custom profile
+   text color. The shared workspace's !important text rule must not flatten it. */
+.workspace,.dialog { --social-solid-bg:#30372a; --social-solid-text:#fff9e8; }
+:global(main[data-profile-theme=dark]) .workspace,
+.dialog[data-profile-theme=dark] { --social-solid-bg:#fff9e8; --social-solid-text:#30372a; }
+:global(main[data-profile-theme]) .workspace button.primary,
+:global(main[data-profile-theme]) .workspace .requestCategories button[aria-pressed=true],
+:global(main[data-profile-theme]) .workspace .tabs button[aria-pressed=true],
+.dialog button.primary {
+  background:var(--social-solid-bg,#30372a);
+  color:var(--social-solid-text,#fff9e8)!important;
 }

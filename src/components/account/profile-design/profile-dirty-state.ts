@@ -5,5 +5,5 @@ export function snapshotKey(value:unknown):string {
   return JSON.stringify(value) ?? "null";
 }
 export function libraryDraftKey(records:LibraryRecord[]) {
-  return snapshotKey(records.map(r=>({gameId:r.gameId,username:r.username??"",provider:r.provider??"",mode:r.mode,status:r.status,hours:r.hours,completion:r.completion,rank:r.rank??"",favorite:Boolean(r.favorite)})));
+  return snapshotKey(records.map(r=>({gameId:r.gameId,libraryGroup:r.libraryGroup??null,platform:r.platform??null,username:r.username??"",provider:r.provider??"",mode:r.mode,status:r.status,hours:r.hours,completion:r.completion,rank:r.rank??"",favorite:Boolean(r.favorite)})));
 }

@@ -1,14 +1,12 @@
 import {mobileGames} from './mobile-games.mjs';
 import {rawgGame,gameNameKey} from './game-catalog.mjs';
 import {expandGameSearch,gameCollections} from './game-discovery.mjs';
-import {findGameIcon} from './game-icons.mjs';
 import discovery from '../../content/profile-discovery-catalog.json' with {type:'json'};
 import {withCurrentGameIcon} from './current-game-icons.mjs';
 import {searchSteamCatalog} from './game-metadata.mjs';
 import {rememberGameArtwork} from './game-artwork.mjs';
-/** @param {{key?:string,iconKey?:string,catalog?:Array<any>,fetcher?:typeof fetch,bootstrap?:boolean}} options */
-function createRawgSearch({key,iconKey,catalog=[],fetcher=fetch,bootstrap=false}) {
-  const iconCache=new Map();
+/** @param {{key?:string,catalog?:Array<any>,fetcher?:typeof fetch,bootstrap?:boolean}} options */
+function createRawgSearch({key,catalog=[],fetcher=fetch,bootstrap=false}) {
   return async function search(query,category='all',collection='all',page=1) {
     if(!key)return Response.json({games:[],error:'Game search is unavailable.'},{status:503});
     if(!Number.isSafeInteger(page)||page<1||page>200||collection!=='all'&&!gameCollections.some(item=>item.id===collection))return Response.json({games:[],error:'Invalid catalog.'},{status:400});
@@ -52,16 +50,8 @@ function createRawgSearch({key,iconKey,catalog=[],fetcher=fetch,bootstrap=false}
       const seriesKey=value=>gameNameKey(value.replace(/['’]/g,''));
       const matches=selected?.kind==='series'?data.results.filter(game=>seriesKey(game.name??'').includes(seriesKey(selected.search))):data.results;
       const games=matches.map(game=>rawgGame(game,catalog)).filter(Boolean);
-      for(const game of games){const cached=iconCache.get(gameNameKey(game.name));if(cached)game.icon=cached;}
-      const pending=games.filter(game=>game.icon==='/assets/profile-design/games/game-placeholder.svg');
-      let cursor=0;const signal=AbortSignal.timeout(1200);
-      const iconFetcher=(url,options={})=>fetcher(url,{...options,signal:options.signal?AbortSignal.any([signal,options.signal]):signal});
-      await Promise.all(Array.from({length:Math.min(6,pending.length)},async()=>{
-        while(cursor<pending.length&&!signal.aborted) {
-          const game=pending[cursor++];const icon=await findGameIcon(game.name,iconKey,iconFetcher);
-          if(icon){game.icon=icon;if(iconCache.size>=512)iconCache.delete(iconCache.keys().next().value);iconCache.set(gameNameKey(game.name),icon);}
-        }
-      }));
+      // Artwork has its own authenticated enrichment endpoint. Text search must
+      // not wait for icon lookup, image downloads or contrast inspection.
       return Response.json({games,page,hasMore:Boolean(data.next)&&page<200});
     }catch{return Response.json({games:[],error:'Game catalog is unavailable. Try again.'},{status:502});}
   };
@@ -82,6 +72,24 @@ export function createGameSearch(options) {
       rememberGameArtwork(games);
       return Response.json({games,page,hasMore:false});
     }
+    const selected=gameCollections.find(item=>item.id===collection);
+    const localPool=selected?(discovery.snapshots[collection]?.games??[]).map(withCurrentGameIcon):prepared;
+    const words=gameNameKey(expanded).split(' ').filter(Boolean);
+    const local=[];
+    if(query.trim()&&selected?.kind!=='awards')for(const game of localPool) {
+      if(words.every(word=>gameNameKey(game.name).includes(word))&&(category==='all'||game.category===category)&&!local.some(item=>item.id===game.id||gameNameKey(item.name)===gameNameKey(game.name)))local.push(game);
+    }
+    local.sort((a,b)=>Number(gameNameKey(b.name)===gameNameKey(expanded))-Number(gameNameKey(a.name)===gameNameKey(expanded)));
+    const localPages=Math.ceil(local.length/24);
+    if(page<=localPages) {
+      const games=local.slice((page-1)*24,page*24);
+      rememberGameArtwork(games);
+      // Continuation starts at provider page 1, after every prepared page, so
+      // immediate local results never skip the provider's first-page matches.
+      return Response.json({games,page,hasMore:page<200});
+    }
+    const providerPage=page-localPages;
+    const localIds=new Set(local.map(game=>game.id)),localNames=new Set(local.map(game=>gameNameKey(game.name)));
     const cacheKey=JSON.stringify([expanded,category,collection,page]);
     const existing=cache.get(cacheKey);
     if(existing&&Date.now()-existing.at<300000)return Response.json(existing.data);
@@ -92,25 +100,22 @@ export function createGameSearch(options) {
       const response=awardSnapshot?Response.json({...awardSnapshot,games:page===1?awardSnapshot.games.filter(game=>!query.trim()||gameNameKey(game.name).includes(gameNameKey(query))):[],hasMore:false})
         :!query.trim()&&category==='all'&&collection==='all'&&options.popularGames
         ?await options.popularGames(page).then(data=>Response.json(data)).catch(()=>Response.json({games:[]},{status:503}))
-        :await primary(expanded,category,collection,page);
+        :await primary(expanded,category,collection,providerPage);
       let result=response.ok?await response.json():null;
-      const selected=gameCollections.find(item=>item.id===collection);
-      const localPool=selected?discovery.snapshots[collection]?.games??[]:prepared;
-      const words=gameNameKey(expanded).split(' ').filter(Boolean);
       const meaningful=words.filter(word=>word.length>1&&!/^\d+$/.test(word)&&!['the','of','and','ea','sports','game'].includes(word));
       const relevant=game=>!meaningful.length||meaningful.every(word=>gameNameKey(game.name).includes(word));
       if(result&&collection==='all'&&query.trim())result.games=result.games.filter(relevant);
-      const local=page===1&&(words.length||!result)?localPool.map(withCurrentGameIcon).filter(game=>(!words.length||words.every(word=>gameNameKey(game.name).includes(word)))&&(category==='all'||game.category===category)):[];
+      const outageLocal=page===1&&!query.trim()&&!result?localPool.filter(game=>category==='all'||game.category===category):[];
       let fallback=[];let steamSucceeded=false;
-      if((!result||!result.games.length)&&expanded.length>=2&&collection==='all'&&page===1)try{
+      if((!result||!result.games.length)&&expanded.length>=2&&collection==='all'&&providerPage===1)try{
         fallback=await searchSteamCatalog(expanded,{fetcher,catalog});steamSucceeded=true;
         fallback=fallback.map(withCurrentGameIcon).filter(game=>(category==='all'||game.category===category)&&relevant(game));
       }catch{/* Prepared and stale catalogs remain usable during an upstream outage. */}
       const games=[];
-      for(const game of [...(result?.games??[]),...fallback,...local])if(!games.some(item=>item.id===game.id||gameNameKey(item.name)===gameNameKey(game.name)))games.push(game);
+      for(const game of [...(result?.games??[]),...fallback,...outageLocal])if(!localIds.has(game.id)&&!localNames.has(gameNameKey(game.name))&&!games.some(item=>item.id===game.id||gameNameKey(item.name)===gameNameKey(game.name)))games.push(game);
       if(query.trim())games.sort((a,b)=>Number(gameNameKey(b.name)===gameNameKey(expanded))-Number(gameNameKey(a.name)===gameNameKey(expanded)));
       if(!games.length&&!result&&!steamSucceeded){if(existing&&Date.now()-existing.at<1800000)return existing.data;throw Error('Search providers unavailable');}
-      result={games,page,hasMore:Boolean(result?.hasMore)};
+      result={games,page,hasMore:Boolean(result?.hasMore)&&page<200};
       rememberGameArtwork(games);
       if(cache.size>=120)cache.delete(cache.keys().next().value);
       cache.set(cacheKey,{at:Date.now(),data:result});return result;

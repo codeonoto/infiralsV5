@@ -4,8 +4,8 @@ import descriptions from "@/content/profile-game-descriptions.json";
 import importedGames from "@/content/profile-game-catalog.json";
 import type { DashboardGame } from "./overview-model";
 
-export type LibraryGame = DashboardGame & { icon: string; iconTone?: "dark"; mobile?: boolean; categories?: string[]; ranked: boolean; rankSystem: string; provider: string; storeUrl: string; isFree: boolean; catalogSource?: "rawg" };
-export type LibraryRecord = { gameId: string; game?: LibraryGame; favorite?: boolean; username: string; mode: "manual" | "linked"; source?: "steam"; steamImportAvailable?: boolean; completionStatus?: "available" | "private" | "unsupported" | "unavailable"; importedAt?: string; achievementsUnlocked?: number | null; achievementsTotal?: number | null; provider: string; hours: number | null; completion: number | null; rank: string; status: "Playing" | "Played" | "Want to play" };
+export type LibraryGame = DashboardGame & { libraryGroup?: "story" | "fps"; platformOverride?: "mobile" | "pc"; icon: string; iconTone?: "dark"; mobile?: boolean; categories?: string[]; ranked: boolean; rankSystem: string; provider: string; storeUrl: string; isFree: boolean; catalogSource?: "rawg" };
+export type LibraryRecord = { gameId: string; libraryGroup?: "story" | "fps"; platform?: "mobile" | "pc"; game?: LibraryGame; favorite?: boolean; username: string; mode: "manual" | "linked"; source?: "steam"; steamImportAvailable?: boolean; completionStatus?: "available" | "private" | "unsupported" | "unavailable"; importedAt?: string; achievementsUnlocked?: number | null; achievementsTotal?: number | null; provider: string; hours: number | null; completion: number | null; rank: string; status: "Playing" | "Played" | "Want to play" };
 export type RankOption = { name: string; level: number; icon?: string };
 
 const baseGames: LibraryGame[] = [
@@ -17,7 +17,7 @@ const baseGames: LibraryGame[] = [
   { id: "hades", name: "Hades", category: "Arcade", genre: "Roguelike", description: "", art: "/assets/profile-design/games/hades.jpg", icon: "/assets/profile-design/games/hades-icon.webp", ranked: false, rankSystem: "", provider: "steam", storeUrl: "https://store.steampowered.com/app/1145360/", isFree: false },
 ];
 export const profileGameCatalog: LibraryGame[] = [...baseGames, ...importedGames].map(game => withCurrentGameIcon({ ...game, description: (descriptions as Record<string, string>)[game.id] || game.description }));
-export function libraryGame(record: LibraryRecord) { const game = record.game ?? profileGameCatalog.find(game => game.id === record.gameId); return game ? withCurrentGameIcon(game) as LibraryGame : undefined; }
+export function libraryGame(record: LibraryRecord) { const game = record.game ?? profileGameCatalog.find(game => game.id === record.gameId); return game ? withCurrentGameIcon({ ...game, ...(record.libraryGroup ? {libraryGroup:record.libraryGroup} : {}), ...(record.platform ? {mobile:record.platform === "mobile",platformOverride:record.platform} : {}) }) as LibraryGame : undefined; }
 export const initialGameLibrary: LibraryRecord[] = baseGames.filter(game => game.id !== "minecraft").map((game, index) => ({ gameId: game.id, username: "PlayerOne", mode: "manual", provider: game.provider, hours: [100, 50, 50, 100, 10][index], completion: game.ranked ? null : [0, 64, 38, 100, 100][index], rank: game.ranked ? "Unranked" : "", status: index > 2 ? "Played" : "Playing" }));
 
 

@@ -8,7 +8,7 @@ import { profileCharacters } from "./profile-editor-model";
 import type { ProfileDraft } from "./profile-save-model";
 
 // Only the server's public allowlist reaches this component. Never accept an owner DTO.
-type PublicGameDisplay = { rank?:string; icon?:string; art?:string; rankSystem?:string; mobile?:boolean; categories?:string[] };
+type PublicGameDisplay = { libraryGroup?: "story" | "fps"; platformOverride?: "mobile" | "pc"; rank?:string; icon?:string; art?:string; rankSystem?:string; mobile?:boolean; categories?:string[] };
 export type ProfilePreview = {
   progress?: import("@/lib/member-profile/progress.mjs").PublicProgress;
   username: string; displayName: string; bio: string; pronouns: string; location: string;
