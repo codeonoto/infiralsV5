@@ -10,9 +10,15 @@ const config: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // Preserve complete 15 MiB character multipart bodies through session proxy.
   // The P3 handler independently enforces the smaller file/body limits.
-  experimental: { proxyClientMaxBodySize: "16mb" },
+  experimental: { proxyClientMaxBodySize: "16mb", cssChunking: "graph" },
   async redirects() {
     return [
+      { source: "/studio", destination: "/xstudios", permanent: true },
+      // Keep links to the closed Spirals server useful through its public archive.
+      { source: "/realms/spirals-mc", destination: "/realms#spirals", permanent: true },
+      { source: "/realms/spirals-mc/pvp", destination: "/realms#spirals-pvp", permanent: true },
+      { source: "/realms/spirals-mc/mc-store", destination: "/realms#spirals-world", permanent: true },
+      { source: "/sign-up", destination: "/auth?view=signup", permanent: true },
       { source: "/privacy-statement", destination: "/privacy", permanent: true },
       { source: "/vision", destination: "/about#vision", permanent: true },
       { source: "/future-platforms", destination: "/about#future-platforms", permanent: true },

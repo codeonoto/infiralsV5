@@ -1,7 +1,7 @@
 // Public search copy. Keep planned products and closed servers explicit.
 export const homeSearch = {
-  title: "Gaming Community, Creators & Esports",
-  description: "INFIRALS brings gamers and creators together. Explore our Minecraft history, meet creators, and follow plans for esports, creative services and digital learning.",
+  title: "Gaming Community, Creators & Esports in India",
+  description: "Meet gamers and creators at INFIRALS. Explore our Minecraft server archive, practical guides and esports news, plus plans for creative services and learning.",
 };
 
 export const searchPages = [
@@ -19,11 +19,11 @@ export const searchPages = [
   },
   {
     label: "xStudio", href: "/xstudios", title: "xStudio: Creative & Technical Services Coming Soon",
-    description: "Discover xStudio, INFIRALS' planned marketplace for video editing, design, development and Minecraft services. Built around creators and communities; coming soon.",
+    description: "xStudio is INFIRALS' planned marketplace for video editing, design, development and Minecraft services for creators and communities. Coming soon.",
   },
   {
     label: "xSkill", href: "/xskills", title: "xSkill: Digital Learning Coming Soon",
-    description: "Get to know INFIRALS' planned learning platform for creative and digital skills, including editing, design and development. Courses and launch details are to come.",
+    description: "xSkills is INFIRALS' planned learning platform for editing, design, development and other creative and digital skills. Courses and launch details are not yet confirmed.",
   },
   {
     label: "Blogs", href: "/blog", title: "Blogs: Gaming, Wellbeing & Esports",

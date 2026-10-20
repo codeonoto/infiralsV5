@@ -7,7 +7,7 @@ export function AccountArt({ fixedQuote = false }: { fixedQuote?: boolean }) {
       <div className="accounts-art-copy">
         <div className="accounts-art-brand"><BrandLogo decorative /><span>INFIRALS</span></div>
         {fixedQuote && <div className="accounts-gaming-illustration"><Image src="/assets/accounts/auth-gaming-themed.webp" alt="" width={720} height={540} sizes="(max-width:800px) 1px, 320px" /></div>}
-        <div className="accounts-art-content"><span className="accounts-welcome-label">A place for your people</span><p className="accounts-art-title">{fixedQuote ? <>Play. Create.<br />Learn. Together.</> : "Start your journey here."}</p><p className="accounts-art-description">A community for the players, the creators, and the curious.</p></div>
+        <div className="accounts-art-content"><span className="accounts-welcome-label">A place for your people</span><p className="accounts-art-title">{fixedQuote ? <>Play. Create.<br />Learn. Together.</> : "Welcome to INFIRALS."}</p><p className="accounts-art-description">Meet people who enjoy the same games and creative work as you.</p></div>
       </div>
   </aside>;
 }

@@ -11,9 +11,9 @@ const platforms = {
     name: "xStudio",
     image: "/assets/platforms/xstudio-teddy.webp",
     alt: "INFIRALS creative teddy with headphones, drawing tablet and stylus, wearing the embroidered brand logo.",
-    headline: ["Your next creation.", "Coming soon."] as [string, string],
+    headline: ["Your next project.", "Coming soon."] as [string, string],
     marker: "make something!",
-    description: "xStudio, the planned INFIRALS creative-services platform, is coming soon. Follow the community for updates.",
+    description: "xStudio is our planned creative-services platform. Follow the INFIRALS community for launch updates.",
   },
   xskills: {
     name: "xSkills",
@@ -21,7 +21,7 @@ const platforms = {
     alt: "INFIRALS learning teddy with clear glasses, an open notebook and pencil, wearing the embroidered brand logo.",
     headline: ["Your next skill.", "Coming soon."] as [string, string],
     marker: "stay curious!",
-    description: "xSkills, the planned INFIRALS learning platform, is coming soon. Follow the community for updates.",
+    description: "xSkills is our planned learning platform. Follow the INFIRALS community for launch updates.",
   },
 };
 

@@ -44,7 +44,7 @@ function Journey() {
 }
 export function CreatorRoster() {
   return <section id="our-creators" className={styles.section} data-nav-tone="dark" aria-labelledby="roster-title">
-    <header className={styles.heading}><CreatorsReveal><h2 id="roster-title">OUR CREATORS</h2><p>The games we play. The stories we tell.<br />Meet the people behind the channels.</p></CreatorsReveal></header>
+    <header className={styles.heading}><CreatorsReveal><h2 id="roster-title">OUR CREATORS</h2><p>Meet the people behind the channels<br />and explore the games they play.</p></CreatorsReveal></header>
     <div className={styles.roster}>{pageCreators.map((creator,index) => <article key={creator.id} className={`${styles.row} ${index === 0 ? styles.featured : ""}`}>
       <CreatorsReveal className={styles.info}><span className={styles.eyebrow}>{index === 0 ? "SBLOCKGAMER / FEATURED CREATOR" : `CREATOR / 0${index + 1}`}</span><h3>{creator.name}</h3>{creator.realName && <span className={styles.realName}>{creator.realName}</span>}
         {index === 0 && <div className={styles.featuredDetails}><p className={styles.description}><CreatorParagraph>Gaming videos, live streams, and the community that became INFIRALS. SBlock brings Minecraft worlds, competitive games, and everyday moments from the stream to his channel.</CreatorParagraph></p>

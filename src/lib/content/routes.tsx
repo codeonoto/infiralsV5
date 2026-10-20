@@ -1,11 +1,11 @@
 import "server-only";
+import { articleSchema, breadcrumbSchema, serializeSchema } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { publicContent } from "./registry";
 import { contentMetadata } from "./metadata";
 import { topicLabels, type ContentKind, type ContentTopic } from "./types";
 import { ContentArticle, ContentIndex } from "@/components/content/pages";
 import { publicNewsDetails } from "@/components/content/news-details";
-import { siteUrl } from "@/lib/metadata";
 
 const rootPath = (kind: ContentKind) => kind === "guide" ? "/guides" : "/news";
 export function indexMetadata(kind: ContentKind, topic?: string) {
@@ -27,6 +27,7 @@ export function articlePage(kind: ContentKind, topic: string, slug: string) {
   const article = publicContent.find(`${rootPath(kind)}/${topic}/${slug}`);
   if (!article) notFound();
   // Structured data uses the same projected record as body/metadata, with no credentials inferred.
-  const json = { "@context": "https://schema.org", "@type": article.kind === "guide" ? "Article" : "NewsArticle", url: siteUrl + article.path, mainEntityOfPage: siteUrl + article.path, headline: article.title, description: article.summary, datePublished: article.publishedAt, ...(article.updatedAt ? { dateModified: article.updatedAt } : {}), author: article.contributors.map(c => ({ "@type": "Person", name: c.name, ...(c.profile ? { url: c.profile } : {}) })), ...(article.hero ? { image: siteUrl + article.hero.src } : {}) };
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, "\\u003c") }} /><ContentArticle article={article} bodySlots={publicNewsDetails(article)} hideResultSummary={article.id === "N-ES-BMSD-2026"} breadcrumbs={publicContent.breadcrumbs(article)} /></>;
+  const json = articleSchema({ type: article.kind === "guide" ? "Article" : "NewsArticle", path: article.path, title: article.title, description: article.summary, publishedAt: article.publishedAt, updatedAt: article.updatedAt, image: article.hero?.src, authors: article.contributors.map(c => ({ name: c.name, url: c.profile })) });
+  const breadcrumbs = breadcrumbSchema([{ label: "Home", href: "/" }, ...publicContent.breadcrumbs(article)]);
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema([json, breadcrumbs]) }} /><ContentArticle article={article} bodySlots={publicNewsDetails(article)} hideResultSummary={article.id === "N-ES-BMSD-2026"} breadcrumbs={publicContent.breadcrumbs(article)} /></>;
 }

@@ -18,7 +18,7 @@ function KingdomPoints({ items }: { items: { title: string; text: string; icon: 
 export function SpiralsArchive() {
   return <div className="spirals-expanded blueprint-archive archive-refined">
     <section id="spirals-builds" className="blueprint-build-spread" data-realms-reveal>
-      <div className="blueprint-build-main"><div className="archive-heading"><h2>ONE BLOCK.<br />BIG IDEAS.</h2><p>Nine builds. The people behind every block.</p></div><div className="build-bento">{spiralsBuilds.map((build, index) => <article key={build.name} className={`bento-build bento-build-${index + 1}`}><Scene image={build.image} alt={`Print illustration of ${build.name}`} /><div className="bento-build-caption"><span className="build-number">0{index + 1} / {build.category}</span><h3>{build.name}</h3><span className="build-credit-label">Built by</span> <PlayerCredit name={build.builder} />{index !== 0 && <p>{build.text}</p>}</div></article>)}</div></div>
+      <div className="blueprint-build-main"><div className="archive-heading"><h2>ONE BLOCK.<br />BIG IDEAS.</h2><p>Explore nine player builds and meet their builders.</p></div><div className="build-bento">{spiralsBuilds.map((build, index) => <article key={build.name} className={`bento-build bento-build-${index + 1}`}><Scene image={build.image} alt={`Print illustration of ${build.name}`} /><div className="bento-build-caption"><span className="build-number">0{index + 1} / {build.category}</span><h3>{build.name}</h3><span className="build-credit-label">Built by</span> <PlayerCredit name={build.builder} />{index !== 0 && <p>{build.text}</p>}</div></article>)}</div></div>
     </section>
     <section id="spirals-pvp" className="blueprint-arenas" aria-label="Spirals combat arenas" data-realms-reveal>{arenas.map(arena => <article key={arena.name}><Scene image={arena.image} alt={`Print illustration of ${arena.name}`} /><h3>{arena.name}</h3><p>{arena.text}</p><span className="archive-byline">{arena.style}</span></article>)}</section>
     <section id="spirals-world" className="kingdom-blueprint blocktown-blueprint" aria-labelledby="blocktown-title" data-realms-reveal>
@@ -27,8 +27,8 @@ export function SpiralsArchive() {
       <div className="kingdom-newspaper">
         <KingdomPoints items={[
           { title: "A city built together", text: "Founded by SBlockGamerYT_, BlockTown grew into a modern city of homes, shops, schools and roads.", icon: HouseLineIcon },
-          { title: "Trade. Build. Repeat.", text: "Villager trades, player shops, ore sales and farming kept the city economy moving.", icon: StorefrontIcon },
-          { title: "From gathering to selling", text: "The auction house circulated tools, enchanted gear and blocks. Ore exchanges and shop buybacks connected miners with the marketplace.", icon: RoadHorizonIcon },
+          { title: "Trading in BlockTown", text: "Villager trades, player shops, ore sales and farming kept the city economy moving.", icon: StorefrontIcon },
+          { title: "From gathering to selling", text: "Players traded tools, enchanted gear and blocks through the auction house. Miners could use ore exchanges and shop buybacks to sell what they gathered.", icon: RoadHorizonIcon },
         ]} />
         <KingdomPoints items={citySectors.map((sector, i) => ({ title: `${sector.name} / ${sector.title}`, text: sector.text, icon: [StorefrontIcon, HouseLineIcon, RoadHorizonIcon][i] }))} />
       </div>
@@ -39,8 +39,8 @@ export function SpiralsArchive() {
       <div className="kingdom-newspaper">
         <KingdomPoints items={[
           { title: "The people behind Osaka", text: "Founded by ALPHA and built with NotSofaygo and JKD, Osaka brought a Japanese-inspired kingdom to Spirals.", icon: HouseLineIcon },
-          { title: "A silhouette of its own", text: "Layered roofs, stone paths and timber buildings connected the castle, village and temple districts.", icon: CastleTurretIcon },
-          { title: "Built to belong", text: "From landmark walls to village streets, the kingdom was assembled block by block by the people who called it home.", icon: PlantIcon },
+          { title: "Roofs and stone paths", text: "Layered roofs, stone paths and timber buildings connected the castle, village and temple districts.", icon: CastleTurretIcon },
+          { title: "Built by its residents", text: "The players who lived here built its landmark walls and village streets, one block at a time.", icon: PlantIcon },
         ]} />
         <KingdomPoints items={[
           { title: "Castles & temples", text: "Fortified walls, shrines and layered temple roofs framed the kingdom along its stone paths.", icon: CastleTurretIcon },

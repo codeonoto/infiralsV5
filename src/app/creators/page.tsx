@@ -16,10 +16,10 @@ export const metadata: Metadata = searchPageMetadata("/creators");
 const sections = [["vision", "Our vision"], ["what-we-do", "What we do"]];
 const principles = [
   ["BRING VOICES TOGETHER.", "Meet creators with similar interests, discuss your work, and get to know people beyond your own audience."],
-  ["MAKE ROOM FOR COLLABORATION.", "We want to help creators find collaborators for streams, videos, and community projects."],
-  ["PUT YOUR CRAFT FIRST.", "Share editing techniques, streaming experience, and honest feedback. Creators should be able to learn from each other at every stage."],
-  ["BUILD TOWARD OPPORTUNITY.", "Promotion, community events, sponsorships, and paid work are part of our long-term plans. Any opportunity will be announced with its requirements and terms once confirmed."],
-  ["CONNECT IDEAS WITH TALENT.", "Our planned xStudios and xSkills platforms would give this community access to creative services and practical learning. Neither platform has launched."],
+  ["CREATE TOGETHER.", "We want to help creators find collaborators for streams, videos, and community projects."],
+  ["LEARN FROM EACH OTHER.", "Share editing techniques, streaming experience, and honest feedback. Creators should be able to learn from each other at every stage."],
+  ["EXPLAIN EACH OFFER.", "Promotion, community events, sponsorships, and paid work are part of our long-term plans. Any opportunity will be announced with its requirements and terms once confirmed."],
+  ["PLAN SERVICES FOR CREATORS.", "Our planned xStudios and xSkills platforms would give this community access to creative services and practical learning. Neither platform has launched."],
 ];
 
 export default function CreatorsPage() {
@@ -30,8 +30,8 @@ export default function CreatorsPage() {
       <div className={company.chapterCopy}>
         <section id="vision" className={company.storySection}>
           <p className={company.label}>OUR VISION / THE PEOPLE BEHIND THE SCREEN</p>
-          <h2 data-company-reveal>YOUR VOICE.<br />MORE POSSIBILITIES.</h2>
-          <div className={company.prose} data-company-reveal><p><KeywordText>Gaming creators give people a reason to watch, join the conversation, and come back. Their channels reflect different interests, from Minecraft builds and live matches to walkthroughs and short-form videos.</KeywordText></p><p><KeywordText>We are developing the INFIRALS creator network to help streamers, storytellers, and digital professionals meet each other. The aim is to make it easier to exchange feedback and find collaborators for shared projects.</KeywordText></p><p><KeywordText>Explore the creators below and get to know their work.</KeywordText></p></div>
+          <h2 data-company-reveal>MEET SOMEONE<br />TO CREATE WITH.</h2>
+          <div className={company.prose} data-company-reveal><p><KeywordText>Some viewers come for Minecraft builds; others follow live matches, walkthroughs or short videos. The creators in our community make different kinds of gaming content, each with their own way of telling a story.</KeywordText></p><p><KeywordText>We are developing a creator network where streamers, storytellers and digital professionals can meet. Share feedback on a video, talk through an idea or find someone to work on a project with.</KeywordText></p><p><KeywordText>Explore the creators below and get to know their work.</KeywordText></p></div>
         </section>
         <section id="what-we-do" className={`${company.storySection} ${styles.lastStory}`}>
           <h3 className={company.sectionHeading} data-company-reveal>WHAT WE DO</h3>
@@ -44,6 +44,6 @@ export default function CreatorsPage() {
       <CreatorsReveal className={styles.platformContent}><h2 id="platforms-title" className={styles.platformTitle}>Many platforms. <span>One creative community.</span></h2><LogoCloud /></CreatorsReveal>
     </section>
     <CreatorRoster />
-    <section id="apply" className={styles.ticketSection} data-nav-tone="dark" aria-labelledby="apply-title"><CreatorsReveal className={styles.ticketIntro}><span>THE INFIRALS CREATOR PROGRAM</span><h2 id="apply-title">MAKE YOUR VOICE<br />PART OF OUR WORLD.</h2><p><KeywordText>If you create gaming content, introduce yourself to the INFIRALS community. Tell us what you make, share your channel, and meet other creators.</KeywordText></p></CreatorsReveal><AdmitOneTicket /></section>
+    <section id="apply" className={styles.ticketSection} data-nav-tone="dark" aria-labelledby="apply-title"><CreatorsReveal className={styles.ticketIntro}><span>THE INFIRALS CREATOR PROGRAM</span><h2 id="apply-title">TELL US WHAT<br />YOU MAKE.</h2><p><KeywordText>If you create gaming content, introduce yourself to the INFIRALS community. Tell us what you make, share your channel, and meet other creators.</KeywordText></p></CreatorsReveal><AdmitOneTicket /></section>
   </CompanyMotion></main>;
 }

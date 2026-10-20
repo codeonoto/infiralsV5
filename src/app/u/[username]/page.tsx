@@ -6,7 +6,7 @@ import {Poppins} from "next/font/google";
 import {publicPage} from "@/lib/member-profile/public-page";
 import {PersistentProfileVisitor,VisitorUnavailable} from "@/components/account/profile-design/persistent-profile-visitor";
 import {ProfileVisitorLoading} from "@/components/account/profile-design/profile-visitor-loading";
-const cardFont=Poppins({subsets:["latin"],weight:["400","500","600","700"],variable:"--font-profile-card",display:"swap"});
+const cardFont=Poppins({ preload: false,subsets:["latin"],weight:["400","500","600","700"],variable:"--font-profile-card",display:"swap"});
 export const dynamic="force-dynamic";
 type Props={params:Promise<{username:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{

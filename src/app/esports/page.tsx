@@ -27,9 +27,9 @@ const arenas = [
 ];
 const rules = [
   ["NO CHEATING.", "Play fair. No cheats, exploits, account boosting, or deliberate abuse of game systems."],
-  ["MAINTAIN DISCIPLINE.", "Respect agreed timings. Be prepared for practice and matches, and let your teammates know when plans change."],
+  ["MAINTAIN DISCIPLINE.", "Be ready for practice and matches at the agreed time. Tell your teammates if your plans change."],
   ["RESPECT EVERY PLAYER.", "Treat teammates, opponents, and organisers with respect. Keep harassment, hate, and personal attacks out of the game."],
-  ["COMMUNICATE CLEARLY.", "Listen, make useful calls, and give constructive feedback. Work through disagreements without turning them into abuse."],
+  ["MAKE CLEAR CALLS.", "Listen to your teammates and make calls they can act on. Give useful feedback and work through disagreements without abuse."],
   ["FOLLOW THE GAME RULES.", "Follow the game and tournament rules. Compete honestly and represent the community responsibly."],
 ];
 const discord = "https://discord.gg/J2ZNqmz6Wa";
@@ -46,7 +46,7 @@ export default function EsportsPage() {
             <p className={company.label}>LOOKING FOR OUR NEXT TEAM</p>
             <h2 id="team-search-title" data-company-reveal>YOUR GAME.<br />OUR NEXT TEAM.</h2>
             <div className={company.prose} data-company-reveal>
-              <p>Play solo or with a squad? We want to hear from PC and mobile players interested in representing INFIRALS as we plan our competitive teams.</p>
+              <p>If you play on PC or mobile and want to represent INFIRALS, we would like to hear from you. We are still planning our competitive teams.</p>
               <p>Teams are still in planning. Tell our <KeywordText>community</KeywordText> what you play and the kind of team you want to join.</p>
               <Link href={discord} className={styles.communityLink}><span>I want to play</span><Icon name="arrow" size={24} /></Link>
             </div>
@@ -78,7 +78,7 @@ export default function EsportsPage() {
         <h2 id="join-title" data-company-reveal>READY TO PLAY?</h2>
         <p data-company-reveal>Tell us what you play. Come as a player or introduce your team. Start a conversation with the INFIRALS community.</p>
         <Link href={discord} className={styles.communityLink}><span>Let’s talk esports</span><Icon name="arrow" size={26} /></Link>
-        <p className={styles.smallNote}>A dedicated application experience is planned. Formal recruitment and tryout details are still to be defined.</p>
+        <p className={styles.smallNote}>We plan to add a dedicated application form. Recruitment and tryout details are still to be defined.</p>
       </section>
     </EsportsChapterMotion>
   </main>;

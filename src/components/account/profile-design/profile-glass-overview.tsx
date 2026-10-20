@@ -28,7 +28,7 @@ const subscribeMobileOverview = (notify: () => void) => {
 };
 const isMobileOverview = () => window.matchMedia(mobileOverviewQuery).matches;
 const desktopOverview = () => false;
-const socialCountFont = Style_Script({ subsets: ["latin"], weight: "400", display: "swap" });
+const socialCountFont = Style_Script({ preload: false, subsets: ["latin"], weight: "400", display: "swap" });
 
 const socialCatalog = [
   { id: "youtube", name: "YouTube", metric: "Subscribers", count: "12.4K", progress: 76, color: "#ff4545", Icon: YoutubeLogoIcon },

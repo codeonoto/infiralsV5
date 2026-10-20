@@ -25,9 +25,9 @@ import type { ProfilePreview } from "./profile-safe-preview";
 import base from "./owner-dashboard.module.css";
 import styles from "./profile-visitor.module.css";
 
-const gamingHeadingFont = Style_Script({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-gaming-heading" });
+const gamingHeadingFont = Style_Script({ preload: false, subsets: ["latin"], weight: "400", display: "swap", variable: "--font-gaming-heading" });
 
-const gamingQuoteFont = Chewy({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-gaming-quote" });
+const gamingQuoteFont = Chewy({ preload: false, subsets: ["latin"], weight: "400", display: "swap", variable: "--font-gaming-quote" });
 
 type Relationship = { state: "signed-out" | "none" | "outgoing" | "incoming" | "friends" | "self" };
 type Action = "send" | "cancel" | "accept" | "decline";

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogAuthor, blogPosts, getBlogPost } from "@/content/blog";
 import { siteUrl } from "@/lib/metadata";
+import { articleSchema, breadcrumbSchema, serializeSchema } from "@/lib/seo";
 import { BlogArticle } from "@/components/blog/blog-pages";
 
 export function generateStaticParams() { return blogPosts.map(post => ({slug:post.slug})); }
@@ -18,5 +19,7 @@ export default async function BlogArticlePage({params}: Props) {
   const {slug} = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  return <BlogArticle post={post} />;
+  const schema = articleSchema({ type: "BlogPosting", path: `/blog/${post.slug}`, title: post.title, description: post.excerpt, publishedAt: post.published, image: post.image, authors: [{ name: post.author, url: blogAuthor.channel }] });
+  const breadcrumbs = breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title, href: `/blog/${post.slug}` }]);
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema([schema, breadcrumbs]) }} /><BlogArticle post={post} /></>;
 }

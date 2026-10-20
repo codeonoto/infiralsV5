@@ -125,7 +125,7 @@ export function MorphingText({ texts, className, active = true, pauseOnScroll = 
 
   if (!texts.length) return null;
   const longest = texts.reduce((a, b) => a.length >= b.length ? a : b);
-  return <span ref={root} className={cn("relative inline-block text-center", className)} aria-label={value ?? texts[0]}>
+  return <span ref={root} className={cn("relative inline-block text-center", className)} role="img" aria-label={value ?? texts[0]}>
     <span aria-hidden="true" className="invisible inline-block">{longest}</span>
     <span aria-hidden="true" className="absolute inset-0" style={{ filter: motion ? `url(#${filterId}) blur(0.6px)` : "none" }}>
       <span data-morph-layer className="absolute inset-x-0 top-0 inline-block w-full">{value ?? texts[0]}</span>

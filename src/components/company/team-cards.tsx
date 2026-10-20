@@ -29,5 +29,5 @@ export function TeamCards() {
 }
 
 export function TeamCareers() {
-  return <div className={styles.teamCareers}><h4>YOUR NEXT CHAPTER<br/>COULD BE WITH US.</h4><p>Explore roles in esports, events, social media, and editing. Visit Careers for responsibilities and application details.</p><Link href="/careers"><span>Visit Careers</span><ArrowUpRightIcon size={24} aria-hidden="true"/></Link></div>;
+  return <div className={styles.teamCareers}><h4>COME WORK<br/>WITH THE TEAM.</h4><p>Explore roles in esports, events, social media, and editing. Visit Careers for responsibilities and application details.</p><Link href="/careers"><span>Visit Careers</span><ArrowUpRightIcon size={24} aria-hidden="true"/></Link></div>;
 }

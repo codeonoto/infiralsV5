@@ -120,15 +120,15 @@ export function AdmitOneTicket() {
       {textureReady && <ShaderMount ref={shader} fragmentShader={interactiveTexture} uniforms={textureUniforms} className={styles.texture} speed={motion ? 0.4 : 0} minPixelRatio={1} maxPixelCount={1_500_000} aria-hidden="true" />}
       <div className={styles.copy}>
         <div className={styles.presenter}><BrandLogo decorative /> <span>INFIRALS PRESENTS<br />THE CREATOR PROGRAM</span></div>
-        <h3>YOUR VOICE.<br />YOUR NEXT<br />CHAPTER.</h3>
-        <p>Bring your ideas. Find your people.<br />Make something worth sharing.</p>
+        <h3>FIND PEOPLE<br />TO CREATE<br />WITH.</h3>
+        <p>Meet other creators and talk about<br />what you could make together.</p>
         <Dialog.Root><Dialog.Trigger asChild><m.button className={styles.button} initial={false} animate={{ y: 0, scale: 1, backgroundColor: "#000000" }} whileHover={{ y: uiMotion ? -2 : 0, backgroundColor: "#2f2f2f" }} whileFocus={{ y: uiMotion ? -2 : 0, backgroundColor: "#2f2f2f" }} whileTap={uiMotion ? { scale: 0.98 } : undefined} transition={{ ...creatorsTransition, duration: uiMotion ? 0.25 : 0 }}>Apply as a creator <ArrowUpRightIcon size={20} aria-hidden="true" /></m.button></Dialog.Trigger><Dialog.Portal>
           <Dialog.Overlay className="registration-overlay" />
           <Dialog.Content className={`registration-dialog ${styles.dialog}`}>
             <Dialog.Close className={styles.close} aria-label="Close creator application details"><XIcon size={24} aria-hidden="true" /></Dialog.Close>
             <span className={styles.status}>APPLICATIONS COMING SOON</span>
-            <Dialog.Title>Your next chapter starts here.</Dialog.Title>
-            <Dialog.Description>The dedicated creator application process is still being planned. Requirements, review timelines, and partnership terms will be shared when ready. Connect with INFIRALS on Discord in the meantime.</Dialog.Description>
+            <Dialog.Title>Creator applications are coming soon.</Dialog.Title>
+            <Dialog.Description>We are still planning the creator application process. We will share requirements, review timelines and partnership terms when ready. You can meet the community on Discord now.</Dialog.Description>
             <a href={discordUrl} target="_blank" rel="noopener noreferrer">Connect on Discord <ArrowUpRightIcon size={20} aria-hidden="true" /></a>
           </Dialog.Content>
         </Dialog.Portal></Dialog.Root>

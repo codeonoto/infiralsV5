@@ -41,7 +41,7 @@ export function RegisterButton({className = "", iconOnly = false}: {className?: 
           <div className={styles.copy}>
             <span className={styles.tag}>INFIRALS / REGISTRATION</span>
             <Dialog.Title className={styles.title}>Coming<br /> soon.</Dialog.Title>
-            <Dialog.Description className={styles.description}>Your next chapter with INFIRALS is on its way. Website registration isn’t open yet.</Dialog.Description>
+            <Dialog.Description className={styles.description}>Website registration isn’t open yet. You can join the INFIRALS community on Discord while we get it ready.</Dialog.Description>
             <div className={styles.locked}><LockKeyIcon size={18} aria-hidden="true" />Registration opens later</div>
             <a className={styles.community} href={discordUrl} target="_blank" rel="noopener noreferrer">Find us on Discord <ArrowUpRightIcon aria-hidden="true" size={19} /><span className={styles.srOnly}> (opens in a new tab)</span></a>
           </div>

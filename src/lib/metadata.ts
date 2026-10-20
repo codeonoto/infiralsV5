@@ -3,7 +3,7 @@ import { homeSearch, searchPages } from "@/content/search";
 
 export const siteUrl = "https://infirals.in";
 export const contactEmail = "official@infirals.in";
-export const shareImage = "/assets/brand/infirals-logo.png";
+export const shareImage = "/assets/brand/infirals-share.jpg";
 export const shareIcon = "/assets/brand/infirals-icon.png";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {

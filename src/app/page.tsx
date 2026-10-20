@@ -13,12 +13,12 @@ import { FolderCard } from "@/components/ui/folder-card";
 import { Icon } from "@/components/icon";
 import { BrandLogo } from "@/components/brand-logo";
 import HoverStack from "@/components/ui/hover-stack";
-import { HomeLoader } from "@/components/home-loader";
 import { CreatorWall } from "@/components/creator-wall";
+import { preload } from "react-dom";
 const services = [
-  { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "INFIRALS grew through Minecraft servers where players built towns, formed teams, and competed together. Explore the closed servers in our archive, the builds players left behind, and the community that continues beyond them.", href: "/realms", image: "minecraft" },
-  { title: "YOUR TEAM.\nYOUR NEXT CHALLENGE.", name: "Esports", body: "We plan to develop INFIRALS teams across PC and mobile games. For now, players can meet through our community and discuss the games they compete in. Rosters, recruitment details, and competitions will be announced once confirmed.", href: "/esports", image: "esports" },
-  { title: "MORE MOMENTS.\nMORE REASONS TO PLAY.", name: "Events & Giveaways", body: "Our event plans include game nights, creative challenges, and community celebrations. Each announced event or giveaway will include its dates, eligibility, and participation rules so people know what to expect before joining.", href: "#register", image: "events" },
+  { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "Players built towns, formed teams and competed on our Minecraft servers. Those servers are now closed. Visit the archive to see their builds and meet the community that stayed together after the worlds closed.", href: "/realms", image: "minecraft" },
+  { title: "YOUR TEAM.\nYOUR NEXT CHALLENGE.", name: "Esports", body: "We are planning INFIRALS teams for PC and mobile games. Join the community to meet other players and talk about the games you compete in. We will share rosters, recruitment details and competitions once confirmed.", href: "/esports", image: "esports" },
+  { title: "MORE MOMENTS.\nMORE REASONS TO PLAY.", name: "Events & Giveaways", body: "We are planning game nights, creative challenges and community celebrations. When we announce an event or giveaway, we will share its dates, eligibility and participation rules so you can decide whether to join.", href: "#register", image: "events" },
 ];
 const realms = [
   { title: "Spirals SMP", body: "Remember the bases, friendships, and PvP stories of Spirals MC. This Java and Bedrock world closed in May 2026.", href: "/realms", image: "spirals-plains" },
@@ -30,7 +30,8 @@ function RevealHeading({ children }: { children: string }) {
   return <h2 className="home-display scroll-heading" aria-label={children}>{children.split(" ").map((word, index) => <span aria-hidden="true" key={index}>{word} </span>)}</h2>;
 }
 export default function HomePage() {
-  return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeLoader/><HomeMotion>
+  preload("/assets/landing/teddy-first-frame.webp", {as:"image", fetchPriority:"high"});
+  return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeMotion>
     <section className="home-hero" data-nav-tone="canvas">
       <HeroGlow />
       <div className="home-container hero-composition">
@@ -42,35 +43,35 @@ export default function HomePage() {
       <div className="home-container">
         <div className="home-principles">
           {[
-            ["PASSION.", "A favourite game often starts the conversation. INFIRALS gives players and creators a place to meet people with similar interests, exchange ideas, and spend time doing what they enjoy."],
-            ["HUSTLE.", "Good work takes practice, patience, and a willingness to try again. We value the time spent learning a game, improving an edit, or finishing a build, as well as the final result."],
-            ["EMPOWERED.", "People learn from one another. We want INFIRALS to help members share their knowledge, find collaborators, and get useful feedback on the games and projects they care about."],
-          ].map(([title, body]) => <article className="home-reveal" key={title}><h3>{title}</h3><p><KeywordText>{body}</KeywordText></p></article>)}
+            ["PASSION.", "A favourite game is a good way to start a conversation. At INFIRALS, players and creators can meet others who share their interests, exchange ideas and spend time doing what they enjoy."],
+            ["HUSTLE.", "Learning a game or finishing an edit takes time, patience and practice. We value the attempts and revisions that go into a build as much as the finished work."],
+            ["EMPOWERED.", "Ask for feedback, share something you have learned, or find someone to work with. We want members to help each other with the games and projects they care about."],
+          ].map(([title, body]) => <article className="home-reveal" key={title}><h2>{title}</h2><p><KeywordText>{body}</KeywordText></p></article>)}
         </div>
         <div className="home-manifesto">
-          <RevealHeading>WE ARE BUILDING A WORLD WHERE YOUR PASSION BECOMES YOUR NEXT CHAPTER.</RevealHeading>
-          <div className="manifesto-body home-reveal"><p><KeywordText>INFIRALS began with players meeting through Minecraft and staying in touch beyond the server.</KeywordText></p><p><KeywordText>That community now informs our plans for creators, esports, freelance services, and practical learning.</KeywordText></p><p><KeywordText>Our aim is to bring these interests together, with places to play, collaborate on projects, and learn from people with different skills.</KeywordText></p></div>
+          <RevealHeading>A COMMUNITY THAT STARTED IN MINECRAFT AND KEPT GROWING.</RevealHeading>
+          <div className="manifesto-body home-reveal"><p><KeywordText>INFIRALS began with players meeting through Minecraft and staying in touch beyond the server.</KeywordText></p><p><KeywordText>We are building on those friendships with plans for a creator network, esports teams, freelance services and practical learning.</KeywordText></p><p><KeywordText>We want members to have people to play with, work on projects with and learn from, even as their interests take them to different games or skills.</KeywordText></p></div>
         </div>
         <div className="home-studio" id="xstudio">
-          <div><RevealHeading>INTRODUCING XSTUDIO.</RevealHeading><div className="home-reveal studio-description"><p><KeywordText>A good project needs people who understand the brief.</KeywordText></p><p><KeywordText>xStudio is our planned marketplace for creative and technical services. It is intended to help creators and gaming communities find editors, designers, developers, and Minecraft builders for their projects.</KeywordText></p><p><KeywordText>The proposed services cover videos, channel branding, websites, and Minecraft servers. The platform is still planned; the final offering and launch details have yet to be announced.</KeywordText></p><Link href="/xstudios" className="home-button">Explore xStudio <Icon name="arrow" size={17}/></Link></div></div>
-          <div className="studio-mockup home-reveal"><div className="reference-laptop"><div className="laptop-screen"><Image src="/assets/landing/mockups/xstudio-workspace.webp" alt="xStudio creative-services concept for editing, brand design, development and Minecraft builds" fill unoptimized sizes="(max-width: 800px) 90vw, 48vw"/><BrandLogo className="mockup-brand-logo" decorative/></div><div className="laptop-base"/></div></div>
+          <div><RevealHeading>INTRODUCING XSTUDIO.</RevealHeading><div className="home-reveal studio-description"><p><KeywordText>Have a project in mind and need someone to help?</KeywordText></p><p><KeywordText>We are planning xStudio to help creators and gaming communities find freelance editors, designers, developers and Minecraft builders for their projects.</KeywordText></p><p><KeywordText>Proposed services include videos, channel branding, websites and Minecraft servers. The marketplace is still in planning. We have yet to confirm the final services or launch details.</KeywordText></p><Link href="/xstudios" className="home-button">Explore xStudio <Icon name="arrow" size={17}/></Link></div></div>
+          <div className="studio-mockup home-reveal"><div className="reference-laptop"><div className="laptop-screen"><Image src="/assets/landing/mockups/xstudio-workspace.webp" alt="xStudio creative-services concept for editing, brand design, development and Minecraft builds" fill sizes="(max-width: 600px) 70vw, (max-width: 1000px) 45vw, 48vw"/><BrandLogo className="mockup-brand-logo" decorative/></div><div className="laptop-base"/></div></div>
         </div>
-        <div className="home-skills" id="xskills"><RevealHeading>LEVEL UP YOUR POTENTIAL WITH XSKILLS.</RevealHeading><p className="home-lead home-reveal"><KeywordText>xSkills is our planned learning platform for editing, design, development, and freelancing. We want lessons to connect with practical projects, helping learners practise what they study and build work they can show. Courses and launch details are still to be confirmed.</KeywordText></p><Link href="/xskills" className="home-button skills-button">Discover xSkills <Icon name="arrow" size={17}/></Link>
+        <div className="home-skills" id="xskills"><RevealHeading>LEARN SOMETHING YOU CAN PUT TO WORK.</RevealHeading><p className="home-lead home-reveal"><KeywordText>We are planning xSkills for people who want to learn editing, design, development and freelancing. Lessons would include practical projects so learners can use what they study and build work to show others. Courses and launch details are still to be confirmed.</KeywordText></p><Link href="/xskills" className="home-button skills-button">Discover xSkills <Icon name="arrow" size={17}/></Link>
           <HoverStack cards={[
-            {tag:"LEARN",quote:"Build your foundation. Discover practical creative and digital skills, with learning paths coming to xSkills.",bg:"#d1ffca",href:"/xskills"},
-            {tag:"APPLY",quote:"Turn knowledge into projects. Experiment, practise your craft, and build a portfolio you can share.",bg:"#fff100",href:"/xskills"},
-            {tag:"SHARE",quote:"Create alongside others. Exchange ideas and find collaborators in the INFIRALS community.",bg:"#f77af1",href:"/creators"},
-            {tag:"EARN",quote:"Prepare for your next opportunity. Grow your portfolio for future freelance and creative work.",bg:"#b98cff",href:"/xstudios"},
+            {tag:"LEARN",quote:"Learn creative and digital skills through the practical learning paths planned for xSkills.",bg:"#d1ffca",href:"/xskills"},
+            {tag:"APPLY",quote:"Try what you learn in a project. Practise your skills and build a portfolio you can share.",bg:"#fff100",href:"/xskills"},
+            {tag:"SHARE",quote:"Share ideas with the INFIRALS community and meet people to create with.",bg:"#f77af1",href:"/creators"},
+            {tag:"EARN",quote:"Build a portfolio to help you prepare for future freelance and creative work.",bg:"#b98cff",href:"/xstudios"},
           ]}/>
         </div>
       </div>
     </section>
     <div className="white-chapter-stage" data-nav-tone="dark"><section className="home-white" data-nav-tone="white">
-      <div className="home-container home-services" id="services"><RevealHeading>FIND YOUR PLACE IN OUR WORLD.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Explore our Minecraft history, plans for competitive teams, and ideas for community events. Each is part of how we want to bring players together across games.</KeywordText></p></div>
+      <div className="home-container home-services" id="services"><RevealHeading>FIND YOUR PLACE IN OUR WORLD.</RevealHeading><p className="home-lead home-reveal"><KeywordText>See where we started in Minecraft and what we are planning next, from competitive teams to community events across games.</KeywordText></p></div>
       <HomeCarousel items={services} variant="showcase" label="INFIRALS services"/>
-      <div className="home-container home-creators" id="creators"><RevealHeading>OUR CREATORS. YOUR NEXT INSPIRATION.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Meet the creators connected with INFIRALS and discover their channels, games, and streams. We are developing a network where streamers, storytellers, and editors can exchange ideas and find people to collaborate with.</KeywordText></p><CreatorWall/></div>
+      <div className="home-container home-creators" id="creators"><RevealHeading>MEET THE PEOPLE BEHIND THE CHANNELS.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Find a channel to watch or a creator to work with. Explore the games and streams of creators connected with INFIRALS as we develop a network where streamers, storytellers and editors can share ideas and collaborate.</KeywordText></p><CreatorWall/></div>
     </section></div>
-    <section className="home-realms" data-nav-tone="canvas" id="realms"><div className="home-container"><RevealHeading>SHARED WORLDS. UNFORGETTABLE STORIES.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Minecraft is where our community began. These archived servers record the builds, alliances, and friendships players made along the way. Browse the worlds that shaped INFIRALS; all servers shown here are closed.</KeywordText></p></div><div className="home-container realm-folder-grid">{realms.map(realm => <FolderCard key={realm.title} title={realm.title.toUpperCase()} subtitle={realm.body} cover={realm.image}/>)}</div></section>
+    <section className="home-realms" data-nav-tone="canvas" id="realms"><div className="home-container"><RevealHeading>SHARED WORLDS. UNFORGETTABLE STORIES.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Our community began in Minecraft. Browse the builds players made, the teams they formed and the friendships they kept. All servers shown here are closed, with their worlds remembered in the archive.</KeywordText></p></div><div className="home-container realm-folder-grid">{realms.map(realm => <FolderCard key={realm.title} title={realm.title.toUpperCase()} subtitle={realm.body} cover={realm.image}/>)}</div></section>
     <ClosingCards/>
   </HomeMotion></main>;
 }

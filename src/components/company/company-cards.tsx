@@ -7,8 +7,8 @@ import { setRadialFillOrigin } from "@/components/radial-fill";
 import styles from "./company.module.css";
 
 const platforms = [
-  {name:"xStudio",href:"/xstudios",Icon:BriefcaseIcon,status:"Planned platform",tags:["Create","Collaborate"],text:"A planned creative-services platform connecting creators, gaming communities, and digital projects with freelance talent."},
-  {name:"xSkills",href:"/xskills",Icon:GraduationCapIcon,status:"Planned platform",tags:["Learn","Apply"],text:"A planned learning platform for creative and digital skills, with an emphasis on practical projects."},
+  {name:"xStudio",href:"/xstudios",Icon:BriefcaseIcon,status:"Planned platform",tags:["Create","Collaborate"],text:"A planned marketplace where creators and gaming communities can find freelancers for their projects."},
+  {name:"xSkills",href:"/xskills",Icon:GraduationCapIcon,status:"Planned platform",tags:["Learn","Apply"],text:"A planned platform for learning creative and digital skills through practical projects."},
   {name:"Store",href:"/store",Icon:ShoppingBagIcon,status:"Coming soon",tags:["Community","Merchandise"],text:"INFIRALS merchandise is coming soon. Products, prices, and delivery details have yet to be announced."},
 ];
 export function FuturePlatformCards() {
@@ -16,7 +16,7 @@ export function FuturePlatformCards() {
     <CreatorCardSurface tone={index === 1 ? "pink" : "green"} className={styles.platformCard}>
       <span className={styles.platformBadge}><platform.Icon size={29} weight="fill" aria-hidden="true"/></span>
       <div className={styles.platformContent}><span className={styles.status}><i aria-hidden="true"/>{platform.status}</span><h4>{platform.name}</h4><div className="creator-tags">{platform.tags.map((tag,i) => <span key={tag}><i aria-hidden="true" style={{background:i ? "#e8bb16" : "#24bb72"}}/>{tag}</span>)}</div><p>{platform.text}</p></div>
-      <Link href={platform.href} className={styles.platformLink}>Explore the direction<Icon name="arrow" size={22}/></Link>
+      <Link href={platform.href} className={styles.platformLink}>Find out more<Icon name="arrow" size={22}/></Link>
     </CreatorCardSurface>
   </div>)}</div>;
 }

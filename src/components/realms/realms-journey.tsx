@@ -12,15 +12,15 @@ import { RealmsPoll } from "./realms-poll";
 import "./journey-refinements.css";
 
 const chapters = [
-  { year: "The beginning", name: "From zero. To all of us.", text: "One world, a few friends and an idea worth building. Winzestiers was our first identity. More worlds followed, friendships grew, and that shared spirit became INFIRALS.", players: [], playlist: "", icon: SparkleIcon },
+  { year: "The beginning", name: "How we got here", text: "We started as Winzestiers, with one world and a few friends. As we opened more worlds, more players joined and got to know each other. That community became INFIRALS.", players: [], playlist: "", icon: SparkleIcon },
   { year: "2021", name: "Winzestiers SMP", text: "Sblockgamer and ERAwatBGM started their first SMP community together. This was where they met DarkRadian.", players: ["SBlockGamerYT_", "ERAwatBGM", "DarkRadianYT_"], playlist: "PLvPJuLsuWT6HAETKLwELG8jtGD2hz236p", icon: FlagIcon },
   { year: "2022", name: "Half Heart S1", text: "The first Lifesteal chapter. Twenty players started together, learning PvP and meeting Midknight, AsianBihari and Sunny along the way.", players: ["MidKniight_", "AsianBihari", "Sunnypapa_"], playlist: "PLvPJuLsuWT6GwoZ7szjY6Rvr_bP1qh3HK", icon: HeartIcon },
   { year: "2022", name: "Half Heart S2", text: "Another Lifesteal season brought new friends, shared battles and the arrival of RupeshPlays.", players: ["RupeshPlays"], playlist: "PLvPJuLsuWT6GTPjUxszB9ewFoLqFSW4ib", icon: HeartIcon },
-  { year: "2023", name: "Half Heart S3", text: "Team fights, base raids and loot wars shaped this competitive season. Every stolen heart changed the balance between rivals.", players: [], playlist: "PLvPJuLsuWT6GeQQT5CxMrjb0tLkThV_98", icon: HeartIcon },
+  { year: "2023", name: "Half Heart S3", text: "Players fought in teams, raided bases and competed for loot. Taking a rival’s hearts could change who had the advantage.", players: [], playlist: "PLvPJuLsuWT6GeQQT5CxMrjb0tLkThV_98", icon: HeartIcon },
   { year: "2023", name: "INFIRALS SMP", text: "An open public SMP without a whitelist. Plots, events, concerts, mini-games and content creation gave the community a shared home.", players: [], playlist: "PLvPJuLsuWT6E3gCXIlrQrkAlGUoSNolGZ", icon: UsersThreeIcon },
   { year: "2024", name: "Half Heart S4", text: "The fourth and final Half Heart season brought strategic alliances, raids and high-stakes Lifesteal competition.", players: [], playlist: "PLvPJuLsuWT6GqPRypfvhJSJClfEwb2JJ3", icon: HeartIcon },
-  { year: "2025–26", name: "Spirals MC", text: "July 2025 to May 2026. A world of kingdoms, an economy, arenas and build competitions. The server has closed; the stories live on.", players: ["ALPHA", "NotSofaygo", "SBlockGamerYT_"], playlist: "PLH6t1UzUlp5c", icon: CastleTurretIcon },
-  { year: "Present", name: "The next chapter", text: "There is no active SMP right now. A new world is coming soon. Help us choose where this community goes next.", players: [], playlist: "", icon: SparkleIcon },
+  { year: "2025–26", name: "Spirals MC", text: "From July 2025 to May 2026, players built kingdoms, traded and competed in arenas and build events. The server is closed; you can revisit it in this archive.", players: ["ALPHA", "NotSofaygo", "SBlockGamerYT_"], playlist: "PLH6t1UzUlp5c", icon: CastleTurretIcon },
+  { year: "Present", name: "The next chapter", text: "There is no active SMP right now. A new world is planned. Help us choose what to build next.", players: [], playlist: "", icon: SparkleIcon },
 ];
 
 const playlistArtwork: Record<string, string> = {

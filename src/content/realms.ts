@@ -3,13 +3,13 @@ export const realmsArchive = {
     name: "Spirals MC",
     period: "July 2025 - May 2026",
     status: "Closed / Legacy",
-    description: "A world of kingdoms, player shops and friendly rivalries. Spirals brought builders and fighters together in one shared Minecraft world.",
+    description: "Spirals was a shared Minecraft world where players built kingdoms, ran shops and met rivals in the arenas. Builders and fighters played side by side.",
     details: ["Semi-public", "Whitelisted", "Java + Bedrock", "Minecraft 1.21.x"],
     historicalIp: "smc.infirals.in",
   },
   kingdoms: [
     { name: "BlockTown", image: "/assets/realms/blocktown-editorial.webp", description: "A kingdom from the Spirals MC world.", alt: "Ink illustration based on the Welcome to BlockTown entrance screenshot" },
-    { name: "Osaka", image: "/assets/realms/osaka-editorial.webp", description: "Another part of the world we built together.", alt: "Ink illustration based on Osaka's windmill, crops and voxel buildings" },
+    { name: "Osaka", image: "/assets/realms/osaka-editorial.webp", description: "A Japanese-inspired kingdom built by players in Spirals MC.", alt: "Ink illustration based on Osaka's windmill, crops and voxel buildings" },
   ],
   gallery: [
     { name: "BlockTown", image: "/assets/realms/archive/blocktown.webp", alt: "Original Spirals screenshot showing the Welcome to BlockTown entrance" },

@@ -11,13 +11,13 @@ import { TeamCards, TeamCareers } from "@/components/company/team-cards";
 import { KeywordText } from "@/components/keyword-text";
 import styles from "@/components/company/company.module.css";
 
-export const metadata: Metadata = pageMetadata("About Us", "The INFIRALS vision, mission, first principles, and people. One connected direction for gaming, creativity, and learning.", "/about");
+export const metadata: Metadata = pageMetadata("About Us", "How INFIRALS began, the people behind it, and our plans for gaming, creative work and learning.", "/about");
 const principles = [
-  ["COMMUNITY COMES FIRST.", "We build for the people who spend time here. Members should feel welcome, be treated with respect, and have their contributions recognised."],
-  ["EVERY PATH HAS A PLACE.", "A community needs more than players. Creators, developers, organisers, and learners all have a part to play in what we build."],
+  ["COMMUNITY COMES FIRST.", "The people who spend time here should feel welcome. Treat members with respect and give them credit for what they contribute."],
+  ["EVERY PATH HAS A PLACE.", "You can contribute as a player, creator, developer or organiser. There is room to learn here too."],
   ["CRAFT GROWS THROUGH PRACTICE.", "Skills improve through regular practice and useful feedback. We encourage members to share what they know and learn from each other."],
-  ["BUILD SOMETHING TOGETHER.", "Working together lets us take on projects we could not manage alone. Clear communication and respect for each person’s work make that possible."],
-  ["AMBITION NEEDS HONESTY.", "We describe our plans honestly. A proposed product is labelled as planned, and launch details are shared only once confirmed."],
+  ["BUILD SOMETHING TOGETHER.", "We can take on bigger projects when we work together. Keep each other informed and respect the time and work each person puts in."],
+  ["AMBITION NEEDS HONESTY.", "Say when a product is still planned. Share launch details only when they are confirmed."],
 ];
 export default function AboutPage() {
   return <main id="main" className={styles.page} data-company-page><CompanyMotion>
@@ -30,17 +30,17 @@ export default function AboutPage() {
       <div className={styles.chapterCopy}>
         <section id="vision" className={styles.storySection} data-about-section>
           <p className={styles.label}>OUR VISION / INFINITE SPIRALS</p><h2 data-company-reveal>ALWAYS MOVING.<br/>ALWAYS CONNECTING.</h2>
-          <div className={styles.prose} data-company-reveal><p>The name INFIRALS draws inspiration from Shri Krishna’s Sudarshan Chakra and infinite spirals. Their continuous motion reflects the connections we want to create between people and communities.</p><p>Players often move between games, servers, channels, and teams. We want INFIRALS to be a common meeting place, where those connections can lead to friendships, collaborations, and new skills.</p><p><KeywordText>A community connected by gaming, creativity, and learning.</KeywordText></p></div>
+          <div className={styles.prose} data-company-reveal><p>The name INFIRALS draws inspiration from Shri Krishna’s Sudarshan Chakra and infinite spirals. Their continuous motion reflects the connections we want to create between people and communities.</p><p>Players move between games and servers, follow new channels and join different teams. We want INFIRALS to be somewhere they can stay in touch, make friends and find people to work or learn with.</p><p><KeywordText>Gaming brought us together. We want those friendships to carry into creative work and learning too.</KeywordText></p></div>
         </section>
         <section id="mission" className={styles.storySection} data-about-section>
-          <p className={styles.label}>OUR MISSION</p><h2 data-company-reveal>TURN SHARED PASSION<br/>INTO SHARED<br/>POSSIBILITIES.</h2>
-          <div className={styles.prose} data-company-reveal><p>Our mission is to help gamers and creators find people to play with, collaborate with, and learn from. Gaming brought the community together; our plans build on those relationships.</p><p>Alongside our gaming community, we are planning esports teams, creative services, and a learning platform. We want these projects to create opportunities for Indian players, creators, and digital professionals.</p></div>
-          <div id="future-platforms" className={styles.future}><h3 data-company-reveal>OUR NEXT CHAPTERS.</h3><p>We are planning separate platforms for creative services and practical learning, along with INFIRALS merchandise.</p><FuturePlatformCards/></div>
+          <p className={styles.label}>OUR MISSION</p><h2 data-company-reveal>FIND PEOPLE TO PLAY,<br/>WORK AND<br/>LEARN WITH.</h2>
+          <div className={styles.prose} data-company-reveal><p>We want gamers and creators to find teammates, collaborators and people they can learn from. The relationships formed through gaming are the starting point for our plans.</p><p>Alongside our gaming community, we are planning esports teams, creative services, and a learning platform. We want these projects to create opportunities for Indian players, creators, and digital professionals.</p></div>
+          <div id="future-platforms" className={styles.future}><h3 data-company-reveal>WHAT WE ARE PLANNING.</h3><p>We are planning separate platforms for creative services and practical learning, along with INFIRALS merchandise.</p><FuturePlatformCards/></div>
         </section>
         <section id="first-principles" className={styles.storySection} data-about-section>
           <h3 className={styles.sectionHeading} data-company-reveal>FIRST PRINCIPLES</h3><p className={styles.principleIntro}>These five principles guide how we work and treat one another:</p>
           <ol className={styles.principles}>{principles.map(([title,body],index) => <li className={styles.principle} key={title} tabIndex={0} data-company-reveal><span className={styles.number} aria-hidden="true">0{index + 1}</span><h4>{title}</h4><p>{body}</p></li>)}</ol>
-          <div className={styles.prose}><p>INFIRALS grew from Minecraft servers, community events, and the people who kept returning to play together. Those experiences shaped our plans beyond Minecraft.</p><p>As we develop new projects, we want members to understand how they can contribute and what to expect. Their time, work, and feedback should inform the decisions we make.</p></div>
+          <div className={styles.prose}><p>INFIRALS grew from Minecraft servers, community events, and the people who kept returning to play together. Those experiences shaped our plans beyond Minecraft.</p><p>As we develop new projects, we will explain how members can contribute and what they can expect. Their work, time and feedback should help us decide what to do next.</p></div>
           <p className={styles.manifesto} data-company-reveal>Whether you come to play, create, or learn, we want you to find people you enjoy working with.</p>
         </section>
         <section id="team" className={`${styles.storySection} ${styles.teamSection}`} data-about-section>

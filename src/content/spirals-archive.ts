@@ -18,15 +18,15 @@ export const citySectors = [
   { name: "C", title: "The city connects", text: "A modern school, highways, roads and public buildings connected BlockTown's infrastructure." },
 ];
 export const spiralsBuilds = [
-  { name: "Dragon's Egg Throne", builder: "sunny869", category: "Event build", image: art("egg-throne"), text: "A monumental dragon egg, lifted above a detailed throne and illuminated stone platform." },
-  { name: "Medieval Manor", builder: "NotSofyago", category: "Medieval", image: art("medieval-manor"), text: "Timber, stone, planted rooftops and a tall spire turn a house into a layered medieval landmark." },
-  { name: "Stone Dragon", builder: "Alpha", category: "Statue", image: "/assets/realms/dragon-editorial.webp", text: "A colossal stone creature, with block-built wings, claws and scales overlooking the landscape." },
-  { name: "Modern Villa", builder: "SuniaraYT", category: "Modern", image: art("modern-villa"), text: "Glass balconies, clean white volumes and planted terraces bring modern architecture into Minecraft." },
-  { name: "Lakeside Retreat", builder: "NotSofyago", category: "Modern", image: art("lakeside-retreat"), text: "A quieter house from the build gallery, with pitched roofs, greenery and a generous street-facing entrance." },
-  { name: "Urban Penthouse", builder: "Shehzada", category: "Modern", image: art("urban-penthouse"), text: "A sculptural city home with projecting floors and blue glass wrapping around its corners." },
-  { name: "White Castle", builder: "B_anand", category: "Fantasy", image: art("white-castle"), text: "White stone walls, intricate towers and steep rooftops create a fairy-tale silhouette." },
-  { name: "Japanese Pagoda", builder: "HUMLI", category: "Japanese", image: art("japanese-pagoda"), text: "Layered copper-green roofs and warm timber frame a richly detailed community build." },
-  { name: "Winter Cottage", builder: "NotSofyago", category: "Winter", image: art("winter-cottage"), text: "Snowy roofs, candy-cane details and warm lanterns give this seasonal cottage its character." },
+  { name: "Dragon's Egg Throne", builder: "sunny869", category: "Event build", image: art("egg-throne"), text: "A giant dragon egg above a detailed throne, set on a lit stone platform." },
+  { name: "Medieval Manor", builder: "NotSofyago", category: "Medieval", image: art("medieval-manor"), text: "A medieval house built with timber and stone, planted rooftops and a tall spire." },
+  { name: "Stone Dragon", builder: "Alpha", category: "Statue", image: "/assets/realms/dragon-editorial.webp", text: "A large stone dragon overlooking the landscape, with block-built wings, claws and scales." },
+  { name: "Modern Villa", builder: "SuniaraYT", category: "Modern", image: art("modern-villa"), text: "A modern Minecraft villa with glass balconies, white walls and planted terraces." },
+  { name: "Lakeside Retreat", builder: "NotSofyago", category: "Modern", image: art("lakeside-retreat"), text: "A house with pitched roofs, greenery and a wide entrance facing the street." },
+  { name: "Urban Penthouse", builder: "Shehzada", category: "Modern", image: art("urban-penthouse"), text: "A city home with projecting floors and blue glass around its corners." },
+  { name: "White Castle", builder: "B_anand", category: "Fantasy", image: art("white-castle"), text: "A fantasy castle with white stone walls, detailed towers and steep rooftops." },
+  { name: "Japanese Pagoda", builder: "HUMLI", category: "Japanese", image: art("japanese-pagoda"), text: "A detailed pagoda with layered copper-green roofs and a timber frame." },
+  { name: "Winter Cottage", builder: "NotSofyago", category: "Winter", image: art("winter-cottage"), text: "A winter cottage with snowy roofs, candy-cane details and lanterns." },
 ];
 export const monuments = [
   { name: "Shivji Mahadev", builder: "DEADPOOL695224 + rkboss", image: art("shivji"), text: "A large Lord Shiva statue, recorded alongside India Gate, aircraft and Republic Day details." },

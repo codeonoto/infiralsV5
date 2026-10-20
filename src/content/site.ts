@@ -6,8 +6,8 @@ export const navigation = [
   { label: "Blogs", href: "/blog" },
 ];
 export const pillars = [
-  { slug: "realms", name: "Realms", verb: "Play", description: "Explore our closed Minecraft servers, community builds, and plans for future worlds.", status: "Explore our legacy", icon: "planet" },
-  { slug: "creators", name: "Creators", verb: "Create", description: "Meet gaming creators, explore their channels, and connect with potential collaborators.", status: "Discover the vision", icon: "video" },
+  { slug: "realms", name: "Realms", verb: "Play", description: "Explore our closed Minecraft servers, community builds, and plans for future worlds.", status: "Browse the archive", icon: "planet" },
+  { slug: "creators", name: "Creators", verb: "Create", description: "Meet gaming creators, explore their channels, and connect with potential collaborators.", status: "Meet the creators", icon: "video" },
   { slug: "esports", name: "Esports", verb: "Compete", description: "Plans for INFIRALS competitive teams across PC and mobile games.", status: "Teams in planning", icon: "trophy" },
   { slug: "xstudios", name: "xStudios", verb: "Work", description: "A planned freelance marketplace for creators, gaming communities, and digital professionals.", status: "Planned platform", icon: "spark" },
   { slug: "xskills", name: "xSkills", verb: "Learn", description: "A planned learning platform for practical, creative, and digital skills.", status: "Planned platform", icon: "book" },
@@ -26,12 +26,12 @@ export const team = [
 ];
 export const pageContent = {
   creators: {
-    title: "Your voice.\nOur community.", intro: "Meet the creators connected with INFIRALS, explore their work, and join the community conversation.",
+    title: "Meet people.\nCreate together.", intro: "Meet the creators connected with INFIRALS, explore their work, and join the community conversation.",
     label: "INFIRALS Creators", image: "/images/creator-studio.webp", alt: "Concept photograph of a gaming and creator workspace",
-    heading: "Make something worth sharing.", body: "We are developing a creator network where streamers, storytellers, and digital professionals can exchange ideas and find collaborators.",
-    features: [ { title: "Connect with creators", text: "Meet creators with similar interests and exchange feedback on your work." }, { title: "Create together", text: "Explore collaborations, community events, and future INFIRALS projects." }, { title: "Find new possibilities", text: "Promotion, sponsorships, and paid opportunities are part of our long-term creator vision." } ],
+    heading: "Find someone to create with.", body: "We are developing a creator network where streamers, storytellers, and digital professionals can exchange ideas and find collaborators.",
+    features: [ { title: "Connect with creators", text: "Meet creators with similar interests and exchange feedback on your work." }, { title: "Create together", text: "Explore collaborations, community events, and future INFIRALS projects." }, { title: "Future opportunities", text: "Promotion, sponsorships, and paid opportunities are part of our long-term creator vision." } ],
     noteTitle: "A network in the making.", note: "Creator profiles and the application process are being prepared. Eligibility, review timelines, and partnership terms are not finalized.",
-    closing: "Your next collaboration starts with a conversation.",
+    closing: "Meet other creators on Discord.",
   },
   esports: {
     title: "Built for\nthe next match.", intro: "Explore our plans for INFIRALS esports teams across PC and mobile games.",
@@ -39,21 +39,21 @@ export const pageContent = {
     heading: "Talent deserves a team.", body: "We plan to develop teams across multiple games. Rosters and recruitment details will be announced once confirmed.",
     features: [ { title: "PC competition", text: "Target games include Valorant, Counter-Strike 2, PUBG, Rainbow Six Siege, Minecraft, and EA Sports FC." }, { title: "Mobile competition", text: "BGMI, Call of Duty Mobile, and Free Fire are part of the planned competitive direction." }, { title: "Community events", text: "We aim to bring players together through tournaments and competitions. Each event will have its own published rules." } ],
     noteTitle: "Teams are in planning.", note: "Teams, applications, event schedules, and player compensation are not announced. The recruitment form and review process remain in planning.",
-    closing: "Meet the community behind the competitive vision.",
+    closing: "Talk to the community about the games you play.",
   },
   xstudios: {
-    title: "Your craft.\nNew possibilities.", intro: "A planned marketplace connecting creators and communities with the people who bring ideas to life.",
+    title: "Your project.\nThe skills it needs.", intro: "A planned marketplace where creators and communities can find freelancers for their projects.",
     label: "INFIRALS xStudios", image: "/images/creator-studio.webp", alt: "Concept photograph of a creative production workspace",
     heading: "Find the skills your project needs.", body: "xStudios is a planned standalone marketplace where clients could find creative services and freelancers could present their work.",
-    features: [ { title: "For creators & clients", text: "Find creative and technical support for your content, community, or next project." }, { title: "For freelancers", text: "Showcase your craft across video editing, thumbnails, graphics, animation, and development." }, { title: "For gaming communities", text: "Explore talent for Minecraft builds, server development, web projects, and Discord communities." } ],
+    features: [ { title: "For creators & clients", text: "Find creative and technical support for your content, community, or next project." }, { title: "For freelancers", text: "Show your work in video editing, thumbnails, graphics, animation and development." }, { title: "For gaming communities", text: "Explore talent for Minecraft builds, server development, web projects, and Discord communities." } ],
     noteTitle: "The marketplace is planned.", note: "The marketplace will be a separate application. Hiring, payments, fees, verification, reviews, and dispute policies are not yet defined.",
-    closing: "Bring your craft into the conversation.",
+    closing: "Talk about your work with the community.",
   },
   xskills: {
-    title: "Stay curious.\nBuild your future.", intro: "A planned learning platform covering creative, practical, and digital skills.",
+    title: "Learn a skill.\nTry it in a project.", intro: "A planned learning platform covering creative, practical, and digital skills.",
     label: "INFIRALS xSkills", image: "/images/creator-studio.webp", alt: "Concept photograph of a workspace for digital learning",
-    heading: "There is always a next skill.", body: "xSkills is a planned standalone education platform connecting learners with creators and instructors who teach practical skills.",
-    features: [ { title: "Creative skills", text: "Video editing, design, content creation, and streaming are proposed learning areas." }, { title: "Technical skills", text: "Web development, game development, and Minecraft development are part of the planned learning direction." }, { title: "Practical growth", text: "Freelancing, esports skills, and other digital subjects are also under consideration." } ],
+    heading: "Learn by making something.", body: "xSkills is a planned standalone education platform connecting learners with creators and instructors who teach practical skills.",
+    features: [ { title: "Creative skills", text: "Video editing, design, content creation, and streaming are proposed learning areas." }, { title: "Technical skills", text: "Web development, game development, and Minecraft development are part of the planned learning direction." }, { title: "Other proposed subjects", text: "Freelancing, esports skills, and other digital subjects are also under consideration." } ],
     noteTitle: "Courses are still in planning.", note: "Courses, instructors, pricing, enrollment, certificates, and revenue-sharing policies are not finalized. The learning product will be a separate application.",
     closing: "Find people who are learning alongside you.",
   },

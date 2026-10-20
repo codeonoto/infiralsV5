@@ -20,12 +20,12 @@ import "./page-refinements.css";
 export const metadata: Metadata = searchPageMetadata("/realms");
 const totalPlayers: Record<number, number> = { 1: 443, 2: 800, 3: 1227, 4: 1674 };
 const heartStories = [
-  { title: "Every heart mattered", text: "A Lifesteal world made every fight a decision. Defeating an opponent could mean taking their hearts.", icon: HeartIcon },
+  { title: "Hearts on the line", text: "A Lifesteal world made every fight a decision. Defeating an opponent could mean taking their hearts.", icon: HeartIcon },
   { title: "Learning the fight", text: "The first season brought new friends and early PvP lessons. Risk, timing and movement became part of everyday survival.", icon: SwordIcon },
-  { title: "People before pixels", text: "Teammates gave the world its character. The friendships continued after the seasons ended.", icon: UsersIcon },
+  { title: "Friends beyond the server", text: "Players got to know their teammates over each season and stayed friends after the servers closed.", icon: UsersIcon },
   { title: "Defend your team", text: "Team fights and shifting alliances shaped the later chapters. Protecting your teammates mattered as much as winning.", icon: ShieldIcon },
-  { title: "Raid. Retreat. Rebuild.", text: "Base raids raised the stakes. Some days meant holding your ground; others meant rebuilding for the next encounter.", icon: HouseLineIcon },
-  { title: "Four seasons of survival", text: "Loot wars and final-season alliances closed a story that began with twenty players and grew across four seasons.", icon: TreasureChestIcon },
+  { title: "After the raid", text: "Base raids raised the stakes. Some days meant holding your ground; others meant rebuilding for the next encounter.", icon: HouseLineIcon },
+  { title: "Four seasons of survival", text: "Half Heart began with twenty players. Over four seasons, loot wars and alliances became part of the competition, right through the final season.", icon: TreasureChestIcon },
 ];
 
 function CommunityLink() {
@@ -36,8 +36,8 @@ export default function RealmsPage() {
   return <main id="main" className={`realms-page realms-refined-page ${realmsFontClasses}`}><RealmsMotion>
     <section className="realms-front" aria-label="The community today">
       <article className="realms-front-community"><p className="realms-small-label">From 2021 to today</p><h2>OUR<br />JOURNEY.</h2><p>Trace our history from Winzestiers to INFIRALS through the servers and players that shaped the community.</p><a href="#journey" className="realms-text-link">Follow the timeline <ArrowDownRightIcon size={20} aria-hidden="true" /></a></article>
-      <div className="realms-front-title"><h2>TOP<br />BUILDS!</h2><p>One block.<br />Nine big ideas.<br />Made by our players.</p><a href="#spirals-builds" className="realms-text-link">Explore the builds <ArrowDownRightIcon size={20} aria-hidden="true" /></a></div>
-      <a className="realms-front-feature" href="#spirals"><div className="realms-image-frame"><Image src="/assets/realms/osaka-feature.avif" alt="Print-style illustration of Osaka’s Minecraft windmill and terraced landscape" width={900} height={367} unoptimized loading="eager" fetchPriority="high" /></div><h3>SPIRALS MC <span className="realms-stamp">ARCHIVE</span></h3><p>Our most recent Minecraft server.<br />July 2025 – May 2026.</p></a>
+      <div className="realms-front-title"><h2>TOP<br />BUILDS!</h2><p>Nine builds by<br />the players who<br />made these worlds.</p><a href="#spirals-builds" className="realms-text-link">Explore the builds <ArrowDownRightIcon size={20} aria-hidden="true" /></a></div>
+      <a className="realms-front-feature" href="#spirals"><div className="realms-image-frame"><Image src="/assets/realms/osaka-feature.avif" alt="Print-style illustration of Osaka’s Minecraft windmill and terraced landscape" width={900} height={367} unoptimized loading="eager" fetchPriority="high" /></div><h3>SPIRALS MC <span className="realms-stamp">ARCHIVE</span></h3><p>Our most recent Minecraft server.<br />July 2025 to May 2026.</p></a>
     </section>
     <h1 className="realms-banner">REALMS</h1>
     <section className="realms-lead blueprint-lead" id="spirals" aria-labelledby="spirals-title" data-realms-reveal>

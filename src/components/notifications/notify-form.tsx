@@ -66,6 +66,6 @@ export function NotifyForm({ name }: { name: string }) {
       <div className="notify-honeypot" aria-hidden="true"><label htmlFor={`${id}-website`}>Leave this empty</label><input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" /></div>
       {config?.enabled && <><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setMessage("The security check could not load. Please try again.")} /><div className="notify-security" ref={container} /></>}
     </form>
-    <p id={`${id}-status`} className="store-form-note" role="status">{message || (config?.enabled ? "Confirm once, then we’ll keep you posted. Unsubscribe whenever you like." : config === null ? "Checking notification availability…" : "Notifications are temporarily unavailable. Please try again later.")}</p>
+    <p id={`${id}-status`} className="store-form-note" role="status">{message || (config?.enabled ? "Confirm your email to receive launch updates. You can unsubscribe at any time." : config === null ? "Checking notification availability…" : "Notifications are temporarily unavailable. Please try again later.")}</p>
   </>;
 }
