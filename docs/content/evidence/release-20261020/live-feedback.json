@@ -1,0 +1,118 @@
+{
+  "at": "2026-10-20T09:57:29.660Z",
+  "base": "https://infirals.in",
+  "origin": "https://infirals.in",
+  "checks": [
+    {
+      "name": "G-MC-01 initial answer",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 secure cookie",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 yes",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 yes",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 no",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 null",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 removed vote reload",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 no counts or identity",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 cross-origin denied",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 initial answer",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 secure cookie",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 yes",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 yes",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 no",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 null",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 removed vote reload",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 no counts or identity",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 cross-origin denied",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance initial answer",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance secure cookie",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance yes",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance yes",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance no",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance null",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance removed vote reload",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance no counts or identity",
+      "pass": true
+    },
+    {
+      "name": "BLOG-gaming-stress-and-finding-balance cross-origin denied",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "temporaryIdentitiesRemoved": 3,
+  "browserProof": false
+}

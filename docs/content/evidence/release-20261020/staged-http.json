@@ -1,0 +1,693 @@
+{
+  "at": "2026-10-20T09:56:12.114Z",
+  "base": "https://infirals-v5-fa6e9587x-onotos-projects.vercel.app",
+  "checks": [
+    {
+      "name": "/ status",
+      "pass": true
+    },
+    {
+      "name": "/ private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/ no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/realms status",
+      "pass": true
+    },
+    {
+      "name": "/realms private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/realms no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/creators status",
+      "pass": true
+    },
+    {
+      "name": "/creators private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/creators no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/esports status",
+      "pass": true
+    },
+    {
+      "name": "/esports private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/esports no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/about status",
+      "pass": true
+    },
+    {
+      "name": "/about private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/about no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/privacy status",
+      "pass": true
+    },
+    {
+      "name": "/privacy private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/privacy no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/terms status",
+      "pass": true
+    },
+    {
+      "name": "/terms private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/terms no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/blog status",
+      "pass": true
+    },
+    {
+      "name": "/blog private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/blog no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides status",
+      "pass": true
+    },
+    {
+      "name": "/guides private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft status",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator status",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports status",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream status",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream schema",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail status",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail schema",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist status",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist schema",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine status",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine schema",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup status",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup schema",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting status",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting canonical",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting actions",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting H1",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting disclosure",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting schema",
+      "pass": true
+    },
+    {
+      "name": "/news status",
+      "pass": true
+    },
+    {
+      "name": "/news private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/news no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/news canonical",
+      "pass": true
+    },
+    {
+      "name": "/news/esports status",
+      "pass": true
+    },
+    {
+      "name": "/news/esports private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/news/esports no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/news/esports canonical",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 status",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 canonical",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 actions",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 H1",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 disclosure",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 schema",
+      "pass": true
+    },
+    {
+      "name": "/blog/gaming-stress-and-finding-balance status",
+      "pass": true
+    },
+    {
+      "name": "/blog/gaming-stress-and-finding-balance private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/blog/gaming-stress-and-finding-balance no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/blog/gaming-stress-and-finding-balance actions",
+      "pass": true
+    },
+    {
+      "name": "/blog/gaming-stress-and-finding-balance no lower author bio",
+      "pass": true
+    },
+    {
+      "name": "/blog/india-mobile-esports-and-the-pc-gap status",
+      "pass": true
+    },
+    {
+      "name": "/blog/india-mobile-esports-and-the-pc-gap private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/blog/india-mobile-esports-and-the-pc-gap no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/blog/india-mobile-esports-and-the-pc-gap actions",
+      "pass": true
+    },
+    {
+      "name": "/blog/india-mobile-esports-and-the-pc-gap no lower author bio",
+      "pass": true
+    },
+    {
+      "name": "/blog/esports-belongs-in-the-school-conversation status",
+      "pass": true
+    },
+    {
+      "name": "/blog/esports-belongs-in-the-school-conversation private DTO absent",
+      "pass": true
+    },
+    {
+      "name": "/blog/esports-belongs-in-the-school-conversation no private artwork",
+      "pass": true
+    },
+    {
+      "name": "/blog/esports-belongs-in-the-school-conversation actions",
+      "pass": true
+    },
+    {
+      "name": "/blog/esports-belongs-in-the-school-conversation no lower author bio",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1 private/unknown denied",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1 noindex",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1/review/G-MC-01 private/unknown denied",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1/review/G-MC-01 noindex",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1/artwork/cover-g-mc-01 private/unknown denied",
+      "pass": true
+    },
+    {
+      "name": "/dev/content-c1/artwork/cover-g-mc-01 noindex",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/unknown private/unknown denied",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/unknown noindex",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/unknown private/unknown denied",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/unknown noindex",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-MC-01 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "G-MC-02 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-MC-02 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "G-CR-01 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-CR-01 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "G-CR-02 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-CR-02 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "G-ES-01 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-ES-01 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "G-ES-02 RSC status",
+      "pass": true
+    },
+    {
+      "name": "G-ES-02 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 RSC status",
+      "pass": true
+    },
+    {
+      "name": "N-ES-BMSD-2026 RSC projection",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-mc-01.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-mc-01-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-mc-02.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-mc-02-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-cr-01.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-cr-01-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-cr-02.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-cr-02-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-es-01.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-es-01-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-g-es-02.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-g-es-02-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/cover-n-es-bmsd-2026.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/assets/content/articles/illustration-n-es-bmsd-2026-team-v2.webp bytes",
+      "pass": true
+    },
+    {
+      "name": "/guides sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/obs-first-gaming-recording-stream sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/creator/first-gaming-youtube-video-thumbnail sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/amateur-tournament-entry-checklist sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/esports/beginner-team-practice-routine sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/java-smp-server-setup sitemap",
+      "pass": true
+    },
+    {
+      "name": "/guides/minecraft/paper-plugin-installation-troubleshooting sitemap",
+      "pass": true
+    },
+    {
+      "name": "/news sitemap",
+      "pass": true
+    },
+    {
+      "name": "/news/esports sitemap",
+      "pass": true
+    },
+    {
+      "name": "/news/esports/soul-win-bmsd-2026 sitemap",
+      "pass": true
+    },
+    {
+      "name": "unknown feedback article denied",
+      "pass": true
+    }
+  ],
+  "passed": 171,
+  "failed": 0,
+  "visualProof": false
+}

@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {editorialLoader} from './content-c3-review.mjs';
+import {protectedReleaseFetch} from './protected-release-fetch.mjs';
+const fetch=process.env.CONTENT_RELEASE_PROTECTED==='true'?protectedReleaseFetch:globalThis.fetch;
 const base=process.argv[2]??'http://127.0.0.1:3002';
 const output=process.argv[3]??'output/http-smoke.json';
 const load=editorialLoader(),{contentRecords}=load('@/content/editorial/records'),{publicContent}=load('@/lib/content/registry'),{blogPosts}=load('@/content/blog');

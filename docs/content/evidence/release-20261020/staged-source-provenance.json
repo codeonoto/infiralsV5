@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-20T09:57:01.539Z",
+  "deployment": "dpl_7MAHS35YWgVGbfgL9JHV7PLQPQ5e",
+  "commit": "ddd986b83bde2e9326547acf13b9c563ff516fa9",
+  "transport": "Vercel CLI source archive",
+  "providerSourceInventory": {
+    "name": "src",
+    "type": "directory",
+    "mode": 16749,
+    "children": [
+      {
+        "name": ".vercel",
+        "type": "directory",
+        "mode": 16749,
+        "children": [
+          {
+            "name": "source.tgz.part1",
+            "type": "invalid",
+            "mode": 438,
+            "uid": "8e53b30dcced524956b1d4e539c4e517a495fb06"
+          }
+        ]
+      }
+    ]
+  },
+  "candidateInventoryHash": "da9b4aa16617b47c07b6c54a55801a2cc4b33e304010491bd705441fe14a605c",
+  "perFileProviderComparison": false,
+  "limitation": "Provider file list exposes the uploaded archive part rather than expanded source files. Local reviewed source was frozen before upload; application source has not changed since the tested deployment. This is not an expanded-file hash comparison."
+}
