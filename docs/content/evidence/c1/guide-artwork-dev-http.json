@@ -1,0 +1,50 @@
+[
+  {
+    "asset": "hero-desktop",
+    "status": 200,
+    "type": "image/webp",
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 346096
+  },
+  {
+    "asset": "hero-mobile",
+    "status": 200,
+    "type": "image/webp",
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 160504
+  },
+  {
+    "asset": "trail",
+    "status": 200,
+    "type": "image/webp",
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 170532
+  },
+  {
+    "asset": "unknown",
+    "status": 404,
+    "type": null,
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 0
+  },
+  {
+    "asset": "toString",
+    "status": 404,
+    "type": null,
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 0
+  },
+  {
+    "asset": "__proto__",
+    "status": 404,
+    "type": null,
+    "cache": "private, no-store",
+    "robots": "noindex, nofollow, noarchive",
+    "bytes": 0
+  }
+]

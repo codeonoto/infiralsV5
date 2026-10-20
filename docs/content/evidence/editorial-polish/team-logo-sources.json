@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-10-19T17:52:44.428Z",
+  "rights": "Third-party team marks, local private editorial identification only; no affiliation implied or release rights invented.",
+  "namesVerifiedAt": "https://kraftonindiaesports.com/pasttournaments/6a9f92a2cc2a9084bc21ef31",
+  "logos": [
+    {
+      "id": "SOUL",
+      "url": "https://kie-dev-assets.s3.ap-south-1.amazonaws.com/Soul%20logo_1792385843050-0ade10336104a4b1.png",
+      "sourcePage": "https://kraftonindiaesports.com/pasttournaments/6a9f92a2cc2a9084bc21ef31",
+      "accessedAt": "2026-10-19T18:06:05.257Z",
+      "method": "Official tournament winner logo; trimmed surrounding empty pixels and resized without redrawing",
+      "sha256": "5dd0b1eff5ca0336b8b5048c85b1003a233ba9c12b53e352ae391c507918eabe"
+    },
+    {
+      "id": "GDR",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/GDR.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.870Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "f1b3ad10db89635b4442b264d95c8da6922542c4da0fbeee8049e11bface1d13"
+    },
+    {
+      "id": "8BIT",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/8BIT.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.857Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "7b580cb889b63a8cecb8854ff16f7e4c746671a8b57dae204c496e062d560092"
+    },
+    {
+      "id": "K9",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/K9.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.981Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "9d273e5a33f511eb51a4101c6d5f03f8554bc185150b5c19a4e8418283c38784"
+    },
+    {
+      "id": "WELT",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/WELT.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.858Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "20e53e5ac62f2a20cefbfe1087baaeea2d661a3de6459559bfb3cec0e1d897ee"
+    },
+    {
+      "id": "NINZ",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/NINZ.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:44.004Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "8fba8a6d946c64c75c57b287feb8c3dce742d1b76ae0cf9e608e7ad06206eb94"
+    },
+    {
+      "id": "TAG",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/TAG.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.933Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "1da7f84bc1a4d399a8d26b3f25f7712b43e8e2792bdb41e0d8eeb9b95991cd46"
+    },
+    {
+      "id": "RNTX",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/RNTX.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.895Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "21f838149b05b337e0091998a3d5ddf97b342f580d0e078e90935a820f511af9"
+    },
+    {
+      "id": "MYTH",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/MYTH.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:44.352Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "d55f81e302fe1e8e9508da0a551bc416cbc4f5d9fcf34e95e727f6ea42fac735"
+    },
+    {
+      "id": "WF",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/WF.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.957Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "4dbf1b66bf3db172e83e9007e32c24a6a21f9e0db98ef512d654858ddd965a07"
+    },
+    {
+      "id": "NBE",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/NBE.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.993Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "a1da586702a3a3577c839660de2e49f7d719ea1590c5cb2a2c8b630bce53dd9d"
+    },
+    {
+      "id": "GODL",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/GODL.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.901Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "4efdcc1cd6ca8ae2f26eccee98a72005fd3d2e080775ee5178ce2fb3d9b16eec"
+    },
+    {
+      "id": "GENS",
+      "url": "https://d2tx97mxhhykfs.cloudfront.net/team480/GENS.png",
+      "sourcePage": "https://kraftonindiaesports.com/rankings/allTeams",
+      "accessedAt": "2026-10-19T17:52:43.909Z",
+      "method": "Official rankings image src; resized without redrawing",
+      "sha256": "178df23dbd3264c17f7c7d7416539adddb13f44e03714faa541f44cbfb333859"
+    },
+    {
+      "id": "BLEG",
+      "sourcePage": "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/",
+      "accessedAt": "2026-10-19T17:52:44.381Z",
+      "method": "Exact 31px team-logo tile cropped from the organizer scoreboard; no redrawing or guessed substitute",
+      "crop": {
+        "left": 166,
+        "top": 548,
+        "width": 31,
+        "height": 31
+      },
+      "limitation": "Small source logo; replace with a higher-resolution official mark if supplied."
+    },
+    {
+      "id": "OR",
+      "sourcePage": "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/",
+      "accessedAt": "2026-10-19T17:52:44.404Z",
+      "method": "Exact 31px team-logo tile cropped from the organizer scoreboard; no redrawing or guessed substitute",
+      "crop": {
+        "left": 166,
+        "top": 601,
+        "width": 31,
+        "height": 31
+      },
+      "limitation": "Small source logo; replace with a higher-resolution official mark if supplied."
+    },
+    {
+      "id": "V1BA",
+      "sourcePage": "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/",
+      "accessedAt": "2026-10-19T17:52:44.428Z",
+      "method": "Exact 31px team-logo tile cropped from the organizer scoreboard; no redrawing or guessed substitute",
+      "crop": {
+        "left": 166,
+        "top": 655,
+        "width": 31,
+        "height": 31
+      },
+      "limitation": "Small source logo; replace with a higher-resolution official mark if supplied."
+    }
+  ]
+}

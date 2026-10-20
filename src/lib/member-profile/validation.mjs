@@ -87,7 +87,8 @@ export function profile(value) {
 }
 export function library(value) {
   const records = list(value,200,e => {
-    keys(e,['id','gameId','provider','gamertag','mode','status','hours','completion','rank','favorite']);
+    keys(e,['id','gameId','provider','gamertag','mode','status','hours','completion','rank','favorite',...(Object.hasOwn(e,'libraryGroup')?['libraryGroup']:[]),...(Object.hasOwn(e,'platform')?['platform']:[])]);
+    if(e.libraryGroup!==undefined)enumValue(e.libraryGroup,['story','fps']); if(e.platform!==undefined)enumValue(e.platform,['mobile','pc']);
     enumValue(e.mode,['manual']); enumValue(e.provider,[...providers.slice(9,14),'manual']); enumValue(e.status,['Playing','Played','Want to play']);
     if (typeof e.favorite !== 'boolean') invalid();
     for (const [field,max] of [['hours',100000],['completion',100]]) if (e[field] !== null && (typeof e[field] !== 'number' || !Number.isFinite(e[field]) || e[field] < 0 || e[field] > max)) invalid();

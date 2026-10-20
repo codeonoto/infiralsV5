@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-10-19T13:36:14.909Z",
+  "selfHashExcluded": true,
+  "files": [
+    {
+      "path": "docs/content/C6-DELIVERY.md",
+      "sha256": "ec5328ab3a1830c684188a7cef307742a20c17379ed3f2adb95cb476cc9aaaa2"
+    },
+    {
+      "path": "docs/content/evidence/c6/baseline.json",
+      "sha256": "145a07938eb520e3d5999e7f345fde2b5c3298409885146e9a8f1f90ba772b1c"
+    },
+    {
+      "path": "docs/content/evidence/c6/candidate-inventory.json",
+      "sha256": "c8b716aecd1c2bbf5a0874dcf6a44d3265d136eef48811e69b54624efe095ec6"
+    },
+    {
+      "path": "docs/content/evidence/c6/dirty-status.txt",
+      "sha256": "e83e7f504e843da1d160791de5eb1943a99b2fe02634e0d5cd5794a386f720d6"
+    },
+    {
+      "path": "docs/content/evidence/c6/editorial-inventory.json",
+      "sha256": "2710cbdbd078642dc607f4dcaf5ba2ef9e716c4d3f8fd898c00253c3d5b4c7ac"
+    },
+    {
+      "path": "docs/content/evidence/c6/preservation.json",
+      "sha256": "a8faf3b3b775343afa3b795ee86ddfb653ee22a315b57190ed23e096aef2bdca"
+    },
+    {
+      "path": "docs/content/evidence/c6/shared-integration-review.diff",
+      "sha256": "450ef384725fe7b21fded73a1bfed812bbebe1c05d5ba8bce04f59ff462417d2"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "G-MC-01",
+    "path": "/guides/minecraft/java-smp-server-setup",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "G-MC-02",
+    "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "G-CR-01",
+    "path": "/guides/creator/obs-first-gaming-recording-stream",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "G-CR-02",
+    "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "G-ES-01",
+    "path": "/guides/esports/amateur-tournament-entry-checklist",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "G-ES-02",
+    "path": "/guides/esports/beginner-team-practice-routine",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store"
+  },
+  {
+    "id": "N-ES-BMSD-2026",
+    "path": "/news/esports/soul-win-bmsd-2026",
+    "status": 200,
+    "selected": true,
+    "imageStatus": 200,
+    "imageType": "image/webp",
+    "private": "private, no-store",
+    "calendarHidden": true
+  }
+]

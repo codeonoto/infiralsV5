@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-10-19T11:05:03.5914192Z",
+  "worktree": "C:\\Users\\onoto\\.codex\\worktrees\\a3c0\\infiralsV5",
+  "previewCheckout": "S:\\CoreProjects\\infiralsV5",
+  "previewOrigin": "http://localhost:3001",
+  "comparedFileCount": 538,
+  "comparison": "Text CRLF normalized; other assets SHA256",
+  "differences": [
+    "src\\app\\realms\\AGENTS.md"
+  ]
+}

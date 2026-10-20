@@ -1,0 +1,155 @@
+{
+  "at": "2026-10-20T09:31:37.008Z",
+  "authorization": "docs/content/RELEASE-AUTHORIZATION-20261020.md",
+  "articles": [
+    {
+      "id": "G-MC-01",
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "revision": 3,
+      "fingerprint": "32bce324d8817cbadc4b679ef1452ecd81bca74f59e931c9a67565bd8cb99165",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "G-MC-02",
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "revision": 3,
+      "fingerprint": "144dd2e03802bbd3245800e7901213965b1295d8e25339dd4772d0f905d6a618",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "G-CR-01",
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "revision": 3,
+      "fingerprint": "53b0f34af3c49e7aa897d54ce438f93c8cdb9008e254bee8699ab95f6939e4aa",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "G-CR-02",
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "revision": 3,
+      "fingerprint": "f251d994e90cfcbc85764be719704c4a2f347982c5252433fd99f5b624ec48f4",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "G-ES-01",
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "revision": 3,
+      "fingerprint": "562776785e497855de6a22fab554f8dfb0222c12508ede3bf46e5a320a3eb06c",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "G-ES-02",
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "revision": 3,
+      "fingerprint": "ecf1f1dbf2b9c1aba2f90dfbf455b1ebc60b829fa0f9373931f61dc43e996f7a",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    },
+    {
+      "id": "N-ES-BMSD-2026",
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "revision": 4,
+      "fingerprint": "403a91708044a8e1ec2a6c33507ca591e7f2a8742c1f4707121d2f716500395d",
+      "publishedAt": "2026-10-20T09:31:37.008Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": "G-MC-01",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-mc-01.webp",
+      "publicPath": "/assets/content/articles/cover-g-mc-01.webp",
+      "sha256": "51684cb9391f71eb1d71712bfd53329aa3eb51190fae84f5dcd8ae5ca262d8c7"
+    },
+    {
+      "id": "G-MC-01",
+      "kind": "illustration",
+      "from": "assets/java-smp-server-setup-illustrations/02-team-shared-server.webp",
+      "publicPath": "/assets/content/articles/illustration-g-mc-01-team-v2.webp",
+      "sha256": "99878fd7f31555ef4e4373e99c1dc38d2c7b36f3e8a72643d961c630c5d4ea15"
+    },
+    {
+      "id": "G-MC-02",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-mc-02.webp",
+      "publicPath": "/assets/content/articles/cover-g-mc-02.webp",
+      "sha256": "6ba6608779beeb7c93da49cf8a75c46aeda4257358140634b88afda5584d11f7"
+    },
+    {
+      "id": "G-MC-02",
+      "kind": "illustration",
+      "from": "assets/paper-server-plugins-illustrations/02-team-plugins.webp",
+      "publicPath": "/assets/content/articles/illustration-g-mc-02-team-v2.webp",
+      "sha256": "4a6f638575d0db324d4bbab8bcaa7f869086519d1e0be3dbe8dc9beeb7ed07c7"
+    },
+    {
+      "id": "G-CR-01",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-cr-01.webp",
+      "publicPath": "/assets/content/articles/cover-g-cr-01.webp",
+      "sha256": "1a234b01dd8cbcab2d5b18f0dfc47663786543a3eb02087492f3be5f405755d2"
+    },
+    {
+      "id": "G-CR-01",
+      "kind": "illustration",
+      "from": "assets/obs-first-recording-illustrations/02-sblock-recording.webp",
+      "publicPath": "/assets/content/articles/illustration-g-cr-01-team-v2.webp",
+      "sha256": "48622a26601e7ac396dd1bb815f0e9c8fc41a4492e6a1b32fc905f5884be3b6b"
+    },
+    {
+      "id": "G-CR-02",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-cr-02.webp",
+      "publicPath": "/assets/content/articles/cover-g-cr-02.webp",
+      "sha256": "cdf6c96de64fbd8b88227de9073652a90fb72943fc4fbd00459a04d0543b80b4"
+    },
+    {
+      "id": "G-CR-02",
+      "kind": "illustration",
+      "from": "assets/first-gaming-video-illustrations/02-sblock-editing.webp",
+      "publicPath": "/assets/content/articles/illustration-g-cr-02-team-v2.webp",
+      "sha256": "6135969e0ef950f757e2837bb5e6d365de1fa4a991349578cd0254b54e7bb6a7"
+    },
+    {
+      "id": "G-ES-01",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-es-01.webp",
+      "publicPath": "/assets/content/articles/cover-g-es-01.webp",
+      "sha256": "940603d8391290d5d999fc161c8e40063fbcf25d16f38fccea8c9cecb6a05b08"
+    },
+    {
+      "id": "G-ES-01",
+      "kind": "illustration",
+      "from": "assets/first-esports-tournament-illustrations/02-team-entry.webp",
+      "publicPath": "/assets/content/articles/illustration-g-es-01-team-v2.webp",
+      "sha256": "dab1d4e3544d5b80b57d53533b983bb924a2cdf42154580e91ecacb70ba9d8cc"
+    },
+    {
+      "id": "G-ES-02",
+      "kind": "cover",
+      "from": "assets/content/article-covers/g-es-02.webp",
+      "publicPath": "/assets/content/articles/cover-g-es-02.webp",
+      "sha256": "0d552d064990edcc2cadd853dc6e2a02ea5946222cfd28f5140d1863b10d6279"
+    },
+    {
+      "id": "G-ES-02",
+      "kind": "illustration",
+      "from": "assets/esports-team-practice-illustrations/02-team-review.webp",
+      "publicPath": "/assets/content/articles/illustration-g-es-02-team-v2.webp",
+      "sha256": "a52acc661122c73d1346e016309a011b8c6af64cf81f0e85464dff755a9d221b"
+    },
+    {
+      "id": "N-ES-BMSD-2026",
+      "kind": "cover",
+      "from": "assets/content/article-covers/n-es-bmsd-2026.webp",
+      "publicPath": "/assets/content/articles/cover-n-es-bmsd-2026.webp",
+      "sha256": "69ab0db6fe14c5a7c585fb4a129e35e5b1eef3f1772c419a7f14a06d32856d49"
+    },
+    {
+      "id": "N-ES-BMSD-2026",
+      "kind": "illustration",
+      "from": "assets/soul-win-bmsd-2026-illustrations/02-team-airdrop-trophy.webp",
+      "publicPath": "/assets/content/articles/illustration-n-es-bmsd-2026-team-v2.webp",
+      "sha256": "53affc7f363f2ea58ec9deb5c6587b6f752aac392d006b81bad6ae2c872790e5"
+    }
+  ]
+}

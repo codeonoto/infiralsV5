@@ -645,3 +645,110 @@
 
 .radar[data-category-radar] .radarGrid{stroke:var(--profile-muted,#737766);stroke-width:1;opacity:.48}.radar[data-category-radar] .radarGuide{stroke-width:1;opacity:.6}.radar[data-category-radar] .radarArea,.radar[data-category-radar] .radarHours{stroke-width:2.2}
 
+
+.classificationFields {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.batchTabs {display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;}
+.batchTabs button,.batchFooter button {border:1px solid var(--profile-control-border);background:var(--profile-control-bg);color:var(--profile-text-color);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;}
+.batchTabs button {flex:0 0 auto;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.batchTabs button[aria-pressed=true] {outline:2px solid var(--profile-accent,#869653);outline-offset:-2px;}
+.batchFooter {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;font:13px Arial,sans-serif;}
+.editor .batchFooter>button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid var(--profile-control-border,#a6a88b70);border-radius:10px;background:var(--profile-control-bg,#fffdf5);color:inherit;font:600 13px/1.2 Arial,sans-serif;cursor:pointer;}
+.editor .batchFooter>button:disabled {opacity:.6;cursor:default;}
+@media(max-width:480px){.classificationFields {grid-template-columns:1fr;}.batchFooter {flex-wrap:wrap;}}
+
+/* Compact editor: controls fit the viewport; document scrolling stays locked by Dialog. */
+.editor.editor.editor[data-game-picked=true] {width:min(740px,calc(100vw - 32px));padding:20px;max-height:calc(100dvh - 32px);overflow:visible;}
+.editor[data-game-picked=true] .editorHeading {margin-bottom:12px;}
+.editor[data-game-picked=true] .editorHeading h2 {font-size:22px;}
+.editor[data-game-picked=true] .gameForm {gap:12px;min-width:0;}
+.editor[data-game-picked=true] .selectedGame {padding:10px 12px;gap:12px;border-radius:12px;}
+.editor[data-game-picked=true] .selectedGame>img {width:44px;height:44px;border-radius:9px;}
+.editor[data-game-picked=true] .selectedGame>div {gap:4px;}
+.editor[data-game-picked=true] .selectedGame>div>strong {font-size:17px;}
+.editor[data-game-picked=true] .formField {gap:5px;min-width:0;}
+.editor[data-game-picked=true] .classificationFields {grid-template-columns:1fr 1fr;gap:12px;}
+.gamertagField {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;min-height:38px;}
+.gamertagHeading {display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 13px Arial,sans-serif;}
+.gamertagHeading>button {width:36px;height:22px;border:1px solid var(--profile-control-border,#a6a88b50);border-radius:20px;padding:2px;background:var(--profile-track,#d5d8ca);cursor:pointer;flex-shrink:0;}
+.gamertagHeading>button>span {display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;}
+.gamertagHeading>button[aria-checked=true] {background:var(--profile-accent,#869653);}
+.gamertagHeading>button[aria-checked=true]>span {transform:translateX(12px);}
+.editor .gamertagField .playerNameRow>input {padding:8px 10px;min-height:38px;font-size:16px;}
+.manualStats {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+.progressFields {display:flex;flex-direction:column;gap:10px;min-width:0;}
+.editor[data-game-picked=true] .statField {padding:12px;}
+.editor[data-game-picked=true] .fieldHeading {margin-bottom:10px;gap:8px;flex-wrap:wrap;}
+.editor[data-game-picked=true] .numberField input {width:80px;font-size:16px;}
+.editor[data-game-picked=true] .hoursHint {margin:0 0 12px;font-size:11px;}
+.editor[data-game-picked=true] .formFooter {padding-top:12px;}
+.editor[data-game-picked=true] .formFooter>button {min-height:38px;padding:8px 14px;}
+@media(max-width:540px){
+ .editor.editor.editor[data-game-picked=true] {padding:16px;}
+ .editor[data-game-picked=true] .gameForm {gap:10px;}
+ .manualStats {grid-template-columns:1fr;gap:10px;}
+ .progressFields {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:10px;}
+ .editor[data-game-picked=true] .statField {padding:10px;}
+ .editor[data-game-picked=true] .numberField input {width:65px;}
+ .editor[data-game-picked=true] .formField>input {padding:8px;}
+}
+@media(max-height:620px){
+ .editor.editor.editor[data-game-picked=true] {padding:12px;}
+ .editor[data-game-picked=true] .gameForm {gap:8px;}
+ .editor[data-game-picked=true] .editorHeading {margin-bottom:8px;}
+ .editor[data-game-picked=true] .selectedGame {padding:6px 10px;}
+ .editor[data-game-picked=true] .selectedGame>img {width:32px;height:32px;}
+ .editor[data-game-picked=true] .statField {padding:8px;}
+ .editor[data-game-picked=true] .hoursHint {display:none;}
+}
+
+@media(max-width:540px){
+ .editor[data-game-picked=true] .hoursHint {display:none;}
+ .editor[data-game-picked=true] .gameForm {gap:8px;}
+ .editor[data-game-picked=true] .fieldHeading {margin-bottom:8px;}
+ .editor[data-game-picked=true] .manualStats {gap:8px;}
+}
+
+/* Selected games stay above the two independent editor columns. */
+.batchTabs {min-width:0;max-width:100%;margin:0;padding:2px 2px 8px;scroll-padding-inline:2px;overscroll-behavior-x:contain;}
+.batchTabs button {display:flex;align-items:center;gap:8px;max-width:220px;padding:8px 10px;min-height:44px;}
+.batchTabs button img {flex-shrink:0;border-radius:6px;}
+.batchTabs button>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.batchTabs button>small {flex-shrink:0;color:var(--profile-muted);font-size:10px;}
+.editorColumns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;}
+.identityColumn,.statisticsColumn {min-width:0;}
+.identityColumn {display:flex;flex-direction:column;gap:16px;}
+.editor .identityColumn .classificationFields {grid-template-columns:1fr;gap:16px;}
+.editor .identityColumn .gamertagField {display:flex;flex-direction:column;align-items:stretch;gap:10px;}
+.identityColumn .playerNameRow {min-width:0;}
+.statisticsColumn .manualStats,.statisticsColumn .progressFields {display:flex;flex-direction:column;gap:12px;}
+.statisticsColumn .manualStats>.statField {width:100%;}
+.statisticsColumn .importedStats {grid-template-columns:1fr;}
+@media(max-width:540px){
+ .editorColumns {gap:12px;}
+ .identityColumn,.editor .identityColumn .classificationFields {gap:12px;}
+ .statisticsColumn .manualStats,.statisticsColumn .progressFields {gap:10px;}
+ .batchTabs button {max-width:175px;gap:6px;padding:6px 8px;}
+ .batchTabs button img {width:24px;height:24px;}
+ .editor[data-game-picked=true] .statisticsColumn .statField {padding:8px;}
+ .editor[data-game-picked=true] .statisticsColumn .numberField input {width:55px;}
+}
+
+.statisticsColumn .manualStats {align-items:stretch;}
+.statisticsColumn .progressFields {width:100%;}
+
+/* Match the settings column to the height of the progress column. */
+.editorColumns {align-items:stretch;}
+.identityColumn {display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;}
+.editor .identityColumn .classificationFields {display:contents;}
+.choiceField {min-width:0;margin:0;padding:12px;border:1px solid var(--profile-control-border,#a6a88b35);border-radius:14px;background:var(--profile-control-bg,#ffffff35);display:flex;flex-direction:column;justify-content:center;gap:10px;}
+.choiceField>legend {float:left;width:100%;padding:0;font:600 13px Arial,sans-serif;}
+.choiceButtons {display:grid;grid-template-columns:1fr 1fr;gap:8px;clear:both;}
+.choiceButtons>button {min-width:0;min-height:40px;padding:8px;border:1px solid var(--profile-control-border,#a6a88b50);border-radius:9px;background:var(--profile-control-bg,#fffdf580);color:inherit;font:13px/1.2 Arial,sans-serif;cursor:pointer;}
+.choiceButtons>button[aria-pressed=true] {border-color:var(--profile-accent,#869653);background:color-mix(in srgb,var(--profile-accent,#869653) 18%,var(--profile-control-bg,#fffdf5));box-shadow:inset 0 0 0 1px var(--profile-accent,#869653);font-weight:600;}
+.editor .identityColumn .gamertagField {padding:12px;border:1px solid var(--profile-control-border,#a6a88b35);border-radius:14px;background:var(--profile-control-bg,#ffffff35);justify-content:center;}
+@media(max-width:540px){.choiceField,.editor .identityColumn .gamertagField {padding:8px;}.choiceButtons {gap:5px;}.choiceButtons>button {padding:6px 3px;min-height:40px;font-size:11px;}.identityColumn {gap:10px;}}
+
+.batchProgress {display:flex;align-items:center;gap:8px;margin-left:auto;font:11px/1.2 Arial,sans-serif;color:var(--profile-muted,#626952);white-space:nowrap;}
+.batchProgress>span {font-variant-numeric:tabular-nums;}
+
+@media(max-width:540px){.batchProgress>span {display:none;}}

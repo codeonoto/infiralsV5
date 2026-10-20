@@ -1,0 +1,1350 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "94AE1C1B48028444327EF8D3F32ECE01D38CB680FC65A1B3B31190426B3632DB"
+  },
+  {
+    "path": "assets/content/c1-guide/hero-desktop.webp",
+    "sha256": "A77588CBEFC7779568B0205E6DE7EC163BD9E25454076599BAB25392E97EE2D4"
+  },
+  {
+    "path": "assets/content/c1-guide/hero-mobile.webp",
+    "sha256": "F96ADF60B28B8416CBD3EFF3315525F2F33D83059A5FFD832E12F20D376264CF"
+  },
+  {
+    "path": "assets/content/c1-guide/hero-original.png",
+    "sha256": "868F0A1E494ECF36152B2E579F836CBBFEE6571471F38D41468BE1FA0ECE957E"
+  },
+  {
+    "path": "assets/content/c1-guide/manifest.json",
+    "sha256": "56D79037B279735F99412C0FA7477B2D8E0AA6FDFE43512D8BB7175CB76D355B"
+  },
+  {
+    "path": "assets/content/c1-guide/trail-original.png",
+    "sha256": "C667E45C42238A9D4F99870104F3CDC52657DB9A61AAAC3ED2274E42DAD3FFD6"
+  },
+  {
+    "path": "assets/content/c1-guide/trail.webp",
+    "sha256": "C5ACA99D2F7C49EFFB51CB8BE867B3B9CDE1616F7BD4E0935059C3C62AFFC082"
+  },
+  {
+    "path": "docs/accounts/profile/BACKEND-CONTRACT.md",
+    "sha256": "CF63AAAB5D2622A148ACB650009F43ABDC3A1D302F74C9951264C3456955AB28"
+  },
+  {
+    "path": "docs/accounts/profile/CODEX-HANDOFF.md",
+    "sha256": "B2DB1FD4B09FA836FBC85BD00C10CAB94C3C88AD39956980E1A66207F2DFC625"
+  },
+  {
+    "path": "docs/accounts/profile/DOB-PURPOSE-AND-SAFEGUARDS.md",
+    "sha256": "70909D30B37D28CE6FB7F3A265E74B8ADD4F425AF87865F999B7C21798A5229C"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/p2-database-results-20261014.json",
+    "sha256": "24EAF801E37207587BB6D6A4EEB4F7A3F838CA71AFAFC8A9B0DCFB65BCE84D42"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/p7-atomic-apply-local-20261014.json",
+    "sha256": "D8FE380455342EE2F394FB06B73AD446FA39928D0E1E2FFFCA8C806D0B297F34"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/p7-capacity-20261014.json",
+    "sha256": "027FE9FAB53857CE942AA6B636574B256E72E233613EF6F489A8514628621B02"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/p7-cleanup-migration-local-20261014.json",
+    "sha256": "723D0F3B3E3D6B1176180C3627AC123C4D811C76CA8BEBA07760DFE05B659AB7"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/p7-monitor-local-20261014.json",
+    "sha256": "1F6AA54B818ECA6351EC405A2D7F0D01636D4FF81FAE612DE87DCB0715A910BD"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-db-20261018.json",
+    "sha256": "BD07E5372DE7DBBDE42EFF4FDAA200B5AAC7DF3F6EE34F38C91B20B7C33C54A2"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-db-fixed-20261018.json",
+    "sha256": "908085D1E0E4DC82A463B87E94DB7D81BFAC1A33A3E073F9DC9B64561A89430E"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-http-20261018.json",
+    "sha256": "D015B85E12F88879C43C73B191292121D621D16300C591F37C8C9C335B65F178"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-http-fixed-20261018.json",
+    "sha256": "3F012F5B9A9CA3B37CADE83F083EAA13ADB4F08BB37DB2E8BBD07D2FEC3407B1"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-http-icon-index-20261018.json",
+    "sha256": "FF4FD445F2AEC088F5FB7EF6B50365664B49596E02979A2D6208CFB17DAE44B7"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-http-region-only-20261018.json",
+    "sha256": "3129080444C33257C5B1B90569EFBFBEACE0AAF9542111030F46D9F15B3A76FD"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-icon-index-live-visitor-20261018.png",
+    "sha256": "33E4040E0047B95B667AB5EA26817EAE38E073721DEC87DEDFD30A532F4505D4"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-icon-index-release-20261018.json",
+    "sha256": "5E78423B8D9F5C314E90422FB30A938B3D9BA07749FA57DC4E2F075381D54D7E"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-live-api-checks-20261018.json",
+    "sha256": "CC574D66073F7359B94438AFFC12D403EDE3C879CD87CB418A13A4ED98AFEE6F"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-live-browser-checks-20261018.json",
+    "sha256": "666B4D3B5CBF1744458182965C8A11A1237249AD1113FBCEED1C39381D2A69CA"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-live-game-search-20261018.png",
+    "sha256": "56406DE4902CE7C89D12057B1D056F5A0618AC2F6DF39283CA5AA680EAC52837"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-live-visitor-desktop-20261018.png",
+    "sha256": "B560B8FB8A814AB761E1157F5FD9C9D3D2F9192C38629FB9D111A1D25A0E5002"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-live-visitor-mobile-20261018.png",
+    "sha256": "D53359B1D13FC347F594A8CEB0FE66BDD033CE8D7C6E2DA320D60D2B4912A192"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-production-rollout-20261018.json",
+    "sha256": "09966BC8777866AF4EC4363E2A2ADDE583FF281553EA5D40C9A5FA32FB996B65"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-release-manifest-20261018.json",
+    "sha256": "38CDB3625640384E13A8FBABBC91AB02750E65FF90C2C00DF7FA0ABB6AB6B808"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-routing-browser-20261018.json",
+    "sha256": "CEF41BADDB378A8A922F422B87BF2C515D5354DCEB088AC17C8FCD70F618D374"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-search-20261018.json",
+    "sha256": "406AE69277D8789804A62C6A2A324A4DA31B6057596E2AC88E943DEB1653AEA4"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-vercel-bom1-20261018.png",
+    "sha256": "C750434017B7910C110E728C515AAF31CAF77846898BE83EE804D11762517EF8"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-vercel-code-deployment-20261018.png",
+    "sha256": "4BA9DF5E64A07F8277D4722BBCB7FFDB458806F2F7AA5881D4439BDDCAF30464"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/performance-vercel-region-deployment-20261018.png",
+    "sha256": "C5F4F54717A46702A6C3ABAB324F993B84132D0206E3D243AEE297F589449EF1"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-browser-20261018.json",
+    "sha256": "2F6577624FB92F087BB42338F33035DDB7370D64D1646FD92ADCEC6A19DD02B5"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-database-results-20261018.json",
+    "sha256": "C42C39F7225252461CE76A0F0BEE914DA22BCCDEEDEE88E6D7B87A3B77C149C2"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-db-apply-20261018.json",
+    "sha256": "010CEFDF1776FCEBE02350EDD9E775E6CF05CD58A836D6543314FD45AE878B89"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-db-check-20261018.json",
+    "sha256": "553B2F4B343BCD3E94A1FA82D10B40EED076D1F9489AAEFCE32C43C13246543E"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-production-20261018.json",
+    "sha256": "5D9325162E5627616490A9ECA5ED1152EF0CCC098B3386FEB98F300F1F0873FC"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-release-manifest-20261018.json",
+    "sha256": "BD08B87149B8EDC14E006DD9ECDF5CD1A0BF588A49A45EAD18F876FCAFAE32CE"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/profile-hearts-upload-review-20261018.json",
+    "sha256": "E3C6E52611E0D175C48E32587FE89DF6A5163DC6F3BF35B32E95BAE5C5B6B4D8"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/progress-db-apply-20261018.json",
+    "sha256": "303B38E9ADC53D01D8A89D37E4D5B4903D842ADD7594F52C23A93DAA8E92304C"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/progress-db-check-20261018.json",
+    "sha256": "836F755764E96AA730288682315F636B2C70BA3015777CC7FF040E5C3A6501B3"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/socials-contrast-live-20261018.json",
+    "sha256": "7368E6014FD6F422543894E0B431FAB52ABA04BE824E37CB59798616B1B7E748"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/socials-contrast-live-20261018.png",
+    "sha256": "B63C9AB9229160521C9ECC0A06AF5DEC6989F0A82DBA5D41CEE4EAF21C1029B7"
+  },
+  {
+    "path": "docs/accounts/profile/evidence/socials-contrast-local-20261018.json",
+    "sha256": "8817A48FC9801AD8E992C8BAA5DF82CE56905D1C1FEACDE4069C486460CCE675"
+  },
+  {
+    "path": "docs/accounts/profile/HEARTS.md",
+    "sha256": "DDB9E3B5BC8DEC92A916506160D5EFB36DCB7BDD6CFA0C14A7F1D3242CAB8237"
+  },
+  {
+    "path": "docs/accounts/profile/P1-CONTRACT-V2.md",
+    "sha256": "718BF9FDF6411962F8019A73C0EE3A3FE779CB8FBE57B37ACDCFE0315A057010"
+  },
+  {
+    "path": "docs/accounts/profile/P1-REVISED-REQUIREMENTS.md",
+    "sha256": "F3E9FC98AC3FE7117FC3FEDDC66AA5194C71294ECAA0FD0D25953C7835980035"
+  },
+  {
+    "path": "docs/accounts/profile/PERFORMANCE-AUDIT-20261018.md",
+    "sha256": "000D060C3B86790E6652A8E716239E24EB8894D52D48F9523D95BF8F47842AE7"
+  },
+  {
+    "path": "docs/accounts/profile/PERFORMANCE-FIXES-20261018.md",
+    "sha256": "69211DFE00668901DD9438702BDDB055F5A103A1FA46B865C16AB00ABB7B8CA1"
+  },
+  {
+    "path": "docs/accounts/profile/PERFORMANCE-ICON-INDEX-20261018.md",
+    "sha256": "B0519984A85BE92484BBABB1EF1EF4FE6C125C34D398DDD016B57863FF471A3A"
+  },
+  {
+    "path": "docs/accounts/profile/PHASE-LOG.md",
+    "sha256": "116CAD3F8101A41838BA533B83F490C935C07C7CB87376B4F2378F3C4FD45C48"
+  },
+  {
+    "path": "docs/accounts/profile/PROGRESS.md",
+    "sha256": "AE71C8C209ED14A55B736EDA14AFCE195D1BA3A4594B85B5B1B0A8BC5995971F"
+  },
+  {
+    "path": "docs/accounts/profile/README.md",
+    "sha256": "372B2F022E69F2FB1E3B15A87B316EE2CBD6FD1421DA9B069A89FF3156D76689"
+  },
+  {
+    "path": "docs/accounts/profile/references/OWNER-DASHBOARD-REQUIREMENTS.md",
+    "sha256": "EC67BCF96809EE73ED1ED1EB8207D7EB8D1F2D7785CCB2B15D9E1CEDFF0BC923"
+  },
+  {
+    "path": "docs/accounts/profile/references/README.md",
+    "sha256": "EEDBC0BA1F0BFC9FFBD81A01CF1A3DD369B315E04E306936B6C19D67D6950E38"
+  },
+  {
+    "path": "docs/accounts/profile/REGION-PICKER-AND-DOB-HELP.md",
+    "sha256": "8E6653BFD8D443A8DA309DC5C413E3BEE4E055B661050B42E2A166DB21A470FC"
+  },
+  {
+    "path": "docs/accounts/profile/SOCIALS-CONTRAST-FIX-20261018.md",
+    "sha256": "9EA379F3C43342D5C2B579CEB8BEE1580A881ECF1A884214B8F2DFA907F6A869"
+  },
+  {
+    "path": "docs/accounts/profile/UX-SPEC.md",
+    "sha256": "AE7D1770DBD263C96FF9623BD855A43A92E532A143E3ED31955EE6DC87D57B4B"
+  },
+  {
+    "path": "docs/CLEANUP-20261018.md",
+    "sha256": "3E599355DD650D8D21A5C0965CDF4A287221098D95790FE937170A72D97B0651"
+  },
+  {
+    "path": "docs/CONTENT-ARCHITECTURE-PLAN-20261018.md",
+    "sha256": "0596225C9AA7FB37ACB87F6132D3D6E8F3CF5614017BF7590FF226DB9842F530"
+  },
+  {
+    "path": "docs/content/C0-ACCEPTANCE.md",
+    "sha256": "B183DFB138177EC589C63B99BB9E6C614E2B41A770C1FACFE7843BB886B59271"
+  },
+  {
+    "path": "docs/content/C0-BLUEPRINT.md",
+    "sha256": "42C418292E09484B2035E39870333870318A24D8EE5EF883E71C47BC78AAC50A"
+  },
+  {
+    "path": "docs/content/C0-GUIDE-BRIEFS.md",
+    "sha256": "5C0D1A630A0E58CCF63BA9854359AEBDE419D6E885C8425B174058BFFA29F8B2"
+  },
+  {
+    "path": "docs/content/C0-SCHEMA-WORKFLOW.md",
+    "sha256": "735B01E7DAB959FE4D292B71EE3892ACD754EBDFD504BBAAE54D706644657467"
+  },
+  {
+    "path": "docs/content/C1-DELIVERY.md",
+    "sha256": "971814BB516AFB113D68C3E56C356ED56F1EA2EB8FEAC6340AB9F7EC3D047AC7"
+  },
+  {
+    "path": "docs/content/C1-GUIDE-ARTICLE-DELIVERY.md",
+    "sha256": "703E874D2E614BBFCEA87459D98F39B878A3024597A7D9DFBE3F62C548693E5F"
+  },
+  {
+    "path": "docs/content/C1-GUIDE-ARTICLE-DIRECTION.md",
+    "sha256": "B791DE6F34821021DA3AF3CCF891EC7BCED6F0A14EBC06F13B6BA7178ABF315C"
+  },
+  {
+    "path": "docs/content/C1-GUIDE-REQUEST-DELIVERY.md",
+    "sha256": "3FA9378504C4631D57AC5B9C711167B1FA2145FAA458E266973C539A18817A9C"
+  },
+  {
+    "path": "docs/content/C1-GUIDES-HOME-DELIVERY.md",
+    "sha256": "798632A88373E5F9746BB360041C42418644DD17A868BF6E53EB07AB25DB6A1E"
+  },
+  {
+    "path": "docs/content/C1-LISTINGS-REFINEMENT-DELIVERY.md",
+    "sha256": "F07C5D61D289F2D34870CCE8AC1B79B652066463E67DC72FEFCA94C2B5AB7D93"
+  },
+  {
+    "path": "docs/content/C1-MINECRAFT-TOPIC-DELIVERY.md",
+    "sha256": "3AD012DABE4E56946BA0AD1025AA0372BA6816FB0124F15356D9F4A44AF04EA4"
+  },
+  {
+    "path": "docs/content/C1-NEWS-DESK-DELIVERY.md",
+    "sha256": "BFA5305C74244DB2A4DA7D62683056E5A02D00BB46D52B4ED5F46E998D8B880C"
+  },
+  {
+    "path": "docs/content/C1-OWNER-APPROVAL.md",
+    "sha256": "2AB74D18B64BF1113D046CEE870915E28039A14C05EF559BE52D05555CCEB306"
+  },
+  {
+    "path": "docs/content/C1-ROUNDUP-ARTICLE-DELIVERY.md",
+    "sha256": "ACFA3454E07DEBAD10D957AC162CDEAFD84A75B86E0EEB5B520C8BB078BA617D"
+  },
+  {
+    "path": "docs/content/C2-BROWSER-CLOSURE.md",
+    "sha256": "34418B773011D49ACEB03BA5766AB724E9D6BC18A116D2A9968F4AECFB3E9C6B"
+  },
+  {
+    "path": "docs/content/C2-DELIVERY.md",
+    "sha256": "A3BBE75373E7F7783D8625BCCB7870F40E91A9DC74372E29B96CED57D3846876"
+  },
+  {
+    "path": "docs/content/C2-START-PROMPT.md",
+    "sha256": "215C63D8E4E8AD5F9CEF94AD67D9F413E7A31193E4B9953BD89131E7905F78E7"
+  },
+  {
+    "path": "docs/content/evidence/c1/apple-desktop.jpg",
+    "sha256": "1D7B86BA877BF7B8BB938AC022BBA4097E8E3E906A32B4E62B8104173BAAFB0C"
+  },
+  {
+    "path": "docs/content/evidence/c1/apple-mobile.jpg",
+    "sha256": "06CA9AC3949D499BCE67699B3444BBA5290D9693F2635E268F9F3546AC3FC365"
+  },
+  {
+    "path": "docs/content/evidence/c1/apple-review.jpg",
+    "sha256": "A13D2EDD8C5F003722A43525D7B53FEDD718AF5B66B77E669618323D2D1F956A"
+  },
+  {
+    "path": "docs/content/evidence/c1/browser-checks.json",
+    "sha256": "7C50F17253111929F684D06A2DD1B3E1DF72D580940082067BFEE78EE294FBE6"
+  },
+  {
+    "path": "docs/content/evidence/c1/clean-preview-desktop.jpg",
+    "sha256": "61C9C04810353B0BEE094056D0B6DAC95F38272A88A9B74EE01B508B1BDF22E4"
+  },
+  {
+    "path": "docs/content/evidence/c1/dev-server-error.log",
+    "sha256": "277E9E22BF19AF733741162FDEF848DB09AEEB85884E0BEF69F6761CA0D48FB0"
+  },
+  {
+    "path": "docs/content/evidence/c1/dev-server.log",
+    "sha256": "7F0F96FBDFEFA1C3416B185AA2515F03C163C618E0B879A18F75FFBE9D94C6D9"
+  },
+  {
+    "path": "docs/content/evidence/c1/empty-loading-mobile.jpg",
+    "sha256": "3EC504526F5AF3F34B96213733945864C820A5F1133BEBB0A3A982D02D62CA3A"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-artwork-dev-http.json",
+    "sha256": "44A001B99FF65E97D3E30875096CCC9F4AE517B576D14C9CD82416DD445DBE22"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-curves-progress-checks.json",
+    "sha256": "CDA96B517F850C53C19E60E8E15F6EA67FDFF1ED1276B6B56EF774CF31F56AD1"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-curves-progress-desktop.jpg",
+    "sha256": "FB63E5D317D370557299CF1E1A8ECD11100B61BFEFAD4636ED160811570811C8"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-curves-progress-mobile.jpg",
+    "sha256": "B8BF064CFF522DBE6886C88A8339AA5AB9FA904CB7C207E603D3648819A85B0A"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-desktop.jpg",
+    "sha256": "2D39CCD7CA7EF42877810C4539D272BBB1B8432FC0BC21C77DA2957CA5A28033"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-first-section-progress.jpg",
+    "sha256": "A83D32DE4F1FA3AAAA6D4CF6DFF899C4BAE1DE44FC6AB00EC16B2AE23D086974"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-focus-mobile.jpg",
+    "sha256": "0F8E1F6CD40E7DD9818504140C9ABC5E701EF251CED5BFE8951C9AE98B31DE34"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-frame-sync-desktop.jpg",
+    "sha256": "6212D18E8982812C2A7545E04A767816EC0E432B8DAEFD95859B81962F8EE5EA"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-browser.json",
+    "sha256": "09DF40B995ADCC68B2D3595B05898889CF1D27717DFB867155FBC4A9A7DCA70B"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-contrast.json",
+    "sha256": "DE3268606A1C9D428A6585CA88547A7A3E7B68A81B39B53E7E53CDD2C8D55240"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-desktop-reading.jpg",
+    "sha256": "CE9A0718DFD30EEFFD5723108452661AD1EA1C1A36A8A37A787FF4FA8B8F75DB"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-desktop-top.jpg",
+    "sha256": "F6EE9D0D803634451B0E598CBBEB1E9A384A7C38833C912A19B41A491D833686"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-desktop.jpg",
+    "sha256": "D4F516C0E4EA67605E9224450FFB093CAD2C202DE31DE1D0C276A6BC8BB1D06B"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-mobile-top.jpg",
+    "sha256": "7B438C786121B2228ADED7DCF0FB926A638D7505E4ADFE709522CF5F2C872C81"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-mobile.jpg",
+    "sha256": "40BCA6A9E93411C9812688E141DACB655A6E763458824F62BD63040B035D9025"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-illustrated-production.json",
+    "sha256": "462AACAA2E3FC131FCDA77809B0C0641ED3EC4687044576EBA907C6A685B1A7A"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-mobile.jpg",
+    "sha256": "42D4A858DC9B2A1A090B6DB47925648539890D86E8045771CFB0F831FBF43845"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-navbar-original-font-menu.jpg",
+    "sha256": "C3C8805BBDC517F18C66D4E8A25D85CDBB07B3870F3CDBB18E20F2A0AC61A108"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-navbar-pill-mobile.jpg",
+    "sha256": "259646C247C20689F4E8290A4D0FFC0248D977F55F2C7E33C5CD413889C8B706"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-ornaments-desktop.jpg",
+    "sha256": "9DA2AFC101B7A3C5BF012F6EB564F3EDCEF2B0F4A80F0F71A6166EA58AB97243"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-ornaments-mobile.jpg",
+    "sha256": "089960F59931CAC1FC075B3B2E99ECC80373108CEABCEE82846DE80EFA5DF764"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-request-writing-checks.json",
+    "sha256": "FDF7C8A9D2565826EE24E53E588CFEEBDA416AD13525D9AFCBEDCA88C74928A2"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-smooth-progress-desktop.jpg",
+    "sha256": "C302AB7071A2D98655CC211DAA2EFC9B0D77C053CC8C86CFBED203CC7A6A43A4"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-synced-curve-desktop.jpg",
+    "sha256": "9B3E59B66131BC3F3EAEE231E38BF8C920F5DE39A317344E53DA3121E8AAB776"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-synced-curve-mobile.jpg",
+    "sha256": "B990E9D72D3C39B556628F15A59C55C094A681E6B076662197798DBF58EF5DE9"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-theme-background-checks.json",
+    "sha256": "15977E5A0CB63883242090ED556B32CEAAF578CC4AD351A6AB1B3113056CC80F"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-theme-background-desktop.jpg",
+    "sha256": "3EDC703E129AB100003487DEF46E7A92874516ED0D338744CBE0668B82AF8DA0"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-theme-background-mobile.jpg",
+    "sha256": "C90BE29010042F56D5F8BA5E510A9D5DA951473F24A6D5610D0DB5180E6D250F"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-theme-background-review.jpg",
+    "sha256": "389BE448934C3865819BFE7A59FB9D65A830101DC291A6DDB013B896F0CA308C"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-themed-navbar-mobile.jpg",
+    "sha256": "1252F90F31D6D34E4D8C31DB75933B8FC45DBDC50B78BF267E7969964E3C00E4"
+  },
+  {
+    "path": "docs/content/evidence/c1/guide-white-before-footer.jpg",
+    "sha256": "C21E9DE025C334461201AB69A4A8BCB46ABADA8E480904294503A50ED00B07DC"
+  },
+  {
+    "path": "docs/content/evidence/c1/guides-desktop.jpg",
+    "sha256": "CFACEA7643FC7C91F3A91C6895588588D2624C2110E52DDF38121A10780A559E"
+  },
+  {
+    "path": "docs/content/evidence/c1/guides-home-library-checks.json",
+    "sha256": "504F989E427C1F9B5CCBCCA68122AEEECD508361CAB422422A554C4667C5B6D4"
+  },
+  {
+    "path": "docs/content/evidence/c1/guides-home-redesign-contrast.json",
+    "sha256": "6F3A3CF0BD20A2CA0615FAB5AEA1DD8B77ADEB37ED9ACDFDF62231C20FF80538"
+  },
+  {
+    "path": "docs/content/evidence/c1/guides-mobile.jpg",
+    "sha256": "21BDCA3F6BB77901CC1B7B9A80A58D49DD9FA653EC551A46C8BA1CE99D9A5384"
+  },
+  {
+    "path": "docs/content/evidence/c1/listings-compact-form-checks.json",
+    "sha256": "DBB87B9D69C5DCAB7A9E1CA29552AA257ECACBAC92014AFCF83084E7B8F5DBE5"
+  },
+  {
+    "path": "docs/content/evidence/c1/listings-compact-form-contrast.json",
+    "sha256": "FB91CE2E2C5B97DED5A7E856073D34B8C3EF8A635C8735FBF5ED40843A75C90D"
+  },
+  {
+    "path": "docs/content/evidence/c1/minecraft-desktop.jpg",
+    "sha256": "7320828F33984184C5F0F41D667DE1B73B7D4DC51AED2872A9777C14BEC5B099"
+  },
+  {
+    "path": "docs/content/evidence/c1/minecraft-mobile.jpg",
+    "sha256": "8F19AAD1E6097C9257370460CD40D5673C243A27F9A8FA05E8055B69CF3648AD"
+  },
+  {
+    "path": "docs/content/evidence/c1/minecraft-topic-checks.json",
+    "sha256": "B28C11C9F692A1A634A6BC9DEC024524C7407E551D0D81CB548D736C83104B31"
+  },
+  {
+    "path": "docs/content/evidence/c1/minecraft-topic-contrast.json",
+    "sha256": "0B1B97379128FF42F50B37827B17CEBF98AFC3FD11DAC4DD199BDE05DFDAA2BA"
+  },
+  {
+    "path": "docs/content/evidence/c1/navbar-hover-dark-section.jpg",
+    "sha256": "839E3DF8F12E802609F36DCA654A083DF90B7C20BEB53BF6F6DC5498CEDE5401"
+  },
+  {
+    "path": "docs/content/evidence/c1/navbar-scroll-white-transition.jpg",
+    "sha256": "03F1D021422A4A8F76192A253DBCB98907BB54939E6A5861C8ED7036543451F3"
+  },
+  {
+    "path": "docs/content/evidence/c1/news-desk-checks.json",
+    "sha256": "DB6F2F7CFE364690D7E6EBD9E4EBADAAE93DD2C62386892CE646AFC8E2F82845"
+  },
+  {
+    "path": "docs/content/evidence/c1/news-desk-contrast.json",
+    "sha256": "96710AF3D121C2BA54307EAE34FE81DC33F5D6F2F327B55BCC82EAB985E007B4"
+  },
+  {
+    "path": "docs/content/evidence/c1/news-desktop.jpg",
+    "sha256": "7259611EBD332FE34DD6058377D15EF73D6ED21F575F4CDDF53B173B3465BEC2"
+  },
+  {
+    "path": "docs/content/evidence/c1/news-mobile.jpg",
+    "sha256": "24251F4957AC17C70891D227270BB470A1DC98CDA9FD5DE15552E8A4CEAE7540"
+  },
+  {
+    "path": "docs/content/evidence/c1/overlay-mobile.jpg",
+    "sha256": "71FFDDA54AF85C78DB69AEA1F413A0D6D09BF3295EE68085A3C8FE53071DE7E0"
+  },
+  {
+    "path": "docs/content/evidence/c1/production-check-error.log",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "docs/content/evidence/c1/production-check.log",
+    "sha256": "DEA6E853AA72D554FB16F4DC0482DB72F975D599E72CF8E10F5EBD939A06886D"
+  },
+  {
+    "path": "docs/content/evidence/c1/production-http.json",
+    "sha256": "5F072EA8C178355FE31816E27699863B28E9E1D8546F51B31AE2BE6876DD80D3"
+  },
+  {
+    "path": "docs/content/evidence/c1/production-rsc.json",
+    "sha256": "750F2FBD75E8C0758F3F1D5EE254A9F7E657CFE22BA2DAA3D9B13EF1D71B5D0C"
+  },
+  {
+    "path": "docs/content/evidence/c1/review-desktop.jpg",
+    "sha256": "57844B83CE358CE7A686EC3D5313E1A5C8BCF2E5369D22453B976FA240E21517"
+  },
+  {
+    "path": "docs/content/evidence/c1/review-mobile.jpg",
+    "sha256": "806884CA8451BFEC6EFDF3472AA6656F7F00DD70E40CD5ADA5EAC1BD973BB89B"
+  },
+  {
+    "path": "docs/content/evidence/c1/roundup-desktop.jpg",
+    "sha256": "0FCD8CA250024343064B4A32A12ABB34C2EF89B3ADBBBE0BA8ACAE61630B6AA3"
+  },
+  {
+    "path": "docs/content/evidence/c1/roundup-mobile.jpg",
+    "sha256": "10FA694E742D5DB4EC4ABEDEA85422886A1BB3117A4980AF23BDB71B99AC47D2"
+  },
+  {
+    "path": "docs/content/evidence/c1/roundup-orange-contrast.json",
+    "sha256": "6C20D1F305A54DCD4D97CD7AF20A25C55CBFF5FCEE122F65392D935312C93ABD"
+  },
+  {
+    "path": "docs/content/evidence/c1/roundup-reference-contrast.json",
+    "sha256": "EB92B05E8C9698780E396970A9346E6E8DE06AC016CAB53E6D6AC77A314D73D5"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guide-1440.jpg",
+    "sha256": "DBF439E6989E0016190B61F8144B7A398016C3EE43526CA9BB67AC788746DF17"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guide-320.jpg",
+    "sha256": "DDA1764F524402C4EA1F63B4E7AAEC5A7244A7187B48ED35010BF3A11CB34C58"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guide-390.jpg",
+    "sha256": "421DD712AC5F0FA9D4F39510F93FC9BF202B6FDBC211E607DB67A0ED47610778"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guides-1440.jpg",
+    "sha256": "363BFCE42639B07D787D1CCDFB4818057034691484150605248DFFFD2ACB11EF"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guides-320.jpg",
+    "sha256": "A333566FC1E96031C1B66071AFD5505E055261B99A711509D2A6374851C5D247"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-guides-390.jpg",
+    "sha256": "0D16CE5A1EF3BDF33B7672638AAD55BEDC2B9AFDFF91049A73652FBFE4EC5C89"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-minecraft-1440.jpg",
+    "sha256": "2E87A6DB90339CAB4DD75C033060C9A5BB743B85835B38237F696D928BBCC1E6"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-minecraft-320.jpg",
+    "sha256": "435322ACBC08AEAEBD16434CF8BC65E84404CF9398C46E520FAC9C2A1D1B909A"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-minecraft-390.jpg",
+    "sha256": "30711A6F4A30C0D88807CA4AF802813FC13892BA59539DC0C9E45644C10EF958"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-news-1440.jpg",
+    "sha256": "4465774729072915A6D0C589D3E354212C141A9E2EA46F53F5906B1BF266FABE"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-news-320.jpg",
+    "sha256": "659578D9220B5D020D0CCF50D55AE199CD1324265DBF8A472B19AE18CDC92378"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-news-390.jpg",
+    "sha256": "25D4D03367FDF7944EAE6CD76BD29BF60F5FDBE33ED43ED3320F046DF6526BCB"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-roundup-1440.jpg",
+    "sha256": "3E3916D18AB6F882D7BC2A5F3B35AFDA7F5202848092ACDB310EBF9E0B1C5AB3"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-roundup-320.jpg",
+    "sha256": "6DB3C90DD7C165F1A25371855DB031202EA2239DDDBE79895B68DF1B76B4220E"
+  },
+  {
+    "path": "docs/content/evidence/c2/approved-roundup-390.jpg",
+    "sha256": "E6750B9E9BC6DBFABA2A68E36978CA58D865C4E9697292FF9F06A34307F17D55"
+  },
+  {
+    "path": "docs/content/evidence/c2/browser-checks.json",
+    "sha256": "FD1771E54A1C839CF3B8103873D402A8B7F412475720621EE2A2A4AAFBA5E83D"
+  },
+  {
+    "path": "docs/content/evidence/c2/catalog-empty-desktop.jpg",
+    "sha256": "05E55D4079D8B5CB9708DD42559B22CA637CC5621796F90892CFFF80DE98C637"
+  },
+  {
+    "path": "docs/content/evidence/c2/correction-desktop.jpg",
+    "sha256": "07906DE1F96745BC83D036824D18FD717F76CC51870D512C07755D09DB5A3D5A"
+  },
+  {
+    "path": "docs/content/evidence/c2/correction-mobile-final.jpg",
+    "sha256": "7557ECCCDC5E3A13C6F057CA9D20BEC6F961E360AB6559D198FD7B75A781B266"
+  },
+  {
+    "path": "docs/content/evidence/c2/desktop-discover.jpg",
+    "sha256": "DFF616BA71FA338D98403089DFEE5A96BD8CC22FB2721324800417CA0698E23B"
+  },
+  {
+    "path": "docs/content/evidence/c2/development-http.json",
+    "sha256": "CE9645B2599C6606A2B6FA58C3C897A0D0C85D5544F70E6DB9F864580842DA76"
+  },
+  {
+    "path": "docs/content/evidence/c2/final-news-desktop.jpg",
+    "sha256": "EFFEF129A1B7EAD9748071D334C548F2988314EC9EAAE1AA378AF08F93F03066"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-correction-1440.jpg",
+    "sha256": "D8B1D014D2309FC5B378F80510C21E56BC838485A17D15FA965C04FA3CFE307B"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-correction-320.jpg",
+    "sha256": "3BC616AE7F730FA81E2F953133A3AF01034B09BF3C98E2237CE74F3660AFAEB7"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-correction-390.jpg",
+    "sha256": "ECCB87284DE1E33AE15174372AF6CF2CC87869389F999FB061813E1A814E2965"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-guide-related-1440.jpg",
+    "sha256": "2D63A53C228D15E734A3389D6E40EBAB15D7F097670FB31BDB9C7ED9A435C24C"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-guide-related-390.jpg",
+    "sha256": "8CD2EEF59CC164222229401BEC1503211CEEFF2A87B9EE839066F1D2542A1CAE"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-guides-1440.jpg",
+    "sha256": "845EFD318BFDF59C3DF1A05CE35F0FE6D14D3576FF5143B5042E40A399F68A56"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-guides-320.jpg",
+    "sha256": "17BF395152C3C7CC71080774F46E97B9003408BE5742BC5884CD2AB56048E649"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-guides-390.jpg",
+    "sha256": "5CA64FDAD234621F2356896D9EA01C04B8450FFF746353533DF228F01494EA6A"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-news-1440.jpg",
+    "sha256": "7BF0CC7512C816DB8B5734A88562550C826F31889482316E75DA7FCB1B9ADFC3"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-news-320.jpg",
+    "sha256": "CB0347BBD3A77927B6CEE0B3EF0F073C86142682839D8FE1CD90CE07E7AC30A1"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-news-390.jpg",
+    "sha256": "64C0DCDE2F5C860FCD28520D176A5CC163CDBC0119D9DE0F78C59F036ED47477"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-roundup-1440.jpg",
+    "sha256": "CF752C8280A6DDC42CBA28CDE8EF9736D281B957DE4613698D6ECAEC25519FFC"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-roundup-320.jpg",
+    "sha256": "71292B3D20AF00575B7F60FF725C39B5F64B6CCCE18B2C5654228DA604F12A8B"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-roundup-390.jpg",
+    "sha256": "67BFBA6440ADAB254B4295C16B728EDE78ADC8085D1EF535E73EC8587E951644"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-story-1440.jpg",
+    "sha256": "271DF6D39DA644B39DD4541444EE68B6FD4E031D9EDD7547AD0760838F420739"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-story-320.jpg",
+    "sha256": "EB82F35D3BA4565DB33655299D106B4F510DB8BEC2006738BE6154E52B58C196"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-story-390.jpg",
+    "sha256": "E130435C7F6F43A930003223F9C4AEE6B85B301C5D586DC2AF102F63B7125D74"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-topic-creator-390.jpg",
+    "sha256": "44C1F6D82FFC76722020A6DFC7D28F64202AAAC9AB72315BB482C7F0B55EBF20"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-topic-esports-390.jpg",
+    "sha256": "4FDD7614F43EE71D583BB9122DDDACBCC7A28D4C8B8DAC2171A8F47E09ED08D2"
+  },
+  {
+    "path": "docs/content/evidence/c2/foundation-topic-minecraft-390.jpg",
+    "sha256": "3E920E42F20A5256105334FEAE6064019068DED2CFE49F5BFA5E06EBD99F75A0"
+  },
+  {
+    "path": "docs/content/evidence/c2/keyboard-code-mobile.jpg",
+    "sha256": "60B7D8C25CDC6C16D78D583A4482FC74CD6F5A6A624A42DDD2BE6AD46506200E"
+  },
+  {
+    "path": "docs/content/evidence/c2/mobile-menu.jpg",
+    "sha256": "B493D7777DB014B23C853D439A7AF9AE2C68E35A7C545B984FE63348337EC0F7"
+  },
+  {
+    "path": "docs/content/evidence/c2/production-http.json",
+    "sha256": "1B6E22092C54DBE606E057990B29201F397DA9C4691455B291D42D546CE4F904"
+  },
+  {
+    "path": "docs/content/evidence/c2/related-reading-mobile.jpg",
+    "sha256": "E2A69512EB201ED79C419870CAED653771C1C9D7CF7D91B5FF477BEAF7F67ECC"
+  },
+  {
+    "path": "docs/content/evidence/c2/worktree-preview-parity.json",
+    "sha256": "24E388CEA135E34D6E58CD851AEEFCB5B4F21CA916DC23E160D38FE3F9E44709"
+  },
+  {
+    "path": "docs/content/evidence/c3/baseline-status.txt",
+    "sha256": "9A2C1399613D808E69E0D21CC1F8DC4D9D614893FEECD689C193C0B2FA1FA821"
+  },
+  {
+    "path": "docs/content/PHASES.md",
+    "sha256": "A0874B24A45C5D5C504C8C3A971603C294BA0D1D8DDF50032D775308C9F2CA11"
+  },
+  {
+    "path": "docs/content/previews/guide-request-email.html",
+    "sha256": "583ACCDB2CB27C1B6695E34F7E2D90331A75C4EB0A232732C13A83F8C45C83C5"
+  },
+  {
+    "path": "docs/content/references/pastel-editorial-reference.jpg",
+    "sha256": "9A44EF211FB28ADB2904C2EA1FDEDE2CBA836F4A5AE950029BDCD862BE6752C2"
+  },
+  {
+    "path": "docs/content/REQUIREMENTS.md",
+    "sha256": "69DCC578B0A654916048B5F9639CFE7E269454A023AC41508CF4DF320E4AF153"
+  },
+  {
+    "path": "docs/README.md",
+    "sha256": "1474CDF3C9792F54E25C23DA9C36A983D8DC233809C87F67519E88A1FD38EBD4"
+  },
+  {
+    "path": "scripts/build-profile-game-icon-index.mjs",
+    "sha256": "2E6CA3B706ABFC340FFFAD43EF8354675B420D533C7294FD7998D558DAA1EC53"
+  },
+  {
+    "path": "scripts/check-content-c2-http.mjs",
+    "sha256": "E21E51A7653327051234F7D18A47015FBF5FC01354877D38A1B8E1794638D9C8"
+  },
+  {
+    "path": "scripts/prepare-game-editor-release.mjs",
+    "sha256": "8A3C3AEF345120165998B573A3B68C1DA667D17FD5D5D439DC1F194AA1CB5311"
+  },
+  {
+    "path": "scripts/prepare-profile-expanded-catalog.mjs",
+    "sha256": "DE6B0BD9CF2461CA884D87CCDE0D5807D1F458BD67AF42D8714EE14B42237E49"
+  },
+  {
+    "path": "scripts/prepare-profile-hearts-release.mjs",
+    "sha256": "A219AD270F200BD0746D70AA5FF7AC66A3B6ED7C5DB4ADDCD4168141E0FAF036"
+  },
+  {
+    "path": "scripts/profile-hearts-db.mjs",
+    "sha256": "33AFFFC33E02E8BD0B79D656FD91D74312A4226C1B2FDB521AE38FA510F6B564"
+  },
+  {
+    "path": "scripts/profile-http-performance-audit.mjs",
+    "sha256": "8CF87FBB1D0FCF4E205FBFCFB990035A282751DAB2E414824584578F9275DB7F"
+  },
+  {
+    "path": "scripts/profile-owner-diagnostic.mjs",
+    "sha256": "5F9D69A078952F39F487FE29F6666CD2BAFE7BADB92E08E53D0E06C75F050A26"
+  },
+  {
+    "path": "scripts/profile-performance-audit.mjs",
+    "sha256": "C3F987BDBB48ED6D29A55E99EF7910D4974470D5C0AFAB3BE02A729E5C81FDE9"
+  },
+  {
+    "path": "scripts/profile-pool-check.mjs",
+    "sha256": "BC23290A315427E1E2C366CBEC7729D83EEE749143DFA962A52F4BEF1D770206"
+  },
+  {
+    "path": "scripts/profile-progress-db.mjs",
+    "sha256": "0C3600C970D53D9454633155A0A24B20852223CC8AA3DFD7C8C2B59B38523EB2"
+  },
+  {
+    "path": "scripts/profile-search-performance-audit.mjs",
+    "sha256": "29C05225F1C03B873D4A60B128768601AADA7F912B382BA4AA8B89E4642B7ABA"
+  },
+  {
+    "path": "scripts/refresh-profile-popular-games.mjs",
+    "sha256": "84311AA7C1D65605395FE43130389F2384F74A2BC489CAC70ECAB58775A502B7"
+  },
+  {
+    "path": "src/app/account/navigation/route.ts",
+    "sha256": "46B2EBC5196385F76331375FF7089BB95436444A43526801A17AC78A3ECCD816"
+  },
+  {
+    "path": "src/app/dev/content-c1/[[...view]]/page.tsx",
+    "sha256": "469759421683E095D1B0DC52F311FEBCC829870C5B0D0C069092B924766063C5"
+  },
+  {
+    "path": "src/app/dev/content-c1/artwork/[asset]/route.ts",
+    "sha256": "44B454E67A12C3EC3F71A2EFE5E4E79F1281B120A6428EBA3A6E812C7490D8EB"
+  },
+  {
+    "path": "src/app/guides/[topic]/[slug]/page.tsx",
+    "sha256": "DC2008CA2DD08FA7B2FDDC15A99CBFB6ECD852A927F167F7084A2F7B27F9782D"
+  },
+  {
+    "path": "src/app/guides/[topic]/page.tsx",
+    "sha256": "3905C4B3D7462D9C37E72AF847246893C633098B4AC362A3F4788FCBD2082D82"
+  },
+  {
+    "path": "src/app/guides/page.tsx",
+    "sha256": "9D78CAADDBF295665F32EA6CC1B92147AE68CC2E28067097C66D48B6E366F7E2"
+  },
+  {
+    "path": "src/app/home.css",
+    "sha256": "46D08DF9CC7C1DF730293A3872892CC75A8C0B2CD080E0C6B61C8804D2FB06A8"
+  },
+  {
+    "path": "src/app/layout.tsx",
+    "sha256": "CA8F991A6DC7C08386D21C0EE6476F948D0332BD07CD523694C3EB9AB96FFC1E"
+  },
+  {
+    "path": "src/app/news/[desk]/[slug]/page.tsx",
+    "sha256": "D6F69438DE65A04A3146BDDEF1BB03BB8C2C4D2B3A1A33DB81342DB44BA355A1"
+  },
+  {
+    "path": "src/app/news/[desk]/page.tsx",
+    "sha256": "73F8054265A5B43AF81A4E4CAC570AD5042A5BA0978F3BB472F935AB1939E87C"
+  },
+  {
+    "path": "src/app/news/page.tsx",
+    "sha256": "798FE73B32365A83D8D0923C81D130CAE14FB5E39BFC0FF452F4DF53934DE990"
+  },
+  {
+    "path": "src/app/sitemap.ts",
+    "sha256": "7B1A0564A325A6F91C0388E2252CAEA01610CFCE6FAC4BB3868435E9F71E7F18"
+  },
+  {
+    "path": "src/components/account/profile-design/persistent-owner-dashboard.tsx",
+    "sha256": "846A8160D53BC0A394A100711E5E1DB6F8E85311038AB00B04CFAA93B726F662"
+  },
+  {
+    "path": "src/components/account/profile-design/persistent-profile-visitor.tsx",
+    "sha256": "5C0E0A494DBF6FB9764A44BB6B12CC6563CE1F3A5857852D70F1DCABBFB4D894"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-backend-model.ts",
+    "sha256": "40FF5B3C76E1A0B3B7955D133CC1C3B603C8F55570B1E601B6B55A388299EFA7"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-dirty-state.ts",
+    "sha256": "E3DE9797E3E3927C44DE7D72E2B66B7F0C3D3EEE855067C4FA98401E1AF1B68F"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-game-image.tsx",
+    "sha256": "5D6E6FAD2AC14BD08A23D754D479DC6EB69825776CF9FF698474ACE2C5BE2F73"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-game-picker.module.css",
+    "sha256": "741914168B6059D44F009E958F3964909FC409C7ED933C9CCC4013F12EE592A0"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-game-picker.tsx",
+    "sha256": "8399FF031EB8ED029D50F71F2844BF8C11AC7BBD167D588DB7E910F2780AD971"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-game-stat-kind.ts",
+    "sha256": "00D7199405D08AB1D3EF66E02D5AF621B77E5172CB4492529C4699A494379BAC"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-game-widgets.tsx",
+    "sha256": "7D16381868499F3E34ABB9E91084926212466A4A06F8B5B3640BD95FD48E5086"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-games-model.ts",
+    "sha256": "C44B30576A7EB018065820C1EEA1046033E83810007F58F4086855D609980496"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-glass-overview.tsx",
+    "sha256": "D4275CE185DD3F4AB7754D978E88E75E873BAE112983DC95362F72C1FDF7C31A"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-heart-button.tsx",
+    "sha256": "41BD328727072571A5ACB9818BF6777F762B772FD565801B96ACC6612D8581AA"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-music-activity.module.css",
+    "sha256": "0700619173B2E25FC0FBABA86A65209B96CC165CB05175BA6136E5CD4609246C"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-music-activity.tsx",
+    "sha256": "05CB4F1A8891D5B56CD3DF06E7000F63EA9F4A4BDEE76047C180D5D9CB4BF466"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-my-games.module.css",
+    "sha256": "0F03E9DDC10345D94B45C15016DCBF2C99E622DA28062386D0D26B8790E2FA69"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-my-games.tsx",
+    "sha256": "7C2CF52EE11831D88E26BCB2269420713CD329017F830F0A1359BE0B6BC4298F"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-navigation-model.ts",
+    "sha256": "D0A4E4A77A2F7437523E8A4CE7CCCA81D1F8126ABA7AA0D4C8999D6954D3E13F"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-progress-journey.tsx",
+    "sha256": "76358EBF31C9C4C128A9EA217133304D38778042079A04363B1744F62DC34ADB"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-progress.module.css",
+    "sha256": "474B9ADC8DA377272C06C68C613642D7449DEA937B677A6326039A66429533BD"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-progress.tsx",
+    "sha256": "A2860E4257C3E03CE403B6D79A48624E790E1C3A5A559B8ED494B557478A439C"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-safe-preview.tsx",
+    "sha256": "3EF4EF87034DF040F64CD70C13BC038B1C5F561DE8A7D34B8D84BE570BA5CEF1"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-social-rail.module.css",
+    "sha256": "598473E173489E099FB0287638A9375BD48DDA1216C740FEFEB0A0CE19C07466"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-social-rail.tsx",
+    "sha256": "75490C4D232685D7F955DD5BAD2442E305111E649448808E741852893D357378"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-socials.module.css",
+    "sha256": "B6355EA6E51C2C9FC316A56A47E1FDD684391B02E769215B6032AD6EFCE26BD9"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-visitor.module.css",
+    "sha256": "71ADC176B0CA155478B55CF1A047043D8B47E9773D99C97826B5D0AC98A72BD1"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-website-level.module.css",
+    "sha256": "D99B9FB3EBD751DC827A617167EFFFD4532AA99BB83B39BE6F770130DFE75A57"
+  },
+  {
+    "path": "src/components/account/profile-design/profile-website-level.tsx",
+    "sha256": "C7493F7BD5C4FB7BB9C0290A1150891AA63A520C4993A7110C69B84B89B6C0AC"
+  },
+  {
+    "path": "src/components/accounts/profile-menu.tsx",
+    "sha256": "B5CA587104E18E5624B217CA47BB17DE350C3FBE6996BF24CBD86F865AD21293"
+  },
+  {
+    "path": "src/components/accounts/use-navbar-account.ts",
+    "sha256": "9ED90899FB77022D313571A5B7387DB70CC2C45DCB622F49202F20A038286549"
+  },
+  {
+    "path": "src/components/accounts/use-navbar-panel-tone.ts",
+    "sha256": "B73182B348FF2CD9C5E863E6B7F1CF02F59D0808DFE5D5DE07FADC4E714B327A"
+  },
+  {
+    "path": "src/components/content/blocks.tsx",
+    "sha256": "CD1318A773050450B9928BDB794C6C85604FE0158C48B8125039D650773E3C5D"
+  },
+  {
+    "path": "src/components/content/catalog.tsx",
+    "sha256": "6B4F58F9E1622D66BB5C01B5002CAC7E30D5934C7029B55FC30AF7F16FB44F70"
+  },
+  {
+    "path": "src/components/content/content.module.css",
+    "sha256": "F98D7798C3AF535D6031C06D43B0B908BA931E9F05639B07A6C87D25545ED6F2"
+  },
+  {
+    "path": "src/components/content/landscape.tsx",
+    "sha256": "7FBAC1FC420290396E9AA228D0BFBFF25CD05B00ABD14BFCAA90448243852A0F"
+  },
+  {
+    "path": "src/components/content/pages.tsx",
+    "sha256": "1653D5D97811624B5689DAC21E7BF2F32222DAFB23CDA0ED2C9A909817C08301"
+  },
+  {
+    "path": "src/components/dev/content-c1/content-listings.module.css",
+    "sha256": "BDE40117B45198C2E5700C4BDA4FC5E8BE370BCD636B3C8C6B93E629B294A07A"
+  },
+  {
+    "path": "src/components/dev/content-c1/content-listings.tsx",
+    "sha256": "8DD1C37D2E796EFA03E1DC5502579FE68EE6F25DAE54B7587D66B59EB5809D9E"
+  },
+  {
+    "path": "src/components/dev/content-c1/content-prototype.module.css",
+    "sha256": "362088764945649A43E4908476B0CB6CC4E89759275C255153D9BB0A28809A75"
+  },
+  {
+    "path": "src/components/dev/content-c1/content-prototype.tsx",
+    "sha256": "2864BA5FBD52B7E09B796D7C7B600B7C7FDA652691532078BB33132A3A88ECC8"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-article.module.css",
+    "sha256": "72983DC9324C0404723804A65723458E10ED590174AB97DA71CF6BE4246FBF8E"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-article.tsx",
+    "sha256": "E7E27DD3FBBA7E6B0FAB69E211A57955176A2E33BC887283AA166D900A88DC88"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-contents.tsx",
+    "sha256": "0FC3DB110ADC26BDB72393A0FA853A1A0FB75C776C77DE12518D2232F7BF8D59"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-home-briefs.ts",
+    "sha256": "3721F291D0FED56AD3336C3E63D6D2BDF3C0B6FFCEA3710203DB11F93A382ECE"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-library-model.ts",
+    "sha256": "8996AB6CD4041AB99E5BC6F53B18BB16B6BE3C7FF47A9C27432A4DD493101F50"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-request-email.ts",
+    "sha256": "7BBC96008DF10778A02E7F248F08B42568E03ACA5FA45655F4A553F5AC6C574B"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-request-preview.tsx",
+    "sha256": "2DC80D43D5AFB6B40684EE032EFBBB976D0643EB944EEF838E9624D72B09561A"
+  },
+  {
+    "path": "src/components/dev/content-c1/guide-theme-backdrop.tsx",
+    "sha256": "3EAAC6ADB97178D848A277CC30EBD823BEC8C8330B490CD53C5E97F1B61F5105"
+  },
+  {
+    "path": "src/components/dev/content-c1/guides-home.module.css",
+    "sha256": "D80B91A3148FB65AF89725D0EC4DAFAB9FBF5D187E213EA5518EAE36D85251EA"
+  },
+  {
+    "path": "src/components/dev/content-c1/guides-home.tsx",
+    "sha256": "2068722B29704B116319C0C0B6235887AB489A89A2B05DE329B7A134189A6171"
+  },
+  {
+    "path": "src/components/dev/content-c1/guides-library.tsx",
+    "sha256": "03B539404A1ACB0F4A392217567DBF1DDBEC0922A802AFFEF524329A8AE6ABBA"
+  },
+  {
+    "path": "src/components/dev/content-c1/library-select.tsx",
+    "sha256": "FD6BEA4E1B34A23B4053CC50D54B3674CA72238ACD197776635E0AE52E083EAB"
+  },
+  {
+    "path": "src/components/dev/content-c1/minecraft-guides.module.css",
+    "sha256": "E4CD9EA7F50983F82AC16F637B6D5D5742440D6E19D64A32E89F5E5583D039D0"
+  },
+  {
+    "path": "src/components/dev/content-c1/minecraft-guides.tsx",
+    "sha256": "52D5504B617BA13A245270C2D4B5F3D09C834CB3BE3935A2CF7BF82F569D2FB5"
+  },
+  {
+    "path": "src/components/dev/content-c1/news-home.module.css",
+    "sha256": "4C0F7A4C2635BFA4BC92347545ED5C0E1020670C39B897C1264F925DC1A10472"
+  },
+  {
+    "path": "src/components/dev/content-c1/news-home.tsx",
+    "sha256": "AD903DD77094875E0E6D7011478EA3728CB652995471A5ACC7DEDEB5183BDEE0"
+  },
+  {
+    "path": "src/components/dev/content-c1/roundup-article.module.css",
+    "sha256": "40052FF9F4CB01E4FED1CD528D9C85F2A5B4A0BC893A839C2FF18F2B8606BB2F"
+  },
+  {
+    "path": "src/components/dev/content-c1/roundup-article.tsx",
+    "sha256": "DFE793F1DF9D4A76A0611958804EA1FF2E8186D5BB2787C7C7C019878E739787"
+  },
+  {
+    "path": "src/components/dev/content-c2/fixtures.ts",
+    "sha256": "E0F4266192757048D2768A36E8830100B1C3F7FF8A96B025B909FE29ECBB5365"
+  },
+  {
+    "path": "src/components/dev/content-c2/preview.tsx",
+    "sha256": "97A29C92B4F22767218DDD48D3C2972F0EFD871D5F479C94776D427B7D013F34"
+  },
+  {
+    "path": "src/components/site-header.tsx",
+    "sha256": "5BE5E68D548D82945EF655CDECF0701B876D3F2B03879FA6AE85649EECD19C9D"
+  },
+  {
+    "path": "src/content/editorial/records.ts",
+    "sha256": "9F5C50FD7CA2003A6F6300A391B9272788B1A4EB5C4EEE3D452E1D7B28BFAF98"
+  },
+  {
+    "path": "src/content/profile-game-icon-index.json",
+    "sha256": "F1EFC66D0F8C291A6C15F64F4B8604B41E57B2BABA5BEB1781B4C6CD73A701B9"
+  },
+  {
+    "path": "src/lib/content/discovery.ts",
+    "sha256": "156E93AE842728DBBD0A3BA61D345B4C3A24B030FBB226A47B8F99BD97336161"
+  },
+  {
+    "path": "src/lib/content/metadata.ts",
+    "sha256": "1160CBC119EAFA12DE5EE33DC399936DB0A53EB9F780217A253A52A1390CFE45"
+  },
+  {
+    "path": "src/lib/content/policy.ts",
+    "sha256": "62490BE7061986FCA40B0D0381496C44F2D556F5E385133DE1833F922D016032"
+  },
+  {
+    "path": "src/lib/content/registry.ts",
+    "sha256": "9CB45A787384D9A2CFB54007B274CE3B2AB2BC3B11976F6EA12A4E7A36697E13"
+  },
+  {
+    "path": "src/lib/content/routes.tsx",
+    "sha256": "49DFC6CDA63C7ECCBC6A76FAB7DD788E08108EAA9BEA7C425FCE4261476E55D6"
+  },
+  {
+    "path": "src/lib/content/schema.ts",
+    "sha256": "D4CFE537EC5277E4BB8A907F985F1CC90895381DFD17DF2A905252041DE3FD74"
+  },
+  {
+    "path": "src/lib/content/types.ts",
+    "sha256": "4EA2577845911814089B410E87D4D02B75C88BB9C113EE4729350F2335AC5AB5"
+  },
+  {
+    "path": "src/lib/member-profile/api.mjs",
+    "sha256": "2D8CBBEE59B13B9B9CBB97452FE77125E1E64262572F2EDECD8796DC9E1DD499"
+  },
+  {
+    "path": "src/lib/member-profile/bundled-library-games.mjs",
+    "sha256": "E7FD2F37CDF7B4AD1BB46F01929C0F5BD315D35E843CB876FD2BA03C689B59FE"
+  },
+  {
+    "path": "src/lib/member-profile/catalog-registration.mjs",
+    "sha256": "955C1822CAAFEE07A50435753146B5AC9344AE65F4545900547E5B4449D9C25E"
+  },
+  {
+    "path": "src/lib/member-profile/current-game-icons.mjs",
+    "sha256": "828977F12325DF49CF0D8EABB2C40DEEFC05FC568FAD15FD211CF05FC5047B0A"
+  },
+  {
+    "path": "src/lib/member-profile/game-batch-review.mjs",
+    "sha256": "B87DB856B07E55D956C47C94D6EF36C950D61E6DB3FB8ED885F91B8BB2304A44"
+  },
+  {
+    "path": "src/lib/member-profile/game-metadata.mjs",
+    "sha256": "0D9F81DAF4E1E63F52A4177A51CC598F6C0E0A0EF63E45814D6F468E0CC9E575"
+  },
+  {
+    "path": "src/lib/member-profile/game-rank-system.mjs",
+    "sha256": "D41797B2A3CBCE3C531DDC8D0322DBCB313D780BD78A2A4DD8CDBF292268D53B"
+  },
+  {
+    "path": "src/lib/member-profile/game-search-service.mjs",
+    "sha256": "3869100379F94946CB8AED7E9A11447AAA89A7D374125ADEAD02AA2394232BC4"
+  },
+  {
+    "path": "src/lib/member-profile/hearts.mjs",
+    "sha256": "68D4401BF8F82B6A823013FF047FAC77022013B4B032AD1AC4F4FA132CD78136"
+  },
+  {
+    "path": "src/lib/member-profile/library-statistics.mjs",
+    "sha256": "77E09F412669D6BBA922F62ECD7F3C962434F421D87192509B9CD5B5E93EBBFE"
+  },
+  {
+    "path": "src/lib/member-profile/mobile-games.mjs",
+    "sha256": "91521D37638E7FF85CB8DC64DC4128AD3DB90DA277036DD6440D06207418179D"
+  },
+  {
+    "path": "src/lib/member-profile/progress.d.mts",
+    "sha256": "B5C3BCFB97354CD2D9F8CF78D6889EA1437B840DD51D28746273AAC39963C402"
+  },
+  {
+    "path": "src/lib/member-profile/progress.mjs",
+    "sha256": "0E8A8746FF63FD27E9DA595D0E51BF3E125DE1C044BFDA7229763A149F852C82"
+  },
+  {
+    "path": "src/lib/member-profile/public-game-details.mjs",
+    "sha256": "16317202C19DA3A4265F1D2FEB46DD4704E04727E6BCDCF9323C4C520D2146C0"
+  },
+  {
+    "path": "src/lib/member-profile/repository.mjs",
+    "sha256": "764ED2BDA0FA19563752ED7B8FB891FF56C48F250FF4942DB6514A85BF4BDB5E"
+  },
+  {
+    "path": "src/lib/member-profile/steam-import.mjs",
+    "sha256": "6E98C2EDCE24A0785CE503524ADDE0CF9DCCCFD40DB71DBC51F8BB2A81B9EA0B"
+  },
+  {
+    "path": "src/lib/member-profile/validation.mjs",
+    "sha256": "3EA6EDE704995693E375E162A144AB1D695F9485AA712C4F377D6199EAB55762"
+  },
+  {
+    "path": "src/proxy.ts",
+    "sha256": "1E9328BA424BC08A40A4A13302757C20892150BE832E14D084739A8228811765"
+  },
+  {
+    "path": "supabase/migrations/20261018090000_member_profile_progress.sql",
+    "sha256": "A46AECF16C552FC85FA993798E63D8DFB2ECF0DC09DD8CA9E4DB059191ABCFBE"
+  },
+  {
+    "path": "supabase/migrations/20261018134344_member_profile_hearts.sql",
+    "sha256": "A2A48A769B234FA99319758C24012AD8859E6E7645CA3F9AB68B998F15B3A684"
+  },
+  {
+    "path": "supabase/migrations/20261018141159_member_profile_self_hearts.sql",
+    "sha256": "E3D09DC4C8630C406BC0AE9A46C9E8DC77551AC91D3352A5FF355EB53771DCB2"
+  },
+  {
+    "path": "supabase/migrations/20261019090000_member_profile_progress_choice.sql",
+    "sha256": "2F1036B4B4DD7665DEF55B335E46347E5BFEC27CF8DC11885EB04A7CFC2DC0BC"
+  },
+  {
+    "path": "supabase/migrations/20261019093000_member_profile_library_preferences.sql",
+    "sha256": "55543AFF8780CEE2C863086D838272E6F0EDD097130FD43A8BB28B70EBD22D27"
+  },
+  {
+    "path": "tests/content-c1-isolation.test.mjs",
+    "sha256": "B3BB2231E57A52202DDFDA2DC56E77E35FF24045696B4BFB2BD9722061D3817A"
+  },
+  {
+    "path": "tests/content-c2.test.mjs",
+    "sha256": "069445259C2AE08C0CD82763E4A5FE8D2672F20FCD4B2475547994A31B26B442"
+  },
+  {
+    "path": "tests/guide-library.test.mjs",
+    "sha256": "DC48FFA2D02A915503A08516AD66F26541BB092659AB64934D9EE38F0DCCD2D4"
+  },
+  {
+    "path": "tests/guide-request-email.test.mjs",
+    "sha256": "E21F48A4DCF0BD557B7641CCBE7E026562D396B610D7463C3B3F23A5B7AF4773"
+  },
+  {
+    "path": "tests/navbar-panel-tone.test.mjs",
+    "sha256": "96D59D587A88A6081590D7EDDE9FD7F01312382CC9A6592E370E92E7CF4ACC9D"
+  },
+  {
+    "path": "tests/profile-bundled-library-games.test.mjs",
+    "sha256": "1D0F4CD9A7C29CC8067B53CF7F71CE01713AD81F413380C43D93A95E3D7A3F5A"
+  },
+  {
+    "path": "tests/profile-catalog-registration.test.mjs",
+    "sha256": "1D9595D56A18D3F9A4DB85A515C11597221D81B41601EB7BE470CDB1F41271C2"
+  },
+  {
+    "path": "tests/profile-dirty-state.test.mjs",
+    "sha256": "75EDE432ECE6450148633973F211EFE0EB218EC5B6E48679F8D02E3FFF7FF01B"
+  },
+  {
+    "path": "tests/profile-game-batch-review.test.mjs",
+    "sha256": "290B84120BD7C424EA1FA94F6C0E9980BA01F74A4024C88B6C5756DD201C0F35"
+  },
+  {
+    "path": "tests/profile-game-icon-index.test.mjs",
+    "sha256": "B3D5DC23CCC6CA0EA6330251037A8C53DAFCA030D086B550B06BE81A355C055A"
+  },
+  {
+    "path": "tests/profile-game-search-performance.test.mjs",
+    "sha256": "92E5E93157033763BD2AADCD747AD13907C424E6A883574FA75F3098B73E2B58"
+  },
+  {
+    "path": "tests/profile-game-search.test.mjs",
+    "sha256": "942219892547ADC5A1EC866CE7D544B1CC3B866BBDB4DC693766DE440D220B37"
+  },
+  {
+    "path": "tests/profile-hearts-api.test.mjs",
+    "sha256": "8CD8345BBC6FE70D4A8566CF308D670E1E5B39BF098BF189271B39718365FF53"
+  },
+  {
+    "path": "tests/profile-library-statistics.test.mjs",
+    "sha256": "6B580B5AE024CF6E17D302C6DB96D94B67317F67FCFE64BD8F56FBE293EF7599"
+  },
+  {
+    "path": "tests/profile-mobile-games.test.mjs",
+    "sha256": "B8302C62C21362B4E9A7339EA12377A0E35195D3F990BF95B1280F648DE390BD"
+  },
+  {
+    "path": "tests/profile-p2-database.test.mjs",
+    "sha256": "84D8FAA4E29D72F858968936C93EA0DE4BA5C98E2FD65D4AF2BD8BC058C9B713"
+  },
+  {
+    "path": "tests/profile-performance-api.test.mjs",
+    "sha256": "5AD04BC897C6A10E2D0E4672054433EAC222A3216753DF45B97FAF48BD1D14C8"
+  },
+  {
+    "path": "tests/profile-performance-db.test.mjs",
+    "sha256": "8C0AE130F0244FC7B1B555626BBAC2A6081512AFB7543ECA84ED1F6CA566B769"
+  },
+  {
+    "path": "tests/profile-progress.test.mjs",
+    "sha256": "B07C12CD15B13535DDC5A0553B32ACC680E037AE0506C95FAA9A4247CE337B4A"
+  },
+  {
+    "path": "tests/profile-public-game-details.test.mjs",
+    "sha256": "C2964406DDC7CC4F060F0C28C9CEE8FEA52B9048B6C070137D3FC41A4EA59DA7"
+  },
+  {
+    "path": "vercel.json",
+    "sha256": "CA3A936A0E042D233622A92E57521E445F45C6D280A690B7E1A7A9B286839DBE"
+  }
+]

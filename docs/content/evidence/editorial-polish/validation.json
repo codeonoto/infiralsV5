@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-10-19T18:10:50.372Z",
+  "tests": {
+    "passed": 75,
+    "failed": 0,
+    "command": "node --test tests/content-c1-isolation.test.mjs tests/content-c2.test.mjs tests/content-c3.test.mjs tests/content-c4.test.mjs tests/content-c5.test.mjs tests/content-covers.test.mjs tests/content-editorial-polish.test.mjs tests/guide-library.test.mjs tests/guide-request-email.test.mjs tests/navbar-panel-tone.test.mjs"
+  },
+  "lint": {
+    "exitCode": 0,
+    "errors": 0,
+    "existingWarnings": 1,
+    "warning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+  },
+  "typecheck": {
+    "exitCode": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "command": "npm run build -- --webpack",
+    "isolatedDist": ".next-profile-p4"
+  },
+  "http": {
+    "development": 84,
+    "production": 112
+  },
+  "publication": {
+    "eligiblePaths": 0,
+    "publishedAt": null,
+    "release": null
+  },
+  "manualGuideWorkflowChecks": "owner-deferred"
+}

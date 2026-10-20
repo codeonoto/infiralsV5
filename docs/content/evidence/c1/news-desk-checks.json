@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-19",
+  "scope": "C1 broader News desk + Minecraft outline section anchor",
+  "newsCoverage": [
+    "Minecraft",
+    "Creators",
+    "Esports"
+  ],
+  "newsFormatPreview": "Existing esports weekly roundup only; not a published report",
+  "removed": [
+    "Calendar/newspaper hero collage",
+    "Edition archive",
+    "Closing guide CTA"
+  ],
+  "minecraftControl": {
+    "label": "Minecraft / Java Edition",
+    "treatment": "Outlined anchor",
+    "href": "#minecraft-guides",
+    "targetPresent": true
+  },
+  "checks": {
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "fullLint": {
+      "errors": 0,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    "existingTests": {
+      "passed": 36,
+      "failed": 0
+    },
+    "isolatedWebpackBuild": {
+      "result": "passed",
+      "staticPages": 42
+    },
+    "http": {
+      "allFiveViews": 200,
+      "noindex": true,
+      "broadNewsHeadline": true,
+      "threeCoverageLabels": true,
+      "latestStories": true,
+      "roundupLink": true,
+      "removedSectionsAbsent": true
+    },
+    "contrast": {
+      "selectedPairs": 12,
+      "minimumRatio": 4.984
+    },
+    "browser": {
+      "status": "unavailable",
+      "reason": "Local browser use is disabled in Work settings",
+      "freshScreenshots": "pending",
+      "renderedLayoutFocusHashScrolling": "pending"
+    }
+  },
+  "ownerVisualApproval": "pending",
+  "c2": "not started"
+}

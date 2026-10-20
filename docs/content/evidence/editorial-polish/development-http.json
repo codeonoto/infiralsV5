@@ -1,0 +1,547 @@
+{
+  "checkedAt": "2026-10-19T18:01:26.843Z",
+  "origin": "http://localhost:3003",
+  "mode": "local development",
+  "checks": [
+    {
+      "path": "/guides",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/minecraft",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/minecraft",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/creator",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/creator",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/esports",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/esports",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/no-such-topic",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/no-such-topic",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/unknown/no-such-story",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news/unknown/no-such-story",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/preview",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/preview",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup/child",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup/child",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides?query=test",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/guides?query=test",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news?topic=esports",
+      "rsc": false,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/news?topic=esports",
+      "rsc": true,
+      "status": 404,
+      "bytes": 0,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "canonicalPreserved": true,
+      "newNavHidden": true
+    },
+    {
+      "path": "/blog/gaming-stress-and-finding-balance",
+      "status": 200,
+      "canonicalPreserved": true,
+      "newNavHidden": true
+    },
+    {
+      "path": "/blog/india-mobile-esports-and-the-pc-gap",
+      "status": 200,
+      "canonicalPreserved": true,
+      "newNavHidden": true
+    },
+    {
+      "path": "/blog/esports-belongs-in-the-school-conversation",
+      "status": 200,
+      "canonicalPreserved": true,
+      "newNavHidden": true
+    },
+    {
+      "path": "/",
+      "rsc": true,
+      "noPrivateContent": true
+    },
+    {
+      "path": "/dev/content-c1/guides",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/minecraft",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/guide",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/news",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/roundup",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/foundation/guides",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/foundation/news/minecraft/c2-story",
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive"
+    },
+    {
+      "path": "/dev/content-c1/review/G-MC-01",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/G-MC-02",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/G-CR-01",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/G-CR-02",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/G-ES-01",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/G-ES-02",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/review/N-ES-BMSD-2026",
+      "status": 200,
+      "privateReview": true,
+      "noInventedPublication": true
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-mc-01",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 128528
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-mc-02",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 141746
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-cr-01",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 118876
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-cr-02",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 164972
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-es-01",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 135036
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-g-es-02",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 140906
+    },
+    {
+      "path": "/dev/content-c1/artwork/cover-n-es-bmsd-2026",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 213958
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-soul",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1954
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-gdr",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 2486
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-8bit",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1624
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-k9",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 3442
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-welt",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 3204
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-ninz",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 4084
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-tag",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 2062
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-rntx",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1630
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-myth",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 4234
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-wf",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1890
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-nbe",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 3382
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-godl",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 4124
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-gens",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 4086
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-bleg",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1214
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-or",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1174
+    },
+    {
+      "path": "/dev/content-c1/artwork/team-v1ba",
+      "status": 200,
+      "privateArtwork": true,
+      "bytes": 1354
+    }
+  ],
+  "browserEvidence": false,
+  "providerMutations": false
+}

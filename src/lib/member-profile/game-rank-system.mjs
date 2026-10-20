@@ -21,3 +21,10 @@ export function gameRankNames(game) {
 
 /** Only supported competitive games use peak rank; genre alone is not ownership proof. */
 export function gameUsesRank(game) { return game.category==='FPS'||['pubg-mobile','cod-mobile','free-fire'].includes(gameRankSystem(game)); }
+
+/** Explicit saved progress takes priority over the catalog default. */
+export function recordUsesRank(record, game) {
+  if (record.rank?.trim()) return true;
+  if (record.completion != null) return false;
+  return gameUsesRank(game);
+}

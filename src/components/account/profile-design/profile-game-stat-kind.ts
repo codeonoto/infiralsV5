@@ -9,3 +9,5 @@ export function minecraftPriority(game: { id?: string; name?: string }) {
 export function usesGamertag(game: Parameters<typeof usesGameRank>[0]) {
   return usesGameRank(game) || minecraftPriority(game) < 2;
 }
+
+export function gameLibraryGroup(game: Parameters<typeof usesGameRank>[0] & {libraryGroup?: "story" | "fps"}) { return game.libraryGroup ?? (usesGameRank(game) ? "fps" : "story"); }

@@ -1,0 +1,77 @@
+{
+  "recordedAt": "2026-10-19T13:12:08.671Z",
+  "method": "Manual transcription of final in-app browser observations; screenshots inspected in conversation, not saved to disk",
+  "table320": {
+    "viewport": 320,
+    "documentWidth": 310,
+    "regionWidth": 260,
+    "scrollWidth": 800,
+    "keyboardScrollLeft": 40,
+    "focusedRole": "region"
+  },
+  "table390": {
+    "viewport": 390,
+    "documentWidth": 380,
+    "scrollWidth": 800
+  },
+  "toc": [
+    "#bmic-qualification",
+    "#backup-and-restore"
+  ],
+  "relatedReached": "/dev/content-c1/review/G-ES-01",
+  "code": {
+    "labelledFocusableBlocks": 4,
+    "keyboardFocusedTag": "PRE",
+    "observedScrollLeft": 4,
+    "scope": "390px rendered code measurements; viewport setter can settle asynchronously"
+  },
+  "collection": {
+    "emptySearch": 0,
+    "clear": 4,
+    "creator": 1,
+    "keyboardReset": 4,
+    "sort": "title"
+  },
+  "navigation": {
+    "mobileDialog": "INFIRALS navigation",
+    "desktopDialog": "Discover",
+    "publicGuidesNewsEntries": false,
+    "blogRetained": true
+  },
+  "fixtureImages": {
+    "desktop": {
+      "loaded": true,
+      "width": 690,
+      "height": 259,
+      "fit": "cover",
+      "path": "/dev/content-c1/artwork/hero-desktop"
+    },
+    "mobile": {
+      "loaded": true,
+      "width": 332,
+      "height": 258,
+      "fit": "cover",
+      "path": "/dev/content-c1/artwork/hero-mobile"
+    }
+  },
+  "motion": {
+    "osReduce": true,
+    "siteOverride": "on",
+    "articleMainNonzeroAnimationDurations": [],
+    "personalSettingsChanged": false,
+    "fullOSEmulation": false
+  },
+  "newsRefresh": {
+    "accessDate": "2026-10-19",
+    "urls": [
+      "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/",
+      "https://www.instagram.com/soulesportsofficial/p/DeoscvnuFQd/"
+    ],
+    "observed": "Original result graphic/caption and team Gauntlet statement unchanged; six qualifier markers and penalty caveat retained",
+    "exhaustiveLaterNoticeSearch": false
+  },
+  "viewportReset": true,
+  "manualGuideProcedures": "owner-deferred",
+  "credits": "TBD",
+  "publicationAuthorized": false
+}

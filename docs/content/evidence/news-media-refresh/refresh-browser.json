@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-10-19T18:50:14.074Z",
+  "newsDesktop": {
+    "bmicFacts": "BMIC 2026\n30 Oct – 1 Nov 2026\nHOST CITY\nMumbai, India\nFIELD\n16 teams\nCOUNTRIES\nIndia · South Korea · Japan",
+    "buttons": [
+      {
+        "background": "rgb(157, 73, 53)",
+        "color": "rgb(255, 255, 255)",
+        "iconRadius": "50%"
+      },
+      {
+        "background": "rgb(157, 73, 53)",
+        "color": "rgb(255, 255, 255)",
+        "iconRadius": "50%"
+      }
+    ],
+    "iframesBeforeClick": 0,
+    "inlineTeamImages": 0,
+    "media": [
+      {
+        "loaded": true,
+        "src": "/dev/content-c1/artwork/news-bmsd-standings"
+      },
+      {
+        "loaded": true,
+        "src": "/dev/content-c1/artwork/news-bmic-lineup-v1"
+      }
+    ],
+    "pageWidth": 1270,
+    "tables": 0,
+    "viewport": 1280
+  },
+  "mobile": {
+    "viewport": 390,
+    "pageWidth": 380,
+    "mediaLoaded": true,
+    "inlineTeamImages": 0,
+    "tables": 0
+  },
+  "guideButtons": {
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(32, 77, 73)",
+    "iconRadius": "50%"
+  },
+  "instagram": {
+    "iframeLoaded": true,
+    "source": "https://www.instagram.com/p/DerTjuwDIyH/embed/",
+    "originalLinkPresent": true,
+    "inlinePlaybackConfirmed": false,
+    "note": "Official embedded preview/player loaded. Play was attempted, but sustained inline playback was not established in this browser. Original post remains available."
+  },
+  "viewportsReset": true
+}

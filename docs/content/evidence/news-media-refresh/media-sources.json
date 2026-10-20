@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-19T18:34:23.697Z",
+  "sources": [
+    {
+      "id": "kie-standings",
+      "url": "https://www.instagram.com/p/DeosFIRE6Of/",
+      "publisher": "KRAFTON India Esports",
+      "supports": [
+        "original all-16 Grand Finals graphic",
+        "scores and six BMIC qualifier marks"
+      ],
+      "verification": "Original organizer graphic read in the preceding review; original bytes reused without redrawing.",
+      "originalSha256": "d2f9a55725409147b13aad238220066c9ffdb1564aed47f909d95ac956f1c728"
+    },
+    {
+      "id": "kie-bmic-teaser",
+      "url": "https://www.instagram.com/p/DerTjuwDIyH/",
+      "publisher": "KRAFTON India Esports",
+      "supports": [
+        "BMIC 2026 teaser",
+        "India, Korea and Japan"
+      ],
+      "verification": "Verified organizer account, caption, video element and visible teaser frame observed directly in the browser. No exact match timing or sustained inline playback inferred."
+    },
+    {
+      "id": "kie-roadmap",
+      "url": "https://www.linkedin.com/posts/kraftoninc-india_kraftonforindia-gamingforindia-bgmi-activity-7485252349389643776-GtHg",
+      "publisher": "KRAFTON India",
+      "supports": [
+        "30 October–1 November 2026",
+        "Mumbai",
+        "16 teams from India, Korea and Japan"
+      ],
+      "verification": "Official post re-read through web tool; no start time inferred."
+    },
+    {
+      "id": "owner-bmic-reference",
+      "file": "C:/Users/onoto/AppData/Local/Temp/codex-clipboard-c5f726bf-9d0d-4e3e-bf42-38c679ecbfec.png",
+      "supports": [
+        "requested 16-team roster graphic reference"
+      ],
+      "limitation": "Foreign team names in the supplied image are not independently confirmed by the primary caption. The editorial adaptation is not an official new announcement or full roster-verification claim."
+    }
+  ],
+  "generated": {
+    "tool": "built-in image_gen",
+    "mode": "reference edit / style-transfer",
+    "original": "assets/content/news-media/bmic-lineup-v1-original.png",
+    "optimized": "assets/content/news-media/bmic-lineup-v1.webp",
+    "ownerInstruction": "Restyle supplied BMIC graphic in page theme and omit esportsamaze logo.",
+    "promptSummary": "Preserve the sixteen matching team marks, names and country flags; use cream/rust editorial cards and BMIC 2026, 30 OCT – 1 NOV 2026 · MUMBAI; remove esportsamaze; no invented teams.",
+    "checked": "All 16 names, positions, countries and event date text visually inspected; generated marks are illustrative adaptations, not new identity master assets.",
+    "promptFile": "assets/content/news-media/bmic-lineup-v1-prompt.txt"
+  },
+  "publication": "Private review only; underlying records, approvals and release permissions unchanged."
+}

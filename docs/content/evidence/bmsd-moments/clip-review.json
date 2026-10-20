@@ -1,0 +1,26 @@
+{
+  "path": "F:/OBS-Recordings/2026-10-20 12-02-17.mkv",
+  "bytes": 118503993,
+  "sha256": "54f79254f4ee4c30658a7f214f822631012531691263b2dc7c2efaddf193a3a2",
+  "durationSeconds": 30.584,
+  "frameRate": 60,
+  "width": 2560,
+  "height": 1440,
+  "observations": [
+    {
+      "seconds": "15–23",
+      "observation": "Ralphie last survivor amid Molotov flames; V1BA finish counter 8"
+    },
+    {
+      "seconds": "23–25",
+      "observation": "One team remaining; winner animation; V1BA finish counter stays 8"
+    }
+  ],
+  "limitations": [
+    "No motive attributed",
+    "Extra finish levels 122 with 123; tie-break rules not independently checked",
+    "Specific ping cause of Day 1 rehosts not confirmed"
+  ],
+  "sourceUntouched": true,
+  "uploaded": false
+}

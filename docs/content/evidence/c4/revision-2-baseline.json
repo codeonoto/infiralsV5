@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-19T12:26:37.365Z",
+  "files": [
+    {
+      "path": "src/content/editorial/c4-news.ts",
+      "sha256": "cc2f099283d54c37ee99eb5232fd73650299598c4bfdffd1d8560fe88b2fbdd8"
+    },
+    {
+      "path": "tests/content-c4.test.mjs",
+      "sha256": "ddecfd2f5d3dab8e92bed89cae5dc39fcee7f395d332839981ac80ce5bb73147"
+    },
+    {
+      "path": "docs/content/c4-review/manifest.json",
+      "sha256": "1f4e12c0c429dbca2069e1cb2112d92008fe75d4c1f52095e395e2eb79ec8cae"
+    },
+    {
+      "path": "docs/content/c4-review/N-ES-BMSD-2026.md",
+      "sha256": "3fb011308e363e88a0de28b9908ed8897c3dcd3ef728448e5dc4aa97cbe7aaaf"
+    }
+  ],
+  "previousFingerprint": "16318be426c8101412d3a03455d2ec4d686d6f5b4eab0a41e7dccfc63d7cec81"
+}

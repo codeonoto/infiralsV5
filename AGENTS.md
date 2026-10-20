@@ -65,6 +65,12 @@ For all existing and future profile cards, reuse Overview's Game Activities font
 
 ## Content & Motion Rules
 
+### Website writing skills (owner instruction, 19 October 2026)
+
+Always apply [Humanizer](C:/Users/onoto/.codex/skills/humanizer/SKILL.md) when writing, rewriting or reviewing website-facing copy, including Guides/News, headings, controls, forms, messages and emails. Read the skill and use its mark, rewrite and claim-check process; publish only the final prose. Keep English website copy and Hinglish planning/handoffs. Preserve facts, source/link targets, proper names, code, development/planned status and necessary disclosures. Never invent evidence, dates, authors, results or first-hand experience to make writing sound human. Explicit owner wording and required legal/safety text take precedence. This rule applies to future website copy; it does not authorize unrelated redesigns or a site-wide rewrite without scope.
+
+[Research Paper Writing](C:/Users/onoto/.codex/skills/research-paper-writing/SKILL.md) is installed for later explicitly requested research-paper work. Do not apply it to the current content prototype or treat it as a factual research/source-verification tool.
+
 Preserve supplied branding. Label planned products and historical servers accurately; never invent metrics, testimonials, or achievements. Mark unresolved requirements `TBD`. Respect reduced-motion preferences, clean up animation resources, and keep mobile experiences responsive and readable. Never commit secrets; document required environment variables without values.
 
 For the homepage and shared navbar, use [DESIGN.md](DESIGN.md) as the active visual guide, copied exactly from the user-supplied Dayos reference document. The user approved the homepage section mapping: teddy video hero, Passion/Hustle/Empowered, vision, xStudio, xSkills with Learn/Apply/Earn, three service slides, eight creator slots, five SMP cards, Register Now/About Us, and a grouped footer. Use this mapping for the homepage redesign. Do not redesign other pages until the user explicitly requests them. This supersedes earlier mandates for six full-width ecosystem chapters and an expanded navigation menu. Preserve truthful INFIRALS content, supplied branding, Phosphor icons, and accessible reduced-motion behavior. Generate approved raster assets with the image model, store originals and prompt manifests in assets/landing/, and publish optimized exports in public/assets/landing/. Do not copy Dayos branding, business claims, or proprietary media.
@@ -95,3 +101,16 @@ Complete the reference breakdown, content plan, and image plan before implementa
 ## Homepage layout direction
 
 The user has disabled the design-taste-frontend skill for the homepage work. For the homepage, follow explicit user requests and root DESIGN.md rather than that skill's constraints. Use fluid desktop content widths with responsive page gutters instead of fixed 1200–1296px caps. Preserve the current navbar and hero copy. The supplied Mainframe example governs teddy interaction: paused video, horizontal movement scrubs forward/reverse, no autoplay, with touch and keyboard support.
+
+## Illustration skill default (20 October 2026)
+
+For every illustration creation or editing request, read and use [ian-xiaohei-illustrations](C:/Users/onoto/.codex/skills/ian-xiaohei-illustrations/SKILL.md). Use its article-specific concept, Xiaohei character, hand-drawn composition and QA workflow with the built-in image_gen tool. Explicit owner instructions, existing page themes and English website copy take precedence over the skill defaults. Preserve existing cover photos unless their replacement is requested. Save generated PNG originals and prompts in assets/<article-slug>-illustrations/ and use optimized exports in the page. This rule applies to illustration work, not functional icons, brand logos or supplied photographs.
+
+## Illustration cast order (20 October 2026)
+
+Owner-approved recurring human cast replaces anonymous Xiaohei blobs in illustration requests. Use the first N people from this fixed order: 1. SBlock, 2. Aruhi, 3. BEASTwyy, 4. Rashmi, 5. Rupesh, 6. Darky. SBlock is the single-character lead; any two-character scene uses SBlock and Aruhi. Choose the character count needed by the concept, then follow this prefix order. Use the latest references and full prompts in assets/team-miniatures-illustrations/manifest.json. SBlock, Aruhi and Rashmi have no bags or bag straps. Aruhi wears a black crop top, black ankle-length plain wide-leg pants and shoulder-length layered waves with curtain bangs; Rashmi wears her modern western outfit. BEASTwyy has no forehead tika. Darky has a black top. Preserve identity cues and adapt poses to the scene. Keep existing cover photos unless explicitly asked to replace them.
+
+
+## Article inline-code formatting (owner instruction, 20 October 2026)
+
+Use Discord-style inline code for exact filesystem paths, filenames, commands, configuration keys/values, menu paths and setting controls, software versions, dates and times inside Blog/Guides/News paragraphs, lists and step instructions. Reuse src/components/content/article-text.tsx and src/lib/content/inline-code.mjs. For new content, wrap precise literals or setting labels in single backticks when automatic recognition is insufficient. Preserve wording, links, facts and dates; do not turn entire paragraphs, section headings, normal scores or source/citation labels into code. Keep multiline commands in the existing CodeBlock component. Inline code must inherit the article theme, remain selectable, and wrap on mobile. This rule applies to future articles.

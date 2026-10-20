@@ -1,0 +1,63 @@
+{
+  "before": [
+    {
+      "file": "g-cr-01.webp",
+      "sha256": "1a234b01dd8cbcab2d5b18f0dfc47663786543a3eb02087492f3be5f405755d2"
+    },
+    {
+      "file": "g-cr-02.webp",
+      "sha256": "cdf6c96de64fbd8b88227de9073652a90fb72943fc4fbd00459a04d0543b80b4"
+    },
+    {
+      "file": "g-es-01.webp",
+      "sha256": "940603d8391290d5d999fc161c8e40063fbcf25d16f38fccea8c9cecb6a05b08"
+    },
+    {
+      "file": "g-es-02.webp",
+      "sha256": "0d552d064990edcc2cadd853dc6e2a02ea5946222cfd28f5140d1863b10d6279"
+    },
+    {
+      "file": "g-mc-01.webp",
+      "sha256": "51684cb9391f71eb1d71712bfd53329aa3eb51190fae84f5dcd8ae5ca262d8c7"
+    },
+    {
+      "file": "g-mc-02.webp",
+      "sha256": "6ba6608779beeb7c93da49cf8a75c46aeda4257358140634b88afda5584d11f7"
+    },
+    {
+      "file": "n-es-bmsd-2026.webp",
+      "sha256": "69ab0db6fe14c5a7c585fb4a129e35e5b1eef3f1772c419a7f14a06d32856d49"
+    }
+  ],
+  "after": [
+    {
+      "file": "g-cr-01.webp",
+      "sha256": "1a234b01dd8cbcab2d5b18f0dfc47663786543a3eb02087492f3be5f405755d2"
+    },
+    {
+      "file": "g-cr-02.webp",
+      "sha256": "cdf6c96de64fbd8b88227de9073652a90fb72943fc4fbd00459a04d0543b80b4"
+    },
+    {
+      "file": "g-es-01.webp",
+      "sha256": "940603d8391290d5d999fc161c8e40063fbcf25d16f38fccea8c9cecb6a05b08"
+    },
+    {
+      "file": "g-es-02.webp",
+      "sha256": "0d552d064990edcc2cadd853dc6e2a02ea5946222cfd28f5140d1863b10d6279"
+    },
+    {
+      "file": "g-mc-01.webp",
+      "sha256": "51684cb9391f71eb1d71712bfd53329aa3eb51190fae84f5dcd8ae5ca262d8c7"
+    },
+    {
+      "file": "g-mc-02.webp",
+      "sha256": "6ba6608779beeb7c93da49cf8a75c46aeda4257358140634b88afda5584d11f7"
+    },
+    {
+      "file": "n-es-bmsd-2026.webp",
+      "sha256": "69ab0db6fe14c5a7c585fb4a129e35e5b1eef3f1772c419a7f14a06d32856d49"
+    }
+  ],
+  "unchanged": true
+}

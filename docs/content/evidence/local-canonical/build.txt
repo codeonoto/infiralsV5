@@ -1,0 +1,104 @@
+
+> infirals@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.0 (webpack)
+✓ Running next.config.ts took 20ms
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: "16mb"
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.3s
+  Running TypeScript ...
+  Finished TypeScript in 3.3s ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/44) ...
+  Generating static pages using 19 workers (11/44) 
+  Generating static pages using 19 workers (22/44) 
+  Generating static pages using 19 workers (33/44) 
+✓ Generating static pages using 19 workers (44/44) in 1026ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[section]
+│ ├ ● /xstudios
+│ └ ● /xskills
+├ ○ /about
+├ ƒ /account
+├ ○ /account/connection-complete
+├ ƒ /account/deletion
+├ ƒ /account/navigation
+├ ƒ /account/onboarding
+├ ƒ /account/profile
+├ ƒ /account/profile/edit
+├ ƒ /api/account/deletion
+├ ƒ /api/account/deletion/worker
+├ ƒ /api/account/discord
+├ ƒ /api/account/email
+├ ƒ /api/account/password
+├ ƒ /api/account/sessions
+├ ƒ /api/creators/[id]/stats
+├ ƒ /api/dev/profile-regions
+├ ƒ /api/member-profile
+├ ƒ /api/member-profile/[...operation]
+├ ƒ /api/member-profile/catalog
+├ ƒ /api/member-profile/game-search
+├ ƒ /api/member-profile/regions
+├ ƒ /api/member-profile/steam-import/commit
+├ ƒ /api/member-profile/steam-import/preview
+├ ƒ /api/member-profile/steam-import/refresh
+├ ƒ /api/notifications/[action]
+├ ƒ /api/profile-media/[assetId]
+├ ƒ /api/profile-music/audius
+├ ƒ /api/profile-music/jiosaavn
+├ ○ /apple-icon.png
+├ ƒ /auth
+├ ƒ /auth/callback
+├ ƒ /auth/email
+├ ƒ /auth/link/discord/callback
+├ ○ /blog
+├   /blog/[slug]
+│ ├ ● /blog/gaming-stress-and-finding-balance
+│ ├ ● /blog/india-mobile-esports-and-the-pc-gap
+│ └ ● /blog/esports-belongs-in-the-school-conversation
+├ ○ /careers
+├   /careers/[slug]
+│ ├ ● /careers/esport-managers
+│ ├ ● /careers/event-managers
+│ ├ ● /careers/social-media-manager
+│ └ ● /careers/media-editor
+├ ○ /creators
+├ ƒ /dev/content-c1/[[...view]]
+├ ƒ /dev/content-c1/artwork/[asset]
+├ ƒ /dev/profile-design/game-artwork
+├ ƒ /dev/profile-design/game-icon/[appid]
+├ ƒ /dev/profile-design/game-search
+├ ƒ /dev/profile-design/rank-badges
+├ ○ /esports
+├ ○ /guides
+├ ○ /guides/[topic]
+├ ○ /guides/[topic]/[slug]
+├ ○ /icon.png
+├ ○ /news
+├ ○ /news/[desk]
+├ ○ /news/[desk]/[slug]
+├ ƒ /notifications/[action]
+├ ○ /privacy
+├ ○ /realms
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /store
+├ ○ /terms
+├ ƒ /u/[username]
+└ ● /u/[username]/opengraph-image/[__metadata_id__]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

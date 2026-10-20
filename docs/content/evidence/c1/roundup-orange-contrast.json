@@ -1,0 +1,50 @@
+[
+  {
+    "name": "body",
+    "fg": "#382d29",
+    "bg": "#ffffff",
+    "ratio": 13.329
+  },
+  {
+    "name": "muted",
+    "fg": "#70605a",
+    "bg": "#ffffff",
+    "ratio": 5.983
+  },
+  {
+    "name": "headings",
+    "fg": "#a13e29",
+    "bg": "#ffffff",
+    "ratio": 6.489
+  },
+  {
+    "name": "active contents",
+    "fg": "#923621",
+    "bg": "#f9e8df",
+    "ratio": 6.363
+  },
+  {
+    "name": "secondary",
+    "fg": "#963621",
+    "bg": "#f8e8df",
+    "ratio": 6.183
+  },
+  {
+    "name": "table caption",
+    "fg": "#795444",
+    "bg": "#fff4ed",
+    "ratio": 6.135
+  },
+  {
+    "name": "button",
+    "fg": "#ffffff",
+    "bg": "#a13e29",
+    "ratio": 6.489
+  },
+  {
+    "name": "nav controls",
+    "fg": "#8e3924",
+    "bg": "#f8e8df",
+    "ratio": 6.375
+  }
+]

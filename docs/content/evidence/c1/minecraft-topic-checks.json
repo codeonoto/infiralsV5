@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-19",
+  "scope": "C1 focused Minecraft topic redesign",
+  "preview": "http://localhost:3001/dev/content-c1/minecraft",
+  "layout": [
+    "Compact sage topic header",
+    "First-server outline preview",
+    "Next planned Paper plugins brief"
+  ],
+  "removed": [
+    "Guides-home-style large hero",
+    "Overlapping hero notes",
+    "Search/filter/sort/pagination panel on this route",
+    "Closing CTA section"
+  ],
+  "checks": {
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "fullLint": {
+      "errors": 0,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    "existingRegressionTests": {
+      "passed": 36,
+      "failed": 0
+    },
+    "isolatedWebpackBuild": {
+      "status": "passed",
+      "staticPages": 42
+    },
+    "http": {
+      "allFiveViews": 200,
+      "noindex": true,
+      "newTopicHeader": true,
+      "firstGuide": true,
+      "nextGuide": true,
+      "originalArtwork": true,
+      "outlineLink": true,
+      "searchAbsent": true,
+      "paginationAbsent": true,
+      "closingBannerAbsent": true
+    },
+    "selectedContrast": {
+      "pairs": 10,
+      "minimumRatio": 5.068
+    },
+    "browser": {
+      "status": "unavailable",
+      "reason": "Local browser use is disabled in Work settings",
+      "freshScreenshots": "pending",
+      "visualMobileFocusOverflow": "pending"
+    }
+  },
+  "ownerVisualApproval": "pending",
+  "c2": "not started"
+}

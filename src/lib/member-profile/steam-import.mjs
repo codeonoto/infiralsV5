@@ -51,11 +51,11 @@ export async function steamImportRequest(api,request,path,subject) {
   const owner=await r.transaction(subject,'service_role',db=>r.snapshot(db,subject));
   if(!owner.exists)throw new ProfileError('PROFILE_REQUIRED');
   if(owner.libraryRevision!==input.expectedRevision)throw new ProfileError('REVISION_CONFLICT');
-  const records=owner.library.map(({id,gameId,provider,gamertag,status,hours,completion,rank,favorite})=>({id,gameId,provider,gamertag,mode:'manual',status,hours,completion,rank,favorite}));
+  const records=owner.library.map(({id,gameId,provider,gamertag,status,hours,completion,rank,favorite,libraryGroup,platform})=>({id,gameId,provider,gamertag,...(libraryGroup?{libraryGroup}:{}),...(platform?{platform}:{}),mode:'manual',status,hours,completion,rank,favorite}));
   for(const imported of result.games) {
     const existing=owner.library.find(record=>record.gameId===imported.game.id||record.gameId===imported.game.legacyGameId||record.game?.storeUrl===imported.game.storeUrl||gameNameKey(record.game?.name??'')===gameNameKey(imported.game.name));
     const index=existing?records.findIndex(record=>record.id===existing.id):-1;
-    const next={id:existing?.id??randomUUID(),gameId:imported.game.id,provider:'steam',gamertag:imported.game.category==='FPS'?owner.username:'',mode:'manual',status:existing?.status??'Playing',hours:existing?Math.max(existing.hours??0,imported.hours??0):imported.hours,completion:existing?.completion==null?imported.completion:Math.max(existing.completion,imported.completion??0),rank:existing?.rank??'',favorite:existing?.favorite??false};
+    const next={id:existing?.id??randomUUID(),gameId:imported.game.id,provider:'steam',gamertag:imported.game.category==='FPS'?owner.username:'',mode:'manual',status:existing?.status??'Playing',hours:existing?Math.max(existing.hours??0,imported.hours??0):imported.hours,completion:existing?.completion==null?imported.completion:Math.max(existing.completion,imported.completion??0),rank:existing?.rank??'',favorite:existing?.favorite??false,...(existing?.libraryGroup?{libraryGroup:existing.libraryGroup}:{}),...(existing?.platform?{platform:existing.platform}:{})};
     if(refreshing&&existing) {
       next.gameId=existing.gameId;next.provider=existing.provider;next.gamertag=existing.gamertag;next.rank=existing.rank;
       next.hours=Math.max(existing.hours??0,imported.hours??0);

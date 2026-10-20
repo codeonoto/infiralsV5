@@ -81,3 +81,11 @@
 .picker .game>button>div { grid-area:1 / 2 / 2 / 3; gap:3px; align-self:end; }
 .picker .game>button>svg { grid-area:1 / 3 / 3 / 4; }
 .picker .game>.gameCategories { grid-area:2 / 2 / 3 / 3; align-self:start; position:relative; z-index:1; margin:0; width:100%; gap:0; }
+
+/* The selection button covers the card, including padding and category badges. */
+.picker .game {position:relative;}
+.picker .game>button::after {content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;}
+.picker .game>.gameCategories {z-index:2;pointer-events:none;}
+.picker .game>.gameCategories button {pointer-events:auto;}
+.picker .game:has(>button[aria-pressed=true]) {border-color:var(--profile-accent,#869653);background:color-mix(in srgb,var(--profile-accent,#869653) 12%,var(--profile-control-bg,#fffdf5));}
+.picker .game:has(>button:focus-visible) {outline:2px solid var(--profile-accent,#869653);outline-offset:2px;}

@@ -1,0 +1,34 @@
+{
+  "id": "dpl_GsrtoWMhyU6MDcCKrC8e8igjYVV5",
+  "name": "infirals-v5",
+  "url": "infirals-v5-ie78oafi5-onotos-projects.vercel.app",
+  "target": "production",
+  "readyState": "BLOCKED",
+  "readyStateReason": "The deployment was blocked because the commit author doesn’t have permission to create deployments for this project.",
+  "createdAt": 1792489315031,
+  "duration": {},
+  "buildMachine": {
+    "machine": "basic",
+    "selectionType": "fixed",
+    "selectionSource": "plan-default"
+  },
+  "aliases": [
+    "infirals-v5-onotos-projects.vercel.app"
+  ],
+  "builds": [
+    {
+      "id": "bld_glq3gzsdc",
+      "deploymentId": "dpl_GsrtoWMhyU6MDcCKrC8e8igjYVV5",
+      "entrypoint": ".",
+      "readyState": "READY",
+      "readyStateAt": 1792489314949,
+      "createdAt": 1792489314949,
+      "createdIn": "sfo1",
+      "use": "@vercel/vc-build",
+      "config": {},
+      "output": [],
+      "fingerprint": null
+    }
+  ],
+  "contextName": "onotos-projects"
+}

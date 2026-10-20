@@ -1,3 +1,4 @@
+import {profileHearts} from './hearts.mjs';
 import {withPublicGameDetails} from './public-game-details.mjs';
 import {readProgress} from './progress.mjs';
 import 'server-only';
@@ -15,6 +16,7 @@ import {steamImportRequest} from './steam-import.mjs';
 import {gameCollections} from './game-discovery.mjs';
 import {gameUsesRank,gameRankNames} from './game-rank-system.mjs';
 import {gameCategoryNames} from './game-categories.mjs';
+import {resolveCatalogIdentities} from './catalog-registration.mjs';
 
 export class ProfileApi {
   constructor(repository,media,configuration) { this.repository = repository; this.media = media; this.configuration = configuration; }
@@ -98,7 +100,6 @@ export class ProfileApi {
         const collection=input.collection??'all',page=input.page??1;
         if(collection!=='all'&&!gameCollections.some(item=>item.id===collection)||!Number.isSafeInteger(page)||page<1||page>200)v.invalid();
         if(category!=='all'&&!gameCategoryNames.includes(category))v.invalid();
-        await this.repository.transaction(subject,'service_role',db=>this.repository.member(db));
         await this.repository.admit(subject,randomUUID());
         if (!this.configuration.searchGames) throw new ProfileError('SERVICE_UNAVAILABLE');
         const response=await this.configuration.searchGames(query,category,collection,page);
@@ -106,13 +107,19 @@ export class ProfileApi {
         const result=await response.json();const {games}=result;
         // Catalog metadata is accepted only from our server-side game lookup.
         // Registering it keeps the existing library foreign key and save validation intact.
-        await this.repository.transaction(subject,'service_role',async db=>{
+        const registered=await this.repository.transaction(subject,'service_role',async db=>{
           await this.repository.member(db);
-          for (const game of games) await db.query(`insert into member_profile.catalog(game_id,provider,title,category,ranks,metadata)
-            values($1,$2,$3,$4,$5,$6::jsonb) on conflict(game_id) do update set metadata=excluded.metadata`,
-            [game.id,game.provider,game.name.slice(0,160),game.category,gameUsesRank(game)?gameRankNames(game):[],JSON.stringify(game)]);
+          const resolved=await resolveCatalogIdentities(db,games);
+          if(resolved.length)await db.query(`insert into member_profile.catalog as existing(game_id,provider,title,category,ranks,metadata)
+            select game_id,provider,title,category,ranks,metadata from jsonb_to_recordset($1::jsonb)
+              as games(game_id text,provider text,title text,category text,ranks text[],metadata jsonb)
+            order by game_id
+            on conflict(game_id) do update set metadata=excluded.metadata
+              where existing.metadata is distinct from excluded.metadata`,
+            [JSON.stringify([...new Map(resolved.map(game=>[game.id,{game_id:game.id,provider:game.provider,title:game.name.slice(0,160),category:game.category,ranks:gameUsesRank(game)?gameRankNames(game):[],metadata:game}])).values()])]);
+          return resolved;
         });
-        return json(result);
+        return json({...result,games:registered});
       }
       if (path === 'presence' && request.method === 'POST') {
         const input=await v.body(request,128);v.keys(input,['active']);
@@ -140,23 +147,36 @@ export class ProfileApi {
         return json({regions:searchRegions(query)});
       }
       if (isMedia && request.method === 'GET') return await this.media.deliver(subject,path.slice(6));
+      if (isPublic && /^public\/[a-z0-9_]+\/hearts$/.test(path) && ['GET','POST'].includes(request.method)) {
+        const name = v.username(path.split('/')[1]);
+        let desired;
+        if (request.method === 'POST') {
+          const input = await v.body(request,128); v.keys(input,['hearted']);
+          if (typeof input.hearted !== 'boolean') v.invalid();
+          desired = input.hearted;
+          await this.repository.admit(subject,randomUUID());
+        }
+        return json(await profileHearts(this.repository,subject,name,desired));
+      }
       if (isPublic && request.method === 'GET') {
         const parts = path.slice(7).split('/');
         const name = v.username(parts[0]);
-        if (parts.length > 2 || parts[1] && parts[1] !== 'relationship') throw new ProfileError('UNAVAILABLE');
-        const result = await this.repository.transaction(subject,'service_role',async db => (await db.query('select public.get_member_overview($1) result',[name])).rows[0].result,'read committed');
-        if (!result) throw new ProfileError('UNAVAILABLE');
-        if (parts[1]) return json(await this.repository.relationship(subject,name));
-        const discord = await this.repository.transaction(subject,'service_role',async db => (await db.query('select member_profile.public_discord($1) value',[name])).rows[0].value);
-        result.connections = [...result.connections.filter(connection => connection.provider !== 'discord'),...(discord ? [discord] : [])];
+        if (parts.length > 2 || parts[1] && !['relationship','connections'].includes(parts[1])) throw new ProfileError('UNAVAILABLE');
+        // relationship() performs its own availability/blocking gate exactly once.
+        if (parts[1]==='relationship') return json(await this.repository.relationship(subject,name));
         let isOwnProfile=false;
         const publicResult=await this.repository.transaction(subject,'service_role',async db=>{
+          // The saved public projection already includes the gated Discord identity.
+          const result=(await db.query('select public.get_member_overview($1) result',[name])).rows[0].result;
+          if(!result)throw new ProfileError('UNAVAILABLE');
           const owner=(await db.query('select user_id from public.account_profiles where username=$1',[name])).rows[0]?.user_id;
+          if(parts[1]==='connections')return readManualCounts(db,{connections:result.connections},owner);
           isOwnProfile=Boolean(subject && owner===subject);
           result.avatarURL ||= defaultProfileAvatar(owner);
           result.progress=await readProgress(db,owner,true);
           return readManualCounts(db,await withPublicGameDetails(db,result,owner),owner);
-        });
+        },'read committed');
+        if(parts[1]==='connections')return json(await withConnectionStatistics(publicResult));
         const response=json(new URL(request.url).searchParams.get("profilePhase") === "base" ? publicResult : await withConnectionStatistics(publicResult));
         response.headers.set("X-Profile-Self",String(isOwnProfile));
         return response;

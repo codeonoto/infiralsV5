@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-20T09:46:30.465Z",
+  "checks": [
+    {
+      "name": "guest load and secure signed cookie",
+      "pass": true
+    },
+    {
+      "name": "32 duplicate requests succeed idempotently",
+      "pass": true
+    },
+    {
+      "name": "stored yes reloads",
+      "pass": true
+    },
+    {
+      "name": "answer change",
+      "pass": true
+    },
+    {
+      "name": "stored no reloads",
+      "pass": true
+    },
+    {
+      "name": "cross-origin rejected",
+      "pass": true
+    },
+    {
+      "name": "bad CSRF rejected",
+      "pass": true
+    },
+    {
+      "name": "vote removal",
+      "pass": true
+    },
+    {
+      "name": "unknown article rejected",
+      "pass": true
+    },
+    {
+      "name": "response excludes counts and identity",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "temporaryIdentityRemoved": true,
+  "scope": "Direct request handler with hosted restricted database; not a browser or deployment HTTP test."
+}

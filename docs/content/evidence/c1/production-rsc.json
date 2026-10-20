@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/dev/content-c1/minecraft",
+    "mode": "RSC request",
+    "status": 404,
+    "bodyLength": 0,
+    "robots": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/dev/content-c1/news",
+    "mode": "RSC request",
+    "status": 404,
+    "bodyLength": 0,
+    "robots": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/dev/content-c1/guides",
+    "mode": "RSC request",
+    "status": 404,
+    "bodyLength": 0,
+    "robots": "noindex, nofollow, noarchive"
+  }
+]

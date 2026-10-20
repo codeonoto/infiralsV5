@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-10-19T19:20:18.580Z",
+  "origin": "http://localhost:3001",
+  "desktop": {
+    "width": 1280,
+    "newsOverflow": false,
+    "guideOverflow": false,
+    "newsHeadingMargins": {
+      "top": 48,
+      "bottom": 18
+    },
+    "newsHeadingFont": 29,
+    "relatedCardRgb": [
+      241,
+      209,
+      198
+    ],
+    "readButtonText": "white",
+    "canonicalCardNavigation": true
+  },
+  "mobile": {
+    "width": 390,
+    "newsOverflow": false,
+    "minecraftGuideOverflow": false,
+    "bylinesVerified": [
+      "Priyanshu Sahu (Beastwyy)",
+      "Deepanshu Sahu (SBlock)"
+    ],
+    "removedUiLabelsAbsent": true,
+    "guideTopNoticeAbsent": true,
+    "freshPageConsoleErrors": []
+  },
+  "navigation": {
+    "freshDirectory": true,
+    "keyboardDiscoverOpened": true,
+    "links": [
+      "/guides",
+      "/news",
+      "/blog",
+      "/about",
+      "/about#team"
+    ]
+  },
+  "screenshots": [
+    "local-news-related-desktop.png",
+    "local-guide-reading-desktop.png",
+    "local-news-mobile.png",
+    "local-guide-mobile.png"
+  ],
+  "limitations": [
+    "Article workflow tests remain owner-deferred.",
+    "Browser checks cover shared guide/news templates and canonical navigation, not every possible viewport."
+  ]
+}

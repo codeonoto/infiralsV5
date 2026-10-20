@@ -1,0 +1,69 @@
+{
+  "scope": "C1 design and current C1 copy only",
+  "date": "2026-10-19",
+  "ownerClarification": "Design + email template now; backend and DB later",
+  "preview": "http://localhost:3001/dev/content-c1/guides",
+  "proposedInbox": "ideas@infirals.in",
+  "mailboxConfigured": false,
+  "emailSent": false,
+  "skills": [
+    {
+      "name": "humanizer",
+      "source": "https://github.com/blader/humanizer",
+      "path": "C:/Users/onoto/.codex/skills/humanizer/SKILL.md",
+      "sha256": "0612f1dfb1672b0ea9b97e139bf1f06cabe98d8b27424fe8ff01e1fb4cc99cad",
+      "appliedNow": true
+    },
+    {
+      "name": "research-paper-writing",
+      "source": "https://github.com/Master-cai/Research-Paper-Writing-Skills",
+      "path": "C:/Users/onoto/.codex/skills/research-paper-writing/SKILL.md",
+      "sha256": "62ef11c06f2796c74e55ab24908ed31bafebfa0f1b736499d1615ac374cf7f6d",
+      "appliedNow": false
+    }
+  ],
+  "checks": {
+    "tests": {
+      "passed": 33,
+      "failed": 0
+    },
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "fullLint": {
+      "errors": 0,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    "isolatedWebpackBuild": {
+      "status": "passed",
+      "staticPages": 42
+    },
+    "localHttp": {
+      "guides": 200,
+      "minecraft": 200,
+      "guide": 200,
+      "news": 200,
+      "roundup": 200,
+      "noindex": true,
+      "requestFormPresent": true,
+      "staticTopicPathsRemoved": true,
+      "requestedDisclosureRemoved": true
+    },
+    "contrast": {
+      "selectedPairs": 27,
+      "minimumRatio": 4.676
+    },
+    "browser": {
+      "status": "unavailable",
+      "reason": "Local browser use is disabled in Work settings",
+      "freshScreenshots": "pending",
+      "renderedDropdownKeyboardFocusOverflow": "pending"
+    },
+    "emailClients": "not tested"
+  },
+  "pending": [
+    "Owner visual and copy review",
+    "Proposed inbox-name review",
+    "Future registered-user backend and email transport"
+  ],
+  "c2": "not started"
+}

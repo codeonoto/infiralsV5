@@ -1,0 +1,45 @@
+{
+  "scope": "C1 Guides home refinement only",
+  "date": "2026-10-19",
+  "preview": "http://localhost:3001/dev/content-c1/guides",
+  "checks": {
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "fullLint": {
+      "errors": 0,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    "tests": {
+      "passed": 30,
+      "failed": 0,
+      "command": "node --test tests/guide-library.test.mjs tests/content-c1-isolation.test.mjs tests/navbar-panel-tone.test.mjs",
+      "limits": "Model and component event host; not browser rendering"
+    },
+    "isolatedWebpackBuild": {
+      "result": "passed",
+      "staticPages": 42
+    },
+    "developmentHttp": {
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive",
+      "cache": "no-store",
+      "newHeroPresent": true,
+      "searchPresent": true,
+      "paginationPresent": true,
+      "removedFeatureAbsent": true,
+      "removedClosingActionAbsent": true
+    },
+    "contrast": {
+      "selectedPairs": 21,
+      "minimumRatio": 4.676
+    },
+    "browser": {
+      "status": "unavailable",
+      "reason": "Local browser use is disabled in Work settings",
+      "desktopMobileScreenshots": "pending",
+      "renderedKeyboardAndOverflow": "pending"
+    },
+    "ownerVisualApproval": "pending",
+    "c2": "not started"
+  }
+}

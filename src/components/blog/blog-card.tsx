@@ -2,54 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { m } from "motion/react";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
-import { setRadialFillOrigin } from "@/components/radial-fill";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { blogReadingTime, type BlogPost } from "@/content/blog";
-import { BlogEntrance, blogMotionTransition, useBlogMotionEnabled } from "./blog-ui-motion";
-import styles from "./blog.module.css";
+import { blogTheme } from "@/lib/content/blog-theme";
+import { formatContentDate } from "@/lib/content/format";
+import h from "../dev/content-c1/guides-home.module.css";
+import c from "../content/content.module.css";
+import theme from "../content/themes.module.css";
+import s from "./blog-guide.module.css";
 
-const MotionLink = m.create(Link);
-
-function AnimatedBlogCard({ post, headingLevel, showImage }: { post: BlogPost; headingLevel: 2 | 3; showImage: boolean }) {
-  const enabled = useBlogMotionEnabled();
+export function BlogCard({ post, headingLevel = 3, showImage = true }: { post: BlogPost; headingLevel?: 2 | 3; showImage?: boolean; animated?: boolean }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const fillTransition = { ...blogMotionTransition, duration: enabled ? 0.6 : 0 };
-  return <BlogEntrance className={styles.cardShell} interactive>
-    <MotionLink className={styles.card} data-motion-card="true" href={`/blog/${post.slug}`}
-      onPointerEnter={setRadialFillOrigin} initial="rest" animate="rest" whileHover="hover" whileFocus="hover">
-      <m.span className={styles.hoverFill} aria-hidden="true" style={{ x: "-50%", y: "-50%" }}
-        variants={{ rest: { scale: 0 }, hover: { scale: 1 } }} transition={fillTransition}/>
-      {showImage && <div className={styles.cardImage}>
-        <m.div className={styles.imageMotion} variants={{ rest: { scale: 1 }, hover: { scale: enabled ? 1.035 : 1 } }}
-          transition={{ ...blogMotionTransition, duration: enabled ? 0.8 : 0 }}>
-          <Image src={post.image} alt={post.imageAlt} fill sizes="(max-width:760px) 100vw, 45vw"/>
-        </m.div>
-      </div>}
-      <div className={styles.cardCopy}>
-        <span className={styles.tag}><i aria-hidden="true"/>{post.topic}</span>
-        <Heading>{post.title}</Heading><p>{post.excerpt}</p>
-        <div className={styles.cardFoot}><span><time dateTime={post.published}>09 OCT 2026</time> · {blogReadingTime(post)} MIN READ</span>
-          <span className={styles.arrow} aria-hidden="true"><m.span className={styles.arrowTrack}
-            variants={{ rest: { y: 0 }, hover: { y: enabled ? -34 : 0 } }} transition={fillTransition}>
-            <ArrowUpRightIcon size={24}/><ArrowUpRightIcon size={24}/>
-          </m.span></span>
-        </div>
-      </div>
-    </MotionLink>
-  </BlogEntrance>;
-}
-
-export function BlogCard({ post, headingLevel = 2, showImage = true, animated = false }: { post: BlogPost; headingLevel?: 2 | 3; showImage?: boolean; animated?: boolean }) {
-  if (animated) return <AnimatedBlogCard post={post} headingLevel={headingLevel} showImage={showImage}/>;
-  const Heading = headingLevel === 2 ? "h2" : "h3";
-  const card = <Link className={styles.card} href={`/blog/${post.slug}`} onPointerEnter={setRadialFillOrigin}>
-    {showImage && <div className={styles.cardImage}><Image src={post.image} alt={post.imageAlt} fill sizes="(max-width:760px) 100vw, 45vw"/></div>}
-    <div className={styles.cardCopy}>
-      <span className={styles.tag}><i aria-hidden="true"/>{post.topic}</span>
-      <Heading>{post.title}</Heading><p>{post.excerpt}</p>
-      <div className={styles.cardFoot}><span><time dateTime={post.published}>09 OCT 2026</time> · {blogReadingTime(post)} MIN READ</span><span className={styles.arrow} aria-hidden="true"><span className={styles.arrowTrack}><ArrowUpRightIcon size={24}/><ArrowUpRightIcon size={24}/></span></span></div>
+  return <article className={h.card + " " + c.topicCard + " " + theme.theme + " " + s.card} data-topic={blogTheme(post.topic)}>
+    <div className={h.cardBand}><span>{post.topic}</span><span>{post.format}</span></div>
+    <div className={h.cardFace}>{showImage && <Link className={s.cardImage} href={"/blog/" + post.slug} aria-label={"Read: " + post.title} tabIndex={-1}><Image src={post.image} alt={post.imageAlt} width={960} height={640} sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" /></Link>}
+      <div className={h.cardCopy}><Heading><Link href={"/blog/" + post.slug}>{post.title}</Link></Heading><p>{post.excerpt}</p></div>
     </div>
-  </Link>;
-  return card;
+    <div className={h.cardFooter}><span><time dateTime={post.published}>{formatContentDate(post.published)}</time> · {blogReadingTime(post)} min read</span><Link className={c.readLink} href={"/blog/" + post.slug} aria-label={"Read: " + post.title}>Read <span className={c.actionIcon}><ArrowRightIcon size={16} aria-hidden="true" /></span></Link></div>
+  </article>;
 }

@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-10-19T18:53:30.501Z",
+  "baselineFiles": 2401,
+  "changedExisting": [
+    "docs/content/PHASES.md",
+    "scripts/check-content-c5-http.mjs",
+    "src/app/dev/content-c1/artwork/[asset]/route.ts",
+    "src/components/content/blocks.tsx",
+    "src/components/content/catalog.tsx",
+    "src/components/content/content.module.css",
+    "src/components/content/pages.tsx",
+    "src/components/content/team-text.tsx",
+    "src/components/dev/content-c2/draft-review.tsx",
+    "tests/content-c2.test.mjs",
+    "tests/content-editorial-polish.test.mjs"
+  ],
+  "createdFiles": [
+    "assets/content/news-media/bmic-lineup-v1-original.png",
+    "assets/content/news-media/bmic-lineup-v1-prompt.txt",
+    "assets/content/news-media/bmic-lineup-v1.webp",
+    "assets/content/news-media/bmsd-standings-original.jpg",
+    "assets/content/news-media/bmsd-standings.webp",
+    "docs/content/NEWS-MEDIA-REFRESH-DELIVERY.md",
+    "docs/content/evidence/news-media-refresh/baseline.json",
+    "docs/content/evidence/news-media-refresh/development-http.json",
+    "docs/content/evidence/news-media-refresh/media-sources.json",
+    "docs/content/evidence/news-media-refresh/production-http.json",
+    "docs/content/evidence/news-media-refresh/refresh-bmic-desktop.png",
+    "docs/content/evidence/news-media-refresh/refresh-bmic-graphic-mobile.png",
+    "docs/content/evidence/news-media-refresh/refresh-bmic-mobile.png",
+    "docs/content/evidence/news-media-refresh/refresh-browser.json",
+    "docs/content/evidence/news-media-refresh/refresh-guide-buttons-desktop.png",
+    "docs/content/evidence/news-media-refresh/refresh-news-buttons-desktop.png",
+    "src/components/content/instagram-video.tsx",
+    "src/components/dev/content-c2/news-story-media.tsx",
+    "src/content/editorial/news-media.ts"
+  ],
+  "unexpected": [],
+  "unexpectedNew": [],
+  "unrelatedChangesPreserved": true,
+  "reviewFingerprintFiles": [
+    {
+      "file": "scripts/check-content-c5-http.mjs",
+      "sha256": "ebcde23f704a380a3f3a873fd4e4f65a3b7751bed4aa697fab3b7ea260e7fbaf"
+    },
+    {
+      "file": "src/app/dev/content-c1/artwork/[asset]/route.ts",
+      "sha256": "0ff7d9d13d8519e8ecb3893f44216e8fc49c4b58eb48bc2340ee489c3f0c1570"
+    },
+    {
+      "file": "src/components/content/blocks.tsx",
+      "sha256": "219087e08ab55fce667bcabb777d157ae9e4a102ef2ff78e88adfcd081a687ef"
+    },
+    {
+      "file": "src/components/content/catalog.tsx",
+      "sha256": "fe5882e5826b32c7896e07170f7527ca8a8497d668c528f9f59875d418cd9f66"
+    },
+    {
+      "file": "src/components/content/content.module.css",
+      "sha256": "390a51ed8ae949b48b1d0100730e5c7c5bffe09eecc903ed95ecfc1b33ef5f9b"
+    },
+    {
+      "file": "src/components/content/pages.tsx",
+      "sha256": "88cfa4349d7d460ab6c1e40b1940f14e9dd5adfa9298d38271c071b523883f30"
+    },
+    {
+      "file": "src/components/content/team-text.tsx",
+      "sha256": "2683f03ee852c2f0fef3a95c9eaf3defa8e5e544824d9da74607ab3dc0a11305"
+    },
+    {
+      "file": "src/components/dev/content-c2/draft-review.tsx",
+      "sha256": "6750866c65faccb9a0f826d9bb73ebc7dd2cdeaeda09c7e80d86e7ccc05457cd"
+    },
+    {
+      "file": "tests/content-c2.test.mjs",
+      "sha256": "f4f7a8f06b9fe0eb0cc71381dd8dc95872506bb0fb092aa66b7764cd1fb650de"
+    },
+    {
+      "file": "tests/content-editorial-polish.test.mjs",
+      "sha256": "1ede8cdf58b84f608506a099ffb2321761ab4e65b3431768f40d1dd6ebf43c02"
+    },
+    {
+      "file": "docs/content/PHASES.md",
+      "sha256": "d930cc0f2d0933a1583885275cc26a32ed56bd7ed88f9adecd7b0075af084ad2"
+    },
+    {
+      "file": "src/content/editorial/news-media.ts",
+      "sha256": "369d8cf5962d0c3305eceb3256a7973534d89681e142d3e89826c91efdd8c5b9"
+    },
+    {
+      "file": "src/components/content/instagram-video.tsx",
+      "sha256": "83bb4747da3d44dc1105a10a474eaeaf45f736049554cfaf2c7459b539e6488a"
+    },
+    {
+      "file": "src/components/dev/content-c2/news-story-media.tsx",
+      "sha256": "0d33b600f50caf730e9f565a63d44169c7c0a7b39d497d22e2ddc92ba099c90c"
+    },
+    {
+      "file": "docs/content/NEWS-MEDIA-REFRESH-DELIVERY.md",
+      "sha256": "927fd847b93a5d43292271a0b396d6554658fab4c4ca763c8a1590d7d743c868"
+    },
+    {
+      "file": "assets/content/news-media/bmic-lineup-v1-original.png",
+      "sha256": "42eb32807bbe40343a5fa811d1dfb3b5f6fcafd0187984f440f56eb805efb92e"
+    },
+    {
+      "file": "assets/content/news-media/bmic-lineup-v1-prompt.txt",
+      "sha256": "3ba92dd66aeb08052683685a976e38e38d79fbefdc5f0dfbcb39bb77dc329a2d"
+    },
+    {
+      "file": "assets/content/news-media/bmic-lineup-v1.webp",
+      "sha256": "18d998182d2a7482730cfb494403bd61a023b1dd3abe2fd1d2f1ab8f15cec394"
+    },
+    {
+      "file": "assets/content/news-media/bmsd-standings-original.jpg",
+      "sha256": "d2f9a55725409147b13aad238220066c9ffdb1564aed47f909d95ac956f1c728"
+    },
+    {
+      "file": "assets/content/news-media/bmsd-standings.webp",
+      "sha256": "ccb4d07662ad64e213229e7a66a17d8c2a71be80345b1738315b2526be5dcd6f"
+    }
+  ]
+}

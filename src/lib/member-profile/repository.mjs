@@ -8,6 +8,7 @@ import {withConnectionStatistics} from './connection-statistics.mjs';
 import {readManualCounts} from './manual-statistics.mjs';
 import {steamImportState} from './steam-import-state.mjs';
 import {withCurrentGameIcon} from './current-game-icons.mjs';
+import {registerBundledLibraryGames} from './bundled-library-games.mjs';
 import {syncCatalogRanks} from './catalog-ranks.mjs';
 import {defaultProfileAppearance} from './appearance.mjs';
 
@@ -63,7 +64,7 @@ export class Repository {
     await this.member(db);
     const row = (await db.query(`select a.username,to_jsonb(a)->>'date_of_birth' as onboarding_dob,s.profile_revision,s.library_revision,s.groups_revision,s.username_changed_at,c.data,coalesce((to_jsonb(c)->>'dob_changes')::int,0) as dob_changes,(to_jsonb(c) ? 'dob_changes') as dob_corrections_available
       from public.account_profiles a left join member_profile.state s on s.owner_id=a.user_id left join member_profile.content c on c.owner_id=a.user_id where a.user_id=$1`,[subject])).rows[0];
-    const library = (await db.query(`select id,game_id as "gameId",provider,gamertag,mode,status,hours::float8,completion::float8,rank,favorite from member_profile.library where owner_id=$1 order by id`,[subject])).rows;
+    const library = (await db.query(`select id,game_id as "gameId",provider,gamertag,mode,status,hours::float8,completion::float8,rank,favorite,to_jsonb(library)->>'library_group' as "libraryGroup",to_jsonb(library)->>'platform' as platform from member_profile.library where owner_id=$1 order by id`,[subject])).rows;
     const dynamicIds=library.map(record=>record.gameId);
     if (dynamicIds.length) {
       const games=(await db.query('select game_id,title,category,metadata from member_profile.catalog where game_id=any($1::text[])',[dynamicIds])).rows;
@@ -155,7 +156,7 @@ export class Repository {
   }
   async mutation(subject,name,args,key,selectResult,hash) {
     return this.transaction(subject,'service_role',async db => {
-      if(name==='save_library')await syncCatalogRanks(db,JSON.parse(args[0]).map(record=>record.gameId));
+      if(name==='save_library'){const ids=JSON.parse(args[0]).map(record=>record.gameId);await registerBundledLibraryGames(db,ids);await syncCatalogRanks(db,ids);}
       const ownerFunctions = ['save_profile','save_library','save_preferences','rename_username','disconnect','friend_action','save_groups'];
       if (ownerFunctions.includes(name)) await db.query('set local role authenticated');
       const receipt = await this.invoke(db,name,args);

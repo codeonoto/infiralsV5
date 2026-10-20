@@ -5,10 +5,10 @@ const placeholder='/assets/profile-design/games/game-placeholder.svg';
 export function steamDetailsGame(appid,data,catalog=[]) {
   if(data?.type!=='game'||typeof data.name!=='string')return null;
   const storeUrl=`https://store.steampowered.com/app/${appid}/`;
-  const known=catalog.find(game=>game.storeUrl===storeUrl);
+  const known=catalog.find(game=>game.storeUrl===storeUrl||String(appid)===(/\/app\/(\d+)(?:\/|$)/.exec(game.storeUrl??'')?.[1]??/^steam-(\d+)(?:-|$)/.exec(game.id??'')?.[1]));
   const categories=categoryLabels((data.genres??[]).map(genre=>genre.description));
   const category=known?.category&&!/^(others?|uncategorized)$/i.test(known.category)?known.category:gameCategory({genres:categories});
-  return {...known,id:known?.id??`steam-${appid}-${category.toLowerCase()}`,name:data.name,category:category==='Uncategorized'?known?.category??category:category,categories,genre:categories.join(' · '),
+  return {...known,id:known?.id??`steam-${appid}`,name:data.name,category:category==='Uncategorized'?known?.category??category:category,categories,genre:categories.join(' · '),
     description:(data.short_description??'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').trim(),
     art:data.header_image??placeholder,icon:known?.icon??placeholder,ranked:known?.ranked??false,rankSystem:known?.rankSystem??(category==='FPS'?'steam-unranked':''),provider:'steam',storeUrl,isFree:Boolean(data.is_free)};
 }

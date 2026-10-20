@@ -1,0 +1,167 @@
+[
+  {
+    "size": "desktop",
+    "view": "guides",
+    "clampedTitles": 0,
+    "docWidth": 1428,
+    "footerCount": 1,
+    "h1": "Make your\nnext move.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "view": "minecraft",
+    "clampedTitles": 0,
+    "docWidth": 1428,
+    "footerCount": 1,
+    "h1": "Your first world\nstarts here.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "view": "guide",
+    "clampedTitles": 0,
+    "docWidth": 1428,
+    "footerCount": 1,
+    "h1": "Set Up Your First Java SMP Server",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "view": "news",
+    "clampedTitles": 0,
+    "docWidth": 1428,
+    "footerCount": 1,
+    "h1": "A little context.\nA clearer picture.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "view": "roundup",
+    "clampedTitles": 0,
+    "docWidth": 1428,
+    "footerCount": 1,
+    "h1": "Esports weekly roundup",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 1440
+  },
+  {
+    "size": "mobile",
+    "view": "guides",
+    "clampedTitles": 0,
+    "docWidth": 378,
+    "footerCount": 1,
+    "h1": "Make your\nnext move.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 390
+  },
+  {
+    "size": "mobile",
+    "view": "minecraft",
+    "clampedTitles": 0,
+    "docWidth": 378,
+    "footerCount": 1,
+    "h1": "Your first world\nstarts here.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 390
+  },
+  {
+    "size": "mobile",
+    "view": "guide",
+    "clampedTitles": 0,
+    "docWidth": 378,
+    "footerCount": 1,
+    "h1": "Set Up Your First Java SMP Server",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 390
+  },
+  {
+    "size": "mobile",
+    "view": "news",
+    "clampedTitles": 0,
+    "docWidth": 378,
+    "footerCount": 1,
+    "h1": "A little context.\nA clearer picture.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 390
+  },
+  {
+    "size": "mobile",
+    "view": "roundup",
+    "clampedTitles": 0,
+    "docWidth": 378,
+    "footerCount": 1,
+    "h1": "Esports weekly roundup",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 390
+  },
+  {
+    "size": "narrow",
+    "view": "guides",
+    "clampedTitles": 0,
+    "docWidth": 308,
+    "footerCount": 1,
+    "h1": "Make your\nnext move.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 320
+  },
+  {
+    "size": "narrow",
+    "view": "minecraft",
+    "clampedTitles": 0,
+    "docWidth": 308,
+    "footerCount": 1,
+    "h1": "Your first world\nstarts here.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 320
+  },
+  {
+    "size": "narrow",
+    "view": "guide",
+    "clampedTitles": 0,
+    "docWidth": 308,
+    "footerCount": 1,
+    "h1": "Set Up Your First Java SMP Server",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 320
+  },
+  {
+    "size": "narrow",
+    "view": "news",
+    "clampedTitles": 0,
+    "docWidth": 308,
+    "footerCount": 1,
+    "h1": "A little context.\nA clearer picture.",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 320
+  },
+  {
+    "size": "narrow",
+    "view": "roundup",
+    "clampedTitles": 0,
+    "docWidth": 308,
+    "footerCount": 1,
+    "h1": "Esports weekly roundup",
+    "mainFont": "Arial, Helvetica, sans-serif",
+    "robots": "noindex, nofollow, noarchive",
+    "width": 320
+  }
+]

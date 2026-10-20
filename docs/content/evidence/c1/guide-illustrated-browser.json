@@ -1,0 +1,57 @@
+[
+  {
+    "articleWidth": 700,
+    "documentWidth": 1428,
+    "font": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "footerCount": 1,
+    "heroSource": "",
+    "leftPosition": "sticky",
+    "rightPosition": "sticky",
+    "stepCount": 9,
+    "width": 1440
+  },
+  {
+    "articleWidth": 700,
+    "documentWidth": 1088,
+    "font": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "footerCount": 1,
+    "heroSource": "http://localhost:3001/dev/content-c1/artwork/hero-desktop",
+    "leftPosition": "sticky",
+    "rightPosition": "static",
+    "stepCount": 9,
+    "width": 1100
+  },
+  {
+    "articleWidth": 700,
+    "documentWidth": 756,
+    "font": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "footerCount": 1,
+    "heroSource": "http://localhost:3001/dev/content-c1/artwork/hero-desktop",
+    "leftPosition": "static",
+    "rightPosition": "static",
+    "stepCount": 9,
+    "width": 768
+  },
+  {
+    "articleWidth": 330,
+    "documentWidth": 378,
+    "font": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "footerCount": 1,
+    "heroSource": "",
+    "leftPosition": "static",
+    "rightPosition": "static",
+    "stepCount": 9,
+    "width": 390
+  },
+  {
+    "articleWidth": 260,
+    "documentWidth": 308,
+    "font": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "footerCount": 1,
+    "heroSource": "http://localhost:3001/dev/content-c1/artwork/hero-mobile",
+    "leftPosition": "static",
+    "rightPosition": "static",
+    "stepCount": 9,
+    "width": 320
+  }
+]

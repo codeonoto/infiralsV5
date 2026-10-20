@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-19T18:53:30.506Z",
+  "tests": {
+    "passed": 78,
+    "failed": 0
+  },
+  "lint": {
+    "errors": 0,
+    "unrelatedExistingWarnings": 1
+  },
+  "typecheck": {
+    "passed": true
+  },
+  "isolatedBuild": {
+    "passed": true,
+    "dist": ".next-profile-p4"
+  },
+  "http": {
+    "development": 86,
+    "production": 116
+  },
+  "browser": {
+    "desktopAndMobile": true,
+    "inlineTeamImages": 0,
+    "newsTables": 0,
+    "whitePrimaryButtons": true,
+    "instagramIframeLoaded": true,
+    "inlinePlaybackConfirmed": false
+  },
+  "publication": {
+    "authorized": false,
+    "eligiblePaths": 0
+  },
+  "generation": {
+    "tool": "built-in image_gen",
+    "prompt": "assets/content/news-media/bmic-lineup-v1-prompt.txt"
+  },
+  "manualGuideWorkflowChecks": "owner-deferred"
+}

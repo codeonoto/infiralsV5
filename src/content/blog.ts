@@ -13,7 +13,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   excerpt: string;
-  topic: "Wellbeing" | "Esports" | "Education";
+  topic: "Wellbeing" | "Esports" | "Education" | "Creators" | "Creator" | "Minecraft";
   format: "Guide" | "Analysis" | "Opinion";
   layout: "split" | "bands" | "editorial";
   image: string;
