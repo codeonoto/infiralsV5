@@ -16,7 +16,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ arti
     const bytes = await readFile(path.join(process.cwd(), "public", article.image));
     cover = "data:image/png;base64," + (await sharp(bytes).resize(story ? 1080 : 1200, story ? 900 : 350, { fit: "cover" }).png().toBuffer()).toString("base64");
   }
-  return new ImageResponse(<div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#fffaf0", color: article.colour, padding: story ? "110px 64px" : "34px 44px", fontFamily: "sans-serif" }}>
+  return new ImageResponse(<div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#fffaf0", borderRadius: story ? 64 : 40, overflow: "hidden", color: article.colour, padding: story ? "110px 64px" : "34px 44px", fontFamily: "sans-serif" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: story ? 34 : 24, fontWeight: 700, paddingBottom: story ? 48 : 22 }}><span>INFIRALS</span><span>{article.topic} / {article.kind}</span></div>
     {cover && <img src={cover} alt="" style={{ width: "100%", height: story ? 760 : 295, objectFit: "cover", borderRadius: story ? 30 : 18 }} />}
     <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "center", paddingTop: story ? 56 : 22, paddingBottom: story ? 60 : 18 }}><div style={{ fontSize: story ? 76 : 45, fontWeight: 700, lineHeight: 1.12, letterSpacing: "-2px" }}>{article.title}</div></div>
