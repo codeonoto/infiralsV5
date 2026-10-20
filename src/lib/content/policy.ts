@@ -79,7 +79,7 @@ export function recordErrors(record: ContentRecord, records: readonly ContentRec
 
 /** Explicit nested allowlist; never spread an internal record into an RSC/client prop. */
 function mediaProjection(m: ContentRecord["media"][number]) {
-  return { id: m.id, src: m.src, mobileSrc: m.mobileSrc, alt: m.alt, caption: m.caption, credit: m.credit, width: m.width, height: m.height };
+  return { id: m.id, src: m.src, mobileSrc: m.mobileSrc, alt: m.alt, caption: m.caption, credit: m.credit === "INFIRALS · AI-assisted illustration" ? "" : m.credit, width: m.width, height: m.height };
 }
 function card(record: ContentRecord): ContentCard {
   const hero = record.media.find(m => m.id === record.heroId);
