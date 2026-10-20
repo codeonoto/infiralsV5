@@ -13,5 +13,5 @@ export const bmicTeaserSource: PublicSource = {
 };
 export function storyMedia(asset: typeof newsMediaAssets[number]["asset"]): PublicMedia {
   const media = newsMediaAssets.find(media => media.asset === asset)!;
-  return { id: media.asset, src: "/dev/content-c1/artwork/" + media.asset, mobileSrc: null, width: media.width, height: media.height, caption: "", credit: "", alt: asset === "news-bmsd-standings" ? "KRAFTON's original BMSD 2026 final standings graphic showing SOUL first with 155 points and all sixteen teams." : "BMIC 2026 lineup reference restyled in cream and terracotta, with sixteen team tiles and 30 October to 1 November 2026, Mumbai." };
+  return { id: media.asset, src: "/assets/content/news/" + media.file, mobileSrc: null, width: media.width, height: media.height, caption: "", credit: "", alt: asset === "news-bmsd-standings" ? "KRAFTON's original BMSD 2026 final standings graphic showing SOUL first with 155 points and all sixteen teams." : "BMIC 2026 lineup reference restyled in cream and terracotta, with sixteen team tiles and 30 October to 1 November 2026, Mumbai." };
 }

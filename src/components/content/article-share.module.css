@@ -2,8 +2,10 @@
 .share::before { content:""; position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,transparent,var(--content-line,#cdd5cf) 22%,var(--content-line,#cdd5cf) 78%,transparent); pointer-events:none; }
 .share.share.share h2 { margin:0 0 18px; font:800 22px/1.3 var(--font-guide),Arial,sans-serif; letter-spacing:-.025em; color:var(--content-accent,#255b56); }
 .controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
-.share.share .controls :is(button,a) { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; padding:7px; border:0; border-radius:999px; background:var(--content-accent,#255b56); color:#fff; text-decoration:none; cursor:pointer; }
-.share.share .controls :is(button,a) > span { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#ffffff24; }
-.share.share .controls :is(button,a):hover { background:var(--content-accent-hover,#193f3c); color:#fff; }
+.share.share .controls :is(button,a) { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; padding:7px; border:1px solid var(--content-accent,#255b56); border-radius:999px; background:transparent; color:var(--content-accent,#255b56); text-decoration:none; cursor:pointer; }
+.share.share .controls :is(button,a) > span { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:transparent; }
+.share.share .controls :is(button,a):hover { background:color-mix(in srgb,var(--content-accent,#255b56) 10%,transparent); color:var(--content-accent,#255b56); }
 .share.share .controls :is(button,a):focus-visible { outline:2px solid var(--content-accent,#255b56); outline-offset:4px; }
 @media(max-width:600px) { .share.share.share { padding:26px 0 0; }.share::before { left:0; right:0; top:0; bottom:auto; width:auto; height:1px; background:linear-gradient(to right,transparent,var(--content-line,#cdd5cf) 22%,var(--content-line,#cdd5cf) 78%,transparent); } }
+
+.share.share .controls button:disabled { opacity:.6; cursor:wait; }

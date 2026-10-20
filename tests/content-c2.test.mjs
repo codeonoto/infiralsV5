@@ -258,8 +258,8 @@ test('local SOUL media overlay keeps standings and BMIC graphic without the remo
     process.env.NODE_ENV = 'development';
     const { DraftReview } = load('@/components/dev/content-c2/draft-review');
     const html = renderToStaticMarkup(React.createElement(DraftReview, { id: 'N-ES-BMSD-2026', host: 'localhost:3003' }));
-    assert.match(html, /artwork\/news-bmsd-standings/);
-    assert.match(html, /artwork\/news-bmic-lineup-v1/);
+    assert.match(html, /assets\/content\/news\/bmsd-standings.webp/);
+    assert.match(html, /assets\/content\/news\/bmic-lineup-v1.webp/);
     assert.doesNotMatch(html, /Read the standings as text/);
     assert.doesNotMatch(html, /Play BMIC teaser/);
     assert.doesNotMatch(html, /DerTjuwDIyH/);
@@ -561,7 +561,7 @@ test('article copy sharing reports success only after clipboard completion and e
   const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   const notices = []; let finish, copied, reject = false;
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard: { writeText(value) { copied = value; return reject ? Promise.reject(new Error('Denied')) : new Promise(resolve => { finish = resolve; }); } } } });
-  const l = harness({ react: { ...React, useId: () => 'share-test' }, '@/components/ui/site-toaster': { notify: { success: text => notices.push(['success', text]), error: text => notices.push(['error', text]) } } });
+  const l = harness({ react: { ...React, useId: () => 'share-test', useRef: value => ({ current: value }), useState: value => [value, () => {}] }, '@/components/ui/site-toaster': { notify: { success: text => notices.push(['success', text]), error: text => notices.push(['error', text]) } } });
   const { ArticleShare } = l('@/components/content/article-share');
   function nodes(node, found = []) { if (!node || typeof node !== 'object') return found; if (Array.isArray(node)) { node.forEach(n => nodes(n, found)); return found; } found.push(node); nodes(node.props?.children, found); return found; }
   const button = nodes(ArticleShare({ title: 'Article', url: 'https://infirals.in/blog/test' })).find(node => node.type === 'button').props;
@@ -571,3 +571,6 @@ test('article copy sharing reports success only after clipboard completion and e
     reject = true; button.onClick(); await flushFeedback(); assert.equal(notices.at(-1)[0], 'error');
   } finally { if (original) Object.defineProperty(globalThis, 'navigator', original); else delete globalThis.navigator; }
 });
+
+test("guide cards omit dates and BMSD card displays its 18 October edition",()=>{const {ContentCardView}=load("@/components/content/catalog");const {publicContent}=load("@/lib/content/registry");for(const card of publicContent.cards("guide")){const markup=renderToStaticMarkup(React.createElement(ContentCardView,{card}));assert.doesNotMatch(markup,/<time/);}const news=renderToStaticMarkup(React.createElement(ContentCardView,{card:publicContent.cards("news")[0]}));assert.match(news,/datetime="2026-10-18"/i);assert.match(news,/18 Oct 2026/);});
+test("share cards are eligible public articles only and display credits are suppressed",()=>{const {shareCardArticle}=load("@/lib/content/share-card");assert.equal(shareCardArticle("G-MC-01").kind,"Guide");assert.equal(shareCardArticle("BLOG-gaming-stress-and-finding-balance").kind,"Blog");assert.equal(shareCardArticle("UNKNOWN"),null);const {publicContent}=load("@/lib/content/registry");assert.ok(publicContent.list("guide").every(a=>a.media.every(m=>m.credit!=="INFIRALS · AI-assisted illustration")));});
