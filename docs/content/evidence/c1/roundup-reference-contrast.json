@@ -1,0 +1,56 @@
+[
+  {
+    "name": "body",
+    "fg": "#303e34",
+    "bg": "#fffefa",
+    "ratio": 11.162
+  },
+  {
+    "name": "muted",
+    "fg": "#5d685d",
+    "bg": "#fffefa",
+    "ratio": 5.775
+  },
+  {
+    "name": "headings",
+    "fg": "#9b401f",
+    "bg": "#fffefa",
+    "ratio": 6.613
+  },
+  {
+    "name": "sidebar",
+    "fg": "#5d685d",
+    "bg": "#f5f4eb",
+    "ratio": 5.279
+  },
+  {
+    "name": "active contents",
+    "fg": "#873a21",
+    "bg": "#e7e5d5",
+    "ratio": 6.234
+  },
+  {
+    "name": "section label",
+    "fg": "#62715e",
+    "bg": "#fffefa",
+    "ratio": 5.147
+  },
+  {
+    "name": "caption",
+    "fg": "#596653",
+    "bg": "#eff0e6",
+    "ratio": 5.297
+  },
+  {
+    "name": "nav",
+    "fg": "#283d30",
+    "bg": "#b6c5b8",
+    "ratio": 6.481
+  },
+  {
+    "name": "button",
+    "fg": "#fffefa",
+    "bg": "#914020",
+    "ratio": 7.034
+  }
+]

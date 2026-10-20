@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-20T09:34:08.057Z",
+  "production": "dpl_3hskUoQrVcWrVGAgGMjnjgmsxfC2",
+  "productionFiles": 1076,
+  "changed": [
+    ".vercelignore",
+    "src/app/blog/[slug]/page.tsx",
+    "src/app/blog/page.tsx",
+    "src/app/home.css",
+    "src/app/layout.tsx",
+    "src/app/sitemap.ts",
+    "src/components/accounts/use-navbar-panel-tone.ts",
+    "src/components/blog/blog-card.tsx",
+    "src/components/blog/blog-catalog.tsx",
+    "src/components/blog/blog-paragraph.tsx",
+    "src/components/blog/blog-share.tsx",
+    "src/components/site-footer.tsx",
+    "src/components/site-header.tsx",
+    "src/content/blog.ts",
+    "src/content/legal.ts",
+    "src/proxy.ts"
+  ],
+  "unreviewed": [],
+  "retained": 1060
+}

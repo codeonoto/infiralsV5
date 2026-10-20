@@ -1,0 +1,10 @@
+
+> infirals@0.1.0 lint
+> eslint .
+
+
+C:\Users\onoto\.codex\worktrees\a3c0\infiralsV5\scripts\import-profile-game-catalog.mjs
+  35:91  warning  'source' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+

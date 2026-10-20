@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-10-19T18:10:50.370Z",
+  "baselineFiles": 2363,
+  "modifiedExistingFiles": [
+    "docs/content/COVERS-DELIVERY.md",
+    "docs/content/PHASES.md",
+    "scripts/check-content-c5-http.mjs",
+    "src/app/dev/content-c1/artwork/[asset]/route.ts",
+    "src/components/content/blocks.tsx",
+    "src/components/content/catalog.tsx",
+    "src/components/content/content.module.css",
+    "src/components/content/pages.tsx",
+    "src/components/dev/content-c2/draft-review.tsx",
+    "src/content/editorial/covers.ts"
+  ],
+  "unexpectedChanged": [],
+  "createdFiles": [
+    "assets/content/team-logos/8bit.webp",
+    "assets/content/team-logos/bleg.webp",
+    "assets/content/team-logos/gdr.webp",
+    "assets/content/team-logos/gens.webp",
+    "assets/content/team-logos/godl.webp",
+    "assets/content/team-logos/k9.webp",
+    "assets/content/team-logos/myth.webp",
+    "assets/content/team-logos/nbe.webp",
+    "assets/content/team-logos/ninz.webp",
+    "assets/content/team-logos/or.webp",
+    "assets/content/team-logos/rntx.webp",
+    "assets/content/team-logos/soul.webp",
+    "assets/content/team-logos/tag.webp",
+    "assets/content/team-logos/v1ba.webp",
+    "assets/content/team-logos/welt.webp",
+    "assets/content/team-logos/wf.webp",
+    "docs/content/EDITORIAL-POLISH-DELIVERY.md",
+    "docs/content/evidence/editorial-polish/baseline.json",
+    "docs/content/evidence/editorial-polish/content-editorial-browser.json",
+    "docs/content/evidence/editorial-polish/content-guide-desktop.png",
+    "docs/content/evidence/editorial-polish/content-guide-mobile.png",
+    "docs/content/evidence/editorial-polish/content-news-desktop.png",
+    "docs/content/evidence/editorial-polish/content-news-mobile.png",
+    "docs/content/evidence/editorial-polish/content-prerequisites-desktop.png",
+    "docs/content/evidence/editorial-polish/content-related-mobile.png",
+    "docs/content/evidence/editorial-polish/content-sources-mobile.png",
+    "docs/content/evidence/editorial-polish/development-http.json",
+    "docs/content/evidence/editorial-polish/logo-contact.png",
+    "docs/content/evidence/editorial-polish/production-http.json",
+    "docs/content/evidence/editorial-polish/team-logo-sources.json",
+    "src/components/content/code-block.tsx",
+    "src/components/content/team-text.tsx",
+    "src/content/editorial/assignments.ts",
+    "src/content/editorial/team-logos.ts",
+    "src/lib/content/format.ts",
+    "tests/content-editorial-polish.test.mjs"
+  ],
+  "unexpectedNewFiles": [],
+  "unrelatedPreexistingFilesPreserved": true,
+  "reviewFiles": [
+    {
+      "file": "scripts/check-content-c5-http.mjs",
+      "sha256": "c64b05ed5fd2fc645b0ca3740b97f154c85c4bd228391f6f14d1dfccee8d75ed"
+    },
+    {
+      "file": "src/app/dev/content-c1/artwork/[asset]/route.ts",
+      "sha256": "6b82a582c5c7287a50f16a073de1a0360ddc860e1c525a534a68dda5c93c3161"
+    },
+    {
+      "file": "src/components/content/blocks.tsx",
+      "sha256": "c45eb7a19744ba4e14856717e928716cc7b1ae8c552dcdc5342e9ae8d49d0adf"
+    },
+    {
+      "file": "src/components/content/catalog.tsx",
+      "sha256": "ffc0dd75740ca29fc49c1cab8daf738ed48c54649ff62012d96f83fe4cb0b0f2"
+    },
+    {
+      "file": "src/components/content/content.module.css",
+      "sha256": "bf36ab65319b5755788a5456ee8906924d3cdedd4a735cf807715df1628ac06e"
+    },
+    {
+      "file": "src/components/content/pages.tsx",
+      "sha256": "c639486634c3d7047709b64761e38d7739d09d514724f4b37705915109fc9f3a"
+    },
+    {
+      "file": "src/components/dev/content-c2/draft-review.tsx",
+      "sha256": "26eac24497da4f17aef7994642f2da378aae6aba35a66043a647edc0c73cd3a3"
+    },
+    {
+      "file": "src/content/editorial/covers.ts",
+      "sha256": "69d89305b96372d08821d2d80a1e5c322cd4b222de3f62ab1065a1b817bb2458"
+    },
+    {
+      "file": "docs/content/COVERS-DELIVERY.md",
+      "sha256": "d9308e79f87e436234395af92c54ba93d8aa3f0366478b63e3667c8d98c928f1"
+    },
+    {
+      "file": "docs/content/PHASES.md",
+      "sha256": "234bdbe15f3ecc3749089dab3c4ceedd1bf9a465a6681e554241ab15dff1acac"
+    },
+    {
+      "file": "src/lib/content/format.ts",
+      "sha256": "3db1105a91a6865cb0b0e0b749b6e0960a4d25126a1707aa1b6fa808dbafde4d"
+    },
+    {
+      "file": "src/components/content/code-block.tsx",
+      "sha256": "c44555360520ec7e892b22085be7ae318abc7848c7dc511662e346f52b858027"
+    },
+    {
+      "file": "src/components/content/team-text.tsx",
+      "sha256": "17b9f4aaef463b52332a211bce9c93203522697b0de6271c9040e4c748212c85"
+    },
+    {
+      "file": "src/content/editorial/assignments.ts",
+      "sha256": "a6f673944ac86914c7d8331faa0c49fabcae03283bf0737902573825e8fa2971"
+    },
+    {
+      "file": "src/content/editorial/team-logos.ts",
+      "sha256": "735b44c204ed40de359fb4975abb44aa6c4ce3c923a6353d5e142a2f585e28e6"
+    },
+    {
+      "file": "tests/content-editorial-polish.test.mjs",
+      "sha256": "ed76d1bf3a10acb269411b4b9960ca6891570b517b7bf3d75b42e6fe7fef80d5"
+    },
+    {
+      "file": "docs/content/EDITORIAL-POLISH-DELIVERY.md",
+      "sha256": "f0bb63700accdd75cebeb4f755d0c03411b143eac5adfb07649f88cb07349caf"
+    }
+  ]
+}

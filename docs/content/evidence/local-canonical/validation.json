@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-19T19:21:32.625Z",
+  "tests": {
+    "passed": 81,
+    "failed": 0
+  },
+  "lint": {
+    "errors": 0,
+    "preExistingWarnings": 1
+  },
+  "typecheck": "passed",
+  "isolatedBuild": {
+    "status": "passed",
+    "dist": ".next-profile-p4"
+  },
+  "localHttpChecks": 46,
+  "productionHttpChecks": 120,
+  "manualWorkflowTests": "owner-deferred",
+  "publicEligibleRecords": 0,
+  "publishedAt": "null for all seven",
+  "release": "null for all seven",
+  "ownerEditorialReview": "pending",
+  "gitMutations": false,
+  "deployment": false
+}

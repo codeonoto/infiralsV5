@@ -190,6 +190,17 @@ export const privacyDocument: LegalDocument = {
     "Some profile information is public, while account and security records are private. Read the visibility information below before adding content. For a privacy request, contact official@infirals.in; for account or profile assistance, contact help@infirals.in."
   ],
   "sections": [
+{
+  "id": "article-feedback",
+  "title": "Article feedback without an account",
+  "paragraphs": [
+    "You can answer Yes or No to “Was this article helpful?” without signing in. When the feedback controls load, we set a first-party cookie named __Host-infirals_article_guest on the production website. It contains a random signed browser identifier, uses HttpOnly, Secure and SameSite=Lax protections, and lasts for up to one year unless you clear it sooner.",
+    "We store your answer, the article identifier, a keyed hash derived from that browser identifier, and creation and update times. A separate hashed-browser record limits repeated changes. We do not attach this feedback to your account, email address or public profile. Counts and individual answers are not displayed publicly.",
+    "The same browser can have one current answer per article. Selecting the chosen answer again removes that vote; choosing the other answer replaces it. Clearing cookies or using another browser or device creates a separate guest identity, so this cannot establish one vote per person.",
+    "Votes remain until you remove them or we delete them during content or database maintenance. The abuse-prevention record can remain after a vote is removed. Cookie expiry alone does not delete an existing database record, and we do not promise an automatic deletion schedule. If you clear the cookie, the website cannot reconnect you to the old vote. Contact help@infirals.in with privacy questions; do not send us the cookie value.",
+    "This cookie supports the feedback feature you use and is separate from optional notification memory. Preventing this cookie may stop feedback from saving. Public articles remain readable without it."
+  ]
+},
     {
       "id": "member-profiles",
       "title": "Accounts, automatic profiles and visibility",

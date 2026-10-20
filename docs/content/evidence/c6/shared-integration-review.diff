@@ -1,0 +1,155 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index cafb7fd..32ecedc 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -2,6 +2,7 @@ import type { Metadata } from "next";
+ import { homeMetadata, siteUrl } from "@/lib/metadata";
+ import { Archivo_Narrow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
+ import { SiteHeader } from "@/components/site-header";
++import { publicContent } from "@/lib/content/registry";
+ import { SiteFooter } from "@/components/site-footer";
+ import { RouteTransition } from "@/components/route-transition";
+ import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
+@@ -27,5 +28,5 @@ export const metadata: Metadata = {
+   },
+ };
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /><SiteInsights/><SiteToaster /></BrowserPreferences></body></html>;
++  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={publicContent.navigation} />{children}<SiteFooter /><SiteInsights/><SiteToaster /></BrowserPreferences></body></html>;
+ }
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+index c25a623..ded0390 100644
+--- a/src/app/sitemap.ts
++++ b/src/app/sitemap.ts
+@@ -3,10 +3,12 @@ import { blogPosts } from "@/content/blog";
+ import { careerRoles } from "@/content/careers";
+ import { siteUrl } from "@/lib/metadata";
+ import { searchPages } from "@/content/search";
++import { publicContent } from "@/lib/content/registry";
+ 
+ export default function sitemap(): MetadataRoute.Sitemap {
+   const paths = ["", ...searchPages.map(page => page.href), "/store", "/about", "/careers", "/privacy", "/terms"];
+   return [
++    ...publicContent.paths.map(path => ({ url: `${siteUrl}${path}`, ...(publicContent.find(path) ? { lastModified: publicContent.find(path)!.updatedAt ?? publicContent.find(path)!.publishedAt } : {}) })),
+     ...paths.map(path => ({ url: `${siteUrl}${path}`, priority: path === "" ? 1 : 0.7 })),
+     ...blogPosts.map(post => ({ url: `${siteUrl}/blog/${post.slug}`, lastModified: post.published })),
+     ...careerRoles.map(role => ({ url: `${siteUrl}/careers/${role.slug}` })),
+diff --git a/src/components/site-header.tsx b/src/components/site-header.tsx
+index 5d31c07..39b5831 100644
+--- a/src/components/site-header.tsx
++++ b/src/components/site-header.tsx
+@@ -16,6 +16,8 @@ import { ProfileMenu } from "./accounts/profile-menu";
+ import { ProfileUtilities } from "./account/profile-design/profile-toolbar";
+ import { useNavbarAccount } from "./accounts/use-navbar-account";
+ import { useNavbarPanelTone } from "./accounts/use-navbar-panel-tone";
++import { contentNavigationLinks } from "@/lib/content/discovery";
++import type { ContentNavigation } from "@/lib/content/types";
+ import { RealmsHeader } from "./realms/realms-header";
+ 
+ const mobilePageGroups = [
+@@ -35,18 +37,19 @@ const desktopGroups = [
+   { label: "Discover", items: [{ label: "Blogs", href: "/blog" }, { label: "About us", href: "/about" }, { label: "Our Team", href: "/about#team" }] },
+ ];
+ 
+-function DesktopNavigation({ pathname }: { pathname: string }) {
++function DesktopNavigation({ pathname, contentNavigation }: { pathname: string; contentNavigation: ContentNavigation }) {
++  const groups = desktopGroups.map(group => group.label === "Discover" ? { ...group, items: [...contentNavigationLinks(contentNavigation), ...group.items] } : group);
+   const [expanded, setExpanded] = useState<string | null>(null);
+   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+   const hoverOpened = useRef(false);
+-  const panel = useNavbarPanelTone(!!expanded);
++  const panel = useNavbarPanelTone(!!expanded, true, expanded);
+   const canHover = () => matchMedia("(min-width: 1367px) and (hover: hover) and (pointer: fine)").matches;
+   const cancelClose = () => { if (closeTimer.current) clearTimeout(closeTimer.current); };
+   const scheduleClose = () => { cancelClose(); closeTimer.current = setTimeout(() => setExpanded(null), 160); };
+   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
+   return <nav className="desktop-nav reference-nav" aria-label="Main navigation">
+     {desktopLinks.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}<NavMarker/></Link>)}
+-    {desktopGroups.map(group => <Popover.Root key={group.label} open={expanded === group.label} onOpenChange={value => setExpanded(value ? group.label : null)}>
++    {groups.map(group => <Popover.Root key={group.label} open={expanded === group.label} onOpenChange={value => setExpanded(value ? group.label : null)}>
+       <Popover.Trigger className="nav-label desktop-dropdown-trigger" onPointerEnter={event => { if (event.pointerType === "mouse" && canHover()) { cancelClose(); hoverOpened.current = true; setExpanded(group.label); } }} onPointerLeave={event => { if (event.pointerType === "mouse" && canHover() && hoverOpened.current) scheduleClose(); }} onClick={event => { if (event.detail > 0 && canHover()) event.preventDefault(); else hoverOpened.current = false; }} data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined}>{group.label}<CaretDownIcon size={15} aria-hidden="true"/><NavMarker/></Popover.Trigger>
+       <Popover.Portal><Popover.Content ref={panel} className="desktop-dropdown" sideOffset={22} align="end" collisionPadding={20} aria-label={group.label} onPointerEnter={cancelClose} onPointerLeave={event => { if (event.pointerType === "mouse" && canHover() && hoverOpened.current) scheduleClose(); }} onOpenAutoFocus={event => { if (hoverOpened.current) event.preventDefault(); }} onCloseAutoFocus={event => { if (hoverOpened.current) event.preventDefault(); }}>
+         <p className="desktop-dropdown-heading">{group.label}</p>
+@@ -67,7 +70,9 @@ function PageLabel({ pathname }: { pathname: string }) {
+   return label ? <span className="wordmark-page" aria-hidden="true">{label}</span> : null;
+ }
+ 
+-export function SiteHeader({ profilePreview = false }: { profilePreview?: boolean } = {}) {
++export function SiteHeader({ profilePreview = false, contentNavigation = { guides: false, news: false } }: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
++  const groups = desktopGroups.map(group => group.label === "Discover" ? { ...group, items: [...contentNavigationLinks(contentNavigation), ...group.items] } : group);
++  const mobileGroups = mobilePageGroups.map((group, index) => index === 2 ? [...contentNavigationLinks(contentNavigation, true), ...group] : group);
+   const pathname = usePathname();
+   const account = useNavbarAccount();
+   const [open, setOpen] = useState(false);
+@@ -131,7 +136,7 @@ export function SiteHeader({ profilePreview = false }: { profilePreview?: boolea
+     {pathname === "/" && <div className="header-hero-glass" aria-hidden="true" style={{backdropFilter:"blur(18px)",WebkitBackdropFilter:"blur(18px)"}}/>}
+     <div className="header-inner">
+       <Link className="wordmark" href="/" aria-label="INFIRALS home" aria-current={pathname === "/" ? "page" : undefined} onClick={event => { if (pathname === "/") {event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({top:0,behavior:"instant"});} }}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></Link>
+-      <DesktopNavigation key={pathname} pathname={pathname}/>
++      <DesktopNavigation key={pathname} pathname={pathname} contentNavigation={contentNavigation}/>
+       <div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar/><ProfileMenu {...account} navbar /></> : account === undefined ? <span className="reference-account-pending" role="status" aria-label="Loading account" /> : <RegisterButton className="reference-register"/>}</div><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger asChild><button className="reference-menu-button" aria-label="Open navigation"><ListIcon size={24} aria-hidden="true"/></button></Dialog.Trigger><Dialog.Portal forceMount><AnimatePresence>
+         {open && <Dialog.Overlay forceMount asChild key="menu-overlay"><motion.div className="registration-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:menuMotion ? .3 : 0}}/></Dialog.Overlay>}
+         {open && <Dialog.Content forceMount asChild key="mobile-menu"><motion.div className="reference-mobile-menu" initial={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 1}} animate={{y:0,opacity:1}} exit={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 0}} transition={{duration:menuMotion ? .48 : 0,ease:[.22,1,.36,1]}}>
+@@ -140,7 +145,7 @@ export function SiteHeader({ profilePreview = false }: { profilePreview?: boolea
+         <div className="mobile-menu-top"><Dialog.Close className="mobile-menu-close" aria-label="Close navigation"><XIcon size={24} aria-hidden="true"/></Dialog.Close>{account === undefined ? <span className="reference-account-pending" role="status" aria-label="Loading account" /> : <Link className="mobile-menu-register" href={account ? "/account" : "/auth"} onClick={() => setOpen(false)}>{account ? "My Profile" : "Register now"}</Link>}</div>
+         <nav aria-label="Mobile navigation">
+           <Link href="/" className="mobile-menu-brand" aria-label="INFIRALS home" onClick={() => setOpen(false)}><BrandLogo decorative/><span>INFIRALS</span></Link>
+-          {mobilePageGroups.map((group,index) => <div className="mobile-menu-page-group" key={group[0].href}>
++          {mobileGroups.map((group,index) => <div className="mobile-menu-page-group" key={group[0].href}>
+             {index > 0 && <span className="mobile-menu-divider" aria-hidden="true"/>}
+             {group.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}<NavMarker/></Link>)}
+           </div>)}
+@@ -150,7 +155,7 @@ export function SiteHeader({ profilePreview = false }: { profilePreview?: boolea
+       </AnimatePresence></Dialog.Portal></Dialog.Root></div>
+     </div>
+     {(pathname.startsWith("/blog/") ? [] : ["dark","white"]).map(skin => <div key={skin} className="header-tone-layer" data-skin={skin} aria-hidden="true" inert>
+-      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{desktopGroups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar decorative/><ProfileMenu {...account} navbar decorative /></> : account === undefined ? <span className="reference-account-pending" aria-hidden="true" /> : <span className="reference-register">Register now</span>}</div><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
++      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{groups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar decorative/><ProfileMenu {...account} navbar decorative /></> : account === undefined ? <span className="reference-account-pending" aria-hidden="true" /> : <span className="reference-register">Register now</span>}</div><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
+     </div>)}
+   </header>;
+ }
+diff --git a/src/proxy.ts b/src/proxy.ts
+index 58d2bdb..adc0867 100644
+--- a/src/proxy.ts
++++ b/src/proxy.ts
+@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
+ import { NextResponse, type NextRequest } from "next/server";
+ import { accountsEnabled } from "@/lib/accounts";
+ import { profileDesignAvailable } from "@/lib/dev/profile-design-access.mjs";
++import { publicContent } from "@/lib/content/registry";
+ 
+ async function visitorStatus(request: NextRequest, response: NextResponse) {
+   if (!request.nextUrl.pathname.startsWith("/u/")) return response;
+@@ -15,6 +16,26 @@ async function visitorStatus(request: NextRequest, response: NextResponse) {
+ }
+ 
+ export async function proxy(request: NextRequest) {
++  // Resolve before streaming so dormant/draft paths have a real status in HTML and RSC.
++  const contentPath = request.nextUrl.pathname;
++  if (/^\/(guides|news)(\/|$)/.test(contentPath)) {
++    const path = contentPath.replace(/\/$/, "");
++    const withdrawn = publicContent.withdrawn(path);
++    const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
++    if (withdrawn) return new NextResponse(`This article has been withdrawn. ${withdrawn.reason}`, { status: 410, headers: { ...headers, "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
++    const redirect = publicContent.redirect(path);
++    if (redirect) return NextResponse.redirect(new URL(redirect, request.url), 308);
++    if (!publicContent.paths.includes(path)) return new NextResponse(null, { status: 404, headers });
++    return NextResponse.next();
++  }
++  if (request.nextUrl.pathname === "/dev/content-c1" || request.nextUrl.pathname.startsWith("/dev/content-c1/")) {
++    const local = /^(localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/.test(request.headers.get("host") ?? "");
++    const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
++    if (process.env.NODE_ENV !== "development" || !local) return new NextResponse(null, { status: 404, headers });
++    const response = NextResponse.next();
++    for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
++    return response;
++  }
+   if (request.nextUrl.pathname === "/dev/profile-design" || request.nextUrl.pathname.startsWith("/dev/profile-design/") || request.nextUrl.pathname === "/api/dev/profile-regions") {
+     if (!profileDesignAvailable(request.headers.get("host"))) return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
+     return NextResponse.next();
+@@ -45,4 +66,4 @@ export async function proxy(request: NextRequest) {
+   return visitorStatus(request, response);
+ }
+ 
+-export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions"] };
++export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*", "/guides/:path*", "/news/:path*"] };

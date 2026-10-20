@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { homeMetadata, siteUrl } from "@/lib/metadata";
 import { Archivo_Narrow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { publicContent } from "@/lib/content/registry";
 import { SiteFooter } from "@/components/site-footer";
 import { RouteTransition } from "@/components/route-transition";
 import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader />{children}<SiteFooter /><SiteInsights/><SiteToaster /></BrowserPreferences></body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const contentNavigation = publicContent.navigation;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} /><SiteInsights/><SiteToaster /></BrowserPreferences></body></html>;
 }

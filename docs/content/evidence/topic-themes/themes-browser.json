@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-10-19T19:50:44.929Z",
+  "origin": "http://localhost:3001",
+  "articleThemes": [
+    {
+      "accent": "#315f85",
+      "byline": {
+        "border": "rgb(159, 183, 200)",
+        "padding": "12px 16px",
+        "radius": "12px"
+      },
+      "heading": "rgb(49, 95, 133)",
+      "navProgress": "rgb(49, 95, 133)",
+      "overflow": false,
+      "topic": "creator"
+    },
+    {
+      "accent": "#9d4935",
+      "byline": {
+        "border": "rgb(215, 169, 152)",
+        "radius": "12px"
+      },
+      "navProgress": "rgb(157, 73, 53)",
+      "overflow": false,
+      "topic": "esports"
+    },
+    {
+      "accent": "#255b56",
+      "byline": {
+        "border": "rgb(166, 182, 168)",
+        "radius": "12px"
+      },
+      "navProgress": "rgb(37, 91, 86)",
+      "overflow": false,
+      "topic": "minecraft"
+    }
+  ],
+  "mobileNews": {
+    "menu": {
+      "background": "rgb(255, 248, 243)",
+      "left": 40,
+      "right": 335
+    },
+    "overflow": false,
+    "width": 390
+  },
+  "filterChecks": {
+    "initialCounts": {
+      "all": 6,
+      "minecraft": 2,
+      "creator": 2,
+      "esports": 2
+    },
+    "thumbnailQueryCounts": {
+      "all": 1,
+      "minecraft": 0,
+      "creator": 1,
+      "esports": 0
+    },
+    "creatorSelectionShowsTwoCreatorCards": true,
+    "resetVerified": true,
+    "visibleResultLineRemoved": true,
+    "screenReaderResultAnnouncementRetained": true,
+    "cardAndTopicButtonBackgroundsMatch": true
+  },
+  "sort": {
+    "customMenu": true,
+    "desktopKeyboardTitleSortVerified": true,
+    "newsMenuRgb": [
+      255,
+      248,
+      243
+    ],
+    "mobileMenuContained": true
+  },
+  "focus": {
+    "searchPointerOutline": "none",
+    "searchKeyboardOutline": "solid",
+    "sortPointerOutline": "none"
+  },
+  "hero": {
+    "removedSentence": true,
+    "removedReadGuideLink": true
+  },
+  "consoleErrors": [],
+  "screenshots": [
+    "themes-guides-desktop.png",
+    "themes-news-desktop.png",
+    "themes-news-sort-desktop.png",
+    "themes-creator-byline-desktop.png",
+    "themes-guides-mobile.png",
+    "themes-news-mobile.png",
+    "themes-news-sort-mobile.png"
+  ]
+}

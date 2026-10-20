@@ -1,0 +1,281 @@
+ M AGENTS.md
+ M docs/README.md
+ D docs/accounts/PROFILE-DESIGN-PREVIEW.md
+ D docs/accounts/PROFILE-STITCH-BRIEF.md
+ M docs/accounts/profile/BACKEND-CONTRACT.md
+ M docs/accounts/profile/CODEX-HANDOFF.md
+ M docs/accounts/profile/DOB-PURPOSE-AND-SAFEGUARDS.md
+ D docs/accounts/profile/OWNER-DASHBOARD-DESIGN.md
+ D docs/accounts/profile/P1-CLOSURE-20261014.md
+ D docs/accounts/profile/P1-COMPLETENESS-AUDIT.md
+ M docs/accounts/profile/P1-CONTRACT-V2.md
+ D docs/accounts/profile/P1-CONTRACT.md
+ D docs/accounts/profile/P1-CURRENT-AUDIT-20261014.md
+ D docs/accounts/profile/P1-DESIGN.md
+ D docs/accounts/profile/P1-FINAL-APPROVAL-20261014.md
+ D docs/accounts/profile/P1-PROVIDER-FEASIBILITY.md
+ D docs/accounts/profile/P1-RECONCILIATION-IMPLEMENTATION.md
+ D docs/accounts/profile/P1-RECONCILIATION-QA.md
+ M docs/accounts/profile/P1-REVISED-REQUIREMENTS.md
+ D docs/accounts/profile/P2-COMPLETION-20261014.md
+ D docs/accounts/profile/P2-DELIVERY-20261014.md
+ D docs/accounts/profile/P3-DELIVERY-20261014.md
+ D docs/accounts/profile/P4-DELIVERY-20261014.md
+ D docs/accounts/profile/P5-DELIVERY-20261014.md
+ D docs/accounts/profile/P6-DELIVERY-20261014.md
+ D docs/accounts/profile/P7-ALERT-DELIVERY.md
+ D docs/accounts/profile/P7-CAPACITY-REVIEW.md
+ D docs/accounts/profile/P7-CLEANUP-HOSTED-APPLY.md
+ D docs/accounts/profile/P7-CLEANUP-RETENTION.md
+ D docs/accounts/profile/P7-DOB-POLICY-AMENDMENT.md
+ D docs/accounts/profile/P7-FREE-OPERATIONS-PROPOSAL.md
+ D docs/accounts/profile/P7-HELD-OPERATIONS.md
+ D docs/accounts/profile/P7-HOSTED-DOB-AND-MONITOR.md
+ D docs/accounts/profile/P7-PREPARATION-CLOSURE.md
+ D docs/accounts/profile/P7-PRIVACY-RELEASE-PACKET.md
+ D docs/accounts/profile/P7-READINESS.md
+ D docs/accounts/profile/P7-REMAINING-FIVE.md
+ D docs/accounts/profile/P7-RUNNER-AND-MEDIA-RECOVERY.md
+ M docs/accounts/profile/PHASE-LOG.md
+ D docs/accounts/profile/PROFILE-CARD-STUDIES-20261013.md
+ D docs/accounts/profile/PROFILE-RESPONSIVE-STATES-20261013.md
+ D docs/accounts/profile/PROFILE-UI-REVISION-20261013.md
+ M docs/accounts/profile/README.md
+ M docs/accounts/profile/REGION-PICKER-AND-DOB-HELP.md
+ D docs/accounts/profile/SETTINGS-PREVIEW.md
+ M docs/accounts/profile/UX-SPEC.md
+ D docs/accounts/profile/evidence/p1-closure-birthday-20261014.jpg
+ D docs/accounts/profile/evidence/p1-closure-library-mobile-20261014.jpg
+ D docs/accounts/profile/evidence/p1-closure-visitor-desktop-20261014.jpg
+ D docs/accounts/profile/evidence/p1-closure-visitor-mobile-20261014.jpg
+ D docs/accounts/profile/evidence/p1-final-stress-desktop-20261014.jpg
+ D docs/accounts/profile/evidence/p1-final-stress-mobile-20261014.jpg
+ M docs/accounts/profile/evidence/p2-database-results-20261014.json
+ D docs/accounts/profile/evidence/p4-validation-results-20261014.json
+ D docs/accounts/profile/evidence/p5-validation-results-20261014.json
+ D docs/accounts/profile/evidence/p6-attempts-20261014.json
+ D docs/accounts/profile/evidence/p6-database-results-20261014.json
+ D docs/accounts/profile/evidence/p6-listeners-20261014.json
+ D docs/accounts/profile/evidence/p6-p2-service-results-20261014.json
+ D docs/accounts/profile/evidence/p6-p3-api-results-20261014.json
+ D docs/accounts/profile/evidence/p6-p4-browser-results-20261014.json
+ D docs/accounts/profile/evidence/p6-p5-browser-results-20261014.json
+ D docs/accounts/profile/evidence/p6-validation-results-20261014.json
+ D docs/accounts/profile/evidence/p7-alert-delivery-20261014.json
+ M docs/accounts/profile/evidence/p7-atomic-apply-local-20261014.json
+ D docs/accounts/profile/evidence/p7-attempts-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-alert-schedule-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-capacity-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-cleanup-hosted-apply-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-cleanup-retention-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-dob-policy-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-guardian-deferral-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-held-capacity-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-hosted-monitor-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-offdevice-retrieval-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-operations-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-owner-name-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-personal-operator-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-preparation-closure-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-privacy-packet-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-remaining-five-20261014.json
+ D docs/accounts/profile/evidence/p7-candidate-manifest-before-six-archive-retrieval-20261014.json
+ M docs/accounts/profile/evidence/p7-capacity-20261014.json
+ D docs/accounts/profile/evidence/p7-capacity-final-health-20261014.json
+ D docs/accounts/profile/evidence/p7-capacity-postapply-local-off-20261014.json
+ D docs/accounts/profile/evidence/p7-capacity-smoke-results-20261014.json
+ D docs/accounts/profile/evidence/p7-cleanup-backup-handoff-20261014.json
+ D docs/accounts/profile/evidence/p7-cleanup-held-step-results-20261014.json
+ M docs/accounts/profile/evidence/p7-cleanup-migration-local-20261014.json
+ D docs/accounts/profile/evidence/p7-cleanup-offdevice-retrieval-20261014.json
+ D docs/accounts/profile/evidence/p7-cleanup-security-advisors-20261014.json
+ D docs/accounts/profile/evidence/p7-cleanup-validation-20261014.json
+ D docs/accounts/profile/evidence/p7-cron-capability-20261014.json
+ D docs/accounts/profile/evidence/p7-cron-capability-before-install-20261014.json
+ D docs/accounts/profile/evidence/p7-current-backup-handoff-20261014.json
+ D docs/accounts/profile/evidence/p7-current-pack-verification-20261014.json
+ D docs/accounts/profile/evidence/p7-dob-notice-320-20261014.png
+ D docs/accounts/profile/evidence/p7-dob-notice-debug-20261014.png
+ D docs/accounts/profile/evidence/p7-dob-policy-final-service-environment-20261014.json
+ D docs/accounts/profile/evidence/p7-dob-policy-final-smoke-20261014.json
+ D docs/accounts/profile/evidence/p7-dob-policy-full-service-environment-20261014.json
+ D docs/accounts/profile/evidence/p7-dob-policy-full-smoke-20261014.json
+ D docs/accounts/profile/evidence/p7-dob-preparation-20261014.json
+ D docs/accounts/profile/evidence/p7-encrypted-pack-20261014.json
+ D docs/accounts/profile/evidence/p7-final-health-20261014.json
+ D docs/accounts/profile/evidence/p7-full-service-environment-20261014.json
+ D docs/accounts/profile/evidence/p7-held-backend-validation-20261014.json
+ D docs/accounts/profile/evidence/p7-held-continuation-results-20261014.json
+ D docs/accounts/profile/evidence/p7-hosted-connection-20261014.json
+ D docs/accounts/profile/evidence/p7-hosted-inventory-20261014.json
+ D docs/accounts/profile/evidence/p7-main-runtime-final-20261014.json
+ D docs/accounts/profile/evidence/p7-moderation-key-form-20261014.png
+ D docs/accounts/profile/evidence/p7-moderation-key-setup-20261014.json
+ D docs/accounts/profile/evidence/p7-monitor-hosted-permissions-20261014.json
+ M docs/accounts/profile/evidence/p7-monitor-local-20261014.json
+ D docs/accounts/profile/evidence/p7-offdevice-retrieval-20261014.json
+ D docs/accounts/profile/evidence/p7-offline-pack-verification-20261014.json
+ D docs/accounts/profile/evidence/p7-owner-backup-handoff-20261014.json
+ D docs/accounts/profile/evidence/p7-preparation-closure-20261014.json
+ D docs/accounts/profile/evidence/p7-privacy-preparation-20261014.json
+ D docs/accounts/profile/evidence/p7-provider-usage-followup-20261014.json
+ D docs/accounts/profile/evidence/p7-real-auth-20261014.json
+ D docs/accounts/profile/evidence/p7-real-moderation-20261014.json
+ D docs/accounts/profile/evidence/p7-remaining-five-followup-20261014.json
+ D docs/accounts/profile/evidence/p7-server-key-20261014.json
+ D docs/accounts/profile/evidence/p7-source-reconciliation-20261014.json
+ D docs/accounts/profile/evidence/p7-source-reconciliation-before-cleanup-20261014.json
+ D docs/accounts/profile/evidence/p7-source-reconciliation-before-dob-policy-20261014.json
+ D docs/accounts/profile/evidence/p7-spotify-empty-20261014.json
+ D docs/accounts/profile/evidence/p7-spotify-empty-centered-20261014.png
+ D docs/accounts/profile/evidence/p7-support-routing-20261014.json
+ D docs/accounts/profile/evidence/p7-validation-results-20261014.json
+ M docs/accounts/profile/references/OWNER-DASHBOARD-REQUIREMENTS.md
+ M docs/accounts/profile/references/README.md
+ M next-env.d.ts
+ M scripts/prepare-profile-expanded-catalog.mjs
+ M scripts/refresh-profile-popular-games.mjs
+ M src/app/account/navigation/route.ts
+ M src/app/home.css
+ M src/app/layout.tsx
+ M src/app/sitemap.ts
+ M src/components/account/profile-design/persistent-owner-dashboard.tsx
+ M src/components/account/profile-design/persistent-profile-visitor.tsx
+ M src/components/account/profile-design/profile-backend-model.ts
+ M src/components/account/profile-design/profile-dirty-state.ts
+ M src/components/account/profile-design/profile-game-image.tsx
+ M src/components/account/profile-design/profile-game-picker.module.css
+ M src/components/account/profile-design/profile-game-picker.tsx
+ M src/components/account/profile-design/profile-game-stat-kind.ts
+ M src/components/account/profile-design/profile-game-widgets.tsx
+ M src/components/account/profile-design/profile-games-model.ts
+ M src/components/account/profile-design/profile-glass-overview.tsx
+ M src/components/account/profile-design/profile-music-activity.module.css
+ M src/components/account/profile-design/profile-music-activity.tsx
+ M src/components/account/profile-design/profile-my-games.module.css
+ M src/components/account/profile-design/profile-my-games.tsx
+ M src/components/account/profile-design/profile-navigation-model.ts
+ M src/components/account/profile-design/profile-progress.module.css
+ M src/components/account/profile-design/profile-progress.tsx
+ M src/components/account/profile-design/profile-safe-preview.tsx
+ M src/components/account/profile-design/profile-social-rail.module.css
+ M src/components/account/profile-design/profile-social-rail.tsx
+ M src/components/account/profile-design/profile-socials.module.css
+ M src/components/account/profile-design/profile-visitor.module.css
+ M src/components/account/profile-design/profile-website-level.module.css
+ M src/components/account/profile-design/profile-website-level.tsx
+ M src/components/accounts/profile-menu.tsx
+ M src/components/accounts/use-navbar-account.ts
+ M src/components/accounts/use-navbar-panel-tone.ts
+ M src/components/site-header.tsx
+ M src/lib/member-profile/api.mjs
+ M src/lib/member-profile/current-game-icons.mjs
+ M src/lib/member-profile/game-metadata.mjs
+ M src/lib/member-profile/game-rank-system.mjs
+ M src/lib/member-profile/game-search-service.mjs
+ M src/lib/member-profile/library-statistics.mjs
+ M src/lib/member-profile/mobile-games.mjs
+ M src/lib/member-profile/public-game-details.mjs
+ M src/lib/member-profile/repository.mjs
+ M src/lib/member-profile/steam-import.mjs
+ M src/lib/member-profile/validation.mjs
+ M src/proxy.ts
+ M tests/profile-dirty-state.test.mjs
+ M tests/profile-game-search.test.mjs
+ M tests/profile-library-statistics.test.mjs
+ M tests/profile-mobile-games.test.mjs
+ M tests/profile-p2-database.test.mjs
+ M tests/profile-public-game-details.test.mjs
+?? assets/content/
+?? docs/CLEANUP-20261018.md
+?? docs/CONTENT-ARCHITECTURE-PLAN-20261018.md
+?? docs/accounts/profile/HEARTS.md
+?? docs/accounts/profile/PERFORMANCE-AUDIT-20261018.md
+?? docs/accounts/profile/PERFORMANCE-FIXES-20261018.md
+?? docs/accounts/profile/PERFORMANCE-ICON-INDEX-20261018.md
+?? docs/accounts/profile/PROGRESS.md
+?? docs/accounts/profile/SOCIALS-CONTRAST-FIX-20261018.md
+?? docs/accounts/profile/evidence/performance-db-20261018.json
+?? docs/accounts/profile/evidence/performance-db-fixed-20261018.json
+?? docs/accounts/profile/evidence/performance-http-20261018.json
+?? docs/accounts/profile/evidence/performance-http-fixed-20261018.json
+?? docs/accounts/profile/evidence/performance-http-icon-index-20261018.json
+?? docs/accounts/profile/evidence/performance-http-region-only-20261018.json
+?? docs/accounts/profile/evidence/performance-icon-index-live-visitor-20261018.png
+?? docs/accounts/profile/evidence/performance-icon-index-release-20261018.json
+?? docs/accounts/profile/evidence/performance-live-api-checks-20261018.json
+?? docs/accounts/profile/evidence/performance-live-browser-checks-20261018.json
+?? docs/accounts/profile/evidence/performance-live-game-search-20261018.png
+?? docs/accounts/profile/evidence/performance-live-visitor-desktop-20261018.png
+?? docs/accounts/profile/evidence/performance-live-visitor-mobile-20261018.png
+?? docs/accounts/profile/evidence/performance-production-rollout-20261018.json
+?? docs/accounts/profile/evidence/performance-release-manifest-20261018.json
+?? docs/accounts/profile/evidence/performance-routing-browser-20261018.json
+?? docs/accounts/profile/evidence/performance-search-20261018.json
+?? docs/accounts/profile/evidence/performance-vercel-bom1-20261018.png
+?? docs/accounts/profile/evidence/performance-vercel-code-deployment-20261018.png
+?? docs/accounts/profile/evidence/performance-vercel-region-deployment-20261018.png
+?? docs/accounts/profile/evidence/profile-hearts-browser-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-database-results-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-db-apply-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-db-check-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-production-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-release-manifest-20261018.json
+?? docs/accounts/profile/evidence/profile-hearts-upload-review-20261018.json
+?? docs/accounts/profile/evidence/progress-db-apply-20261018.json
+?? docs/accounts/profile/evidence/progress-db-check-20261018.json
+?? docs/accounts/profile/evidence/socials-contrast-live-20261018.json
+?? docs/accounts/profile/evidence/socials-contrast-live-20261018.png
+?? docs/accounts/profile/evidence/socials-contrast-local-20261018.json
+?? docs/content/
+?? scripts/build-profile-game-icon-index.mjs
+?? scripts/check-content-c2-http.mjs
+?? scripts/check-content-c3-http.mjs
+?? scripts/content-c3-review.mjs
+?? scripts/prepare-game-editor-release.mjs
+?? scripts/prepare-profile-hearts-release.mjs
+?? scripts/profile-hearts-db.mjs
+?? scripts/profile-http-performance-audit.mjs
+?? scripts/profile-owner-diagnostic.mjs
+?? scripts/profile-performance-audit.mjs
+?? scripts/profile-pool-check.mjs
+?? scripts/profile-progress-db.mjs
+?? scripts/profile-search-performance-audit.mjs
+?? src/app/dev/content-c1/
+?? src/app/guides/
+?? src/app/news/
+?? src/components/account/profile-design/profile-heart-button.tsx
+?? src/components/account/profile-design/profile-progress-journey.tsx
+?? src/components/content/
+?? src/components/dev/
+?? src/content/editorial/
+?? src/content/profile-game-icon-index.json
+?? src/lib/content/
+?? src/lib/member-profile/bundled-library-games.mjs
+?? src/lib/member-profile/catalog-registration.mjs
+?? src/lib/member-profile/game-batch-review.mjs
+?? src/lib/member-profile/hearts.mjs
+?? src/lib/member-profile/progress.d.mts
+?? src/lib/member-profile/progress.mjs
+?? supabase/migrations/20261018090000_member_profile_progress.sql
+?? supabase/migrations/20261018134344_member_profile_hearts.sql
+?? supabase/migrations/20261018141159_member_profile_self_hearts.sql
+?? supabase/migrations/20261019090000_member_profile_progress_choice.sql
+?? supabase/migrations/20261019093000_member_profile_library_preferences.sql
+?? tests/content-c1-isolation.test.mjs
+?? tests/content-c2.test.mjs
+?? tests/content-c3.test.mjs
+?? tests/guide-library.test.mjs
+?? tests/guide-request-email.test.mjs
+?? tests/navbar-panel-tone.test.mjs
+?? tests/profile-bundled-library-games.test.mjs
+?? tests/profile-catalog-registration.test.mjs
+?? tests/profile-game-batch-review.test.mjs
+?? tests/profile-game-icon-index.test.mjs
+?? tests/profile-game-search-performance.test.mjs
+?? tests/profile-hearts-api.test.mjs
+?? tests/profile-performance-api.test.mjs
+?? tests/profile-performance-db.test.mjs
+?? tests/profile-progress.test.mjs
+?? vercel.json

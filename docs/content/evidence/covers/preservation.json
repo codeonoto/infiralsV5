@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-10-19T16:13:56.752Z",
+  "preExistingCompared": 530,
+  "allowedChanged": [
+    "scripts/check-content-c5-http.mjs",
+    "src/app/dev/content-c1/artwork/[asset]/route.ts",
+    "src/components/content/catalog.tsx",
+    "src/components/content/content.module.css",
+    "src/components/content/pages.tsx",
+    "src/components/dev/content-c2/draft-review.tsx",
+    "docs/content/PHASES.md"
+  ],
+  "actualChanged": [
+    "docs/content/PHASES.md",
+    "scripts/check-content-c5-http.mjs",
+    "src/app/dev/content-c1/artwork/[asset]/route.ts",
+    "src/components/content/catalog.tsx",
+    "src/components/content/content.module.css",
+    "src/components/content/pages.tsx",
+    "src/components/dev/content-c2/draft-review.tsx"
+  ],
+  "unexpectedChanged": [],
+  "newLocalCompilerConfig": "tsconfig.json has only two additional .next-profile-p5 include paths for the isolated preview"
+}

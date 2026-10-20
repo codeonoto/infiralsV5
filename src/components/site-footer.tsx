@@ -1,21 +1,47 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpIcon } from "@phosphor-icons/react";
+import { useEffect, useRef } from "react";
+import { ArrowUpIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { DiscordLogoIcon, YoutubeLogoIcon, LinkedinLogoIcon, InstagramLogoIcon } from "@/components/brand-icons";
 import { discordUrl } from "@/content/site";
+import type { ContentNavigation } from "@/lib/content/types";
+import { contentNavigationLinks } from "@/lib/content/discovery";
 import { BrandLogo } from "./brand-logo";
-const groups = [
-  {title:"Platform", links:[["xStudio","/xstudios"],["xSkills","/xskills"],["Store","/store"]]},
-  {title:"Our worlds", links:[["Minecraft Realms","/realms"],["Esports","/esports"],["Creators","/creators"],["Events & Giveaways","/#services"]]},
-  {title:"Community", links:[["Our vision","/about#vision"],["Our creators","/#creators"],["SMP collection","/#realms"],["Join INFIRALS","/#register"]]},
-  {title:"Company", links:[["About us","/about"],["Blog","/blog"],["Careers","/careers"],["Our team","/about#team"]]},
+import s from "./site-footer.module.css";
+
+const socials = [
+  { label: "YouTube", href: "https://www.youtube.com/@infirals", Icon: YoutubeLogoIcon },
+  { label: "Instagram", href: "https://www.instagram.com/infirals/", Icon: InstagramLogoIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/infirals/", Icon: LinkedinLogoIcon },
+  { label: "Discord", href: discordUrl, Icon: DiscordLogoIcon },
 ];
-export function SiteFooter({ profilePreview = false }: { profilePreview?: boolean } = {}) {
-  const pathname=usePathname();
-  if(pathname.startsWith("/u/") || pathname==="/account/profile/edit" || pathname==="/realms" || pathname==="/auth" || (pathname==="/dev/profile-design" && !profilePreview)) return null;
-  return <footer className="reference-footer" data-nav-tone="dark"><div className="home-container">
-    <div className="reference-footer-grid"><div><Link href="/" className="wordmark" aria-label="INFIRALS home"><BrandLogo decorative/>INFIRALS</Link><p>Have questions or want to chat?</p><a href={discordUrl} target="_blank" rel="noopener noreferrer" className="reference-footer-contact">Drop us a line on Discord →</a><div className="reference-footer-community"><span>COMMUNITY SUPPORT</span><a href={discordUrl} target="_blank" rel="noopener noreferrer"><DiscordLogoIcon size={17} aria-hidden="true" style={{display:"inline",marginRight:8}}/>Join our Discord community for support</a></div></div>{groups.map(group => <nav key={group.title} aria-label={group.title}><h3>{group.title}</h3>{group.links.map(([name,href]) => <Link href={href} key={name}>{name}</Link>)}</nav>)}</div>
-    <div className="reference-footer-bottom"><div><a href="#top" onClick={event => {event.preventDefault();window.dispatchEvent(new Event("infirals:scroll-top"));window.scrollTo({top:0,behavior:"instant"});}}>Back to top <ArrowUpIcon size={16} aria-hidden="true"/></a><p>INFIRALS © 2026 | All rights reserved</p></div><div className="footer-socials"><a href="https://www.youtube.com/@infirals" target="_blank" rel="noopener noreferrer" aria-label="INFIRALS on YouTube"><YoutubeLogoIcon size={25} weight="fill" aria-hidden="true"/></a><a href="https://www.linkedin.com/company/infirals/" target="_blank" rel="noopener noreferrer" aria-label="INFIRALS on LinkedIn"><LinkedinLogoIcon size={25} weight="fill" aria-hidden="true"/></a><a href="https://www.instagram.com/infirals/" target="_blank" rel="noopener noreferrer" aria-label="INFIRALS on Instagram"><InstagramLogoIcon size={25} aria-hidden="true"/></a><a href={discordUrl} target="_blank" rel="noopener noreferrer" aria-label="INFIRALS on Discord"><DiscordLogoIcon size={25} weight="fill" aria-hidden="true"/></a></div><nav className="footer-legal" aria-label="Legal"><Link href="/terms">Terms of services</Link><Link href="/privacy">Privacy &amp; cookies</Link></nav></div>
+export function SiteFooter({ profilePreview = false, contentNavigation = { guides: false, news: false } }: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
+  const pathname = usePathname();
+  const footer = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = footer.current;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!element || !header) return;
+    const measure = () => element.style.setProperty("--footer-header-bottom", Math.max(0, header.getBoundingClientRect().bottom) + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    window.addEventListener("resize", measure);
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, [pathname]);
+  if (pathname.startsWith("/u/") || pathname === "/account/profile/edit" || pathname === "/realms" || pathname === "/auth" || (pathname === "/dev/profile-design" && !profilePreview)) return null;
+  const groups = [
+    { title: "Explore", links: [{ label: "Realms", href: "/realms" }, { label: "Creators", href: "/creators" }, { label: "Esports", href: "/esports" }] },
+    { title: "Discover", links: [...contentNavigationLinks(contentNavigation), { label: "Blog", href: "/blog" }] },
+    { title: "Coming next", links: [{ label: "xStudio", href: "/xstudios", status: "Planned" }, { label: "xSkills", href: "/xskills", status: "Planned" }, { label: "Store", href: "/store", status: "Coming soon" }] },
+    { title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Our team", href: "/about#team" }, { label: "Careers", href: "/careers" }] },
+  ];
+  return <footer ref={footer} className={"reference-footer " + s.footer} data-nav-tone="dark"><div className={s.inner}>
+    <div className={s.heading}><h2>Keep in touch.</h2><div className={s.actions}><a className={s.primary} href={discordUrl} target="_blank" rel="noopener noreferrer">Join Discord<ArrowUpRightIcon size={18} aria-hidden="true" /></a><Link href="/about">About INFIRALS<ArrowUpRightIcon size={18} aria-hidden="true" /></Link></div></div>
+    <div className={s.grid}><div className={s.intro}><Link href="/" className={s.brand} aria-label="INFIRALS home"><BrandLogo decorative />INFIRALS</Link><p>A community for gaming and creative work.</p><div className={s.socials}>{socials.map(({ label, href, Icon }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={"INFIRALS on " + label}><Icon size={19} aria-hidden="true" /></a>)}</div></div>
+      {groups.map(group => <nav className={s.links} key={group.title} aria-label={"Footer " + group.title}><h3>{group.title}</h3>{group.links.map(link => <Link key={link.href} href={link.href}>{link.label}{"status" in link && <small>{link.status}</small>}</Link>)}</nav>)}
+    </div>
+    <div className={s.bottom}><p>© 2026 INFIRALS. All rights reserved.</p><nav className={s.legal} aria-label="Legal"><Link href="/terms">Terms of Service</Link><Link href="/privacy">Privacy &amp; Cookie Policy</Link></nav><a className={s.back} href="#top" onClick={event => { event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({ top: 0, behavior: "instant" }); }}>Back to top<ArrowUpIcon size={18} aria-hidden="true" /></a></div>
   </div></footer>;
 }

@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-19",
+  "scope": "C1 compact request form and Minecraft/News listing design",
+  "previews": [
+    "http://localhost:3001/dev/content-c1/guides",
+    "http://localhost:3001/dev/content-c1/minecraft",
+    "http://localhost:3001/dev/content-c1/news"
+  ],
+  "checks": {
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "fullLint": {
+      "errors": 0,
+      "existingWarning": "scripts/import-profile-game-catalog.mjs:35 unused source"
+    },
+    "tests": {
+      "passed": 36,
+      "failed": 0,
+      "limits": "Pure model/email and component event host; not rendered browser behavior"
+    },
+    "isolatedWebpackBuild": {
+      "result": "passed",
+      "staticPages": 42
+    },
+    "http": {
+      "allFiveViews": 200,
+      "noindex": true,
+      "requestTopicButtons": true,
+      "requestDropdownAbsent": true,
+      "descriptionRows": 3,
+      "minecraftOnlyScope": true,
+      "minecraftArtworkReused": true,
+      "newsEditionArchivePresent": true
+    },
+    "selectedContrast": {
+      "pairs": 13,
+      "minimum": 4.731
+    },
+    "browser": {
+      "result": "unavailable",
+      "reason": "Local browser use is disabled in Work settings",
+      "freshScreenshots": "pending",
+      "heightViewportFocusOverflow": "pending"
+    }
+  },
+  "requestSending": "disabled; design only",
+  "inbox": "ideas@infirals.in proposed; not configured",
+  "ownerVisualApproval": "pending",
+  "c2": "not started"
+}

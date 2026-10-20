@@ -1,0 +1,482 @@
+{
+  "generatedAt": "2026-10-19T11:39:57.028Z",
+  "approvalStatus": "pending for every guide",
+  "guides": [
+    {
+      "id": "G-MC-01",
+      "title": "Set up your first Java SMP server",
+      "summary": "Prepare a private Paper server, check a local connection, and plan a backup you can restore before inviting friends.",
+      "bodySentinel": "Start with one computer and a local connection. That keeps router settings and hosting decisions out of your first troubleshooting session. Paper runs a Java Edition server with plugin support. This walkthrough uses Paper; it does not compare hosts or promise a particular player count.",
+      "revision": 2,
+      "fingerprint": "219781d84f201325dce662a406fe5bc57b3c33c469067f02a85833130545585d",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Documentation-based draft. No Paper startup, Minecraft client join, whitelist-denial or world-restore test has been performed. A separate synthetic file-copy check cannot prove a Minecraft backup. Exact server/client versions and owner evidence are pending.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "paper-start",
+          "title": "Getting started",
+          "url": "https://docs.papermc.io/paper/getting-started/",
+          "publisher": "PaperMC",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "choose-version",
+            "dedicated-folder"
+          ],
+          "verificationNotes": "Read 19 October 2026; page shows update 18 September 2026. 26.1+ / Java 25 and 1.20–1.21.11 / Java 21 are documented pairs, not tested versions."
+        },
+        {
+          "id": "properties",
+          "title": "server.properties",
+          "url": "https://docs.papermc.io/paper/reference/server-properties/",
+          "publisher": "PaperMC",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "local-properties",
+            "join-and-access"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "backups",
+          "title": "Updating",
+          "url": "https://docs.papermc.io/paper/updating/",
+          "publisher": "PaperMC",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "backup-and-restore"
+          ],
+          "verificationNotes": "Backup coverage: worlds, server configuration, plugin configuration/JARs. Page shows update 7 October 2025. Whole-directory restore procedure is editorial advice, pending real-world test."
+        },
+        {
+          "id": "minecraft-server",
+          "title": "Minecraft server download",
+          "url": "https://www.minecraft.net/en-us/download/server",
+          "publisher": "Mojang / Microsoft",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "eula-and-first-start"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "eula",
+          "title": "Minecraft EULA",
+          "url": "https://www.minecraft.net/en-us/eula",
+          "publisher": "Mojang / Microsoft",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "eula-and-first-start"
+          ],
+          "verificationNotes": "Read for the operator-consent boundary only. No legal interpretation or EULA acceptance performed."
+        }
+      ]
+    },
+    {
+      "id": "G-MC-02",
+      "title": "Install and troubleshoot Paper plugins safely",
+      "summary": "Choose a compatible plugin, make one controlled installation, and keep a way back to the last working server.",
+      "bodySentinel": "A plugin changes what a Paper server can do. A Fabric or Forge mod is a different kind of download and will not become a Paper plugin when placed in the plugins folder. Decide the one feature you need before collecting JAR files. Each extra plugin adds another component to maintain.",
+      "revision": 2,
+      "fingerprint": "82774ead3bbc257db46893bc54ba573fc8072e5c9490fcf9589c0a4e4922e470",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Documentation-based draft. LuckPerms is a proposed example, with exact release selection pending. No plugin installation, ordinary-player permission check, deliberate failure or server rollback was performed.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "paper-plugins",
+          "title": "Adding plugins",
+          "url": "https://docs.papermc.io/paper/adding-plugins/",
+          "publisher": "PaperMC",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "choose-plugin",
+            "install-one",
+            "read-first-error"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "luckperms-install",
+          "title": "Installation (maintainer wiki source)",
+          "url": "https://raw.githubusercontent.com/LuckPerms/wiki/master/pages/Installation.md",
+          "publisher": "LuckPerms maintainers",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "choose-plugin",
+            "verify-action"
+          ],
+          "verificationNotes": "Live wiki body read after JS-only website gave no readable text. Exact plugin binary/build and compatible Minecraft release not established; no install performed. Repository source is mutable; recheck before selecting a binary."
+        },
+        {
+          "id": "paper-backup",
+          "title": "Updating",
+          "url": "https://docs.papermc.io/paper/updating/",
+          "publisher": "PaperMC",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "baseline-backup",
+            "isolate-and-rollback"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        }
+      ]
+    },
+    {
+      "id": "G-CR-01",
+      "title": "Record your first gaming video in OBS, then prepare a stream",
+      "summary": "Build a simple capture scene, check a short local recording, and prepare a streaming checklist without starting a broadcast.",
+      "bodySentinel": "A local recording gives you something concrete to inspect: readable gameplay, audible speech and a file that plays from beginning to end. Work through that before connecting a streaming account. Menu labels may vary by OBS release and operating system.",
+      "revision": 2,
+      "fingerprint": "2292c42a08d666957f3930491c7f780617c8a13a2f33c2bb343a9e6b31ee7d84",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Documentation-based draft. Installed OBS file version 32.2.2 was inspected, but no scene capture, microphone listening, clip playback, remux or streaming test was performed. Hardware and operator evidence remain pending. Local recording instructions do not establish broadcast quality.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "obs-start",
+          "title": "Quick Start Guide",
+          "url": "https://obsproject.com/kb/quick-start-guide",
+          "publisher": "OBS Project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "recording-first",
+            "check-audio"
+          ],
+          "verificationNotes": "Page displays 25 August 2021. Wizard, source and audio workflow re-read in C3; no hands-on confirmation."
+        },
+        {
+          "id": "capture",
+          "title": "Game Capture Source",
+          "url": "https://obsproject.com/kb/game-capture-source",
+          "publisher": "OBS Project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "one-game-source",
+            "recording-problems"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "recording",
+          "title": "Standard Recording Output Guide",
+          "url": "https://obsproject.com/kb/standard-recording-output-guide",
+          "publisher": "OBS Project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "output-and-clip",
+            "remux-and-review"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "portable",
+          "title": "Running in Portable Mode",
+          "url": "https://obsproject.com/kb/portable-mode",
+          "publisher": "OBS Project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "protect-existing-setup"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "live-eligibility",
+          "title": "Get started with live streaming",
+          "url": "https://support.google.com/youtube/answer/2474026?hl=en",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "stream-preparation"
+          ],
+          "verificationNotes": "Current retrieved policy: 16 minimum age, verification, prior-90-day restriction condition. No channel eligibility checked; recheck before broadcast."
+        },
+        {
+          "id": "encoder",
+          "title": "Choose live encoder settings, bitrates, and resolutions",
+          "url": "https://support.google.com/youtube/answer/2853702?hl=en",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "stream-preparation"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        }
+      ]
+    },
+    {
+      "id": "G-CR-02",
+      "title": "Make your first gaming YouTube video and thumbnail",
+      "summary": "Turn an owned recording into a focused local export, prepare an honest thumbnail, and check the upload decisions before publishing.",
+      "bodySentinel": "Write one sentence describing what a beginner will learn or see. An example is: Find the first iron safely in a new survival world. This is a sample brief, not a claim about an existing video. Choose a beginning, a useful middle and an ending that answers that promise. Remove clips that do not help it.",
+      "revision": 2,
+      "fingerprint": "84b12933641d1a65fd8085cce6b4ca603495aa4b0dacddb327cf19c56f5b5309",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Documentation-based draft. No owned clip, editor version, edit/export, thumbnail readability test or Studio upload was tested. Footage rights and contributor/operator evidence remain pending. No external upload or publication occurred.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "shotcut-start",
+          "title": "Quick Start Guide",
+          "url": "https://forum.shotcut.org/pub/quick-start-guide",
+          "publisher": "Shotcut project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "first-edit"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "shotcut-export",
+          "title": "Export Basics",
+          "url": "https://forum.shotcut.org/pub/export-basics",
+          "publisher": "Shotcut project",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "local-export"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "upload",
+          "title": "Upload YouTube videos (Computer)",
+          "url": "https://support.google.com/youtube/answer/57407?co=GENIE.Platform%3DDesktop&hl=en",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "later-upload"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "thumbnail-help",
+          "title": "Add custom thumbnails on YouTube",
+          "url": "https://support.google.com/youtube/answer/72431?hl=en&ssrid=ssr",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "thumbnail"
+          ],
+          "verificationNotes": "Retrieved body confirms verification and separate format instructions. Numeric limits not established; omitted rather than copied from memory."
+        },
+        {
+          "id": "audience",
+          "title": "Set your channel or video's audience",
+          "url": "https://support.google.com/youtube/answer/9527654?hl=en",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "upload-preparation"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "copyright",
+          "title": "Copyright on YouTube",
+          "url": "https://support.google.com/youtube/answer/2797466?hl=en",
+          "publisher": "YouTube Help",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "rights-and-files"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        }
+      ]
+    },
+    {
+      "id": "G-ES-01",
+      "title": "Enter your first amateur esports tournament",
+      "summary": "Check eligibility, roster, timing and dispute rules before committing your team to an event.",
+      "bodySentinel": "Start with the rules for one competition. A game publisher's community policy, a tournament organizer's rulebook and the current event page serve different purposes. A checklist from another game cannot establish your eligibility. The worked documentation example here is Riot's VALORANT Premier framework, not an announcement that a particular stage is open.",
+      "revision": 2,
+      "fingerprint": "8c34f94cafdc3d03a873734818a4814e341bf47ba162bcff6b480e0352faacb0",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Documentation-based checklist with a VALORANT Premier framework example. No current stage, Indian player eligibility, client queue window, captain walkthrough, registration or played match was verified. Event-specific details remain pending.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "premier-hub",
+          "title": "Premier Guide",
+          "url": "https://support.riotgames.com/en-us/valorant/gameplay/premier-guide/",
+          "publisher": "Riot Games",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "official-event",
+            "match-rules"
+          ],
+          "verificationNotes": "Read directly during C3. Publication/update date not established; recheck before release."
+        },
+        {
+          "id": "premier-join",
+          "title": "Premier: Joining & Leaving Teams",
+          "url": "https://support.riotgames.com/en-us/valorant/gameplay/premier-joining-leaving-teams/",
+          "publisher": "Riot Games",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "eligibility",
+            "roster",
+            "timezones",
+            "go-no-go"
+          ],
+          "verificationNotes": "Page displays 30 March 2026. Newer eligibility wording is severity-dependent; do not turn older team-page 30-day wording into a universal cooldown. Client/current-stage evidence pending."
+        },
+        {
+          "id": "premier-team",
+          "title": "Premier: Team Creation & Management",
+          "url": "https://support.riotgames.com/en-us/valorant/gameplay/premier-team-creation-management/",
+          "publisher": "Riot Games",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "roster"
+          ],
+          "verificationNotes": "Page displays 7 July 2025. Used for roster/zone framework only; conflict on penalty duration explicitly unresolved for affected accounts."
+        }
+      ]
+    },
+    {
+      "id": "G-ES-02",
+      "title": "Build a beginner team practice routine",
+      "summary": "Plan a manageable session with one focus, a short review and a written next step your team can revisit.",
+      "bodySentinel": "Choose one problem the team recognizes. For a beginner VALORANT group, that might be announcing when a teammate needs a trade, or naming who watches a route. The routine below is an editorial suggestion with illustrative durations. It has not been tested with a team and carries no promise of rank or win-rate improvement.",
+      "revision": 2,
+      "fingerprint": "d19c21245f5641c04f1c7b17889536bfd1faf3a1abedfecd4673d9aa74878a33",
+      "state": "draft",
+      "contributor": "TBD — owner will assign after team meeting",
+      "approval": null,
+      "release": null,
+      "publishedAt": null,
+      "evidence": {
+        "status": "owner-evidence-needed",
+        "disclosure": "Untested editorial practice suggestion. VALORANT is the documentation example; owner game/team choice and consent are pending. No session, client feature, replay playback, participant feedback or effectiveness result was tested.",
+        "testedVersions": [],
+        "lastVerifiedAt": null,
+        "reviewTrigger": "Before release, after software/policy changes, or when owner evidence arrives",
+        "claims": []
+      },
+      "sources": [
+        {
+          "id": "replay-patch",
+          "title": "VALORANT Patch Notes 12.10",
+          "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-12-10/",
+          "publisher": "Riot Games",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "review-evidence"
+          ],
+          "verificationNotes": "27 May 2026 patch note: custom lobby owner must enable recording before each game. This is a feature-source version, not the current installed build or a tested replay."
+        },
+        {
+          "id": "practice-rules",
+          "title": "Premier: Team Creation & Management",
+          "url": "https://support.riotgames.com/en-us/valorant/gameplay/premier-team-creation-management/",
+          "publisher": "Riot Games",
+          "publishedAt": null,
+          "accessedAt": "2026-10-19T11:33:40Z",
+          "primary": true,
+          "supports": [
+            "drill"
+          ],
+          "verificationNotes": "Official framework includes scheduled practice matches; this proposed drill/session is original editorial advice, not Riot coaching guidance or a claim that a queue is currently available."
+        }
+      ]
+    }
+  ]
+}

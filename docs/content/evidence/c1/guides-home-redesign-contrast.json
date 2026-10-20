@@ -1,0 +1,164 @@
+[
+  {
+    "name": "body",
+    "fg": "#273d37",
+    "bg": "#ffffff",
+    "ratio": 11.609
+  },
+  {
+    "name": "muted",
+    "fg": "#56655f",
+    "bg": "#ffffff",
+    "ratio": 6.136
+  },
+  {
+    "name": "hero copy",
+    "fg": "#56655f",
+    "bg": "#fcf5e2",
+    "ratio": 5.639
+  },
+  {
+    "name": "hero disclosure",
+    "fg": "#59695f",
+    "bg": "#fcf5e2",
+    "ratio": 5.345
+  },
+  {
+    "name": "button",
+    "fg": "#ffffff",
+    "bg": "#255b56",
+    "ratio": 7.751
+  },
+  {
+    "name": "notice",
+    "fg": "#68614d",
+    "bg": "#fcf5e2",
+    "ratio": 5.667
+  },
+  {
+    "name": "mint strip",
+    "fg": "#3b674a",
+    "bg": "#d9e8d7",
+    "ratio": 5.108
+  },
+  {
+    "name": "butter strip",
+    "fg": "#736030",
+    "bg": "#f1e3b3",
+    "ratio": 4.755
+  },
+  {
+    "name": "lavender strip",
+    "fg": "#63517b",
+    "bg": "#e2dcef",
+    "ratio": 5.25
+  },
+  {
+    "name": "peach strip",
+    "fg": "#8a5033",
+    "bg": "#f3d7c3",
+    "ratio": 4.676
+  },
+  {
+    "name": "blue strip",
+    "fg": "#3f647b",
+    "bg": "#d4e4ef",
+    "ratio": 4.862
+  },
+  {
+    "name": "blush strip",
+    "fg": "#80505b",
+    "bg": "#eed6dc",
+    "ratio": 4.753
+  },
+  {
+    "name": "hero art note",
+    "fg": "#625f6c",
+    "bg": "#fcf5e2",
+    "ratio": 5.722
+  },
+  {
+    "name": "hero kicker",
+    "fg": "#6a6857",
+    "bg": "#fcf5e2",
+    "ratio": 5.173
+  },
+  {
+    "name": "control input",
+    "fg": "#273d37",
+    "bg": "#ffffff",
+    "ratio": 11.609
+  },
+  {
+    "name": "search placeholder",
+    "fg": "#687569",
+    "bg": "#ffffff",
+    "ratio": 4.842
+  },
+  {
+    "name": "filter label",
+    "fg": "#56655f",
+    "bg": "#fffdf7",
+    "ratio": 6.032
+  },
+  {
+    "name": "active filter",
+    "fg": "#ffffff",
+    "bg": "#255b56",
+    "ratio": 7.751
+  },
+  {
+    "name": "inactive filter",
+    "fg": "#355548",
+    "bg": "#ffffff",
+    "ratio": 8.254
+  },
+  {
+    "name": "result range",
+    "fg": "#56655f",
+    "bg": "#fcf5e2",
+    "ratio": 5.639
+  },
+  {
+    "name": "outline action",
+    "fg": "#255b56",
+    "bg": "#ffffff",
+    "ratio": 7.751
+  },
+  {
+    "name": "request text",
+    "fg": "#56655f",
+    "bg": "#f7faf4",
+    "ratio": 5.825
+  },
+  {
+    "name": "request label",
+    "fg": "#355548",
+    "bg": "#f7faf4",
+    "ratio": 7.835
+  },
+  {
+    "name": "dropdown text",
+    "fg": "#273d37",
+    "bg": "#fffdf7",
+    "ratio": 11.413
+  },
+  {
+    "name": "dropdown highlighted",
+    "fg": "#255b56",
+    "bg": "#e8f0e3",
+    "ratio": 6.645
+  },
+  {
+    "name": "reset button",
+    "fg": "#255b56",
+    "bg": "#edf3e9",
+    "ratio": 6.864
+  },
+  {
+    "name": "request placeholder",
+    "fg": "#687569",
+    "bg": "#ffffff",
+    "ratio": 4.842
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "listing body",
+    "fg": "#273d37",
+    "bg": "#fcf5e2",
+    "ratio": 10.668
+  },
+  {
+    "name": "listing muted",
+    "fg": "#56655f",
+    "bg": "#fcf5e2",
+    "ratio": 5.639
+  },
+  {
+    "name": "news accent",
+    "fg": "#9a4331",
+    "bg": "#fcf5e2",
+    "ratio": 5.991
+  },
+  {
+    "name": "news primary",
+    "fg": "#ffffff",
+    "bg": "#9a4331",
+    "ratio": 6.519
+  },
+  {
+    "name": "news card label",
+    "fg": "#8a5033",
+    "bg": "#f2d9c8",
+    "ratio": 4.742
+  },
+  {
+    "name": "edition date",
+    "fg": "#80634e",
+    "bg": "#fffdf8",
+    "ratio": 5.418
+  },
+  {
+    "name": "edition artwork footer",
+    "fg": "#835340",
+    "bg": "#f1d9c8",
+    "ratio": 4.731
+  },
+  {
+    "name": "minecraft chapter footer",
+    "fg": "#486c4f",
+    "bg": "#dcebd5",
+    "ratio": 4.779
+  },
+  {
+    "name": "plugin note",
+    "fg": "#736030",
+    "bg": "#fff9e5",
+    "ratio": 5.787
+  },
+  {
+    "name": "archive body",
+    "fg": "#56655f",
+    "bg": "#fffdf7",
+    "ratio": 6.032
+  },
+  {
+    "name": "topic selection",
+    "fg": "#ffffff",
+    "bg": "#255b56",
+    "ratio": 7.751
+  },
+  {
+    "name": "topic idle",
+    "fg": "#355548",
+    "bg": "#ffffff",
+    "ratio": 8.254
+  },
+  {
+    "name": "request helper",
+    "fg": "#56655f",
+    "bg": "#f7faf4",
+    "ratio": 5.825
+  }
+]

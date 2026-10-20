@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 
-export function useNavbarPanelTone(open: boolean, enabled = true) {
+export function useNavbarPanelTone(open: boolean, enabled = true, panelKey: string | null = null) {
   const panel = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!open || !enabled) return;
@@ -86,6 +86,7 @@ export function useNavbarPanelTone(open: boolean, enabled = true) {
     const observer = new ResizeObserver(schedule);
     if (panel.current) observer.observe(panel.current);
     return () => { cancelAnimationFrame(frame); cancelAnimationFrame(openingFrame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
-  }, [open, enabled]);
+  // A different portal can replace the panel while the menu remains open.
+  }, [open, enabled, panelKey]);
   return panel;
 }

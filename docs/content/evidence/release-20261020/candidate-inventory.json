@@ -1,0 +1,3152 @@
+{
+  "at": "2026-10-20T09:45:40.383Z",
+  "sourceHash": "da9b4aa16617b47c07b6c54a55801a2cc4b33e304010491bd705441fe14a605c",
+  "entries": [
+    {
+      "path": ".env.example",
+      "bytes": 4546,
+      "sha256": "36a22e27de6dec0d050e77cb7b7111e2f1e4d659405cb25f72745b35b78ad69a"
+    },
+    {
+      "path": ".vercelignore",
+      "bytes": 170,
+      "sha256": "f274257e380b8a670e943d21ae0c96af28884de8dd305e08b02a1042322d8e0f"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 13538,
+      "sha256": "e5b6d7e3ea81ced64a05dd81598dd121f2732578a4b9dcc24169678a3efd931e"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-cr-01.webp",
+      "bytes": 118876,
+      "sha256": "1a234b01dd8cbcab2d5b18f0dfc47663786543a3eb02087492f3be5f405755d2"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-cr-02.webp",
+      "bytes": 164972,
+      "sha256": "cdf6c96de64fbd8b88227de9073652a90fb72943fc4fbd00459a04d0543b80b4"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-es-01.webp",
+      "bytes": 135036,
+      "sha256": "940603d8391290d5d999fc161c8e40063fbcf25d16f38fccea8c9cecb6a05b08"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-es-02.webp",
+      "bytes": 140906,
+      "sha256": "0d552d064990edcc2cadd853dc6e2a02ea5946222cfd28f5140d1863b10d6279"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-mc-01.webp",
+      "bytes": 128528,
+      "sha256": "51684cb9391f71eb1d71712bfd53329aa3eb51190fae84f5dcd8ae5ca262d8c7"
+    },
+    {
+      "path": "public/assets/content/articles/cover-g-mc-02.webp",
+      "bytes": 141746,
+      "sha256": "6ba6608779beeb7c93da49cf8a75c46aeda4257358140634b88afda5584d11f7"
+    },
+    {
+      "path": "public/assets/content/articles/cover-n-es-bmsd-2026.webp",
+      "bytes": 213958,
+      "sha256": "69ab0db6fe14c5a7c585fb4a129e35e5b1eef3f1772c419a7f14a06d32856d49"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-cr-01-team-v2.webp",
+      "bytes": 29846,
+      "sha256": "48622a26601e7ac396dd1bb815f0e9c8fc41a4492e6a1b32fc905f5884be3b6b"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-cr-02-team-v2.webp",
+      "bytes": 37818,
+      "sha256": "6135969e0ef950f757e2837bb5e6d365de1fa4a991349578cd0254b54e7bb6a7"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-es-01-team-v2.webp",
+      "bytes": 34268,
+      "sha256": "dab1d4e3544d5b80b57d53533b983bb924a2cdf42154580e91ecacb70ba9d8cc"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-es-02-team-v2.webp",
+      "bytes": 62118,
+      "sha256": "a52acc661122c73d1346e016309a011b8c6af64cf81f0e85464dff755a9d221b"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-mc-01-team-v2.webp",
+      "bytes": 54722,
+      "sha256": "99878fd7f31555ef4e4373e99c1dc38d2c7b36f3e8a72643d961c630c5d4ea15"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-g-mc-02-team-v2.webp",
+      "bytes": 39720,
+      "sha256": "4a6f638575d0db324d4bbab8bcaa7f869086519d1e0be3dbe8dc9beeb7ed07c7"
+    },
+    {
+      "path": "public/assets/content/articles/illustration-n-es-bmsd-2026-team-v2.webp",
+      "bytes": 145416,
+      "sha256": "53affc7f363f2ea58ec9deb5c6587b6f752aac392d006b81bad6ae2c872790e5"
+    },
+    {
+      "path": "scripts/check-content-release.mjs",
+      "bytes": 3667,
+      "sha256": "c5c10147c9aaef42ac279669db2004ba0c7992eb3a67bac3fc774b951eb51950"
+    },
+    {
+      "path": "scripts/content-c3-review.mjs",
+      "bytes": 4476,
+      "sha256": "0460bbebff26e898d9777c5ce80024efd4dea3f19132007c5d7e186a203d095e"
+    },
+    {
+      "path": "scripts/run-content-feedback-local.mjs",
+      "bytes": 3869,
+      "sha256": "a7e0fe064fd81a6344696303ceba03a69835463c8e365d7bacb88534b660265c"
+    },
+    {
+      "path": "src/app/[section]/page.tsx",
+      "bytes": 2519,
+      "sha256": "d799c2a16e0bbf07ed2b7e6207077bbee0e25ef9ecfac566a5de06d4901acd88"
+    },
+    {
+      "path": "src/app/about/page.tsx",
+      "bytes": 5943,
+      "sha256": "49eb02aa09599aeb4947cc9b1c8c98e979a146c59a31a68a2d652d1419d87f3e"
+    },
+    {
+      "path": "src/app/account/connection-complete/page.tsx",
+      "bytes": 614,
+      "sha256": "1230c731932b408e885917b77f03064ce959fc8ad3a40b9e3450437cbb777671"
+    },
+    {
+      "path": "src/app/account/deletion/page.tsx",
+      "bytes": 1421,
+      "sha256": "6e42c539f78886ac8fc2e2f38dc13f53a0b322c966ed8ece49d30369ede4cd71"
+    },
+    {
+      "path": "src/app/account/loading.tsx",
+      "bytes": 181,
+      "sha256": "262316ab8a22c13874da8e5133f7ff7460a8809d6154d6b16217bf659b66627c"
+    },
+    {
+      "path": "src/app/account/navigation/route.ts",
+      "bytes": 1693,
+      "sha256": "7b79d6357ba0f1752566cf40e0110b105ab1a14513320618b09a2e6faabc2ef3"
+    },
+    {
+      "path": "src/app/account/onboarding/page.tsx",
+      "bytes": 1057,
+      "sha256": "3c8a49cd56987bcbd95078a0dd6a25d3bc3f670843071ac947ec0793bf5d5726"
+    },
+    {
+      "path": "src/app/account/page.tsx",
+      "bytes": 905,
+      "sha256": "50d398a060435b6a21e6d4c6bbaa0bd6e2c0a45fb691e69c729a7d15aed68c0d"
+    },
+    {
+      "path": "src/app/account/profile/edit/error.tsx",
+      "bytes": 736,
+      "sha256": "03ffc1ae0cda4323232f25c9a6aca8e3e64f55f4aa3318af745185b00b432081"
+    },
+    {
+      "path": "src/app/account/profile/edit/layout.tsx",
+      "bytes": 387,
+      "sha256": "17c48b7338b0f3f507788984373c6488b8f225ee34632ed54b2a1051336a4bb5"
+    },
+    {
+      "path": "src/app/account/profile/edit/loading.tsx",
+      "bytes": 137,
+      "sha256": "c0706dde45a2e7fc62cca452f2e03a3a10918b808de8f4a6bbcddee19ab14730"
+    },
+    {
+      "path": "src/app/account/profile/edit/page.tsx",
+      "bytes": 2047,
+      "sha256": "fbf7ab71fd2adb74f0821c2cb9854f64487fe278ad2193d87540d602553440d5"
+    },
+    {
+      "path": "src/app/account/profile/edit/profile-font.ts",
+      "bytes": 193,
+      "sha256": "fdc1e03b04ef070e93cd40974c98c6361c133387713bca05e07fd2d61be5b947"
+    },
+    {
+      "path": "src/app/account/profile/route.ts",
+      "bytes": 2346,
+      "sha256": "31791c0f4c0b09f1f56d1d7e3d3c5ae452780854a314fa107bd3f45dbf9a608c"
+    },
+    {
+      "path": "src/app/api/account/deletion/route.ts",
+      "bytes": 6537,
+      "sha256": "44bb685be77de02deba2e5f8656fa7e0755bf2883f646fcb581b023622a1ed68"
+    },
+    {
+      "path": "src/app/api/account/deletion/worker/route.ts",
+      "bytes": 1167,
+      "sha256": "3b91e02323158d0f6c84591a17dd913e52b7b84d308555794f3e56f49fcb4e24"
+    },
+    {
+      "path": "src/app/api/account/discord/route.ts",
+      "bytes": 4949,
+      "sha256": "2208657b1b7a886d829a7a91d6f22d038f662e4df1316d875c0e0fddd92836e2"
+    },
+    {
+      "path": "src/app/api/account/email/route.ts",
+      "bytes": 201,
+      "sha256": "b9104410ab747163cce8b8a3adaad64231b0b62adbdd4f76efd81bd366ada48b"
+    },
+    {
+      "path": "src/app/api/account/password/route.ts",
+      "bytes": 5355,
+      "sha256": "4360e5d53c85f6fbbb62a1f0a4e9b5e2c2ab87aa87d3fc7efd49bb8821dac5d8"
+    },
+    {
+      "path": "src/app/api/account/sessions/route.ts",
+      "bytes": 4113,
+      "sha256": "494f932086c69f0526d4a14f05bbfc2e174b2a4108f241ce48e000bc64b97a42"
+    },
+    {
+      "path": "src/app/api/content-feedback/[articleId]/route.ts",
+      "bytes": 478,
+      "sha256": "51fdb33ca37dc8fb446f249a6a58dea4832703b0d6b3a4223999700c48635494"
+    },
+    {
+      "path": "src/app/api/creators/[id]/stats/route.ts",
+      "bytes": 1472,
+      "sha256": "d78fea31b72a62e4e86ded1db8b35f1e88cd4225b83b1a1edab1364b4dfdd4bc"
+    },
+    {
+      "path": "src/app/api/dev/profile-regions/route.ts",
+      "bytes": 1034,
+      "sha256": "806b8b7a022b635cfa2a29276778c207e52625059e5c6d5ac3e5cb945690fc0d"
+    },
+    {
+      "path": "src/app/api/member-profile/[...operation]/route.ts",
+      "bytes": 1273,
+      "sha256": "efa4feb0a0b5ccee9cb64314695c77908f9b08891528650d560786fa9aca56d6"
+    },
+    {
+      "path": "src/app/api/member-profile/catalog/route.ts",
+      "bytes": 224,
+      "sha256": "ecac735d5539c31144fbf021eedb55525da20a3ae5de6224247750e0d23567da"
+    },
+    {
+      "path": "src/app/api/member-profile/game-search/route.ts",
+      "bytes": 188,
+      "sha256": "7910862d268d80ac699c4695af6283ade55156796f144bcacca2485e08fb6e94"
+    },
+    {
+      "path": "src/app/api/member-profile/regions/route.ts",
+      "bytes": 156,
+      "sha256": "82e205d5e9ca6042952f7cafc2326d5c986ca062179cfc7f3b3056dce31ff07d"
+    },
+    {
+      "path": "src/app/api/member-profile/route.ts",
+      "bytes": 298,
+      "sha256": "c28cc141224860f1f3cc47e4e095c3ac8bbb48ddda9227152a63f13245ba3d8b"
+    },
+    {
+      "path": "src/app/api/member-profile/steam-import/commit/route.ts",
+      "bytes": 196,
+      "sha256": "161f9aa61f5deca7525aedf598e4ed4fb04a90a604aa57505a8fcb710762f5da"
+    },
+    {
+      "path": "src/app/api/member-profile/steam-import/preview/route.ts",
+      "bytes": 197,
+      "sha256": "2313dfd0eda88181dc1727e6a631b847f7de98a746314a8d4aaa663e57b08fdf"
+    },
+    {
+      "path": "src/app/api/member-profile/steam-import/refresh/route.ts",
+      "bytes": 197,
+      "sha256": "ed1ebaaed1b0aa1dbcccf058ac2dcbb761e27225511bc3c2c8d3ee1cad721f09"
+    },
+    {
+      "path": "src/app/api/notifications/[action]/route.ts",
+      "bytes": 2832,
+      "sha256": "97828d6f036ab6bd5b7094f24149cbcb11403f970b7944b7940252fe2ad38b36"
+    },
+    {
+      "path": "src/app/api/profile-media/[assetId]/route.ts",
+      "bytes": 339,
+      "sha256": "593c1f7e9f8692a53e93c228bd95730becae3f2cb86ec033c8c900d041c818f3"
+    },
+    {
+      "path": "src/app/api/profile-music/audius/route.ts",
+      "bytes": 213,
+      "sha256": "ed965471888f03a2b5f8ed45b1490c49012a54e1a982f80443db0496ef113256"
+    },
+    {
+      "path": "src/app/api/profile-music/jiosaavn/route.ts",
+      "bytes": 960,
+      "sha256": "3b4b52ed905c35617625d32b972077e70823e78977b8746209daa97fd8352e5b"
+    },
+    {
+      "path": "src/app/apple-icon.png",
+      "bytes": 23036,
+      "sha256": "62ecee5a0f3b302ec9add9bd558bcc63a750a2a0e8ff670cbfb7398b32a62ecc"
+    },
+    {
+      "path": "src/app/auth/accounts.css",
+      "bytes": 42495,
+      "sha256": "45bf103f175398e13467e2c0642e4e43819f278e69612350c8462630b4900fc8"
+    },
+    {
+      "path": "src/app/auth/callback/route.ts",
+      "bytes": 1128,
+      "sha256": "7d4c0aa79fe56591180ce67d2421ecc4cf22c9eaad14fad1b91d092bdf50a302"
+    },
+    {
+      "path": "src/app/auth/email/route.ts",
+      "bytes": 3654,
+      "sha256": "a80a99db4079d09a5ec970925fe6e912a206df934a108a415ea4245368b715d2"
+    },
+    {
+      "path": "src/app/auth/link/discord/callback/route.ts",
+      "bytes": 2190,
+      "sha256": "48ec99a35dba40b2e644d270ef93519e00406b2cd6676787ce53b529994fb8cf"
+    },
+    {
+      "path": "src/app/auth/page.tsx",
+      "bytes": 1875,
+      "sha256": "440340642bbbc10b45fb7d907c733e690b56b291a0ae196a365378523f82f4d6"
+    },
+    {
+      "path": "src/app/blog/[slug]/page.tsx",
+      "bytes": 1217,
+      "sha256": "5a9863f97eef94cd02006f21bc55fec7d127bbe198f12e62877719adf2acab16"
+    },
+    {
+      "path": "src/app/blog/layout.tsx",
+      "bytes": 258,
+      "sha256": "ae94413976b484d9dd6af85a67f49af601566e60ea578db6256c6a9cfd761d19"
+    },
+    {
+      "path": "src/app/blog/page.tsx",
+      "bytes": 277,
+      "sha256": "2c48af58bd17322c745e78c35e79ad462de092ef66e3231cbf131b6ce07780c1"
+    },
+    {
+      "path": "src/app/careers/[slug]/page.tsx",
+      "bytes": 5285,
+      "sha256": "88a12e4faa9f06e15dace192d58d3ae95a83d0bc63aabc613e75e614daab4b5b"
+    },
+    {
+      "path": "src/app/careers/page.module.css",
+      "bytes": 12313,
+      "sha256": "22e77b8c2e1d73b5dd0f01142e4a2615ca1abfda3133fe0f07340bc0d021001d"
+    },
+    {
+      "path": "src/app/careers/page.tsx",
+      "bytes": 1292,
+      "sha256": "734279207c0d9e2a9877be9940dd1cfb83a1ab10bc6e72b780788371e3d94fe1"
+    },
+    {
+      "path": "src/app/creators/creators.module.css",
+      "bytes": 4579,
+      "sha256": "1dc3563dbddc837332ab3525e1e841af9911c534817b46246fbd60be28beeb76"
+    },
+    {
+      "path": "src/app/creators/header.css",
+      "bytes": 831,
+      "sha256": "f1f44f7ba5446094339d6164bca82b31dffb063339eca7a76b12d50387a8bafb"
+    },
+    {
+      "path": "src/app/creators/layout.tsx",
+      "bytes": 282,
+      "sha256": "cc64b9ea7c28b0000ade5f240a7a120455e90221bea8a44a35bee514febcb895"
+    },
+    {
+      "path": "src/app/creators/page.tsx",
+      "bytes": 4800,
+      "sha256": "359580de89c51ae7555fb91bb4f81a0079dc7601efe048fd3537c5dd70b68c00"
+    },
+    {
+      "path": "src/app/dev/content-c1/[[...view]]/page.tsx",
+      "bytes": 2698,
+      "sha256": "fd92f383311215c3ab40618a986cc9a632ded1c466a272cd31b067eac8e686c8"
+    },
+    {
+      "path": "src/app/dev/content-c1/artwork/[asset]/route.ts",
+      "bytes": 1765,
+      "sha256": "88062f76603d8ab7c31815bb34271d81f85d720a3a83ca5007a6e25b01af9461"
+    },
+    {
+      "path": "src/app/dev/profile-design/game-artwork/route.ts",
+      "bytes": 823,
+      "sha256": "6788bf30a47700114881bd4337c2ae7e09f181b3ed4941372c233b957f870681"
+    },
+    {
+      "path": "src/app/dev/profile-design/game-icon/[appid]/route.ts",
+      "bytes": 2757,
+      "sha256": "404e084885783d856704113143d1a2d3d99a71279010f598bc7614b633cbad5d"
+    },
+    {
+      "path": "src/app/dev/profile-design/game-search/route.ts",
+      "bytes": 532,
+      "sha256": "19e0c52222e02d956a12eca68892e30dcf625fde32d9487a2d504ab504cf36a4"
+    },
+    {
+      "path": "src/app/dev/profile-design/rank-badges/route.ts",
+      "bytes": 1805,
+      "sha256": "37e1da7234bf32b10d007f1094e6cd8648db2dc864f649bffc3368e0a4428649"
+    },
+    {
+      "path": "src/app/esports/esports.module.css",
+      "bytes": 9655,
+      "sha256": "33ca042e163dfb33adc07e2a57ff3d73698d488d4d435d43f24a4a7da33fc964"
+    },
+    {
+      "path": "src/app/esports/fonts.ts",
+      "bytes": 203,
+      "sha256": "3dd06a988a646b7694d8ea5a0b7530595f161440d44b0148a47b71175e90da0c"
+    },
+    {
+      "path": "src/app/esports/page.tsx",
+      "bytes": 6059,
+      "sha256": "285687559d32a459cbdc0cc6b8c3df5299945bcb3733cb1e084a22b6dd899bb3"
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "bytes": 9612,
+      "sha256": "f51f3e037cc18b435ded0eb44fe25c4cec591c2a7c69586fa39e174cccd70c6c"
+    },
+    {
+      "path": "src/app/globals.css",
+      "bytes": 31011,
+      "sha256": "a10d2b15f55c400e81751a9f36e81c4e61ed2b8cc4b0b3ea3c52557642618310"
+    },
+    {
+      "path": "src/app/guides/[topic]/[slug]/page.tsx",
+      "bytes": 694,
+      "sha256": "dc2008ca2dd08fa7b2fddc15a99cbfb6ecd852a927f167f7084a2f7b27f9782d"
+    },
+    {
+      "path": "src/app/guides/[topic]/page.tsx",
+      "bytes": 674,
+      "sha256": "3905c4b3d7462d9c37e72af847246893c633098b4ac362a3f4788fcbd2082d82"
+    },
+    {
+      "path": "src/app/guides/page.tsx",
+      "bytes": 236,
+      "sha256": "9d78caaddbf295665f32ea6cc1b92147ae68cc2e28067097c66d48b6e366f7e2"
+    },
+    {
+      "path": "src/app/home.css",
+      "bytes": 104884,
+      "sha256": "0e30afbb9fca30167a319960f5b10300246552151e604f21938400d261e366fb"
+    },
+    {
+      "path": "src/app/icon.png",
+      "bytes": 210274,
+      "sha256": "b92f323b98356d5763ac827d9c47c2261076f4bd570b2a2948438f2cc28b663f"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "bytes": 2377,
+      "sha256": "7ecf8d9bc7e04c704048344c648fb90f4672ef77b0e22f54dd7133da7c8231c2"
+    },
+    {
+      "path": "src/app/news/[desk]/[slug]/page.tsx",
+      "bytes": 685,
+      "sha256": "d6f69438de65a04a3146bddef1bb03bb8c2c4d2b3a1a33db81342db44ba355a1"
+    },
+    {
+      "path": "src/app/news/[desk]/page.tsx",
+      "bytes": 664,
+      "sha256": "73f8054265a5b43af81a4e4cac570ad5042a5ba0978f3bb472f935ab1939e87c"
+    },
+    {
+      "path": "src/app/news/page.tsx",
+      "bytes": 234,
+      "sha256": "798fe73b32365a83d8d0923c81d130cae14fb5e39bfc0ff452f4df53934de990"
+    },
+    {
+      "path": "src/app/notifications/[action]/page.tsx",
+      "bytes": 1233,
+      "sha256": "76f0a7b391693cbd7e905bf555b64c45e244e552ebd927c33c917ad09e8471e7"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "bytes": 9438,
+      "sha256": "f5a54ffcd843aad8f40171b14c34a554640e3d9050b6f6db71f9032e81b21c06"
+    },
+    {
+      "path": "src/app/privacy/page.tsx",
+      "bytes": 458,
+      "sha256": "68a64ef3c2de1cbb34934e39e7d8d82476ceac47f4686e0aa42323f4d3775831"
+    },
+    {
+      "path": "src/app/realms/AGENTS.md",
+      "bytes": 3091,
+      "sha256": "adb598760fd9e47d0645671e1bab236d240ecf473ecf6d6cb0d5da77b1879088"
+    },
+    {
+      "path": "src/app/realms/fonts.ts",
+      "bytes": 694,
+      "sha256": "e5279d545c645aa53b6c66ae72df82a789f81928207b435eb45381d185f2d4d9"
+    },
+    {
+      "path": "src/app/realms/page-refinements.css",
+      "bytes": 15358,
+      "sha256": "cc61be01011185a64a6152adcc1ceb2b13c768fd16a02ec433f328d63e50c50e"
+    },
+    {
+      "path": "src/app/realms/page.tsx",
+      "bytes": 7589,
+      "sha256": "6d672e4fe3bb13ca67f9000cd30683299b12cce276aa9fc0904476b5fb1588d7"
+    },
+    {
+      "path": "src/app/realms/realms.css",
+      "bytes": 56014,
+      "sha256": "f50a5552ed795c69bd9b52bcb96c6f5033f6b9070c6b1c7c18fe268932ebc486"
+    },
+    {
+      "path": "src/app/robots.ts",
+      "bytes": 293,
+      "sha256": "ce93e1c849715d2d10fb794531e738d76dc54820fda14201e221d45e45b1a5e5"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "bytes": 968,
+      "sha256": "7b1a0564a325a6f91c0388e2252caea01610cfce6fac4bb3868435e9f71e7f18"
+    },
+    {
+      "path": "src/app/store/page.tsx",
+      "bytes": 501,
+      "sha256": "58d4f1b22fce62c13c22d407d6190f4edd19225002085cf63ae32e3032c0be21"
+    },
+    {
+      "path": "src/app/store/store.css",
+      "bytes": 7126,
+      "sha256": "272ad718b2b15eb98efc01ec5bbdbfa7e2eba398e06e06b91a360490a96ded81"
+    },
+    {
+      "path": "src/app/terms/page.tsx",
+      "bytes": 431,
+      "sha256": "744c6fa74df3460fda8e1351c2c62b545b356ef75fb090c6fa55e6db0bd00ba0"
+    },
+    {
+      "path": "src/app/u/[username]/loading.tsx",
+      "bytes": 111,
+      "sha256": "59a3d7d05aaff78fb08cff6ddb60e3c6e0f8019530cfcc8692915719cd57fb75"
+    },
+    {
+      "path": "src/app/u/[username]/not-found.tsx",
+      "bytes": 397,
+      "sha256": "6a29d1419532aa5020f6a91253049374ad1783dc78f05c35d7693a0515404472"
+    },
+    {
+      "path": "src/app/u/[username]/opengraph-image.tsx",
+      "bytes": 2440,
+      "sha256": "c935f64cfbc8688a7774abfdea50ee689d84cfb1c24c40642bbec4e1de4358ca"
+    },
+    {
+      "path": "src/app/u/[username]/page.tsx",
+      "bytes": 2581,
+      "sha256": "0d40b246dc6ed9411c0ae6c8fdb23bb17ae6407617f781c936f5dfc63ec9234b"
+    },
+    {
+      "path": "src/components/account/profile-design/account-deletion-clock.ts",
+      "bytes": 414,
+      "sha256": "af54fee665d0fb2839b27cc67864b9cabff629c7a3824f8d7faf57dfe61c32e2"
+    },
+    {
+      "path": "src/components/account/profile-design/activity-sample.ts",
+      "bytes": 594,
+      "sha256": "7bf37316f737e9cb3832492d06c61ada8b73ca82e0dc28bdb24979f3e6dc5b8b"
+    },
+    {
+      "path": "src/components/account/profile-design/dashboard-model.ts",
+      "bytes": 848,
+      "sha256": "4bec5540527ab9db6273667475b7f609841bb526eac167f4d70353ec2f212ebf"
+    },
+    {
+      "path": "src/components/account/profile-design/overview-model.ts",
+      "bytes": 988,
+      "sha256": "b781c72419e740220a63c4c5e359c0fd09e911f2a3e2679b3a56fe690acfa749"
+    },
+    {
+      "path": "src/components/account/profile-design/owner-dashboard.module.css",
+      "bytes": 73591,
+      "sha256": "55abe70707803974276ea5a843d6a739070136ec7cabc4a913f94531cfa120dd"
+    },
+    {
+      "path": "src/components/account/profile-design/owner-dashboard.tsx",
+      "bytes": 20542,
+      "sha256": "943e9a053b2ca0750bc31f138dca8cc7da88490ce9b242b3447c827482f27c56"
+    },
+    {
+      "path": "src/components/account/profile-design/persistent-owner-dashboard.tsx",
+      "bytes": 41012,
+      "sha256": "846a8160d53bc0a394a100711e5e1db6f8e85311038ab00b04cfaa93b726f662"
+    },
+    {
+      "path": "src/components/account/profile-design/persistent-profile-visitor.tsx",
+      "bytes": 18108,
+      "sha256": "e634462a70e40e9797d597f4a6b6eb7d1ca0b0cd7450b6e7464d76a5d308cc69"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-account-connect.tsx",
+      "bytes": 5872,
+      "sha256": "76172ee5fe4ba9da5434de68c7f91549e359f83a327882d0c1c52fe135ce4636"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-action-button.module.css",
+      "bytes": 948,
+      "sha256": "dc9047d1c463e1185d21c0cdde99ab4feb1a126259b109a1461e666354cae081"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-action-button.tsx",
+      "bytes": 433,
+      "sha256": "b1d1933157524ea064980917d4192517116d12ac4725292496e4c5271917721a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-activity-card.module.css",
+      "bytes": 3504,
+      "sha256": "7343655b0fde4534dd71141472c328d2d5b1c109adea614511cfe182a4804f06"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-activity-card.tsx",
+      "bytes": 8385,
+      "sha256": "9d22ed9889b4404d00598e8521f09ec9fef8003d7c105f346eec7317a80ded12"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-add-friend-dialog.tsx",
+      "bytes": 8778,
+      "sha256": "f631d8165f8fc7ea2654128f86c3113eb28531cf45a5566e326dd0f55c98e341"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-avatar-editor.tsx",
+      "bytes": 13237,
+      "sha256": "c508fd3da82d2391a81d1c09399b65076559bfcee7c4b1a37a5a7fd9337f6d1d"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-backend-model.ts",
+      "bytes": 7456,
+      "sha256": "e102c2a7fdcbf9c7c83a3c7e9f4479b8eedffa3a2ec6469f6a6bc4daa5d8af1f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-birthdate.tsx",
+      "bytes": 3845,
+      "sha256": "f6947af5a93c051f6868786bcc1bec91d74503cc7e4726b98a7f305756235b4f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-block-avatar-picker.module.css",
+      "bytes": 1608,
+      "sha256": "0a01f052e018ad185f53b669e155f1e460e6ba0fe19dfb69aa7efbaed3ef9f95"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-block-avatar-picker.tsx",
+      "bytes": 3268,
+      "sha256": "0d6694e2f056ed1f1620ce8b5c2cbac367c7f59d484f91ca272975a08dd6f40a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-character-artwork.tsx",
+      "bytes": 689,
+      "sha256": "acf3a9cd78dcf739254d5f32aa34656397ad1d2c1962974182a708584edf944f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-connection-categories.ts",
+      "bytes": 276,
+      "sha256": "7e8321e1825cada11051cd56bfecfd0efd85569802a63256f836db11a74b6c98"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-connection-method.tsx",
+      "bytes": 3462,
+      "sha256": "3042cef81dbd1d4d3440fc4c35d4566266357369a53f2c3ebbe9588e36309507"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-connection-settings.tsx",
+      "bytes": 19946,
+      "sha256": "49e246d4f542b1a75949d61f53fec7c4a2150e96a68e64491bf6e6201787aa58"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-customization.tsx",
+      "bytes": 9068,
+      "sha256": "e1f6f9a049d4fa15bbc2a776279e8f725dc73c193c13a6b2f1d7221ec79f86b0"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-date-display.ts",
+      "bytes": 229,
+      "sha256": "55b0060fe32a26adb6cfa36d13864eab4c6a7b31cd627d4958e6d2d070da9aa2"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-delete-account.tsx",
+      "bytes": 7923,
+      "sha256": "1315673d770d536dd4fbf5e7efd45a903782106104d473ba9739c1d3c23da0d2"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-design.module.css",
+      "bytes": 8851,
+      "sha256": "16413ad263a005130d96834551abaa9e508a781e73318d9863ce0aed9a509ed9"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-design.tsx",
+      "bytes": 21217,
+      "sha256": "822c3c2fbe2a786bff9f304d2229a5b578548b1890e74a54d21f973d1c4c4fe6"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-dialog.module.css",
+      "bytes": 2283,
+      "sha256": "75c21227db6255ea7b28b4b1f3db44e3bfb6279ea0b260fc32f99ea51838997c"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-dialog.tsx",
+      "bytes": 1234,
+      "sha256": "0b06b6a333e9b0da67bc4f5930ad9d16fb18e83f418a7af26b3b3d42cc0ffd1a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-dirty-state.ts",
+      "bytes": 777,
+      "sha256": "744e666db82d964bfef402b1c8c459134534b575c167756e4aec375ebf3e2c1a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-discord-guide.tsx",
+      "bytes": 1777,
+      "sha256": "114599d2d8e7c25b67881941208553812a1d232752e3aec50c9f58c7e9ad1cf3"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-draft-merge.ts",
+      "bytes": 3920,
+      "sha256": "89f47ccc7eae33b69a59f266c2a2a123d92df3eb7e27696371eb26bccf03636b"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-editor-model.ts",
+      "bytes": 1387,
+      "sha256": "a41c20ed8a07b92a840a37ac9810f981ba1b308c92e178f0360e18ee1cb847b3"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-favorite-badge.module.css",
+      "bytes": 952,
+      "sha256": "e6d7fcb136bf6c4753b6541b2473e8a229fa6a3a4b02151d23f4019f2011df42"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-favorite-badge.tsx",
+      "bytes": 1143,
+      "sha256": "ae5fff7c34d4f2ede97e6c4fedddea01aa50622168052f4e46e37e842c91361e"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-field-help.tsx",
+      "bytes": 2526,
+      "sha256": "39cc4bfa94b5500aee039037d07aeded70ed0f78627977f102f2f3f5810e309e"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-form-controls.module.css",
+      "bytes": 4813,
+      "sha256": "ec983ac37227ef0b4f8813af875a9cd18afe51248c00504e35c6a3d685b38ac3"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-form-controls.tsx",
+      "bytes": 4230,
+      "sha256": "38c2a9d5c3e0af03109dca305925511fa7c22266dc63fe7a46475b6662cd4496"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-friend-model.ts",
+      "bytes": 1650,
+      "sha256": "f37d438f67c650c6ef365f308adf3bbe1263912cbe3250c31a0d76ffec93dd43"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-categories.module.css",
+      "bytes": 1481,
+      "sha256": "0fc11fdd1d4c203f45c631440d4f0171ab64c295fcfa424b42a4da2b1b126e6c"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-categories.tsx",
+      "bytes": 4100,
+      "sha256": "40abfa705ff081ee4dc03a27d140c20c0b853c092ef175b86af2797b880deaed"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-collections.module.css",
+      "bytes": 19064,
+      "sha256": "95930a8ea0e2aea1c69dba528c65180274f6ea904189b58e279fd896bf13d8f6"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-collections.tsx",
+      "bytes": 6786,
+      "sha256": "f6b5c2e556c34df5c1bc80fcf6511b687d154eea1522e2a5d4524af269753799"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-description.tsx",
+      "bytes": 655,
+      "sha256": "b75de53831d50acbea9280cfba25e733657fd0a8aadc179b44bdf04ab47d0dea"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-image.tsx",
+      "bytes": 1683,
+      "sha256": "5d6e6fad2ac14bd08a23d754d479dc6eb69825776cf9ff698474ace2c5be2f73"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-order.ts",
+      "bytes": 518,
+      "sha256": "82f29d3dfee30bb00da628e82320cc7dda04fc2e7f2ab3b6a8c8ef1f8aa81e14"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-picker.module.css",
+      "bytes": 11261,
+      "sha256": "fbabf315330b92ff473ea134699310539cc9e73a24b431a62c52cfdea3118fa7"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-picker.tsx",
+      "bytes": 9312,
+      "sha256": "8399ff031eb8ed029d50f71f2844bf8c11ac7bbd167d588db7e910f2780ad971"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-stat-kind.ts",
+      "bytes": 846,
+      "sha256": "d8744c05ea822c6a852d52038fd2a74ab2b5a4a3cd9f45e1929bc51e305b3b05"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-game-widgets.tsx",
+      "bytes": 12040,
+      "sha256": "5988a40fe8c4faf61214bcd389b5cb69fc357797d905046bd8a3d48b093a0fad"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-gamertags.ts",
+      "bytes": 1152,
+      "sha256": "1b84093f587916b083097047387775496a5cc410860e8b1609e5e71c796da8db"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-games-model.ts",
+      "bytes": 5103,
+      "sha256": "c44b30576a7eb018065820c1eea1046033e83810007f58f4086855d609980496"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-glass-overview.module.css",
+      "bytes": 23736,
+      "sha256": "48d75e8c29df3d42ed66c77eec3024cb2a0090445e814c732c9996405765cabd"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-glass-overview.tsx",
+      "bytes": 12266,
+      "sha256": "d4275ce185dd3f4ab7754d978e88e75e873bae112983dc95362f72c1fdf7c31a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-gradient-picker.tsx",
+      "bytes": 4148,
+      "sha256": "4daa96dd668dd157d2cd644027d949ba686874248fc2eb281b16a22865e45183"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-heart-button.tsx",
+      "bytes": 3193,
+      "sha256": "41bd328727072571a5acb9818bf6777f762b772fd565801b96acc6612d8581aa"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-identity-dialog.module.css",
+      "bytes": 8300,
+      "sha256": "a8a11c9e3b5bed727aef94b22ccc85263f64ce0c1d9ea743c4bfcbba8fcf6864"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-identity-model.ts",
+      "bytes": 1242,
+      "sha256": "e860f50dcd0b069daac8d337f23fc9414c2b0d78badf7b656b17f76e02875834"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-image-crop.ts",
+      "bytes": 423,
+      "sha256": "3fb5dc841a2767ccbd5348483511b40f0910f8483d631c2a22b8246301571f48"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-jiosaavn-player.tsx",
+      "bytes": 2248,
+      "sha256": "2b0973fd1e08eb041e1d342a04afb386a7818e84a4d97d8596edfe3564cb080a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-jiosaavn-search.tsx",
+      "bytes": 4429,
+      "sha256": "729a0d88ceab76fae92f9c2bf761c20b26b7ad3981f624775674f43b13d10f2a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-legacy-block-avatar.ts",
+      "bytes": 1785,
+      "sha256": "6030ffc26f81483a2cd0d5a6c10d0bb886d70296dd1573b28059869ca0ce745a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-link-model.ts",
+      "bytes": 2331,
+      "sha256": "94f7b900a736c188bd7d4475c1f19ff7e62a0be9b24690d26dd31f4d8298e734"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-loading-boundary.tsx",
+      "bytes": 771,
+      "sha256": "3526197f9fa03381d190d7af78b7e48583217a8cbf8e6a9838ef3ccfc73030b9"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-location.ts",
+      "bytes": 349,
+      "sha256": "6bd39af1e8412fe6622cd772bdfd0e06d22c17e045ec3d9488043e6391dc2264"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-mobile-navigation.tsx",
+      "bytes": 4179,
+      "sha256": "0cd1956a17910dfe3948d5d5697794972056aa0f6e358a9b4f82463ca3777ecd"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-music-activity.module.css",
+      "bytes": 24954,
+      "sha256": "eeb32ac5106c8f128fc114968101406c5b6f88100b9410c3b59e73fd021c62c6"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-music-activity.tsx",
+      "bytes": 4865,
+      "sha256": "729b0c9678b07c34e19a9f6b73ed4ee180b31a0145d8f5dfea31973a2827582f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-music-editor.module.css",
+      "bytes": 8551,
+      "sha256": "ddcafaa11cf1e2276d9b6efc61b750e07891e511784ec517c5e28f1fd8edef75"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-music-editor.tsx",
+      "bytes": 6954,
+      "sha256": "d41ba319eb20c18e48bc94e9a88d5dd2d757dffc1a73a7b952befca611cbb1b2"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-music-providers.disabled.txt",
+      "bytes": 4089,
+      "sha256": "6af112e336e2d2c23f2e90a422d75cae5b03e4d896ff64c25c4ba10c293b5f35"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-my-games.module.css",
+      "bytes": 96120,
+      "sha256": "305fdc91c044ee4992524e560434ebd6559b8b985e9f67fb31a2a1af271eff53"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-my-games.tsx",
+      "bytes": 34850,
+      "sha256": "65ce86f46e3f1207e9829b14ec248443c34686812ae7a592fbad708e6f996e55"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-navigation-model.ts",
+      "bytes": 1282,
+      "sha256": "d0a4e4a77a2f7437523e8a4ce7ccca81d1f8126aba7aa0d4c8999d6954d3e13f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-notification-bell.tsx",
+      "bytes": 14471,
+      "sha256": "7a5c807a2b5e0c5a878d43380d78fb6827a5de09d06bf7f95f37728e45106b32"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-notification-menu.css",
+      "bytes": 16884,
+      "sha256": "1ce5d50edee1bb9149a895eb22ca68de4062b783d8f63a84c178ee4f8e3d35c3"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-notification-model.ts",
+      "bytes": 1205,
+      "sha256": "7da9819475986b21a041f179e4a5cf52e7d5c88a446c8e6b25aa47b23de84eb9"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-notification-settings.tsx",
+      "bytes": 6585,
+      "sha256": "4ccbaa6bdbea2f293c995657d1ea47fedb9aa90f40ff66d97997958adf1fe3a2"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-overlay.module.css",
+      "bytes": 444,
+      "sha256": "2f96b28d7973dd15e9899c904106e154c40ada03a4129be89215069e9a3ce863"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-overview.module.css",
+      "bytes": 25976,
+      "sha256": "20f20fdfd42c93b68e612ed5b06dc2ebbc2d85636dc1428975ed22dcf45ba4bb"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-overview.tsx",
+      "bytes": 15058,
+      "sha256": "0bf4595dc5bce5b29a8dea32895dee5237f050ac4c6c2ebc1e1e7a194f612870"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-owner-panels.module.css",
+      "bytes": 53153,
+      "sha256": "b5a234fbcad5f99081d73a2ae97b14d58e01d6b20b316f0a8f213329d1b60c50"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-panel-states.module.css",
+      "bytes": 2351,
+      "sha256": "45f747c15e500c4961912b22851a709392157bcb016a8868a5b848cb27e33d19"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-panel-states.tsx",
+      "bytes": 900,
+      "sha256": "b60f9fbc6eec7edf9dde962c7c21ec718c9f250677a0b7c3a1410703d9e6a226"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-password.tsx",
+      "bytes": 6351,
+      "sha256": "d1b342c035d26aac01a326f10be8f66deab6a6566124dcd80c9438c2bfedbc6a"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-persistent.module.css",
+      "bytes": 7048,
+      "sha256": "76b3386d276f476d83231429156018d7ba2503d7d3a3853192b579131c00bf7c"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-progress-journey.tsx",
+      "bytes": 4189,
+      "sha256": "3480b1c49035e0f2084485429d618dd66aa38ffd4b938d25a7d73597cc0716c8"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-progress.module.css",
+      "bytes": 18637,
+      "sha256": "43670db28140a438cc829c755a6fa9cf3d8c90b18a3a88eff8978455cb72fd41"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-progress.tsx",
+      "bytes": 6674,
+      "sha256": "15954b29e1484c2fb433c6148009caf9ce29d0188e6d3ed9abecd2febfb205d9"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-public-profile.module.css",
+      "bytes": 13877,
+      "sha256": "72ce70cb9b67c13116bc5872d160790e946167a6f3dcd06457817d8646bc0c61"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-public-profile.tsx",
+      "bytes": 13493,
+      "sha256": "c36180322fe1a8e112d7fc76ef6cfe7cbced346e845046f1328367b1189c1d8d"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-quick-menu-theme.css",
+      "bytes": 1484,
+      "sha256": "2340a8cae4288bfaa6a8c485737cf7e6e6c23bad99941da31bf55f2291478329"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-rank-badge.tsx",
+      "bytes": 930,
+      "sha256": "03340f844da69491e356cd84679021c33725f7426cec010076c8efcda8a3f69d"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-region-picker.tsx",
+      "bytes": 3955,
+      "sha256": "4d275819843441a4f2a03f54541433c8dd7ded8f6205c1aaa9ad1c9e366210b7"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-review-state.ts",
+      "bytes": 362,
+      "sha256": "42423ff25db2bf5b9484fa7bbfda7bf88e0a217cc821ccda9e93b84918a9a9d6"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-runtime.tsx",
+      "bytes": 2211,
+      "sha256": "9e4654b74b2d9daca102dfb053dee870299bcc7daf480d10433668a7772ff325"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-safe-preview.tsx",
+      "bytes": 3939,
+      "sha256": "dd0888105c653e8abed7d4e8fefc910236223234afeea86552865b390d69fd11"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-save-acknowledgement.ts",
+      "bytes": 252,
+      "sha256": "e9bfcc6345ec6d52932bec0fae0931e15a0213bb6a851950d5022d6c454acc8c"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-save-model.ts",
+      "bytes": 3281,
+      "sha256": "18b3b0db30ec98da0cf167a0f545d2ec61cb7b2c625812204ac57e8e29247c97"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-save-scopes.ts",
+      "bytes": 1297,
+      "sha256": "be3996beb07f8d883706f0172c578f7b5a4dd2a02101bfe51a51ff67d485ec95"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-save-status.module.css",
+      "bytes": 442,
+      "sha256": "71a9930736236624d91c4e4686a491bb548ace982a18e54cc16db580036e863f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-save-status.tsx",
+      "bytes": 398,
+      "sha256": "7409516cc2ffe45784b87e03bd4b637baa29a21041c86f21047b549cded07678"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-sessions.tsx",
+      "bytes": 4790,
+      "sha256": "5f29147b36981ba74abb73d5c2273bb00623921b2b6de1be9bff326318d79577"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-settings-model.ts",
+      "bytes": 486,
+      "sha256": "fad8b83f88f28a092af4a43b9161138ed1d48baea49ca9e12ac4f2c3386144c7"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-settings.module.css",
+      "bytes": 23262,
+      "sha256": "92063a8be9b9a98b9281a05d79444bf6e96aa746989c9cff3f23ed843c1f864d"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-settings.tsx",
+      "bytes": 6670,
+      "sha256": "6d3e2da3f25964165ca83b66bd961e532f26686379b085752fe6b625fa5c260c"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-sidebar.module.css",
+      "bytes": 8639,
+      "sha256": "6ad5011c59ae79a0f2b43912d80e7fa8b78ec9a26c27c6985f3723424765712e"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-sidebar.tsx",
+      "bytes": 3721,
+      "sha256": "218113e38283e8c1c705464bcf85a3118167b60c970de3a94923219de72556ff"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-signin-methods.tsx",
+      "bytes": 6830,
+      "sha256": "211bcbc67f0554c607037f74592f3eda6c1e6e93952a7c47956ed9ee3dde9597"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-social-rail.module.css",
+      "bytes": 15525,
+      "sha256": "677d0f59400304891577d4714faecdff97ad0aa4ab4c4ec32a1ed2936686aae0"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-social-rail.tsx",
+      "bytes": 9711,
+      "sha256": "75490c4d232685d7f955dd5bad2442e305111e649448808e741852893d357378"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-socials.module.css",
+      "bytes": 32659,
+      "sha256": "b6355ea6e51c2c9fc316a56a47e1fdd684391b02e769215b6032ad6efce26bd9"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-socials.tsx",
+      "bytes": 17011,
+      "sha256": "eab515052f4d59a92af4432834897c9279fd23f3c5ed4f93821d9081e2efcba6"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-song-preview.tsx",
+      "bytes": 2317,
+      "sha256": "a651e4f30bce97ba87dfacffa7e72ce2093690639a18bbebfe54b0c3da0212de"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-soundcloud-player.tsx",
+      "bytes": 11599,
+      "sha256": "f2f4003e100faeb2682abb0f3878cfa85d1d374e79187e6f2604746be45e769f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-steam-import.module.css",
+      "bytes": 3707,
+      "sha256": "1dcd7f1fe90e92712164d83d6fb1056a3fd73e9e1e9af25fdc88f24886064852"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-steam-import.tsx",
+      "bytes": 6105,
+      "sha256": "a6dad9d9f107c99694057b03211706afb7177d88be50982276cc7d11759469c5"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-toast.module.css",
+      "bytes": 946,
+      "sha256": "3fd9f35ef1be9b9c0ab92611eb2b477a90b069d3a5cd3ce9f2dfe0cabe035e38"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-toast.tsx",
+      "bytes": 584,
+      "sha256": "c63233b9978bbab6704aafce11e4e030a33539d479618de1e6a914ac38813802"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-toolbar.tsx",
+      "bytes": 1914,
+      "sha256": "810a8c52638c45152d4d89c87baedfffddbf6829ccbb53c369da0e41ac1ddccc"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-tooltip.tsx",
+      "bytes": 2048,
+      "sha256": "51b3ec9891133c58be188be386e8ebf8e2c497cb0bf5f1e3f763bf9e5efe1945"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-top-games.module.css",
+      "bytes": 4597,
+      "sha256": "4fd46b5f18e4849a6390c5c391569f52c87a241d5fbf8a9602661229e66a383f"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-top-games.tsx",
+      "bytes": 6635,
+      "sha256": "e4f46e3acfef85bd309f49e87a1e1fe9f2fa694f1ab397ac8bfa251a74513dd7"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-username.tsx",
+      "bytes": 3694,
+      "sha256": "747a0ed73810da52a30907da0b536d2887219dc015953d9471a25f0328a2bf5e"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-verification-badge.module.css",
+      "bytes": 1313,
+      "sha256": "6fc4f87b70ed8cad3a97baa6357fb48f8b40175622a428cece24b18df702a170"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-verification-badge.tsx",
+      "bytes": 2394,
+      "sha256": "10d8ead59f2f5fba672f90d4ec3a4defbf80155f3a6bc7753ac2a31abccd8e2b"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor-empty.module.css",
+      "bytes": 472,
+      "sha256": "48a803b795d8b1e2ed7aad1c0c2c65f88417910fd45d9b1c8877a2b6a1a3dbaa"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor-empty.tsx",
+      "bytes": 415,
+      "sha256": "735507d239b1365a6be8b78e079699bff3563aaf1a21bad764033ea2fe6c8273"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor-loading.module.css",
+      "bytes": 197,
+      "sha256": "07cc48f750dcb1981fe7f94dd119f89ace43aa49852dd082704808c6aeb3b94e"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor-loading.tsx",
+      "bytes": 293,
+      "sha256": "1d4b2a812f9dfcad7d2524ac9822dc95be83942b8a121a348828af18649e981d"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor.module.css",
+      "bytes": 16323,
+      "sha256": "e2f3d5ca358a786a14c6a041a6e61904d9fec3f1f7cdb3fde9412c1766f548ce"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-visitor.tsx",
+      "bytes": 5558,
+      "sha256": "92af809a7be914e9ac1db7d4a3e2cfc7110be17ac265878b92b735f0ee5bb29b"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-website-level.module.css",
+      "bytes": 2946,
+      "sha256": "d99b9fb3ebd751dc827a617167efffd4532aa99bb83b39be6f770130dfe75a57"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-website-level.tsx",
+      "bytes": 3082,
+      "sha256": "54992cc8fee9eb1a422b4b7e101d75932d7f1bb31b1378abc2440b1691318f08"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-website-progress-model.ts",
+      "bytes": 1503,
+      "sha256": "73058799b0033c5bd0a95129169d49d4627f32d497a3eee64f65a72f2b06b986"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-window-fit-model.ts",
+      "bytes": 384,
+      "sha256": "3794cc0b0a3a7a4699ebf3c58d7cb11fb33b50a141ef72d25a81b787660549cb"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-workspace-loading.tsx",
+      "bytes": 985,
+      "sha256": "4dc1e05af1f2cb8aaff64bd50828fb35dba6eeaae2a538ef615a5ec365993b79"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-workspace.module.css",
+      "bytes": 1053,
+      "sha256": "1a3b284f881bb212e6aa8a830a9736398b633bb36eb6b31b4f639938c3df2aa7"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-workspace.tsx",
+      "bytes": 2802,
+      "sha256": "7fbda2e5627e35be95e3ea4a9345c592e4407fca8b0ad9e80f9fb4661a5d42d4"
+    },
+    {
+      "path": "src/components/account/profile-design/profile-youtube-player.tsx",
+      "bytes": 9113,
+      "sha256": "61edca22b0a2ba1d05361e96382340da71be5e8de81bc39660d1f36ff6683d5f"
+    },
+    {
+      "path": "src/components/account/profile-design/soundcloud-widget-lifecycle.mjs",
+      "bytes": 933,
+      "sha256": "9a88bef2d5f5da8db0ce2755396382345a7ae5121e1bc5c62d02cbfd4fac370c"
+    },
+    {
+      "path": "src/components/account/profile-design/use-profile-loading-theme.ts",
+      "bytes": 880,
+      "sha256": "3b296807e2ee9bcdcf5f08ad3b7b3cb9e4ea57e916235ae44b0f6a8a3f31f0d6"
+    },
+    {
+      "path": "src/components/account/profile-design/use-profile-window-fit.ts",
+      "bytes": 858,
+      "sha256": "7d25bb4c77944fffa0818efa2cbdd4dfbb2341d5f84c9a57fa36106cd542eb62"
+    },
+    {
+      "path": "src/components/accounts/account-art.tsx",
+      "bytes": 983,
+      "sha256": "aaf84b90a457c6d814a47b082053dcefa420ceea87801f5fa3a9f430b231bc4f"
+    },
+    {
+      "path": "src/components/accounts/auth-fade-text.tsx",
+      "bytes": 1080,
+      "sha256": "933c1f24132dac576622f4065a19ceb58305b0f7ba5ab702c244a437c3e71d99"
+    },
+    {
+      "path": "src/components/accounts/auth-form.tsx",
+      "bytes": 18073,
+      "sha256": "528fe57c276304a60dcf4d65c8ef97a94b915b4ab5ba76d131ea31736e146730"
+    },
+    {
+      "path": "src/components/accounts/auth-shell.tsx",
+      "bytes": 5276,
+      "sha256": "dff768b93088811a88e0cfe6c10b9b69da8e6e79821a8137f949c1c8a82114f4"
+    },
+    {
+      "path": "src/components/accounts/birthdate-picker.module.css",
+      "bytes": 7041,
+      "sha256": "3be311a03daed467ce222684d16c8b2d22a844172ce806dc16a4269fa681c338"
+    },
+    {
+      "path": "src/components/accounts/birthdate-picker.tsx",
+      "bytes": 5061,
+      "sha256": "d48f897ce2d482fd378b441f9ba354c9647d1ec1b79722fac9aeb5b134d367b3"
+    },
+    {
+      "path": "src/components/accounts/legal-policy-dialog.tsx",
+      "bytes": 2963,
+      "sha256": "5ff2114502df16747b24c35667c699c6f4b5a8efdb5c1ecdfa62b2e773d2ad44"
+    },
+    {
+      "path": "src/components/accounts/member-avatar.module.css",
+      "bytes": 660,
+      "sha256": "491a445fe9769e2adcf2eb4f06fd58e651b6e3f18a08f0502086a96f8fc037be"
+    },
+    {
+      "path": "src/components/accounts/member-avatar.tsx",
+      "bytes": 1625,
+      "sha256": "9497f9cf201eadda453abfa8bb1d225a7352f065a9b345c51964317b6fd07a26"
+    },
+    {
+      "path": "src/components/accounts/navbar-account-store.mjs",
+      "bytes": 963,
+      "sha256": "f827d32fb6c411989692bdafbc35f4fbfcbea994bf458b7712e5696e0cc1ed12"
+    },
+    {
+      "path": "src/components/accounts/onboarding-view.tsx",
+      "bytes": 763,
+      "sha256": "7ea9cfa55c235442518065d0f63ec6ea8002eeda8dbce3ff49744d13d09f81ea"
+    },
+    {
+      "path": "src/components/accounts/profile-form.tsx",
+      "bytes": 4740,
+      "sha256": "40242581650fa3cbc51f7f34b9ce00c3dacf05e78eaa6efdbf53bb35c4b9579a"
+    },
+    {
+      "path": "src/components/accounts/profile-menu.tsx",
+      "bytes": 5154,
+      "sha256": "d60518deb571ec2ed5d0de484f62f13102bb5cca5978ad35c08f7e690ebea18d"
+    },
+    {
+      "path": "src/components/accounts/profile-updated.ts",
+      "bytes": 391,
+      "sha256": "7302839a69a38b4b636c21beda562c590da411270ea69dc4bba20f5c96deda15"
+    },
+    {
+      "path": "src/components/accounts/sign-out.tsx",
+      "bytes": 861,
+      "sha256": "92303e937de4292afe9099aef53f6f3350d6daf3a9efa48d61134b61ebb6b404"
+    },
+    {
+      "path": "src/components/accounts/turnstile.tsx",
+      "bytes": 1628,
+      "sha256": "41b8c7dac8a5d626fcec11cdd7fb70e3af05ba121fc150bc49d6a2e29a04c237"
+    },
+    {
+      "path": "src/components/accounts/use-navbar-account.ts",
+      "bytes": 2153,
+      "sha256": "cf7bec6335ecd6c2fc74511dfe52435ccd8648382cfd497480db64fe0cb581ef"
+    },
+    {
+      "path": "src/components/accounts/use-navbar-panel-tone.ts",
+      "bytes": 5719,
+      "sha256": "b73182b348ff2cd9c5e863e6b7f1cf02f59d0808dfe5d5de07fadc4e714b327a"
+    },
+    {
+      "path": "src/components/blog/blog-card.tsx",
+      "bytes": 1743,
+      "sha256": "0ad16d515510f75a128cd1d049da013e74a83d7b389af05175ee3ba1bdfe28c2"
+    },
+    {
+      "path": "src/components/blog/blog-catalog.tsx",
+      "bytes": 4047,
+      "sha256": "2680a8982d359f518348f65e3a30898385658632fe4acc670beed78f7c96b542"
+    },
+    {
+      "path": "src/components/blog/blog-guide.module.css",
+      "bytes": 2613,
+      "sha256": "b95e6aa9b8524863fd969524f2d3b67e0e9d8b4de5b4fd00e7080155dd000f2b"
+    },
+    {
+      "path": "src/components/blog/blog-motion.tsx",
+      "bytes": 1393,
+      "sha256": "2a28986964b03cd435a2a1d2e4955697f17868a59b59c96eb3242b57ba8dd08d"
+    },
+    {
+      "path": "src/components/blog/blog-pages.tsx",
+      "bytes": 5226,
+      "sha256": "605c5156cca87bb85222ea215a13cdba44715893166cb0d8df647b987977b152"
+    },
+    {
+      "path": "src/components/blog/blog-paragraph.tsx",
+      "bytes": 1048,
+      "sha256": "6cc11caa7e91c5e85ed54fb1ff1312684247ca7709e0b02bba1b1765ad723278"
+    },
+    {
+      "path": "src/components/blog/blog-share.tsx",
+      "bytes": 1285,
+      "sha256": "01b0ab3eb27560b087c3bb64d7853a975695278bda71def494e2bf9b8a36ffe8"
+    },
+    {
+      "path": "src/components/blog/blog-ui-motion.tsx",
+      "bytes": 1963,
+      "sha256": "ce39c24bd0e0cf5fefa5ad1cb9d647df8e189bf9f5bdced035ef1870e284d206"
+    },
+    {
+      "path": "src/components/blog/blog.module.css",
+      "bytes": 17217,
+      "sha256": "0759cb035e77993354936340ef2bc01de7457f181aa1083b518b2ea9760f416f"
+    },
+    {
+      "path": "src/components/brand-icons.tsx",
+      "bytes": 4120,
+      "sha256": "0200d946ebe52db718822472b04613bcfe6fd7309ef3c00185d6bef9d06215c8"
+    },
+    {
+      "path": "src/components/brand-logo.tsx",
+      "bytes": 604,
+      "sha256": "b2a35d18b780eaaf21ed7cce30900e4ff19c27f0d6c760a611d2e9ea8e49ad15"
+    },
+    {
+      "path": "src/components/brand-motion.tsx",
+      "bytes": 4369,
+      "sha256": "fcfdd62040b61a34c26ca8dcbc028114fac63788e0aeb1f39a70dcce847e851e"
+    },
+    {
+      "path": "src/components/closing-cards.tsx",
+      "bytes": 1206,
+      "sha256": "e88be3d21547b81a6d3da9a48ba7d7cf7b31edccd999864ffc79baab4f81796d"
+    },
+    {
+      "path": "src/components/community-cta.tsx",
+      "bytes": 728,
+      "sha256": "c3970d9d44008997d909c5b7126a97cf577a9563d69011c6a32af182dd8d2bb4"
+    },
+    {
+      "path": "src/components/company/about-navigation.tsx",
+      "bytes": 2626,
+      "sha256": "81639159f91002d167042b5cb13be56194bbb6968c7cf6e0db17bd579e38da87"
+    },
+    {
+      "path": "src/components/company/company-cards.tsx",
+      "bytes": 2477,
+      "sha256": "ddbf5d35315782dda61664ce0211f048e8aa7c9bb440f1b1133ba7de47550ba7"
+    },
+    {
+      "path": "src/components/company/company-motion.tsx",
+      "bytes": 4991,
+      "sha256": "d6b62e212f199f3e2873606e518a7482a0c4018b4c6847697f655dfa228f0636"
+    },
+    {
+      "path": "src/components/company/company.module.css",
+      "bytes": 14147,
+      "sha256": "2002ca65e716f1d546195970bc76b4dc1cb71abb019566518ae87eb81b9f4abc"
+    },
+    {
+      "path": "src/components/company/founder-bio.tsx",
+      "bytes": 1030,
+      "sha256": "2ae7672b535d01b823d437b9ffd28b6223ee172fbee070f4001b90b98afa82b1"
+    },
+    {
+      "path": "src/components/company/team-cards.tsx",
+      "bytes": 2233,
+      "sha256": "a466ed583e1a3712be194ecdb06a28c5ab73b2ca12c56725b60a37d6e1488522"
+    },
+    {
+      "path": "src/components/content/article-actions.module.css",
+      "bytes": 331,
+      "sha256": "e9cae34bf0ea5890069eb1abb1ed1de4061368be6329daa494b1292c0bfe35c6"
+    },
+    {
+      "path": "src/components/content/article-actions.tsx",
+      "bytes": 535,
+      "sha256": "fee45668df53e51e04ee2f6ed658ddc254ed305b356a4373b7e11344391f37e9"
+    },
+    {
+      "path": "src/components/content/article-feedback.module.css",
+      "bytes": 1095,
+      "sha256": "983041eed320ebc74e866e8a0d50ae12b66fea5660a3b920055ed2bec4bdc575"
+    },
+    {
+      "path": "src/components/content/article-feedback.tsx",
+      "bytes": 4250,
+      "sha256": "ba84a143b5b1aafd4a3defcdae212c6663ad0631aa1dd500e35119e0ca4b8b86"
+    },
+    {
+      "path": "src/components/content/article-illustration.tsx",
+      "bytes": 712,
+      "sha256": "0b91c90f8284ed202c756368b2cdea945410bb16b7fc122118bf3d268117f318"
+    },
+    {
+      "path": "src/components/content/article-share.module.css",
+      "bytes": 1522,
+      "sha256": "b623e97bf3f76ea52ce23549bd81806044de71a9d9c44c4bbe16f1105c8fa4f0"
+    },
+    {
+      "path": "src/components/content/article-share.tsx",
+      "bytes": 1392,
+      "sha256": "442df6fe5a23a68f7ab3e2953d38abe067e5bc2290548b8b7906ce874afcfed9"
+    },
+    {
+      "path": "src/components/content/article-text.module.css",
+      "bytes": 418,
+      "sha256": "711445d4abd21762381e081391aae03ee23748668a1944e0d0c62a69aa8d2264"
+    },
+    {
+      "path": "src/components/content/article-text.tsx",
+      "bytes": 493,
+      "sha256": "e9b10665251ec91fc6214a01742c65bda599c79205e8a9d3616ac50ec2965ab0"
+    },
+    {
+      "path": "src/components/content/blocks.tsx",
+      "bytes": 5674,
+      "sha256": "8e732cb58a472b9d709bad5a49dd2aebe1029e0e9f9bf56561e680573406a8ff"
+    },
+    {
+      "path": "src/components/content/bmsd-hero.tsx",
+      "bytes": 433,
+      "sha256": "e1ad99b50b5fefabfc9b697e3cdd3dfad62ef2b8602716d7de004cd8ac94b9da"
+    },
+    {
+      "path": "src/components/content/catalog.tsx",
+      "bytes": 6253,
+      "sha256": "c5298395e140881656e3459517c044e64020732b1ef8fb29be0505a4b02a348d"
+    },
+    {
+      "path": "src/components/content/code-block.tsx",
+      "bytes": 1254,
+      "sha256": "c44555360520ec7e892b22085be7ae318abc7848c7dc511662e346f52b858027"
+    },
+    {
+      "path": "src/components/content/content-select.tsx",
+      "bytes": 1296,
+      "sha256": "1f25c655c366ab922a26641d60934ed9d8f5d03323ea41d3d083d0039797069e"
+    },
+    {
+      "path": "src/components/content/content.module.css",
+      "bytes": 27812,
+      "sha256": "d9db40a6343a8e8b448a8f2596be645813ed0f7ea1c8767ef738ca8b18ed4cba"
+    },
+    {
+      "path": "src/components/content/instagram-video.tsx",
+      "bytes": 1315,
+      "sha256": "83bb4747da3d44dc1105a10a474eaeaf45f736049554cfaf2c7459b539e6488a"
+    },
+    {
+      "path": "src/components/content/landscape.tsx",
+      "bytes": 1774,
+      "sha256": "7fbac1fc420290396e9aa228d0bfbff25cd05b00abd14bfcaa90448243852a0f"
+    },
+    {
+      "path": "src/components/content/news-details.tsx",
+      "bytes": 946,
+      "sha256": "f0e63cf12f580716c856da11e1ecccab850e62a666dd38472a6e510d3259d57c"
+    },
+    {
+      "path": "src/components/content/pages.tsx",
+      "bytes": 14180,
+      "sha256": "eaab5d9b5fb918b4933c638fe703f803f6b5327849a73b370863ca612ed186d2"
+    },
+    {
+      "path": "src/components/content/team-text.tsx",
+      "bytes": 654,
+      "sha256": "2683f03ee852c2f0fef3a95c9eaf3defa8e5e544824d9da74607ab3dc0a11305"
+    },
+    {
+      "path": "src/components/content/themes.module.css",
+      "bytes": 2156,
+      "sha256": "efdc3d44911ead7f9085d95850e3d3efefa551ac5c0bc1c99b6e2c741c939cfa"
+    },
+    {
+      "path": "src/components/creator-card-surface.tsx",
+      "bytes": 441,
+      "sha256": "66f63a27acd9dd2d953f47b8ccbc9fe2ff9468169485a03a134b43377e19a3e9"
+    },
+    {
+      "path": "src/components/creator-wall.tsx",
+      "bytes": 5631,
+      "sha256": "f9de7baa94084bef18a0431e0e956cedd79d80770b249f12fc8c2cf4ba62a533"
+    },
+    {
+      "path": "src/components/creators/creator-paragraph.tsx",
+      "bytes": 1079,
+      "sha256": "7417d7c7c4c62d30e93b88625f0f1122e95fd58ec2d484a5bf101c2589994a5e"
+    },
+    {
+      "path": "src/components/creators/creator-roster.module.css",
+      "bytes": 15641,
+      "sha256": "71f68539bd6d93a4b13bd2dcfd0d309de3b51c6c048f3289eea4a7b684da8a5a"
+    },
+    {
+      "path": "src/components/creators/creator-roster.tsx",
+      "bytes": 6259,
+      "sha256": "a46e6eee5a05a9d5b70f63f6034e5ef5ca48983a20d927936a1c918a342aee2d"
+    },
+    {
+      "path": "src/components/creators/creators-ui-motion.tsx",
+      "bytes": 2301,
+      "sha256": "736e19dde309566d84b3a8ff95d58c8c0386214f6521c9c0be2416e7eb3af88b"
+    },
+    {
+      "path": "src/components/desktop-navigation.css",
+      "bytes": 7328,
+      "sha256": "551eae59c5fbbf8ae0000b49a80a8e771a966432ecdf1b0789c1a5b92856ed6a"
+    },
+    {
+      "path": "src/components/dev/content-c1/content-listings.module.css",
+      "bytes": 10392,
+      "sha256": "bde40117b45198c2e5700c4bda4fc5e8be370bcd636b3c8c6b93e629b294a07a"
+    },
+    {
+      "path": "src/components/dev/content-c1/content-listings.tsx",
+      "bytes": 95,
+      "sha256": "8dd1c37d2e796efa03e1dc5502579fe68ee6f25dae54b7587d66b59eb5809d9e"
+    },
+    {
+      "path": "src/components/dev/content-c1/content-prototype.module.css",
+      "bytes": 10101,
+      "sha256": "362088764945649a43e4908476b0cb6cc4e89759275c255153d9bb0a28809a75"
+    },
+    {
+      "path": "src/components/dev/content-c1/content-prototype.tsx",
+      "bytes": 1478,
+      "sha256": "2864ba5fbd52b7e09b796d7c7b600b7c7fda652691532078bb33132a3a88ecc8"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-article.module.css",
+      "bytes": 14915,
+      "sha256": "1da5ae56fa0c80d32f2573b44aa06fd02c4f3b910da3f8a198564e4d4429bab5"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-article.tsx",
+      "bytes": 12162,
+      "sha256": "e7e27dd3fbba7e6b0fab69e211a57955176a2e33bc887283aa166d900a88dc88"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-contents.tsx",
+      "bytes": 4304,
+      "sha256": "2eeba46fe67445f38323aaa0a5c98aae8e17cb2875b1cbe011d0c0b02b8e893c"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-home-briefs.ts",
+      "bytes": 1718,
+      "sha256": "3721f291d0fed56ad3336c3e63d6d2bdf3c0b6ffcea3710203db11f93a382ece"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-library-model.ts",
+      "bytes": 1631,
+      "sha256": "8996ab6cd4041ab99e5bc6f53b18bb16b6be3c7ff47a9c27432a4dd493101f50"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-request-email.ts",
+      "bytes": 2444,
+      "sha256": "7bbc96008df10778a02e7f248f08b42568e03aca5fa45655f4a553f5ac6c574b"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-request-preview.tsx",
+      "bytes": 4318,
+      "sha256": "2dc80d43d5afb6b40684ee032efbbb976d0643eb944eef838e9624d72b09561a"
+    },
+    {
+      "path": "src/components/dev/content-c1/guide-theme-backdrop.tsx",
+      "bytes": 2738,
+      "sha256": "3eaac6adb97178d848a277cc30ebd823bec8c8330b490cd53c5e97f1b61f5105"
+    },
+    {
+      "path": "src/components/dev/content-c1/guides-home.module.css",
+      "bytes": 25785,
+      "sha256": "d80b91a3148fb65af89725d0ec4dafab9fbf5d187e213ea5518eae36d85251ea"
+    },
+    {
+      "path": "src/components/dev/content-c1/guides-home.tsx",
+      "bytes": 3240,
+      "sha256": "2068722b29704b116319c0c0b6235887ab489a89a2b05de329b7a134189a6171"
+    },
+    {
+      "path": "src/components/dev/content-c1/guides-library.tsx",
+      "bytes": 7051,
+      "sha256": "03b539404a1acb0f4a392217567dbf1ddbec0922a802affef524329a8ae6abba"
+    },
+    {
+      "path": "src/components/dev/content-c1/library-select.tsx",
+      "bytes": 1306,
+      "sha256": "fd6bea4e1b34a23b4053cc50d54b3674ca72238acd197776635e0ae52e083eab"
+    },
+    {
+      "path": "src/components/dev/content-c1/minecraft-guides.module.css",
+      "bytes": 6954,
+      "sha256": "e4cd9ea7f50983f82ac16f637b6d5d5742440d6e19d64a32e89f5e5583d039d0"
+    },
+    {
+      "path": "src/components/dev/content-c1/minecraft-guides.tsx",
+      "bytes": 3353,
+      "sha256": "52d5504b617ba13a245270c2d4b5f3d09c834cb3be3935a2cf7bf82f569d2fb5"
+    },
+    {
+      "path": "src/components/dev/content-c1/news-home.module.css",
+      "bytes": 5947,
+      "sha256": "4c0f7a4c2635bfa4bc92347545ed5c0e1020670c39b897c1264f925dc1a10472"
+    },
+    {
+      "path": "src/components/dev/content-c1/news-home.tsx",
+      "bytes": 2702,
+      "sha256": "ad903dd77094875e0e6d7011478ea3728cb652995471a5acc7dedeb5183bdee0"
+    },
+    {
+      "path": "src/components/dev/content-c1/roundup-article.module.css",
+      "bytes": 16598,
+      "sha256": "40052ff9f4cb01e4fed1cd528d9c85f2a5b4a0bc893a839c2ff18f2b8606bb2f"
+    },
+    {
+      "path": "src/components/dev/content-c1/roundup-article.tsx",
+      "bytes": 11497,
+      "sha256": "dfe793f1df9d4a76a0611958804ea1ff2e8186d5bb2787c7c7c019878e739787"
+    },
+    {
+      "path": "src/components/dev/content-c2/draft-review.tsx",
+      "bytes": 2446,
+      "sha256": "faa09d3656da8736c2bc59d88c46faa1a49fb9f56fe429714a6076802915ef3d"
+    },
+    {
+      "path": "src/components/dev/content-c2/fixtures.ts",
+      "bytes": 6875,
+      "sha256": "e0f4266192757048d2768a36e8830100b1c3f7ff8a96b025b909fe29ecbb5365"
+    },
+    {
+      "path": "src/components/dev/content-c2/local-site.tsx",
+      "bytes": 2456,
+      "sha256": "9c6734b5f21865d7930eea551b0c4831e5e8aa146a85e8d6fd465a2f2aa080a0"
+    },
+    {
+      "path": "src/components/dev/content-c2/news-story-media.tsx",
+      "bytes": 2211,
+      "sha256": "78c34fcd128454be67e6798b92fcf85d2d6a61616aa1b4cbfe920e0dd2c21d98"
+    },
+    {
+      "path": "src/components/dev/content-c2/preview.tsx",
+      "bytes": 1986,
+      "sha256": "97a29c92b4f22767218ddd48d3c2972f0efd871d5f479c94776d427b7d013f34"
+    },
+    {
+      "path": "src/components/ecosystem-grid.tsx",
+      "bytes": 889,
+      "sha256": "25bb006a20b023b60aeee6c2944a4bd08ea144b432212f0523df2a3d9e01fbe4"
+    },
+    {
+      "path": "src/components/esports/esports-chapter-motion.tsx",
+      "bytes": 4745,
+      "sha256": "4fb7cdee7be0204d22ad4ba1e0a98da77a07f4dc0a621b71547dc4c73b7281a4"
+    },
+    {
+      "path": "src/components/esports/esports-header-blend.tsx",
+      "bytes": 2078,
+      "sha256": "0d210dad71cf8839c22f2e2b252ca57be07291bef46cccb534a1c95057b2b794"
+    },
+    {
+      "path": "src/components/esports/esports-hero.tsx",
+      "bytes": 16709,
+      "sha256": "df3918b7292d3166d33f3a1ff40b7f8e1fcff8c8cab31815e3cb8628e5081c1b"
+    },
+    {
+      "path": "src/components/gaming-scene.tsx",
+      "bytes": 6212,
+      "sha256": "b7e61f768edf92d7e4c347bf25daacfd3913328eb96e7fc55c9b67cff40b9868"
+    },
+    {
+      "path": "src/components/hero-glow.tsx",
+      "bytes": 2152,
+      "sha256": "208b4a1c5b83141bc82afd3213715fb2ba0207f5ac9834c7e1dfada59270fe1b"
+    },
+    {
+      "path": "src/components/hero-video.tsx",
+      "bytes": 3803,
+      "sha256": "9526d154cacc81ec5b11de51882531376dbf2dbe8088a2051670229e36915bd6"
+    },
+    {
+      "path": "src/components/home-carousel.tsx",
+      "bytes": 7296,
+      "sha256": "5333651c48f1d61ae6e8909865c8327771ae776628eb03fe0df6d8c2eb939297"
+    },
+    {
+      "path": "src/components/home-hero-copy.tsx",
+      "bytes": 2877,
+      "sha256": "db73a8249d4f4647ebdb0faef182cf184a06d6471e581a929591aa4ea7552c41"
+    },
+    {
+      "path": "src/components/home-loader.tsx",
+      "bytes": 3395,
+      "sha256": "37d92d2f6734e346396c248c1da225b2ccd9b72700edef9bf418ebf6a5cc5d02"
+    },
+    {
+      "path": "src/components/home-motion.tsx",
+      "bytes": 5054,
+      "sha256": "8c9d4c8d3982a1f4fbf6b3c9c54dd1b994e6779064804b2a51d222808d1f64f8"
+    },
+    {
+      "path": "src/components/icon.tsx",
+      "bytes": 717,
+      "sha256": "571c24724fe4f2b1d4a32b28d53490916acaba506142284bc5f91673ce5bb5bd"
+    },
+    {
+      "path": "src/components/keyword-text.tsx",
+      "bytes": 2095,
+      "sha256": "f7f0a45a1b6a9c5ac630b7cc7d7c7672a5fb92ce0eeb84b238cd3e30b0136849"
+    },
+    {
+      "path": "src/components/logo-data.ts",
+      "bytes": 61036,
+      "sha256": "5660a9785e97c89f8e09759fc147fff3764cf4bc400103ef7038e4a483d26065"
+    },
+    {
+      "path": "src/components/motion-story.tsx",
+      "bytes": 4578,
+      "sha256": "92dfc0d706dd2e0c69428714db591370e167ecaebf043c17fdcfdc96fcad4d13"
+    },
+    {
+      "path": "src/components/notifications/notification-action.module.css",
+      "bytes": 1831,
+      "sha256": "7dcf56f798c7a3b96b83cb1e177e60735df377518e2d1892323bccb67c5c6d8b"
+    },
+    {
+      "path": "src/components/notifications/notification-action.tsx",
+      "bytes": 2331,
+      "sha256": "6984ac590fda0203c19a1e290ea4472df9005397f986a167ddd121deeabfea57"
+    },
+    {
+      "path": "src/components/notifications/notify-form.tsx",
+      "bytes": 5808,
+      "sha256": "62549ca44fd646b69c6b516d81a4fd20ac83cd14f50f8ecad04513ac559d7902"
+    },
+    {
+      "path": "src/components/orbit-scene.tsx",
+      "bytes": 6031,
+      "sha256": "28066fc6e57986e1d6248a1f4e5c4c3f52509b7f832e3df26676bf4d4ae7e119"
+    },
+    {
+      "path": "src/components/privacy/browser-preferences.tsx",
+      "bytes": 6454,
+      "sha256": "0cebcc48d4f56c6ad01b7e0f6cbb89c2d75397a85ac4dabe15d263d5e33d1e67"
+    },
+    {
+      "path": "src/components/privacy/cookie-notice.tsx",
+      "bytes": 1353,
+      "sha256": "d156e389f3fec6df7d53547ecadbca2bc6a00ffb52ad950b78f458ec166b34ad"
+    },
+    {
+      "path": "src/components/privacy/legal-document.tsx",
+      "bytes": 1465,
+      "sha256": "05c8295da04b1bc1aab8d5bff72d5dae5abb8c27454eb3b08439b5f4dc82d615"
+    },
+    {
+      "path": "src/components/privacy/privacy.css",
+      "bytes": 9252,
+      "sha256": "9206a60aaea9c2752bb57ac5f2f034de2550ff8a9b7bba3e2b286139555327a2"
+    },
+    {
+      "path": "src/components/radial-fill.ts",
+      "bytes": 544,
+      "sha256": "09a9afdaa08772eee20b037bdd75b41987e4201b27e072556c019863521eadb2"
+    },
+    {
+      "path": "src/components/realms/archive-gallery.tsx",
+      "bytes": 2941,
+      "sha256": "f2a3b7ec98d0609944973cd24f28d381675fbe331e7962d87a7eeec57fe0ebcc"
+    },
+    {
+      "path": "src/components/realms/archive-refinements.css",
+      "bytes": 8658,
+      "sha256": "d59e5ca3004e831a3d0447af3f74ebaf2d8fb07b08fb1477fd2cd3efa7e8857a"
+    },
+    {
+      "path": "src/components/realms/community-credits.tsx",
+      "bytes": 2822,
+      "sha256": "76668757bfe6c399249b2b79858ba7f832033f484092ed06421ba6fa10684cce"
+    },
+    {
+      "path": "src/components/realms/community-messages.tsx",
+      "bytes": 3624,
+      "sha256": "4f6b31de742c6b27f06974f236ca249a716be5720942052cf93c39403a60da79"
+    },
+    {
+      "path": "src/components/realms/journey-refinements.css",
+      "bytes": 14840,
+      "sha256": "e37ce5e2c516d498b4078c131fb28b1212957c83f8dc0688d6bcf9c948a56a86"
+    },
+    {
+      "path": "src/components/realms/player-credit.tsx",
+      "bytes": 1385,
+      "sha256": "ee913ce6681016d0d8aa05142d4e51db1b25759ac39e148bac8c80a70341f16a"
+    },
+    {
+      "path": "src/components/realms/playlist-square-arrow.tsx",
+      "bytes": 901,
+      "sha256": "5a69793bf50ac0eebe4e1303c4cc9fceacf2475a799f5f2222bc26b6ebbdd3a1"
+    },
+    {
+      "path": "src/components/realms/realms-footer.tsx",
+      "bytes": 1212,
+      "sha256": "bb6b370ee4775a93405b9ca4166f63bde618d70125dd6cd7aaa025dab6ce198b"
+    },
+    {
+      "path": "src/components/realms/realms-header.tsx",
+      "bytes": 4021,
+      "sha256": "7f55333b7b35a43c031622795f3401928109edc8ac480cd9b79d9a6b7178d5e6"
+    },
+    {
+      "path": "src/components/realms/realms-journey.tsx",
+      "bytes": 16476,
+      "sha256": "0c0a860b95c4c5b764d1a354211f78b6708fae51605f08cf22f76eb2ea053ab2"
+    },
+    {
+      "path": "src/components/realms/realms-motion.tsx",
+      "bytes": 5096,
+      "sha256": "d7ae2660f69b11222e4c689822b126316b277f9fc47e351c8a621b63316f351a"
+    },
+    {
+      "path": "src/components/realms/realms-poll.tsx",
+      "bytes": 4161,
+      "sha256": "ab86a333a291586dc5e12ca85bb3db9b1e1ce4dff5f047676cb0ba41955f90a4"
+    },
+    {
+      "path": "src/components/realms/realms-publication-morph.tsx",
+      "bytes": 447,
+      "sha256": "54b8b67077a6df71ed1e116832d2e3b4f78e295028c333183f596168a7d0fba5"
+    },
+    {
+      "path": "src/components/realms/result-chart-refinements.css",
+      "bytes": 2482,
+      "sha256": "2e86dbda3c4bf36bc3f028e9172421f7fa445808991df006af6217781a4d3836"
+    },
+    {
+      "path": "src/components/realms/result-line-chart.tsx",
+      "bytes": 3806,
+      "sha256": "60b398b2916d05d4b637eb5058bb15cc9b0540fbf27e284842eb4b38169c9f27"
+    },
+    {
+      "path": "src/components/realms/spirals-archive.tsx",
+      "bytes": 6960,
+      "sha256": "328498a57badf29825e63f730abcfc925ae16b1c7d23a7ef82aad5b0904fb2c8"
+    },
+    {
+      "path": "src/components/realms/spirals-launch-player.tsx",
+      "bytes": 1063,
+      "sha256": "5deb25cb6f89c90811949608697e1d2b97cb7352498de8cc5f8904905c9b358a"
+    },
+    {
+      "path": "src/components/realms/spirals-videos.css",
+      "bytes": 5564,
+      "sha256": "c0c9a95dffb18c66a9e1e09eaf30fce29aba7367da04aae1036f799acbb9aa6f"
+    },
+    {
+      "path": "src/components/realms/spirals-videos.tsx",
+      "bytes": 2907,
+      "sha256": "6b0be64256ad872dfd37a531c2056c64e2af8cb151daf7fccced6c00505c90ee"
+    },
+    {
+      "path": "src/components/register-button.tsx",
+      "bytes": 3715,
+      "sha256": "7be7616b7cf97ae7b5d2bde60a473bc719fe3bdf17849f7c66ff2becd54cfaf7"
+    },
+    {
+      "path": "src/components/registration-coming-soon.module.css",
+      "bytes": 3885,
+      "sha256": "0e400ee405a26a4e5744f72ab168a7debf20dabd6efa4841fb30b972ce8bbf76"
+    },
+    {
+      "path": "src/components/reveal.tsx",
+      "bytes": 1137,
+      "sha256": "ae601741f6c3daa1ab2f3f561b1e7681b474ff9457114bc351f68ad975dc64e1"
+    },
+    {
+      "path": "src/components/route-transition.css",
+      "bytes": 2164,
+      "sha256": "586db736d227088b1cdfbacd86839944bf1b0c6889e401efa083ad0dfa8cf59e"
+    },
+    {
+      "path": "src/components/route-transition.tsx",
+      "bytes": 11698,
+      "sha256": "88a16e92e904c89823e9f2c935dd6bf8fc14a6bebba4e8efecf6e17cc75d0342"
+    },
+    {
+      "path": "src/components/site-footer.module.css",
+      "bytes": 4577,
+      "sha256": "c226f7392b21d99f0bf793f6200d400f3833c14b123890ed528f0776f805857f"
+    },
+    {
+      "path": "src/components/site-footer.tsx",
+      "bytes": 4299,
+      "sha256": "99ace895235483925de6c911a6d1de009f07e927741a5b017c1454179dccd856"
+    },
+    {
+      "path": "src/components/site-header.tsx",
+      "bytes": 16862,
+      "sha256": "7aa4157681d80ab377a324b93b288cecaece72eeccae68fa48a18df673823254"
+    },
+    {
+      "path": "src/components/site-insights.tsx",
+      "bytes": 703,
+      "sha256": "44c8476ed0a7bb422050f2d957f2b2e778930270a19bdee7c600645ed429abfd"
+    },
+    {
+      "path": "src/components/store/store-coming-soon.tsx",
+      "bytes": 4784,
+      "sha256": "3ddca50ad0581ce9fdede5567d221efe439149d9f89c0417cf33df3d3500fbbf"
+    },
+    {
+      "path": "src/components/ui/activitygraph.module.css",
+      "bytes": 3009,
+      "sha256": "4c94fe94ddc39e9d71f96acd354844249b82144676e7608f183718d1877b4619"
+    },
+    {
+      "path": "src/components/ui/activitygraph.tsx",
+      "bytes": 2243,
+      "sha256": "878def44b9c229159567795048abb500097b1b7112888516873fd3be56709954"
+    },
+    {
+      "path": "src/components/ui/admit-one-ticket.module.css",
+      "bytes": 3225,
+      "sha256": "0997e09bd33f8dc0ce9ab6216b5b2fe13536121b7f72660bbd9ff33587711ded"
+    },
+    {
+      "path": "src/components/ui/admit-one-ticket.tsx",
+      "bytes": 8555,
+      "sha256": "b690085c9f122054b1d2e929b8b0647aefed9735396921377ff2ee2259f35799"
+    },
+    {
+      "path": "src/components/ui/auth-method-switch.tsx",
+      "bytes": 1742,
+      "sha256": "a6defd978d538dd2412d6893fec11db931d3ae38ac9b8abe42951808564d97de"
+    },
+    {
+      "path": "src/components/ui/bubble-text-demo.tsx",
+      "bytes": 245,
+      "sha256": "6db680cdaa0a0ec623733f2e331a789c66af4d0b1c1a4f91ddd194109be18503"
+    },
+    {
+      "path": "src/components/ui/bubble-text.module.css",
+      "bytes": 685,
+      "sha256": "9743be7b945712710203d932ba6a03bdae56d4f0f37d415a88d360dc38d91dbf"
+    },
+    {
+      "path": "src/components/ui/bubble-text.tsx",
+      "bytes": 2291,
+      "sha256": "70680bf0c0fd54dcf821b2c00f1109f183edbfd6ac1781952c27a23409989303"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "bytes": 2349,
+      "sha256": "744740cc8a82bf3b065f6cfb4e6f5fb2ab05d5cdf90d638cd76cae167102d75c"
+    },
+    {
+      "path": "src/components/ui/career-apply-card.tsx",
+      "bytes": 1320,
+      "sha256": "3e113998379fac38c19a0e2cf918d72bca4fbf299af9c16e6519e15314e36edf"
+    },
+    {
+      "path": "src/components/ui/folder-card.tsx",
+      "bytes": 4622,
+      "sha256": "37e14be65a789ba3f8d88e19345356075198ce531722e66c1cbbb8e91c45a356"
+    },
+    {
+      "path": "src/components/ui/hero.module.css",
+      "bytes": 6848,
+      "sha256": "d29a4a5c7a3e202712690085b102e227c88a79d78c8be685bed06883a4d653a9"
+    },
+    {
+      "path": "src/components/ui/hero.tsx",
+      "bytes": 6558,
+      "sha256": "aefbc468005cd0e5f4472d9b7eaddb4900396c491da6dec80e47726ab2842b92"
+    },
+    {
+      "path": "src/components/ui/hover-stack.tsx",
+      "bytes": 3229,
+      "sha256": "d638cbb22d2da5f4be55c7a5bab771f64c587e112cd68db34e6b4d68cbb06a64"
+    },
+    {
+      "path": "src/components/ui/id-card-lanyard.module.css",
+      "bytes": 7793,
+      "sha256": "7bcf708bda71fc7555488f1c0b828a8191a59d8023d4fe593f5b40b13ca63951"
+    },
+    {
+      "path": "src/components/ui/id-card-lanyard.tsx",
+      "bytes": 16215,
+      "sha256": "ccb4e0b1c1244cac42513ffc7f93ffa4cff5c6149a24003b0a90a85648a3712c"
+    },
+    {
+      "path": "src/components/ui/lanyard-badge.tsx",
+      "bytes": 32348,
+      "sha256": "ab7b5539442e155e84dcefff9ca6f28511f4c16d2265438c40a75385851af653"
+    },
+    {
+      "path": "src/components/ui/lever-switch.module.css",
+      "bytes": 2723,
+      "sha256": "874e551e90708b2d1ec98c866b05e28410ff383bfaf6cfc44900035c1b31bb09"
+    },
+    {
+      "path": "src/components/ui/lever-switch.tsx",
+      "bytes": 1244,
+      "sha256": "31c7e4ac2a54edf370d98df858d76d815759f1f70b27e484d7525450f4b943b7"
+    },
+    {
+      "path": "src/components/ui/liquid-glass-card.module.css",
+      "bytes": 889,
+      "sha256": "9c0108c0ea752f419bd15ccc66e4f6474eb8a7de9b3ed910990455f7f78c83da"
+    },
+    {
+      "path": "src/components/ui/liquid-glass-card.tsx",
+      "bytes": 1252,
+      "sha256": "0944112471ec6e985429758f1652abf1fdef3b5cd399b453454646e0c6c68967"
+    },
+    {
+      "path": "src/components/ui/logo-cloud-2.module.css",
+      "bytes": 1621,
+      "sha256": "34123f585b505813870a33d77d5abd25ab4aa328dcb91981ecb50161d304dcb6"
+    },
+    {
+      "path": "src/components/ui/logo-cloud-2.tsx",
+      "bytes": 1181,
+      "sha256": "735b47f76c20484bcffb426604fb16189998251a8e5c4d15f6895ccc7e37fefd"
+    },
+    {
+      "path": "src/components/ui/morphing-text.tsx",
+      "bytes": 6377,
+      "sha256": "5da2c45d49a9d345d18c9d0c509a78a37e077088aa1610376a5f98e4dc407f53"
+    },
+    {
+      "path": "src/components/ui/music-player.module.css",
+      "bytes": 11056,
+      "sha256": "a051685c9699973dd7d951f943a47e05334f058727e46b5e2449d3308a23321a"
+    },
+    {
+      "path": "src/components/ui/music-player.tsx",
+      "bytes": 10817,
+      "sha256": "e22d4faa8d0ddf750ad1595a040556f2e02f41e880cfc3a73321df55c18b5060"
+    },
+    {
+      "path": "src/components/ui/page-design.module.css",
+      "bytes": 2863,
+      "sha256": "2a32b9c72a4cad53bb6eb542d35e5a499c9ea6392e29ed37512c967d07b1cdb8"
+    },
+    {
+      "path": "src/components/ui/profile-card-component.module.css",
+      "bytes": 954,
+      "sha256": "810e239c13c7174e97e7a59eb7705d69c4cee4411426b830a77344fa9e1b3d03"
+    },
+    {
+      "path": "src/components/ui/profile-card-component.tsx",
+      "bytes": 1918,
+      "sha256": "4a2aa8700a9749451b9d8bbf025e9339d4ad3a1683c3fce4fd5e8440bf64956f"
+    },
+    {
+      "path": "src/components/ui/profile-glass-card.module.css",
+      "bytes": 1101,
+      "sha256": "0a1fab570e7ca2cc7035a78d04b4bdb4afc587de5da6bea72bf33e7ea20baf2d"
+    },
+    {
+      "path": "src/components/ui/profile-glass-card.tsx",
+      "bytes": 471,
+      "sha256": "48b4846a22015d2a94d0fac6039599116a2dab56dd288ea6aa4ecb64b4eb5b5e"
+    },
+    {
+      "path": "src/components/ui/site-toaster.css",
+      "bytes": 3962,
+      "sha256": "22504d4b6e945eeaba5f88cfe2d6216e4e04c04f67b3ee551d0459a678b379c3"
+    },
+    {
+      "path": "src/components/ui/site-toaster.tsx",
+      "bytes": 6816,
+      "sha256": "b3f95c84bf8bf78d426461d5aef077d2aeded4532c0ba5e536bc3304af52922e"
+    },
+    {
+      "path": "src/components/ui/stats-bento.module.css",
+      "bytes": 6140,
+      "sha256": "9b37ba2a3369cdbe5d025a76b0ca511843960cb6f94454e04dccfb23cfaeb958"
+    },
+    {
+      "path": "src/components/ui/stats-bento.tsx",
+      "bytes": 4336,
+      "sha256": "6963c4d69e313d9878e59b878b828f5470dc2d686dd1a16a00a849ae70b75361"
+    },
+    {
+      "path": "src/components/xstudio/xstudio-details.module.css",
+      "bytes": 6499,
+      "sha256": "5855d0ade4a144be1d5fcd6fa760237c4176d144683f7b010ab9e3bb46a9faf7"
+    },
+    {
+      "path": "src/components/xstudio/xstudio-details.tsx",
+      "bytes": 4773,
+      "sha256": "f7fa216c8b732ded411f0e936cac161d31fb2d836ca6abbea9bf25339f0e34f6"
+    },
+    {
+      "path": "src/components/xstudio/xstudio-sidebar.tsx",
+      "bytes": 1907,
+      "sha256": "0d461e05fac812eb4938e16ecec11580d7623281770b01a1863fa6113a73695f"
+    },
+    {
+      "path": "src/content/blog.ts",
+      "bytes": 18479,
+      "sha256": "9f3e6fff5a2c827f75f8945d1d178a703f91bb8e8b9e8c36467bd4ab82e1d0a0"
+    },
+    {
+      "path": "src/content/careers.ts",
+      "bytes": 7586,
+      "sha256": "bfe659d1c153c227d66526f8e8241fd28996305208b695acad1731435433ddc4"
+    },
+    {
+      "path": "src/content/creator-api-snapshots.json",
+      "bytes": 3003,
+      "sha256": "905d9c731f900fb2e76b875e9b5a841acef84bf9fd505a9d6579891796fb51e9"
+    },
+    {
+      "path": "src/content/creator-channel-snapshots.json",
+      "bytes": 5008,
+      "sha256": "f6ca918ec73570715351960d33ab9afcc07ce73d893142b5a5faf8d45e9ce696"
+    },
+    {
+      "path": "src/content/creator-upload-formats.json",
+      "bytes": 138,
+      "sha256": "b129fee61090403d24f41265faee955bcebfcd1d498af082de08a44e64039327"
+    },
+    {
+      "path": "src/content/creators-page.ts",
+      "bytes": 1321,
+      "sha256": "16ba5d22d18e60d6d504b09b2cac8932ed969fd975e98db47deee6cd3df07650"
+    },
+    {
+      "path": "src/content/creators.ts",
+      "bytes": 2914,
+      "sha256": "24a86c1f991897bb5a93688cb32aafcfe17a9666f3f5dc0f498fd83ed0057096"
+    },
+    {
+      "path": "src/content/editorial/assignments.ts",
+      "bytes": 1064,
+      "sha256": "9cdcba7882a5cae76e5bfa59c8dbadc86379860208c8debca9d1bed458bebfc8"
+    },
+    {
+      "path": "src/content/editorial/c3-draft.ts",
+      "bytes": 2559,
+      "sha256": "e9717e26ae2cfcce9677e39663c95b836a0a2c75138ebed734213bcdc6184349"
+    },
+    {
+      "path": "src/content/editorial/c3-guides.ts",
+      "bytes": 26272,
+      "sha256": "6957a2080fd3c0474ce9534c678c89229d302fa2a4bf5155ae351d6a9ebbac22"
+    },
+    {
+      "path": "src/content/editorial/c3-pilots.ts",
+      "bytes": 15287,
+      "sha256": "52a038b9fdeee1a317456c98232d85a8e89a4e0b915e924061268160ed0a134c"
+    },
+    {
+      "path": "src/content/editorial/c4-news.ts",
+      "bytes": 28126,
+      "sha256": "c74a8fc9e52a7593b7023f46ba36de52bad51f06596793e6da080427df4ab47f"
+    },
+    {
+      "path": "src/content/editorial/covers.ts",
+      "bytes": 1926,
+      "sha256": "69d89305b96372d08821d2d80a1e5c322cd4b222de3f62ab1065a1b817bb2458"
+    },
+    {
+      "path": "src/content/editorial/illustrations.ts",
+      "bytes": 2800,
+      "sha256": "285c2db379a35f011e631540c9851a28b4312ec773407f6cce140524a610b8bb"
+    },
+    {
+      "path": "src/content/editorial/news-media.ts",
+      "bytes": 1317,
+      "sha256": "369d8cf5962d0c3305eceb3256a7973534d89681e142d3e89826c91efdd8c5b9"
+    },
+    {
+      "path": "src/content/editorial/published-20261020.ts",
+      "bytes": 114200,
+      "sha256": "52bf8d0a50aba00b1fcd8bb8f11a8600c13a356cee5b29b42909870c105f40e2"
+    },
+    {
+      "path": "src/content/editorial/records.ts",
+      "bytes": 637,
+      "sha256": "6742b6e5ac1b7a4a648f2d1778aa5615d8bdd5bb5f95f853b98eb9cd5445b4f5"
+    },
+    {
+      "path": "src/content/editorial/team-logos.ts",
+      "bytes": 1695,
+      "sha256": "735b44c204ed40de359fb4975abb44aa6c4ce3c923a6353d5e142a2f585e28e6"
+    },
+    {
+      "path": "src/content/founder-biographies.ts",
+      "bytes": 1855,
+      "sha256": "b6c58a9da036bd33170c9c2c431ed18f128fde6fdb45a9b949f3168d014173e2"
+    },
+    {
+      "path": "src/content/legal.ts",
+      "bytes": 45229,
+      "sha256": "d00db3f41f70651cb7f388368ab80ec8af47136a93c6411e93169776507f827e"
+    },
+    {
+      "path": "src/content/profile-characters.json",
+      "bytes": 13759,
+      "sha256": "67072b35b2e210df5fb888c8fbc244650de7cc557912a5fb7b18c1d1f4f7e4f2"
+    },
+    {
+      "path": "src/content/profile-collection-logos.json",
+      "bytes": 2104,
+      "sha256": "c24c30676ea81a7110f07aead17d3bf9843d523a12046ee75518fa17cdcb6bcc"
+    },
+    {
+      "path": "src/content/profile-discovery-catalog.json",
+      "bytes": 805076,
+      "sha256": "37f833adecbf3f5ae888dc5dbca40e1262118350507a3ee8bcecc1a72550c265"
+    },
+    {
+      "path": "src/content/profile-game-awards.json",
+      "bytes": 7827,
+      "sha256": "6526e0ed4c5cd459aa02b3c8ece074dd4e59dc6fdf68509ca40805bcb72ea03b"
+    },
+    {
+      "path": "src/content/profile-game-catalog.json",
+      "bytes": 7636,
+      "sha256": "bb3450bbe948bb70773a04b331ea851f69d35b4d0ab73534d34dbc2f64cf2471"
+    },
+    {
+      "path": "src/content/profile-game-descriptions.json",
+      "bytes": 3242,
+      "sha256": "0f23f36498f928c84ec7e59801361ff754253c38680133c56c8f647e17a2bc8f"
+    },
+    {
+      "path": "src/content/profile-game-icon-index.json",
+      "bytes": 199456,
+      "sha256": "f1efc66d0f8c291a6c15f64f4b8604b41e57b2baba5beb1781b4c6cd73a701b9"
+    },
+    {
+      "path": "src/content/profile-game-icon-overrides.json",
+      "bytes": 3272,
+      "sha256": "32dfbbf88f80467be9ab31a3dee642b6ecd4092e571c9601f6ad4a21d758c15b"
+    },
+    {
+      "path": "src/content/profile-rank-icons.json",
+      "bytes": 18813,
+      "sha256": "48e6a752a52ca04687ab12dfa3d28832f253430593d03f9ae73a9e6467d2e6b3"
+    },
+    {
+      "path": "src/content/profile-rank-ladders.json",
+      "bytes": 5081,
+      "sha256": "20e2a2ed385d5da8e851d087a62a07b58c927c018d4a16265bd4ead4354a7419"
+    },
+    {
+      "path": "src/content/profile-regions.json",
+      "bytes": 1154360,
+      "sha256": "bb712334c20280a84335c139080280afbce3938899e5adb6ec5d94677a2715f9"
+    },
+    {
+      "path": "src/content/profile-valorant-ranks.json",
+      "bytes": 2988,
+      "sha256": "9d9ed571c649a1dad39cd470edec7a7a1ce1aaab1dfa1df9bfa789a6539e0a13"
+    },
+    {
+      "path": "src/content/realms-player-heads.json",
+      "bytes": 5901,
+      "sha256": "ab0dcd79ad9c687272849cebfc845697c00d5170f407b13008676d7363837704"
+    },
+    {
+      "path": "src/content/realms-videos.ts",
+      "bytes": 767,
+      "sha256": "3e83d614106f4b9cba7131b7f697da78b7169f6b88e65477777324ff723f5009"
+    },
+    {
+      "path": "src/content/realms.ts",
+      "bytes": 1664,
+      "sha256": "dd3ddd390da3754d78fd6da9707d04189fec230e6eba3c6343b1b693efbb0a12"
+    },
+    {
+      "path": "src/content/search.ts",
+      "bytes": 2097,
+      "sha256": "7e4c844a552eabed7b4f99c743f76638a05ea01ae094637f0561b51acab2f385"
+    },
+    {
+      "path": "src/content/site.ts",
+      "bytes": 7452,
+      "sha256": "268415f142be5a1306d6bc19ebeb8216d6fa9f7878ae76e01e02c23064c14554"
+    },
+    {
+      "path": "src/content/spirals-archive.ts",
+      "bytes": 8580,
+      "sha256": "288152101ccd5e5846676994f74933d98b270fe60d6f0ecff955cbf399ea5d1f"
+    },
+    {
+      "path": "src/content/team.ts",
+      "bytes": 3142,
+      "sha256": "45775bae2f53140fdac329fac42e93b3345c9841fdafc51e59fee6795998ef61"
+    },
+    {
+      "path": "src/instrumentation.ts",
+      "bytes": 441,
+      "sha256": "7d960dcad9791ca9fbaeaf74eba9bd11796026c4f82a5cc5470ec1e1aa2e2397"
+    },
+    {
+      "path": "src/lib/accounts.ts",
+      "bytes": 283,
+      "sha256": "f29a3ab186146684391fcba5c46cd96be0e285df26a27fbd43888b470ed7ee86"
+    },
+    {
+      "path": "src/lib/accounts/account-deletion-proof.mjs",
+      "bytes": 1483,
+      "sha256": "813c6016b0bcf6de9cb6936428065cff0b45e3f9016e704d986e636d9f9ec49e"
+    },
+    {
+      "path": "src/lib/accounts/account-deletion-worker.ts",
+      "bytes": 946,
+      "sha256": "fdb3bf98c0a82d3e5fe787fd681a29becdb8a424797ebae63fc4d92165499136"
+    },
+    {
+      "path": "src/lib/accounts/account-deletion.mjs",
+      "bytes": 4059,
+      "sha256": "366b014c1f07400e5cc41e66e384e311fb3aaffc30432598527eede6d4f3081f"
+    },
+    {
+      "path": "src/lib/accounts/account-email-delivery.mjs",
+      "bytes": 1566,
+      "sha256": "a28d3634e55ba36eb9ef794c155db7ada74a4df710c8fcc0b12344a5eff84362"
+    },
+    {
+      "path": "src/lib/accounts/auth-view.ts",
+      "bytes": 2415,
+      "sha256": "dd8f787bfdd7af0e1fd4394af21bf255ba1b2024a96f49b2668a8ae9b0e73586"
+    },
+    {
+      "path": "src/lib/accounts/deletion-email.mjs",
+      "bytes": 1447,
+      "sha256": "315cf092c0bf3fc3340f4a1bef33ae907892e397ee20fd45b2287a3c4d2bf0d8"
+    },
+    {
+      "path": "src/lib/accounts/discord-link-state.mjs",
+      "bytes": 1843,
+      "sha256": "3b45304b5dbaa8324d9cfbc02688cdff32c89052d1b73008c6e7610b0d83cfb6"
+    },
+    {
+      "path": "src/lib/accounts/field-validation.ts",
+      "bytes": 2142,
+      "sha256": "5488c683eebb0158d3d196a0ac9d6c2eac98958425ee991dc820d6e068c668f2"
+    },
+    {
+      "path": "src/lib/accounts/navigation.ts",
+      "bytes": 319,
+      "sha256": "ee5dd5324f20d2fbc0d33d43ae7044b5c15969872cee84014991c62cf66f2d6b"
+    },
+    {
+      "path": "src/lib/accounts/password-email.mjs",
+      "bytes": 749,
+      "sha256": "7e77f85674342fc5349c875bf2803b46cd80b2857fc3d5c4ed34f8d5f4382fff"
+    },
+    {
+      "path": "src/lib/accounts/profile.ts",
+      "bytes": 631,
+      "sha256": "90e2aafcb2912c3735792aec08b55eab79dbc2de3938e69c960c287ea26c4efc"
+    },
+    {
+      "path": "src/lib/accounts/resolve-identifier.ts",
+      "bytes": 1268,
+      "sha256": "df04c6a684b65ffd111fd744df121bb8021e12643601dd7652637413dcda15a3"
+    },
+    {
+      "path": "src/lib/accounts/return-path.ts",
+      "bytes": 248,
+      "sha256": "152f50a8f6b7dcf396a5ade723431595658fa6896c507f16a7df01d5cf0840c1"
+    },
+    {
+      "path": "src/lib/accounts/session-device.mjs",
+      "bytes": 961,
+      "sha256": "20dcfe9e3bd82ba4f027171bcb6eff97f354d7a31282ecb8a5fbba41f5c22c74"
+    },
+    {
+      "path": "src/lib/accounts/sign-in-emails.ts",
+      "bytes": 827,
+      "sha256": "a90304883a752a08ba312ae6f144b8fdd8c145defb4ebb02929b51bd720e277d"
+    },
+    {
+      "path": "src/lib/company-routes.ts",
+      "bytes": 270,
+      "sha256": "3771f78251f17e1b32dca4bac4c7edb3b6ecbdd1cebc12272faf1438762cd3b0"
+    },
+    {
+      "path": "src/lib/content/blog-theme.ts",
+      "bytes": 480,
+      "sha256": "b4159264eeba3862a4e971c3a21c4aa01b70a8f12a328c22ab0a602ec8ce558b"
+    },
+    {
+      "path": "src/lib/content/discovery.ts",
+      "bytes": 1385,
+      "sha256": "51df5ced2b35a46c621b660e3711458b3b660d54b6898e625e8431cdbbfc74e5"
+    },
+    {
+      "path": "src/lib/content/feedback-handler.mjs",
+      "bytes": 3420,
+      "sha256": "c16793a16328b31fc86f610cdc208a0007d43b39c0da47556d1243866f18331d"
+    },
+    {
+      "path": "src/lib/content/feedback-identity.mjs",
+      "bytes": 1520,
+      "sha256": "7194e45a5240a8107f7eb966abe80cc4a7b92c6aa6f7c0a23612a33bad61fa51"
+    },
+    {
+      "path": "src/lib/content/feedback-repository.mjs",
+      "bytes": 1482,
+      "sha256": "a24556ba0c1142dd450e6aa87ba50c065d42795abac9bebf1fc0e53e8983d075"
+    },
+    {
+      "path": "src/lib/content/feedback-server.ts",
+      "bytes": 1450,
+      "sha256": "60fcd8ef245b5647e09e6fb61ac679f8c6c9120172774b3815e532efc3d3ac1e"
+    },
+    {
+      "path": "src/lib/content/format.ts",
+      "bytes": 717,
+      "sha256": "3db1105a91a6865cb0b0e0b749b6e0960a4d25126a1707aa1b6fa808dbafde4d"
+    },
+    {
+      "path": "src/lib/content/headings.ts",
+      "bytes": 1189,
+      "sha256": "02680ee414023be4c8ad129f867cc0b41039f07d073db4c23f8b68edb39a7f48"
+    },
+    {
+      "path": "src/lib/content/inline-code.mjs",
+      "bytes": 2744,
+      "sha256": "a3a7cb539a4624194c873a48d20fcdc0026dc8d95abafc6670b77d94c0d930e1"
+    },
+    {
+      "path": "src/lib/content/metadata.ts",
+      "bytes": 841,
+      "sha256": "1160cbc119eafa12de5ee33dc399936db0a53eb9f780217a253a52a1390cfe45"
+    },
+    {
+      "path": "src/lib/content/navigation-path.ts",
+      "bytes": 345,
+      "sha256": "ca8bd3273955f2daa3577f8e60652dd176c802f066ba7d30a0d174881fed0b87"
+    },
+    {
+      "path": "src/lib/content/policy.ts",
+      "bytes": 15609,
+      "sha256": "62490be7061986fca40b0d0381496c44f2d556f5e385133de1833f922d016032"
+    },
+    {
+      "path": "src/lib/content/registry.ts",
+      "bytes": 201,
+      "sha256": "9cb45a787384d9a2cfb54007b274ce3b2ab2bc3b11976f6ea12a4e7a36697e13"
+    },
+    {
+      "path": "src/lib/content/routes.tsx",
+      "bytes": 2642,
+      "sha256": "17d7ca29ec6cb51f0b4ee169df2b2e12345f3b49b9fa6b22daa76c77ab94150f"
+    },
+    {
+      "path": "src/lib/content/schema.ts",
+      "bytes": 2604,
+      "sha256": "d4cfe537ec5277e4bb8a907f985f1cc90895381dfd17df2a905252041de3fd74"
+    },
+    {
+      "path": "src/lib/content/sharing.ts",
+      "bytes": 295,
+      "sha256": "842e8304c986f77d9d89e1733e364ea70d7f9253d9b93f537e86d83d4073f4b0"
+    },
+    {
+      "path": "src/lib/content/types.ts",
+      "bytes": 2546,
+      "sha256": "4ea2577845911814089b410e87d4d02b75c88bb9c113ee4729350f2335ac5ab5"
+    },
+    {
+      "path": "src/lib/dev/content-local-access.ts",
+      "bytes": 1003,
+      "sha256": "89511d9183c5622f373b1970d487f580e8539d3730ae759f7fc2b8de425a61ab"
+    },
+    {
+      "path": "src/lib/dev/profile-design-access.mjs",
+      "bytes": 658,
+      "sha256": "4808c50b7d0d6e9efaffe8119d1a9fd510b0195c341ee3e06f564abca6dfc946"
+    },
+    {
+      "path": "src/lib/dev/steam-game-category.ts",
+      "bytes": 684,
+      "sha256": "70e589e82a58704ebdaafe040d483424ec648136bb58070c28f1a992dffa9c58"
+    },
+    {
+      "path": "src/lib/dev/steam-shortcut-icon.ts",
+      "bytes": 2581,
+      "sha256": "b3bc8d1bf9b7e8ab54ef9aad373a1c91f39b3cd3419c64d515191c1f2c375035"
+    },
+    {
+      "path": "src/lib/member-profile/age.mjs",
+      "bytes": 442,
+      "sha256": "817bcb9fe678f0a46f530d4f06876ff734956db62c82c7fdc6c419271485d4af"
+    },
+    {
+      "path": "src/lib/member-profile/api.mjs",
+      "bytes": 27666,
+      "sha256": "3b7cb136304c3ed36702edeb97c00aec29b0858bdad6d68980778abb299574cc"
+    },
+    {
+      "path": "src/lib/member-profile/appearance.d.mts",
+      "bytes": 97,
+      "sha256": "fa2ef37a6b7aef49b67d70c937303bb3269ab2c64d239430e61b3d784db5876f"
+    },
+    {
+      "path": "src/lib/member-profile/appearance.mjs",
+      "bytes": 203,
+      "sha256": "3060f5b72b93ca7543b62c5565448d3dbf883182b1def7ed4ef584016738296d"
+    },
+    {
+      "path": "src/lib/member-profile/bundled-library-games.mjs",
+      "bytes": 1554,
+      "sha256": "e7fd2f37cdf7b4ad1bb46f01929c0f5bd315d35e843cb876fd2ba03c689b59fe"
+    },
+    {
+      "path": "src/lib/member-profile/catalog-ranks.mjs",
+      "bytes": 1247,
+      "sha256": "8fbb7f42edd6f3301f945e5b17518b1eed7ddf8d0b51640c2538f36445175c95"
+    },
+    {
+      "path": "src/lib/member-profile/catalog-registration.mjs",
+      "bytes": 1044,
+      "sha256": "955c1822caafee07a50435753146b5ac9344ae65f4545900547e5b4449d9c25e"
+    },
+    {
+      "path": "src/lib/member-profile/category-check.mjs",
+      "bytes": 813,
+      "sha256": "5246d4ebce37467bbb7fa0a18ac0727894fa8a99916d041f4fb585591f7b714d"
+    },
+    {
+      "path": "src/lib/member-profile/client.ts",
+      "bytes": 6897,
+      "sha256": "91cdec713990130eec3ea89c11c165e63956f4db63697fc3c7a2cebf1a1a1ab9"
+    },
+    {
+      "path": "src/lib/member-profile/connection-providers.mjs",
+      "bytes": 10318,
+      "sha256": "2272feb25c161386d31426ed2ddcf84273922a3905a21991a2021506b8dd1fe9"
+    },
+    {
+      "path": "src/lib/member-profile/connection-statistics.mjs",
+      "bytes": 3870,
+      "sha256": "a59f2fcd6461784ff016846942186ea083303396ec757ab7136de955adb8f708"
+    },
+    {
+      "path": "src/lib/member-profile/connections.mjs",
+      "bytes": 8417,
+      "sha256": "7075d88095461e0cbbbdd035d170418e3cb65dc33843b0643e1654068dc345bd"
+    },
+    {
+      "path": "src/lib/member-profile/current-game-icons.mjs",
+      "bytes": 2066,
+      "sha256": "828977f12325df49cf0d8eabb2c40deefc05fc568fad15fd211cf05fc5047b0a"
+    },
+    {
+      "path": "src/lib/member-profile/database-tls.mjs",
+      "bytes": 497,
+      "sha256": "3d3765d54ae181d6c4f90cb1c1205aa63a1b73cdfb4e0548b73ce14bda677531"
+    },
+    {
+      "path": "src/lib/member-profile/errors.mjs",
+      "bytes": 1730,
+      "sha256": "b1f2b2fd8e6ad335377195902f4edf0465ff459c32e8a83fe87280bc4e2fd8e9"
+    },
+    {
+      "path": "src/lib/member-profile/game-artwork.mjs",
+      "bytes": 2391,
+      "sha256": "a5ed323da233cfa9794d60c6ac3e04c6053a2298dc852fd76cc1eb8b58804835"
+    },
+    {
+      "path": "src/lib/member-profile/game-batch-review.mjs",
+      "bytes": 702,
+      "sha256": "b87db856b07e55d956c47c94d6ef36c950d61e6db3fb8ed885f91b8bb2304a44"
+    },
+    {
+      "path": "src/lib/member-profile/game-catalog.mjs",
+      "bytes": 3251,
+      "sha256": "4e6d4011871a2472d557d6057f296cda08628f9ebbba3a15c4a4371e15bc921c"
+    },
+    {
+      "path": "src/lib/member-profile/game-categories.mjs",
+      "bytes": 4490,
+      "sha256": "2b59fbf1641f9d620b9dc8706c75cb17ce5e3c90cbdabc848c509685da18778f"
+    },
+    {
+      "path": "src/lib/member-profile/game-discovery.mjs",
+      "bytes": 5040,
+      "sha256": "2c4481892bde0d03acde1a3d1e39c3258a591ed6dbcce9ce45d20c6351985fe4"
+    },
+    {
+      "path": "src/lib/member-profile/game-icon-contrast.mjs",
+      "bytes": 618,
+      "sha256": "81e85a0448c7172981f1724dde1c0d0107ba361c36f39089e0a29d898d7e4fda"
+    },
+    {
+      "path": "src/lib/member-profile/game-icons.mjs",
+      "bytes": 2707,
+      "sha256": "d4903729509897f9d78ddbfd807f8b550d55ba5c6a48c5b605e68cd453291869"
+    },
+    {
+      "path": "src/lib/member-profile/game-metadata.mjs",
+      "bytes": 4800,
+      "sha256": "0d9f81daf4e1e63f52a4177a51cc598f6c0e0a0ef63e45814d6f468e0cc9e575"
+    },
+    {
+      "path": "src/lib/member-profile/game-provider.mjs",
+      "bytes": 567,
+      "sha256": "32f04666d7de58b43d404e86366222c5ea5dbf9fe48e9f180e3dea3422650d3b"
+    },
+    {
+      "path": "src/lib/member-profile/game-rank-system.mjs",
+      "bytes": 2050,
+      "sha256": "4e4efa2c64197773dd06700389d603456051e1f4c4c73be816fd2b86999d3779"
+    },
+    {
+      "path": "src/lib/member-profile/game-search-service.mjs",
+      "bytes": 9846,
+      "sha256": "3869100379f94946cb8aed7e9a11447aaa89a7d374125adead02aa2394232bc4"
+    },
+    {
+      "path": "src/lib/member-profile/game-search.ts",
+      "bytes": 860,
+      "sha256": "d641871bcd79bf1f2d2f37bf733cd5cf92addf83f7710497034cf5e242b588ae"
+    },
+    {
+      "path": "src/lib/member-profile/game-suggestions.mjs",
+      "bytes": 1216,
+      "sha256": "f483bb56cc7fb58614d7340d456c074a6cefe69dd3411c78a23006742b7867b5"
+    },
+    {
+      "path": "src/lib/member-profile/hearts.mjs",
+      "bytes": 1613,
+      "sha256": "68d4401bf8f82b6a823013ff047fac77022013b4b032ad1ac4f4fa132cd78136"
+    },
+    {
+      "path": "src/lib/member-profile/images.mjs",
+      "bytes": 4040,
+      "sha256": "dd469be17153df22c4e40bf3dd8dfa67501db0f829de91044478b5a41de3aa18"
+    },
+    {
+      "path": "src/lib/member-profile/jiosaavn-backend.mjs",
+      "bytes": 3633,
+      "sha256": "fb31debfdcf9c44d46b158119c8f8ec82922f134e7761a6fd561746757e4f492"
+    },
+    {
+      "path": "src/lib/member-profile/jiosaavn.d.mts",
+      "bytes": 767,
+      "sha256": "7fb9df7bdd0077879e7117c58863576ec9b297bfba2b8ddec3a646b7871567b1"
+    },
+    {
+      "path": "src/lib/member-profile/jiosaavn.mjs",
+      "bytes": 4764,
+      "sha256": "74992865ab4c39bc830e6cc76a5319d107427841c5fc501c23a34e5db1fec847"
+    },
+    {
+      "path": "src/lib/member-profile/library-statistics.mjs",
+      "bytes": 2916,
+      "sha256": "77e09f412669d6bba922f62ecd7f3c962434f421d87192509b9cd5b5e93ebbfe"
+    },
+    {
+      "path": "src/lib/member-profile/manual-statistics.mjs",
+      "bytes": 1188,
+      "sha256": "328fdf26931af3be062996506d9461a54e0b91d68abfbcefdbce8dfbf2d7f740"
+    },
+    {
+      "path": "src/lib/member-profile/media-policy.mjs",
+      "bytes": 276,
+      "sha256": "2ae1d0140eaf14e11af52a1f8ee815bea031f879810c5514703ee3064282f306"
+    },
+    {
+      "path": "src/lib/member-profile/media.mjs",
+      "bytes": 6965,
+      "sha256": "7840a17b99b47372c7b746e9935779b083dde1f63e1b5544edba6f7491d6e775"
+    },
+    {
+      "path": "src/lib/member-profile/member-search.mjs",
+      "bytes": 1733,
+      "sha256": "0474300c747291ed16a2105c9c9112f1f2f25fda761f3d9554b75790563cd1f7"
+    },
+    {
+      "path": "src/lib/member-profile/mobile-games.mjs",
+      "bytes": 2023,
+      "sha256": "91521d37638e7ff85cb8dc64dc4128ad3db90da277036dd6440d06207418179d"
+    },
+    {
+      "path": "src/lib/member-profile/moderation.mjs",
+      "bytes": 2189,
+      "sha256": "f14c29ee89468cafb7d0f5116ad5d83062235a124c739351f0fb9ea87b66d05f"
+    },
+    {
+      "path": "src/lib/member-profile/music.d.mts",
+      "bytes": 296,
+      "sha256": "c446798b943c72ced2a128baa65992553318b1702880ac7933d2e58b5fff3c34"
+    },
+    {
+      "path": "src/lib/member-profile/music.mjs",
+      "bytes": 3285,
+      "sha256": "0cb7e65250772beec213ec07857d240f4f2d8e205a12322ed2805ece810f8a34"
+    },
+    {
+      "path": "src/lib/member-profile/popular-games.mjs",
+      "bytes": 3695,
+      "sha256": "a0a5264c37de66327a23241e97f06ca8683a413ceeb8e160bdec2c69e3c82705"
+    },
+    {
+      "path": "src/lib/member-profile/progress.d.mts",
+      "bytes": 1070,
+      "sha256": "c23ea03804c4ee20cf27a755e861121dbb7903fc0c0ef53fc1e3779d439982ee"
+    },
+    {
+      "path": "src/lib/member-profile/progress.mjs",
+      "bytes": 4950,
+      "sha256": "563cc1cac29d0b597b4182dca11f3f1e85d3e476fb218e92c5287d957d5edf00"
+    },
+    {
+      "path": "src/lib/member-profile/public-game-details.mjs",
+      "bytes": 2506,
+      "sha256": "16317202c19da3a4265f1d2feb46dd4704e04727e6bcdcf9323c4c520d2146c0"
+    },
+    {
+      "path": "src/lib/member-profile/public-page.ts",
+      "bytes": 637,
+      "sha256": "d677b3340195fa96ea8ccd22066dd3177772563b0e301377c00d7988fbb5041b"
+    },
+    {
+      "path": "src/lib/member-profile/radar-layout.mjs",
+      "bytes": 1113,
+      "sha256": "c63673b8e28684d80be425618d1727546ba4f22c7fbf3600143133dbf9e88a8e"
+    },
+    {
+      "path": "src/lib/member-profile/regions.mjs",
+      "bytes": 1230,
+      "sha256": "701b5c014b91668dd3b87c57af30b7cdb11f21ed1e37270ba1f05f840b88ab6c"
+    },
+    {
+      "path": "src/lib/member-profile/repository.mjs",
+      "bytes": 19937,
+      "sha256": "400f8d83088c4e83f30c098b4d6311dc4ef919e8ef467b5d77c59be5c8da60f3"
+    },
+    {
+      "path": "src/lib/member-profile/server.ts",
+      "bytes": 5986,
+      "sha256": "b93c0ed5b013ee7e8436ba0fc662c985b37a583ddaabb13d740f5c25419a2f37"
+    },
+    {
+      "path": "src/lib/member-profile/share-image-version.mjs",
+      "bytes": 153,
+      "sha256": "389a33ccec6b26023b6b963df0d45f4798e274d923d9f79a021e676f4fbdf8ac"
+    },
+    {
+      "path": "src/lib/member-profile/steam-game-search.ts",
+      "bytes": 3685,
+      "sha256": "262c028597413ca5cb58761710cef79701c98962afd87195efb2ce7ead27ea94"
+    },
+    {
+      "path": "src/lib/member-profile/steam-import-state.mjs",
+      "bytes": 882,
+      "sha256": "4d8cda90e7a75fc87902c0067175b5a56ad58e60307c50bb08d16d669ff3afbd"
+    },
+    {
+      "path": "src/lib/member-profile/steam-import.mjs",
+      "bytes": 7089,
+      "sha256": "6e98c2edce24a0785ce503524adde0cf9dcccfd40db71dbc51f8bb2a81b9ea0b"
+    },
+    {
+      "path": "src/lib/member-profile/steam-library.mjs",
+      "bytes": 7610,
+      "sha256": "f179f8f6f54856cc6f46ded3f704d7b6fd56ef0ce360577640a62b30904a11ea"
+    },
+    {
+      "path": "src/lib/member-profile/steam-profile.mjs",
+      "bytes": 2032,
+      "sha256": "b2d6a3d6a405302fb26d07c67ac0dc3ddfd17bea273c96ea3614a2dd16e4ef7b"
+    },
+    {
+      "path": "src/lib/member-profile/THIRD-PARTY-JIOSAAVN-LICENSE.txt",
+      "bytes": 1191,
+      "sha256": "aa68487c69c6930153ecedef2392bddf8e618aea1c3ba43c11c2f93c6625cabe"
+    },
+    {
+      "path": "src/lib/member-profile/twitch-statistics.mjs",
+      "bytes": 3224,
+      "sha256": "07e5d661426701d71a5b80ae18e1fcd5a2a51d757d0a2479930d2283f18bb768"
+    },
+    {
+      "path": "src/lib/member-profile/validation.mjs",
+      "bytes": 9464,
+      "sha256": "1c8af5edffbf33109e02c67a25320705776d4c83c1afdb55f2643369a9848d84"
+    },
+    {
+      "path": "src/lib/metadata.ts",
+      "bytes": 2266,
+      "sha256": "5e7535b8564c00b6e8df54a94fef19e67d5ef8e4d0663607acd69216349461f6"
+    },
+    {
+      "path": "src/lib/motion-preference.ts",
+      "bytes": 411,
+      "sha256": "89cae78e541b910c988daee3416adbfdc726879b5fd4c699d1cfaad4da6fc2ee"
+    },
+    {
+      "path": "src/lib/profile-avatar.mjs",
+      "bytes": 1052,
+      "sha256": "ab6737e0ae7f2a6309155bb533acbcc2bee8aa5e22c826cd12158db74fd4a4b9"
+    },
+    {
+      "path": "src/lib/refresh-layout.ts",
+      "bytes": 2977,
+      "sha256": "08cde303f14990d53ee45bd5ff05461b86e132cf72fb2f6b66e3eddd2908e224"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "bytes": 355,
+      "sha256": "035f044904363fab4f7a9a7bfaa61d8d3a68adde328feb99cf3476fcc6ee10d8"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "bytes": 796,
+      "sha256": "2e1f7c75379635f3602c64c55ac7546083b504f3f149e903dcea94f4d0ff546a"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "bytes": 169,
+      "sha256": "cb0246c478d2cd8153a935d5671a1fb19465f252ceaa1ad40ea84dea1ad93e61"
+    },
+    {
+      "path": "src/lib/youtube-public.ts",
+      "bytes": 3289,
+      "sha256": "8f9f9af6ea8b370b299d56a6a9219477fcbcc25c6f5eb42c63ecb11617b4ba80"
+    },
+    {
+      "path": "src/proxy.ts",
+      "bytes": 5717,
+      "sha256": "264e9f4064214dcfdbe83a060c569488b6972909d89fd643cf115f41629fde35"
+    },
+    {
+      "path": "src/registry/magicui/morphing-text.tsx",
+      "bytes": 3473,
+      "sha256": "c6e021ec5c319cbab92af4cd57b72a4ff0223105774faf147bb71ec9550dfac9"
+    },
+    {
+      "path": "supabase/migrations/202610110001_account_profiles.sql",
+      "bytes": 2477,
+      "sha256": "c52a221a0cbf4dc168404e448a1d9ea4898cb4ebac5bce2197d3ad46e1dd2369"
+    },
+    {
+      "path": "supabase/migrations/20261014032728_member_profile_p2.sql",
+      "bytes": 69505,
+      "sha256": "12b28720174cacaf5e0d873041b3900e9295056d64e4e33a7f5d16b6283d437c"
+    },
+    {
+      "path": "supabase/migrations/20261014043709_member_profile_p3_boundary.sql",
+      "bytes": 7054,
+      "sha256": "22bdf89499b361cfd15a8b60a251ccc96d691c4a5da3b01cbfcfc03897459754"
+    },
+    {
+      "path": "supabase/migrations/20261014092355_member_profile_p7_release_operations.sql",
+      "bytes": 12610,
+      "sha256": "e0cc427bb375d72b7e842458a165f26c4c7240ff24cb0083687c858a028e405a"
+    },
+    {
+      "path": "supabase/migrations/20261014102602_member_profile_region_selection.sql",
+      "bytes": 1231644,
+      "sha256": "741993af381711228d9637c91a962e84ee7e742c56c68e5782b9b6cafa904577"
+    },
+    {
+      "path": "supabase/migrations/20261014145200_member_profile_finalized_media_charge.sql",
+      "bytes": 1735,
+      "sha256": "d1452a5d96e986a5b95622c38678b704761650471d225bc296223dcd3870ecbb"
+    },
+    {
+      "path": "supabase/migrations/20261014173207_member_profile_cleanup_deadlines.sql",
+      "bytes": 4556,
+      "sha256": "8d6f3a84b21852fdd10ae1a26eee4920fc77139ebf7d30d9d87018e12f6ebbf7"
+    },
+    {
+      "path": "supabase/migrations/20261014213000_member_profile_dob_calendar_only.sql",
+      "bytes": 761,
+      "sha256": "40a1f46b34b8f204499e17d7bb555e26ecef2e1fccc72deaa06951ebc5d7d22f"
+    },
+    {
+      "path": "supabase/migrations/20261014223000_member_profile_operations_monitor.sql",
+      "bytes": 3652,
+      "sha256": "87cc0eac009bc0c520e4c6863b457f33a591b97f57ce7ff080430c98fb4d6413"
+    },
+    {
+      "path": "supabase/migrations/20261015060000_member_profile_notifications_gallery.sql",
+      "bytes": 2445,
+      "sha256": "74e394ce3549d24bbdcb941ce72b2fbcc7c6de1ee05a4e97f37cc3154baffdd8"
+    },
+    {
+      "path": "supabase/migrations/20261015085257_member_profile_upload_admission_accounting.sql",
+      "bytes": 3395,
+      "sha256": "b78a876b546a326df7d19d23b5f58ebf3da325b96ea17dfc1b84012cef0dbc3c"
+    },
+    {
+      "path": "supabase/migrations/20261015100000_member_profile_public_game_statistics.sql",
+      "bytes": 1256,
+      "sha256": "fc180b9d0f5c789782929df52b6080131b90b2550e0d5c2b59ea283cecfd766b"
+    },
+    {
+      "path": "supabase/migrations/20261015120000_member_profile_dob_corrections.sql",
+      "bytes": 1815,
+      "sha256": "a4b5c7770becd13524ba12fdc186f03817807cd6170fb8b391c436f03ab6072f"
+    },
+    {
+      "path": "supabase/migrations/20261015120407_member_profile_email_signin_capability.sql",
+      "bytes": 650,
+      "sha256": "2713cfd325a6a3e38d13246f91e8c1b937eeff6fe874a9521d060cf9618f54cc"
+    },
+    {
+      "path": "supabase/migrations/20261015121526_member_profile_account_deletion.sql",
+      "bytes": 5496,
+      "sha256": "a2f16452318273c8dc0751a57da1442fe2c51a5a2554d6432acaf5a445d59b45"
+    },
+    {
+      "path": "supabase/migrations/20261015124500_member_profile_connection_flows.sql",
+      "bytes": 1069,
+      "sha256": "2c255850d3cf272b9ee4a8bf627e6a9e9d4458ee5bfa9e5d14acf37b6e7982df"
+    },
+    {
+      "path": "supabase/migrations/20261015125442_member_profile_sessions_notifications_defaults.sql",
+      "bytes": 15103,
+      "sha256": "bb1a4293f8acfbf016b8f25ff44f0db93470b706ef9f5c1b4068dc0447938aeb"
+    },
+    {
+      "path": "supabase/migrations/20261015154000_member_profile_instagram_connections.sql",
+      "bytes": 298,
+      "sha256": "ee443720ddf75e78c54080c186353e4c276c010357bcbd0e5fbde368d327ee92"
+    },
+    {
+      "path": "supabase/migrations/20261015160000_member_profile_discord_signin_visibility.sql",
+      "bytes": 6113,
+      "sha256": "44d2ac760c2e1b964ba76dc6c82d50052ef98cdbc09f1396caeaa8700fbf5541"
+    },
+    {
+      "path": "supabase/migrations/20261015161000_member_profile_manual_counts.sql",
+      "bytes": 652,
+      "sha256": "3c94b3ec206f6ec8d31eea1aedf4581fd9ff15ed696131cf90491c25132d0083"
+    },
+    {
+      "path": "supabase/migrations/20261015170000_member_profile_connection_methods.sql",
+      "bytes": 9007,
+      "sha256": "c2a16b75b10cc4ffe383761f654b8ba89284f4a2453fbf5069197513b6b5c34b"
+    },
+    {
+      "path": "supabase/migrations/20261015173742_member_profile_youtube_music.sql",
+      "bytes": 1364,
+      "sha256": "392df68cca2044e23979aad8bd9c5ad104f9a9fabca2c12ba0339019f159bc62"
+    },
+    {
+      "path": "supabase/migrations/20261015175002_member_profile_soundcloud_music.sql",
+      "bytes": 1066,
+      "sha256": "c9583c8e2cc5d7d3c19c86f4d9211a1b0b73d1648961af653e4842d8db45f8bb"
+    },
+    {
+      "path": "supabase/migrations/20261015182426_member_profile_audius_music.sql",
+      "bytes": 953,
+      "sha256": "567e9df5d9bdc018c3db7e675d3f2e9d53cd87c19001548bb72eff7762303946"
+    },
+    {
+      "path": "supabase/migrations/20261015183624_member_profile_jiosaavn_music.sql",
+      "bytes": 876,
+      "sha256": "e7f92298c0c7aa56847b3d45bc5f14bc64dca91a7e762d5b9ecaa1ea9e6748da"
+    },
+    {
+      "path": "supabase/migrations/20261016090000_member_profile_game_catalog.sql",
+      "bytes": 938,
+      "sha256": "9ed06ec6ad70d0949d7eca82c4e0eed0d454a06b0b2276ccffd11062d8e87a1d"
+    },
+    {
+      "path": "supabase/migrations/20261016091534_member_profile_catalog_categories.sql",
+      "bytes": 792,
+      "sha256": "11e05b4c1c23a50b591b3271fe252965a1332ce0b3e1c324591fa04c0f744d90"
+    },
+    {
+      "path": "supabase/migrations/20261016093000_member_profile_minecraft_icon.sql",
+      "bytes": 418,
+      "sha256": "a3bb227fd4d02c1c3c91d74f9b550a59665cbca441fd18994d9365d887eee86d"
+    },
+    {
+      "path": "supabase/migrations/20261016095217_member_profile_dynamic_genres.sql",
+      "bytes": 432,
+      "sha256": "6d165addb866ae3be0fa5c1dd81d49a5c9766fd34fa6858cc45315354808d492"
+    },
+    {
+      "path": "supabase/migrations/20261016100000_member_profile_steam_imports.sql",
+      "bytes": 862,
+      "sha256": "882601a4d379a1de36a18658bfb1e01879f70b779345f8c7efe5fea885a108f9"
+    },
+    {
+      "path": "supabase/migrations/20261016103000_member_profile_steam_completion_status.sql",
+      "bytes": 222,
+      "sha256": "d5ecd883ec4ed2fced3835b12c2c3237c73b5f9b8082480bbad7d9108cdd7dbc"
+    },
+    {
+      "path": "supabase/migrations/20261016110000_member_profile_mobile_peak_ranks.sql",
+      "bytes": 1066,
+      "sha256": "0dcf5759acb9b0fa371d70c58895478c6eb618a61a2bab4caa0389da52ee0f76"
+    },
+    {
+      "path": "supabase/migrations/20261016163947_member_profile_block_avatar_preferences.sql",
+      "bytes": 2654,
+      "sha256": "8bb0b49679e7d5cdb973c03348dda54d73ea917824615aaa1c0ef7179d20fafb"
+    },
+    {
+      "path": "supabase/migrations/20261016165021_member_profile_presence.sql",
+      "bytes": 403,
+      "sha256": "5d9c1c8315f272696559d0681474c708861e39c0ac9facf1735b7dd408d3becb"
+    },
+    {
+      "path": "supabase/migrations/20261016172943_member_profile_request_notification_workflow.sql",
+      "bytes": 2112,
+      "sha256": "e2e0bfa434271adaec419d0546067a3d25eab463b2833e9c8d04ed821243d845"
+    },
+    {
+      "path": "supabase/migrations/20261016190000_account_onboarding_birthdate.sql",
+      "bytes": 1774,
+      "sha256": "2c25903651efe0f7a869c2b13c9a5322ef8965c4c8db729aea94c83a8ec67334"
+    },
+    {
+      "path": "supabase/migrations/20261017051928_account_deletion_email_outbox.sql",
+      "bytes": 5282,
+      "sha256": "441327ed0cbdb86885adfb60684a4ecde7699818288b901c302edfbd1fae6f98"
+    },
+    {
+      "path": "supabase/migrations/20261017200000_member_profile_onboarding_overview.sql",
+      "bytes": 3434,
+      "sha256": "cf7c43c0130a8c9a03b1e2d24a4b0ac3dac896d2d82d50e9a8bb513eb82bc520"
+    },
+    {
+      "path": "supabase/migrations/20261017201000_member_profile_initial_visibility.sql",
+      "bytes": 2147,
+      "sha256": "c82b343384053752557d9eb8cc20d1e3e23f0fae4dbd642ca36a0344cb31973d"
+    },
+    {
+      "path": "supabase/migrations/20261017202000_member_profile_cream_default.sql",
+      "bytes": 1931,
+      "sha256": "4f59564cfd865b8648bad9b33a7cc8d1f8e1935a6e1f73e2a4e1703ae96ac308"
+    },
+    {
+      "path": "supabase/migrations/20261018042845_account_function_execution_hardening.sql",
+      "bytes": 680,
+      "sha256": "ea8165a6b43ddba249961f3d74b3e8d676854fd0fe69516ea644706ec1ba8228"
+    },
+    {
+      "path": "supabase/migrations/20261018051718_account_terms_revision.sql",
+      "bytes": 667,
+      "sha256": "a92bc663fcec870d029240a502f4f1aa92a2bc97c4cca972d32a07b25e49f9bd"
+    },
+    {
+      "path": "supabase/migrations/20261018090000_member_profile_progress.sql",
+      "bytes": 5326,
+      "sha256": "cdcd6d60be930c7c57ee5bb56449782eefb57563674a9578061e7f6e977d8fe4"
+    },
+    {
+      "path": "supabase/migrations/20261020092212_article_feedback.sql",
+      "bytes": 3807,
+      "sha256": "3c79194987e6bdbcb4cc46c241547aeb0179e15c69bade759f75ea0f827f887b"
+    },
+    {
+      "path": "supabase/migrations/20261020093729_article_feedback_direct_access_policy.sql",
+      "bytes": 461,
+      "sha256": "9ff9aa757c95f11b71b9f52510fd503989013980d376f40134ebe43366158d33"
+    }
+  ],
+  "credentialsScan": "No hard-coded credential signatures found in reviewed source."
+}

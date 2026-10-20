@@ -1,0 +1,65 @@
+[
+  {
+    "id": "G-MC-01",
+    "original": "G-MC-01-server-setup-approved-v1.png",
+    "file": "g-mc-01.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 128528,
+    "sha256": "51684cb9391f71eb1d71712bfd53329aa3eb51190fae84f5dcd8ae5ca262d8c7"
+  },
+  {
+    "id": "G-MC-02",
+    "original": "G-MC-02-paper-plugins-approved-v1.png",
+    "file": "g-mc-02.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 141746,
+    "sha256": "6ba6608779beeb7c93da49cf8a75c46aeda4257358140634b88afda5584d11f7"
+  },
+  {
+    "id": "G-CR-01",
+    "original": "G-CR-01-obs-approved-v1.png",
+    "file": "g-cr-01.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 118876,
+    "sha256": "1a234b01dd8cbcab2d5b18f0dfc47663786543a3eb02087492f3be5f405755d2"
+  },
+  {
+    "id": "G-CR-02",
+    "original": "G-CR-02-youtube-thumbnail-approved-v1.png",
+    "file": "g-cr-02.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 164972,
+    "sha256": "cdf6c96de64fbd8b88227de9073652a90fb72943fc4fbd00459a04d0543b80b4"
+  },
+  {
+    "id": "G-ES-01",
+    "original": "G-ES-01-tournament-approved-v1.png",
+    "file": "g-es-01.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 135036,
+    "sha256": "940603d8391290d5d999fc161c8e40063fbcf25d16f38fccea8c9cecb6a05b08"
+  },
+  {
+    "id": "G-ES-02",
+    "original": "G-ES-02-team-practice-approved-v1.png",
+    "file": "g-es-02.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 140906,
+    "sha256": "0d552d064990edcc2cadd853dc6e2a02ea5946222cfd28f5140d1863b10d6279"
+  },
+  {
+    "id": "N-ES-BMSD-2026",
+    "original": "N-ES-BMSD-2026-soul-approved-v1.png",
+    "file": "n-es-bmsd-2026.webp",
+    "width": 1920,
+    "height": 720,
+    "bytes": 213958,
+    "sha256": "69ab0db6fe14c5a7c585fb4a129e35e5b1eef3f1772c419a7f14a06d32856d49"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "limitations": "Synthetic filesystem copy only, no Minecraft/Paper/OBS workflow or real event tested. Disposable files retained. No personal settings changed.",
+  "java": "26.0.1+8-34 (version query only)",
+  "lab": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-c3-47f6d31858104231a8c835c2f7087679",
+  "environment": "Microsoft Windows NT 10.0.26300.0",
+  "obs": "32.2.2 (executable metadata only)",
+  "performedAt": "2026-10-19T11:35:48.3878215Z",
+  "syntheticFileRoundTrip": [
+    {
+      "path": "world/level.dat",
+      "equal": true,
+      "sha256": "72AC93AF502482C7AE66C9F2AD82F131763A85235B6B4EA4CB4B349F9BC59DFD"
+    },
+    {
+      "path": "server.properties",
+      "equal": true,
+      "sha256": "29120DE09F3CD457F6A1943566D5D0E598746308F8B11D337264A09B81E2D56C"
+    }
+  ],
+  "timezoneExample": {
+    "output": "2026-10-19 17:30 +05:30",
+    "input": "2026-10-19 12:00 UTC",
+    "actualEvent": false
+  }
+}

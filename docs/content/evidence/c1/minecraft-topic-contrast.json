@@ -1,0 +1,62 @@
+[
+  {
+    "name": "header text",
+    "fg": "#273d37",
+    "bg": "#edf3e7",
+    "ratio": 10.269
+  },
+  {
+    "name": "header muted",
+    "fg": "#56655f",
+    "bg": "#edf3e7",
+    "ratio": 5.427
+  },
+  {
+    "name": "header label",
+    "fg": "#486454",
+    "bg": "#edf3e7",
+    "ratio": 5.757
+  },
+  {
+    "name": "card body",
+    "fg": "#56655f",
+    "bg": "#ffffff",
+    "ratio": 6.136
+  },
+  {
+    "name": "coverage chips",
+    "fg": "#486454",
+    "bg": "#f0f5eb",
+    "ratio": 5.878
+  },
+  {
+    "name": "plugin heading",
+    "fg": "#736030",
+    "bg": "#f5eac5",
+    "ratio": 5.068
+  },
+  {
+    "name": "plugin media label",
+    "fg": "#736030",
+    "bg": "#fcf7e9",
+    "ratio": 5.696
+  },
+  {
+    "name": "unwritten status",
+    "fg": "#75633d",
+    "bg": "#ffffff",
+    "ratio": 5.82
+  },
+  {
+    "name": "count",
+    "fg": "#496746",
+    "bg": "#edf3e7",
+    "ratio": 5.609
+  },
+  {
+    "name": "primary button",
+    "fg": "#ffffff",
+    "bg": "#255b56",
+    "ratio": 7.751
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-19T13:36:14.904Z",
+  "compared": 506,
+  "expectedChanged": [
+    "docs/content/PHASES.md"
+  ],
+  "actualChanged": [
+    "docs/content/PHASES.md"
+  ],
+  "unexpectedChanged": [],
+  "brokenPacketLinks": [],
+  "contentRegressionTests": {
+    "passed": 67,
+    "failed": 0,
+    "command": "node --test (eight files listed in C6-DELIVERY.md)",
+    "initialRunnerMismatchResolved": true
+  },
+  "scope": "C6 documentation and evidence only; no broad rebuild or hosted claim"
+}

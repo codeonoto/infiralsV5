@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-10-19T18:09:11.781Z",
+  "guide": {
+    "codeButtons": 4,
+    "gapAfterCode": 24,
+    "gapAfterPrerequisites": 28,
+    "gapBeforeCode": 24,
+    "pageWidth": 1270,
+    "viewport": 1280
+  },
+  "newsDesktop": {
+    "caption": null,
+    "decorativeTreeInHeader": false,
+    "headerHeight": 382.671875,
+    "headingFont": "\"Nunito Sans\", \"Nunito Sans Fallback\", Arial, sans-serif",
+    "pageWidth": 1270,
+    "rawIsoVisible": false,
+    "sidebarPreviewCards": 2,
+    "sourceListStyle": "disc",
+    "standingsRows": 16,
+    "tableLogos": 16,
+    "viewport": 1280
+  },
+  "newsMobile": {
+    "accessedVisible": false,
+    "displayedDate": "19 Oct 2026 · 5:56 pm IST",
+    "pageWidth": 380,
+    "rawIsoVisible": false,
+    "sourceBullets": "disc",
+    "sourceItems": 6,
+    "viewport": 390,
+    "visibleArtCaption": null
+  },
+  "clipboardExactCopy": true,
+  "clipboardRestoredToInitialEmptyState": true,
+  "keyboardTableScrollLeft": 80,
+  "testedViewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    "content-prerequisites-desktop.png",
+    "content-guide-desktop.png",
+    "content-guide-mobile.png",
+    "content-news-desktop.png",
+    "content-news-mobile.png",
+    "content-sources-mobile.png",
+    "content-related-mobile.png"
+  ],
+  "limits": [
+    "No live deployment or public publication.",
+    "Manual Minecraft/OBS workflow checks remain owner-deferred.",
+    "Clipboard failure paths verified by isolated handler tests, not browser permission mutation."
+  ]
+}

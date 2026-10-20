@@ -1,0 +1,9 @@
+{
+  "compared": 335,
+  "unexpectedChanged": [],
+  "checkedAt": "2026-10-19T11:41:58.9851031Z",
+  "allowedChanged": [
+    "src/content/editorial/records.ts",
+    "docs/content/PHASES.md"
+  ]
+}

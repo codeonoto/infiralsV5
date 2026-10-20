@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "robots": null,
+    "cache": "s-maxage=31536000",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/dev/content-c1",
+    "status": 404,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/dev/content-c1/guide",
+    "status": 404,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/dev/content-c1/roundup",
+    "status": 404,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/guides",
+    "status": 404,
+    "robots": null,
+    "cache": "s-maxage=31536000",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/news",
+    "status": 404,
+    "robots": null,
+    "cache": "s-maxage=31536000",
+    "containsPrototype": false,
+    "containsC1Url": false
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "robots": null,
+    "cache": "public, max-age=0, must-revalidate",
+    "containsPrototype": false,
+    "containsC1Url": false
+  }
+]

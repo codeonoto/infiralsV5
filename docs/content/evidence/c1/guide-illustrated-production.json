@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/dev/content-c1/guide",
+    "kind": "html",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/guide",
+    "kind": "rsc",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/hero-desktop",
+    "kind": "html",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/hero-desktop",
+    "kind": "rsc",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/hero-mobile",
+    "kind": "html",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/hero-mobile",
+    "kind": "rsc",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/trail",
+    "kind": "html",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  },
+  {
+    "path": "/dev/content-c1/artwork/trail",
+    "kind": "rsc",
+    "status": 404,
+    "bytes": 0,
+    "robots": "noindex, nofollow, noarchive",
+    "cache": "private, no-store"
+  }
+]

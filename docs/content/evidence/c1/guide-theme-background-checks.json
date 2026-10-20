@@ -1,0 +1,38 @@
+[
+  {
+    "articleWidth": 700,
+    "bodyBackground": "rgb(255, 255, 255)",
+    "decorativeLayer": [
+      {
+        "pointerEvents": "none",
+        "svgCount": 3
+      }
+    ],
+    "documentWidth": 1428,
+    "width": 1440
+  },
+  {
+    "articleWidth": 330,
+    "bodyBackground": "rgb(255, 255, 255)",
+    "decorativeLayer": [
+      {
+        "pointerEvents": "none",
+        "svgCount": 3
+      }
+    ],
+    "documentWidth": 378,
+    "width": 390
+  },
+  {
+    "articleWidth": 260,
+    "bodyBackground": "rgb(255, 255, 255)",
+    "decorativeLayer": [
+      {
+        "pointerEvents": "none",
+        "svgCount": 3
+      }
+    ],
+    "documentWidth": 308,
+    "width": 320
+  }
+]

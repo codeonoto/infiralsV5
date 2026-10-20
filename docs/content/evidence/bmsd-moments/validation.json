@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-20T06:40:38.1314653Z",
+  "tests": 38,
+  "failed": 0,
+  "lint": "passed",
+  "typecheck": "passed",
+  "build": "passed; isolated webpack .next-profile-p4",
+  "http": {
+    "status": 200,
+    "credit": true,
+    "nebula": true,
+    "molly": true,
+    "clipPathExcluded": true,
+    "privateSourceNotesExcluded": true
+  },
+  "browser": "desktop TOC anchor at 135px and updated narrative checked; screenshot saved",
+  "publication": "draft; publishedAt=null; release=null",
+  "unverified": "specific ping cause; player motive; counterfactual tie-break outcome"
+}

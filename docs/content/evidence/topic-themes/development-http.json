@@ -1,0 +1,162 @@
+{
+  "checkedAt": "2026-10-19T19:50:09.364Z",
+  "origin": "http://localhost:3001",
+  "checks": [
+    {
+      "path": "/guides",
+      "rsc": false,
+      "status": 200,
+      "bytes": 599457
+    },
+    {
+      "path": "/guides",
+      "rsc": true,
+      "status": 200,
+      "bytes": 70138
+    },
+    {
+      "path": "/news",
+      "rsc": false,
+      "status": 200,
+      "bytes": 541725
+    },
+    {
+      "path": "/news",
+      "rsc": true,
+      "status": 200,
+      "bytes": 23834
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": false,
+      "status": 200,
+      "bytes": 533606
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17858
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": false,
+      "status": 200,
+      "bytes": 533756
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17933
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": false,
+      "status": 200,
+      "bytes": 533568
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17839
+    },
+    {
+      "path": "/news/esports",
+      "rsc": false,
+      "status": 200,
+      "bytes": 541900
+    },
+    {
+      "path": "/news/esports",
+      "rsc": true,
+      "status": 200,
+      "bytes": 23937
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": false,
+      "status": 200,
+      "bytes": 567420
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": true,
+      "status": 200,
+      "bytes": 34199
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": false,
+      "status": 200,
+      "bytes": 561613
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": true,
+      "status": 200,
+      "bytes": 32128
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": false,
+      "status": 200,
+      "bytes": 564686
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": true,
+      "status": 200,
+      "bytes": 34233
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": false,
+      "status": 200,
+      "bytes": 562551
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": true,
+      "status": 200,
+      "bytes": 32958
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": false,
+      "status": 200,
+      "bytes": 560937
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": true,
+      "status": 200,
+      "bytes": 31585
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": false,
+      "status": 200,
+      "bytes": 566338
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": true,
+      "status": 200,
+      "bytes": 35228
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": false,
+      "status": 200,
+      "bytes": 565528
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": true,
+      "status": 200,
+      "bytes": 35209
+    }
+  ]
+}

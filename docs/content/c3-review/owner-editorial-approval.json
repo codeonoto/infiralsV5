@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-10-19T11:46:11.685Z",
+  "actor": "Project owner via this chat; contributor identity remains TBD",
+  "decision": "Owner editorial approval of the six delivered revision-2 texts",
+  "reference": "Owner message: ok approve hai, then complete?",
+  "guides": [
+    {
+      "id": "G-MC-01",
+      "revision": 2,
+      "fingerprint": "219781d84f201325dce662a406fe5bc57b3c33c469067f02a85833130545585d"
+    },
+    {
+      "id": "G-MC-02",
+      "revision": 2,
+      "fingerprint": "82774ead3bbc257db46893bc54ba573fc8072e5c9490fcf9589c0a4e4922e470"
+    },
+    {
+      "id": "G-CR-01",
+      "revision": 2,
+      "fingerprint": "2292c42a08d666957f3930491c7f780617c8a13a2f33c2bb343a9e6b31ee7d84"
+    },
+    {
+      "id": "G-CR-02",
+      "revision": 2,
+      "fingerprint": "84b12933641d1a65fd8085cce6b4ca603495aa4b0dacddb327cf19c56f5b5309"
+    },
+    {
+      "id": "G-ES-01",
+      "revision": 2,
+      "fingerprint": "8c34f94cafdc3d03a873734818a4814e341bf47ba162bcff6b480e0352faacb0"
+    },
+    {
+      "id": "G-ES-02",
+      "revision": 2,
+      "fingerprint": "d19c21245f5641c04f1c7b17889536bfd1faf3a1abedfecd4673d9aa74878a33"
+    }
+  ],
+  "acceptanceComplete": false,
+  "outstanding": [
+    "Actual contributor assignment and consent",
+    "Final public AI-assistance wording with real reviewer identity",
+    "Workflow evidence or an explicit approved documentation-only evidence scope per guide"
+  ],
+  "releaseAuthorized": false
+}

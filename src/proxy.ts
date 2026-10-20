@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { accountsEnabled } from "@/lib/accounts";
 import { profileDesignAvailable } from "@/lib/dev/profile-design-access.mjs";
+import { publicContent } from "@/lib/content/registry";
+import { localContentAvailable, localContentPath } from "@/lib/dev/content-local-access";
 
 async function visitorStatus(request: NextRequest, response: NextResponse) {
   if (!request.nextUrl.pathname.startsWith("/u/")) return response;
@@ -15,6 +17,34 @@ async function visitorStatus(request: NextRequest, response: NextResponse) {
 }
 
 export async function proxy(request: NextRequest) {
+  // Resolve before streaming so dormant/draft paths have a real status in HTML and RSC.
+  const contentPath = request.nextUrl.pathname;
+  if (/^\/(guides|news)(\/|$)/.test(contentPath)) {
+    const path = contentPath.replace(/\/$/, "");
+    if (!publicContent.paths.includes(path) && localContentAvailable(request.headers.get("host")) && localContentPath(path)) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = "/dev/content-c1/local" + path;
+      const response = NextResponse.rewrite(destination);
+      response.headers.set("Cache-Control", "private, no-store");
+      response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return response;
+    }
+    const withdrawn = publicContent.withdrawn(path);
+    const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
+    if (withdrawn) return new NextResponse(`This article has been withdrawn. ${withdrawn.reason}`, { status: 410, headers: { ...headers, "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
+    const redirect = publicContent.redirect(path);
+    if (redirect) return NextResponse.redirect(new URL(redirect, request.url), 308);
+    if (!publicContent.paths.includes(path)) return new NextResponse(null, { status: 404, headers });
+    return NextResponse.next();
+  }
+  if (request.nextUrl.pathname === "/dev/content-c1" || request.nextUrl.pathname.startsWith("/dev/content-c1/")) {
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/.test(request.headers.get("host") ?? "");
+    const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
+    if (process.env.NODE_ENV !== "development" || !local) return new NextResponse(null, { status: 404, headers });
+    const response = NextResponse.next();
+    for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
+    return response;
+  }
   if (request.nextUrl.pathname === "/dev/profile-design" || request.nextUrl.pathname.startsWith("/dev/profile-design/") || request.nextUrl.pathname === "/api/dev/profile-regions") {
     if (!profileDesignAvailable(request.headers.get("host"))) return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
     return NextResponse.next();
@@ -45,4 +75,4 @@ export async function proxy(request: NextRequest) {
   return visitorStatus(request, response);
 }
 
-export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions"] };
+export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*", "/guides/:path*", "/news/:path*"] };

@@ -1,0 +1,39 @@
+/* Shared topic palette for pages, cards, filters and portalled controls. */
+.theme, :global(body):has(main.theme), :global(html):has(main.theme) {
+  --content-accent:#255b56;
+  --content-accent-hover:#193f3c;
+  --content-soft:#d9e8d7;
+  --content-surface:#f3f7f1;
+  --content-line:#a6b6a8;
+  --content-ink:#273d37;
+  --content-muted:#53615b;
+}
+.theme[data-topic="creator"], :global(body):has(main.theme[data-topic="creator"]), :global(html):has(main.theme[data-topic="creator"]) {
+  --content-accent:#315f85;
+  --content-accent-hover:#234866;
+  --content-soft:#d4e4ef;
+  --content-surface:#f1f6fa;
+  --content-line:#9fb7c8;
+  --content-ink:#273b4b;
+  --content-muted:#526574;
+}
+.theme[data-topic="esports"], :global(body):has(main.theme[data-topic="esports"]), :global(html):has(main.theme[data-topic="esports"]) {
+  --content-accent:#9d4935;
+  --content-accent-hover:#7d3525;
+  --content-soft:#f1d1c6;
+  --content-surface:#fff8f3;
+  --content-line:#d7a998;
+  --content-ink:#4a342e;
+  --content-muted:#70605a;
+}
+
+/* Blog uses the shared Guide system; existing non-gaming topics keep their own colours. */
+.theme[data-topic="blog"], :global(body):has(main.theme[data-topic="blog"]), :global(html):has(main.theme[data-topic="blog"]) {
+  --content-accent:#776019; --content-accent-hover:#59450e; --content-soft:#f7e7a3; --content-surface:#fffaf0; --content-line:#d9c67d; --content-ink:#433e29; --content-muted:#71684a;
+}
+.theme[data-topic="wellbeing"], .theme[data-topic="other"], :global(body):has(main.theme:is([data-topic="wellbeing"],[data-topic="other"])), :global(html):has(main.theme:is([data-topic="wellbeing"],[data-topic="other"])) {
+  --content-accent:#72518d; --content-accent-hover:#563b6b; --content-soft:#e8dbf2; --content-surface:#fbf7fd; --content-line:#c5acd8; --content-ink:#44384e; --content-muted:#706177;
+}
+.theme[data-topic="education"], :global(body):has(main.theme[data-topic="education"]), :global(html):has(main.theme[data-topic="education"]) {
+  --content-accent:#956322; --content-accent-hover:#704713; --content-soft:#f6dfb7; --content-surface:#fffaf2; --content-line:#d8b57b; --content-ink:#4e3e2c; --content-muted:#76654f;
+}

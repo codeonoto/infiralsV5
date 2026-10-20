@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-10-19T13:34:08.937Z",
+  "guideApprovalAuthority": "docs/content/C3-OWNER-APPROVAL.md supersedes manifest approval-pending snapshot",
+  "records": [
+    {
+      "id": "G-MC-01",
+      "revision": 2,
+      "fingerprint": "219781d84f201325dce662a406fe5bc57b3c33c469067f02a85833130545585d",
+      "title": "Set up your first Java SMP server",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "G-MC-02",
+      "revision": 2,
+      "fingerprint": "82774ead3bbc257db46893bc54ba573fc8072e5c9490fcf9589c0a4e4922e470",
+      "title": "Install and troubleshoot Paper plugins safely",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "G-CR-01",
+      "revision": 2,
+      "fingerprint": "2292c42a08d666957f3930491c7f780617c8a13a2f33c2bb343a9e6b31ee7d84",
+      "title": "Record your first gaming video in OBS, then prepare a stream",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "G-CR-02",
+      "revision": 2,
+      "fingerprint": "84b12933641d1a65fd8085cce6b4ca603495aa4b0dacddb327cf19c56f5b5309",
+      "title": "Make your first gaming YouTube video and thumbnail",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "G-ES-01",
+      "revision": 2,
+      "fingerprint": "8c34f94cafdc3d03a873734818a4814e341bf47ba162bcff6b480e0352faacb0",
+      "title": "Enter your first amateur esports tournament",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "G-ES-02",
+      "revision": 2,
+      "fingerprint": "d19c21245f5641c04f1c7b17889536bfd1faf3a1abedfecd4673d9aa74878a33",
+      "title": "Build a beginner team practice routine",
+      "editorialApproval": "Owner exact-r2 text approval recorded",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    },
+    {
+      "id": "N-ES-BMSD-2026",
+      "revision": 2,
+      "fingerprint": "1739261c91a9f7c14e91d3e6c0bab920be9e7ee7a93fc4e43a4310a22698a389",
+      "title": "SOUL win BMSD 2026 with 155 points",
+      "editorialApproval": "Delegated factual review in C4; exact r2 manifest retained",
+      "state": "draft",
+      "contributor": "TBD",
+      "publishedAt": null,
+      "release": null,
+      "manualWorkflowTests": "owner-deferred for seed guides; news documentation-only"
+    }
+  ]
+}

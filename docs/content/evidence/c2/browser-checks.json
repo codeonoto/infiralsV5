@@ -1,0 +1,1023 @@
+{
+  "checkedAt": "2026-10-19T11:21:09.148Z",
+  "checkout": "C:/Users/onoto/.codex/worktrees/a3c0/infiralsV5",
+  "origin": "http://localhost:3001",
+  "layoutChecks": [
+    {
+      "documentWidth": 1428,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides",
+      "wideRegions": [],
+      "width": 1440
+    },
+    {
+      "documentWidth": 1428,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news",
+      "wideRegions": [],
+      "width": 1440
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/esports/weekly-esports-roundup-2020-01-05",
+      "wideRegions": [
+        {
+          "client": 690,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 688,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 688
+        },
+        {
+          "client": 688,
+          "label": "Results, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 688
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/esports/weekly-esports-roundup-2020-01-05",
+      "wideRegions": [
+        {
+          "client": 332,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 330,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 330
+        },
+        {
+          "client": 330,
+          "label": "Results, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 540
+        }
+      ],
+      "width": 390
+    },
+    {
+      "documentWidth": 1428,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guides",
+      "wideRegions": [],
+      "width": 1440
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guides",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 1428,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-desktop"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/minecraft",
+      "wideRegions": [],
+      "width": 1440
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/minecraft",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-desktop"
+        },
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/trail"
+        },
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/trail"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guide",
+      "wideRegions": [
+        {
+          "client": 698,
+          "label": "Planned version matrix, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 698
+        },
+        {
+          "client": 700,
+          "label": "Code layout sample",
+          "overflow": "auto",
+          "scroll": 833
+        },
+        {
+          "client": 698,
+          "label": "Troubleshooting research checklist",
+          "overflow": "auto",
+          "scroll": 698
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/trail"
+        },
+        {
+          "loaded": false,
+          "src": "http://localhost:3001/dev/content-c1/artwork/trail"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guide",
+      "wideRegions": [
+        {
+          "client": 330,
+          "label": "Planned version matrix, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 580
+        },
+        {
+          "client": 332,
+          "label": "Code layout sample",
+          "overflow": "auto",
+          "scroll": 833
+        },
+        {
+          "client": 330,
+          "label": "Troubleshooting research checklist",
+          "overflow": "auto",
+          "scroll": 580
+        }
+      ],
+      "width": 390
+    },
+    {
+      "documentWidth": 1428,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/news",
+      "wideRegions": [],
+      "width": 1440
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/news",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/roundup",
+      "wideRegions": [
+        {
+          "client": 688,
+          "label": "Illustrative results table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 688
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/roundup",
+      "wideRegions": [
+        {
+          "client": 330,
+          "label": "Illustrative results table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 540
+        }
+      ],
+      "width": 390
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": false,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft/c2-correction",
+      "wideRegions": [
+        {
+          "client": 332,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 2899
+        },
+        {
+          "client": 330,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 580
+        }
+      ],
+      "width": 390
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        },
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/creator",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 378,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/esports",
+      "wideRegions": [],
+      "width": 390
+    },
+    {
+      "documentWidth": 308,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guides",
+      "wideRegions": [],
+      "width": 320
+    },
+    {
+      "documentWidth": 308,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/minecraft",
+      "wideRegions": [],
+      "width": 320
+    },
+    {
+      "documentWidth": 310,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": false,
+          "src": ""
+        },
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/guide",
+      "wideRegions": [
+        {
+          "client": 260,
+          "label": "Planned version matrix, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 580
+        },
+        {
+          "client": 262,
+          "label": "Code layout sample",
+          "overflow": "auto",
+          "scroll": 833
+        },
+        {
+          "client": 260,
+          "label": "Troubleshooting research checklist",
+          "overflow": "auto",
+          "scroll": 580
+        }
+      ],
+      "width": 320
+    },
+    {
+      "documentWidth": 308,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/news",
+      "wideRegions": [],
+      "width": 320
+    },
+    {
+      "documentWidth": 310,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/roundup",
+      "wideRegions": [
+        {
+          "client": 260,
+          "label": "Illustrative results table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 540
+        }
+      ],
+      "width": 320
+    },
+    {
+      "documentWidth": 308,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides",
+      "wideRegions": [],
+      "width": 320
+    },
+    {
+      "documentWidth": 308,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news",
+      "wideRegions": [],
+      "width": 320
+    },
+    {
+      "documentWidth": 310,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": false,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft/c2-correction",
+      "wideRegions": [
+        {
+          "client": 262,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 2899
+        },
+        {
+          "client": 260,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 580
+        }
+      ],
+      "width": 320
+    },
+    {
+      "documentWidth": 310,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/minecraft/c2-story",
+      "wideRegions": [
+        {
+          "client": 262,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 260,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 260
+        }
+      ],
+      "width": 320
+    },
+    {
+      "documentWidth": 310,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/esports/weekly-esports-roundup-2020-01-05",
+      "wideRegions": [
+        {
+          "client": 262,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 260,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 260
+        },
+        {
+          "client": 260,
+          "label": "Results, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 540
+        }
+      ],
+      "width": 320
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-desktop"
+        },
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-desktop"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft/c2-correction",
+      "wideRegions": [
+        {
+          "client": 700,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 2899
+        },
+        {
+          "client": 698,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 698
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/minecraft/c2-story",
+      "wideRegions": [
+        {
+          "client": 690,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 688,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 688
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/news/minecraft/c2-story",
+      "wideRegions": [
+        {
+          "client": 332,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 3802
+        },
+        {
+          "client": 330,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 330
+        }
+      ],
+      "width": 390
+    },
+    {
+      "documentWidth": 1430,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": false,
+          "src": ""
+        },
+        {
+          "loaded": false,
+          "src": ""
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft/c2-synthetic",
+      "wideRegions": [
+        {
+          "client": 700,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 2899
+        },
+        {
+          "client": 698,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 698
+        }
+      ],
+      "width": 1440
+    },
+    {
+      "documentWidth": 380,
+      "footerCount": 1,
+      "h1Count": 1,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": false,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "motion": {
+        "osReduce": true,
+        "ownerOverride": "on"
+      },
+      "path": "/dev/content-c1/foundation/guides/minecraft/c2-synthetic",
+      "wideRegions": [
+        {
+          "client": 332,
+          "label": "text code, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 2899
+        },
+        {
+          "client": 330,
+          "label": "Synthetic overflow table, horizontally scrollable",
+          "overflow": "auto",
+          "scroll": 580
+        }
+      ],
+      "width": 390
+    }
+  ],
+  "observations": [
+    {
+      "check": "mobile-toc-collapse",
+      "open": null
+    },
+    {
+      "check": "mobile-code-keyboard",
+      "client": 332,
+      "content": 2899,
+      "documentWidth": 380,
+      "focusOutline": "rgb(37, 91, 86) solid 3px",
+      "scroll": 80
+    },
+    {
+      "active": "A smaller heading",
+      "check": "fixed-toc-mobile",
+      "hash": "",
+      "progress": "0.365"
+    },
+    {
+      "check": "mobile-table-keyboard",
+      "client": 330,
+      "content": 580,
+      "outline": "rgb(37, 91, 86) solid 3px",
+      "scroll": 80
+    },
+    {
+      "check": "mobile-navigation-gate",
+      "destinations": [
+        "/",
+        "/",
+        "/realms",
+        "/creators",
+        "/esports",
+        "/xstudios",
+        "/xskills",
+        "/blog",
+        "/about",
+        "/careers"
+      ],
+      "focus": "Close navigation"
+    },
+    {
+      "check": "mobile-escape-focus-return",
+      "dialog": true,
+      "focus": "Close navigation"
+    },
+    {
+      "check": "mobile-select-blog-close",
+      "dialog": false,
+      "path": "/blog",
+      "title": "Blogs: Gaming, Wellbeing & Esports | INFIRALS"
+    },
+    {
+      "active": "Synthetic step",
+      "check": "fixed-toc-desktop",
+      "hash": "#fixture-step",
+      "progress": "0.480",
+      "top": 135.3125
+    },
+    {
+      "active": "Corrections",
+      "check": "toc-last-correction",
+      "hash": "#corrections",
+      "progress": "0.854"
+    },
+    {
+      "check": "desktop-discover-gate",
+      "links": [
+        "/blog",
+        "/about",
+        "/about#team"
+      ]
+    },
+    {
+      "check": "desktop-discover-focus-return",
+      "expanded": "false",
+      "focus": "Discover"
+    },
+    {
+      "check": "catalog-empty",
+      "emptyVisible": false
+    },
+    {
+      "check": "catalog-empty-settled",
+      "emptyVisible": true
+    },
+    {
+      "check": "catalog-reset-focus",
+      "focus": "guide-search",
+      "results": "4 results",
+      "value": ""
+    },
+    {
+      "check": "catalog-topic-sort",
+      "query": "",
+      "results": "1 result",
+      "selected": [
+        "Creator"
+      ],
+      "sort": "title"
+    },
+    {
+      "active": "Synthetic step",
+      "check": "final-mobile-toc-anchor",
+      "hash": "#fixture-step",
+      "progress": "0.418",
+      "top": 135.015625
+    },
+    {
+      "active": "Related reading",
+      "check": "final-related-reading",
+      "hash": "#related",
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        },
+        {
+          "loaded": true,
+          "src": "http://localhost:3001/dev/content-c1/artwork/hero-mobile"
+        }
+      ],
+      "relatedLinks": [
+        "/dev/content-c1/foundation/guides/creator/c2-creator"
+      ]
+    },
+    {
+      "check": "final-mobile-escape-focus-return",
+      "dialog": false,
+      "focus": "Open navigation"
+    },
+    {
+      "active": "Synthetic step",
+      "check": "passive-scroll-toc",
+      "hash": "#fixture-step",
+      "progress": "0.478"
+    },
+    {
+      "check": "rendered-motion-policy",
+      "contentCssAnimationNames": [],
+      "markerTransitions": [
+        {
+          "duration": "0s",
+          "property": "all"
+        },
+        {
+          "duration": "0.2s",
+          "property": "background-color"
+        }
+      ],
+      "osReduce": true,
+      "ownerOverride": "on",
+      "systemEmulation": "not exposed by browser capabilities"
+    },
+    {
+      "check": "final-passive-progress",
+      "before": {
+        "active": "Sources & evidence",
+        "hash": "#sources",
+        "progress": "0.627"
+      },
+      "after": {
+        "active": "Synthetic step",
+        "hash": "#sources",
+        "progress": "0.484"
+      }
+    }
+  ],
+  "notes": [
+    "Early Fast Refresh/hydration observations retained; final-prefixed and settled checks supersede early snapshots.",
+    "Lazy images can be pending at initial top measurement; final-related-reading confirms loaded mobile pictures.",
+    "OS reduce=true; existing owner data-motion=on policy preserved. System preference emulation is not exposed."
+  ]
+}

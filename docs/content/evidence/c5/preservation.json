@@ -1,0 +1,13 @@
+{
+  "allowedChanged": [
+    "src/app/dev/content-c1/[[...view]]/page.tsx",
+    "src/components/content/pages.tsx",
+    "src/components/content/catalog.tsx",
+    "src/components/content/blocks.tsx",
+    "tests/content-c1-isolation.test.mjs",
+    "docs/content/PHASES.md"
+  ],
+  "checkedAt": "2026-10-19T13:12:30.3128997Z",
+  "compared": 374,
+  "unexpectedChanged": []
+}

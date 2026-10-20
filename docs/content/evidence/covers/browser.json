@@ -1,0 +1,251 @@
+{
+  "desktop": [
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-MC-01",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-mc-02",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-MC-02",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-mc-01",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-CR-01",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-cr-02",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-CR-02",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-cr-01",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-ES-01",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-es-02",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "G-ES-02",
+      "related": [
+        {
+          "height": 74,
+          "src": "/dev/content-c1/artwork/cover-g-es-01",
+          "width": 196
+        }
+      ],
+      "viewport": 1440
+    },
+    {
+      "doc": 1430,
+      "h1": 1,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 536,
+          "loaded": true,
+          "width": 1430
+        }
+      ],
+      "id": "N-ES-BMSD-2026",
+      "related": [],
+      "viewport": 1440
+    }
+  ],
+  "mobile": [
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-MC-01",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-MC-02",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-CR-01",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-CR-02",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-ES-01",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "G-ES-02",
+      "viewport": 390
+    },
+    {
+      "doc": 380,
+      "hero": [
+        {
+          "fit": "contain",
+          "height": 143,
+          "loaded": true,
+          "width": 380
+        }
+      ],
+      "id": "N-ES-BMSD-2026",
+      "viewport": 390
+    }
+  ],
+  "smallViewport": {
+    "width": 320,
+    "documentWidth": 310,
+    "heroWidth": 310,
+    "heroHeight": 116.25
+  },
+  "cardCount": 7,
+  "visibleDesktopGuideCoversLoaded": 6,
+  "cardLinkReached": "/dev/content-c1/review/G-MC-01",
+  "captionVisible": true,
+  "viewportReset": true,
+  "origin": "http://localhost:3003",
+  "scope": "Supported desktop/mobile image and card checks, not manual article workflow tests"
+}

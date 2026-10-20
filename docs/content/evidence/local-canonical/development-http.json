@@ -1,0 +1,289 @@
+{
+  "checkedAt": "2026-10-19T19:13:41.774Z",
+  "origin": "http://localhost:3001",
+  "checks": [
+    {
+      "path": "/guides",
+      "rsc": false,
+      "status": 200,
+      "bytes": 598510,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides",
+      "rsc": true,
+      "status": 200,
+      "bytes": 70535,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": false,
+      "status": 200,
+      "bytes": 532972,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17542,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": false,
+      "status": 200,
+      "bytes": 533126,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17619,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": false,
+      "status": 200,
+      "bytes": 532938,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports",
+      "rsc": true,
+      "status": 200,
+      "bytes": 17525,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news",
+      "rsc": false,
+      "status": 200,
+      "bytes": 540414,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news",
+      "rsc": true,
+      "status": 200,
+      "bytes": 23744,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news/esports",
+      "rsc": false,
+      "status": 200,
+      "bytes": 540592,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news/esports",
+      "rsc": true,
+      "status": 200,
+      "bytes": 23850,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": false,
+      "status": 200,
+      "bytes": 567027,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "rsc": true,
+      "status": 200,
+      "bytes": 34040,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": false,
+      "status": 200,
+      "bytes": 561278,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/minecraft/paper-plugin-installation-troubleshooting",
+      "rsc": true,
+      "status": 200,
+      "bytes": 32015,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": false,
+      "status": 200,
+      "bytes": 564330,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator/obs-first-gaming-recording-stream",
+      "rsc": true,
+      "status": 200,
+      "bytes": 34099,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": false,
+      "status": 200,
+      "bytes": 562197,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/creator/first-gaming-youtube-video-thumbnail",
+      "rsc": true,
+      "status": 200,
+      "bytes": 32826,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": false,
+      "status": 200,
+      "bytes": 560610,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports/amateur-tournament-entry-checklist",
+      "rsc": true,
+      "status": 200,
+      "bytes": 31474,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": false,
+      "status": 200,
+      "bytes": 565801,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/esports/beginner-team-practice-routine",
+      "rsc": true,
+      "status": 200,
+      "bytes": 34937,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": false,
+      "status": 200,
+      "bytes": 565190,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026",
+      "rsc": true,
+      "status": 200,
+      "bytes": 35090,
+      "cleanReaderView": true
+    },
+    {
+      "path": "/guides/unknown",
+      "status": 404
+    },
+    {
+      "path": "/news/creator",
+      "status": 404
+    },
+    {
+      "path": "/guides/minecraft/no-such-guide",
+      "status": 404
+    },
+    {
+      "path": "/news/esports/soul-win-bmsd-2026/child",
+      "status": 404
+    },
+    {
+      "host": "infirals.in",
+      "rsc": false,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "host": "infirals.in",
+      "rsc": true,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "host": "localhost.attacker.example:3001",
+      "rsc": false,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "host": "localhost.attacker.example:3001",
+      "rsc": true,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "host": "localhost:3003",
+      "rsc": false,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "host": "localhost:3003",
+      "rsc": true,
+      "status": 404,
+      "forwardedHostIgnored": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "noLocalContent": true
+    },
+    {
+      "asset": "cover-g-mc-01",
+      "status": 200,
+      "bytes": 128528
+    },
+    {
+      "asset": "cover-g-mc-02",
+      "status": 200,
+      "bytes": 141746
+    },
+    {
+      "asset": "cover-g-cr-01",
+      "status": 200,
+      "bytes": 118876
+    },
+    {
+      "asset": "cover-g-cr-02",
+      "status": 200,
+      "bytes": 164972
+    },
+    {
+      "asset": "cover-g-es-01",
+      "status": 200,
+      "bytes": 135036
+    },
+    {
+      "asset": "cover-g-es-02",
+      "status": 200,
+      "bytes": 140906
+    },
+    {
+      "asset": "cover-n-es-bmsd-2026",
+      "status": 200,
+      "bytes": 213958
+    },
+    {
+      "asset": "news-bmsd-standings",
+      "status": 200,
+      "bytes": 209648
+    },
+    {
+      "asset": "news-bmic-lineup-v1",
+      "status": 200,
+      "bytes": 279796
+    }
+  ]
+}

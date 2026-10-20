@@ -1,0 +1,102 @@
+{
+  "sources": [
+    {
+      "id": "kie-winner",
+      "title": "BMSD 2026 champion announcement",
+      "url": "https://www.instagram.com/p/Deop6D0zouX/",
+      "publisher": "KRAFTON India Esports",
+      "primary": true,
+      "publishedAt": "2026-10-18T12:15:27Z",
+      "accessedAt": "2026-10-19T12:03:00Z",
+      "supports": [
+        "lead: SOUL champion; announcement calendar date"
+      ],
+      "verificationNotes": "Read directly in the browser on the verified organizer account, co-posted with soulesportsofficial. First post time element recorded; caption marked Edited. No comments used as evidence. Web fetch failed; original browser page succeeded."
+    },
+    {
+      "id": "kie-standings",
+      "title": "BMSD 2026 Grand Finals overall standings",
+      "url": "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/",
+      "publisher": "KRAFTON India Esports",
+      "primary": true,
+      "publishedAt": "2026-10-18T12:31:21Z",
+      "accessedAt": "2026-10-19T12:03:00Z",
+      "supports": [
+        "podium",
+        "points",
+        "result-status"
+      ],
+      "verificationNotes": "Original organizer caption and visible scoreboard read directly. Top-three matches/finish/position/total cells transcribed; totals and gaps independently calculated. Graphic caveat: negative-point adjustments may change standings. No graphic copied into site assets."
+    },
+    {
+      "id": "kie-podium",
+      "title": "BMSD 2026 runners-up announcement",
+      "url": "https://www.instagram.com/kraftonindiaesports/p/Deoq-8BE19Q/",
+      "publisher": "KRAFTON India Esports",
+      "primary": true,
+      "publishedAt": null,
+      "accessedAt": "2026-10-19T12:03:00Z",
+      "supports": [
+        "podium: GDR is Gladiators Esports; 8BIT is iQOO 8BIT"
+      ],
+      "verificationNotes": "Original verified-account caption read directly; calendar date shown as 18 October in image label. Exact publication instant not captured for this post; null retained."
+    },
+    {
+      "id": "krafton-schedule",
+      "title": "KRAFTON India announces BMSD and BMIC in H2 2026",
+      "url": "https://www.linkedin.com/posts/kraftoninc-india_kraftonforindia-gamingforindia-bgmi-activity-7485252349389643776-GtHg",
+      "publisher": "KRAFTON India",
+      "primary": true,
+      "publishedAt": null,
+      "accessedAt": "2026-10-19T12:03:00Z",
+      "supports": [
+        "event-context: 22 September–18 October 2026, 48 invited teams"
+      ],
+      "verificationNotes": "Read official KRAFTON India post body. Relative publication label only; exact publication instant unknown. Schedule is calendar-date evidence, not actual match start/end times."
+    }
+  ],
+  "standings": {
+    "rows": [
+      {
+        "team": "SOUL",
+        "matches": 18,
+        "finishes": 103,
+        "positionPoints": 52,
+        "total": 155
+      },
+      {
+        "team": "GDR",
+        "matches": 18,
+        "finishes": 83,
+        "positionPoints": 58,
+        "total": 141
+      },
+      {
+        "team": "8BIT",
+        "matches": 18,
+        "finishes": 89,
+        "positionPoints": 51,
+        "total": 140
+      }
+    ],
+    "publishedAt": "2026-10-18T12:31:21.000Z",
+    "caveat": "Graphic warns standings may change because negative points may be applied.",
+    "url": "https://www.instagram.com/kraftonindiaesports/p/DeosFIRE6Of/"
+  },
+  "method": "Official original browser DOM and visible scoreboard, plus official LinkedIn post read through web",
+  "podiumNames": {
+    "fact": "Official caption identifies Gladiators Esports as runner-up, iQOO 8BIT as second runner-up",
+    "url": "https://www.instagram.com/kraftonindiaesports/p/Deoq-8BE19Q/"
+  },
+  "checkedAt": "2026-10-19T12:05:09.5413028Z",
+  "excluded": "Social mirrors and media reports used only for discovery; comments, old 2025 rulebook, awards, prizes and qualification claims excluded. No images copied to public assets.",
+  "winner": {
+    "fact": "SOUL announced BMSD 2026 champions",
+    "publishedAt": "2026-10-18T12:15:27.000Z",
+    "editedCaption": true,
+    "account": "kraftonindiaesports (verified), co-posted with soulesportsofficial",
+    "url": "https://www.instagram.com/p/Deop6D0zouX/"
+  },
+  "revision": 1,
+  "fingerprint": "16318be426c8101412d3a03455d2ec4d686d6f5b4eab0a41e7dccfc63d7cec81"
+}

@@ -1,0 +1,65 @@
+✔ TOC anchor subpixel landing selects the destination without selecting later sections (9.8933ms)
+✔ real registry contains six private guides and one private news story with zero public surfaces (1.1643ms)
+✔ draft is absent from all public outputs even with timestamps and decisions (0.6262ms)
+✔ review is absent from all public outputs even with timestamps and decisions (0.1649ms)
+✔ approved is absent from all public outputs even with timestamps and decisions (0.145ms)
+✔ publication prerequisites fail closed; editorial approval alone cannot release (1.2581ms)
+✔ exact revision/fingerprint binding rejects substantive edits and stale release (0.252ms)
+✔ public nested allowlist strips private review/evidence/correction candidate fields (0.4208ms)
+✔ reserved/unsafe/colliding paths and related errors reject across all states (1.047ms)
+✔ related drafts have no titles, paths, metadata, search data or breadcrumbs in projection (0.3488ms)
+✔ correction candidate preserves approved original; corrected release preserves original date (6.2918ms)
+✔ withdrawn formerly published URLs have a safe notice and no article/derived outputs (0.2365ms)
+✔ aliases reserve paths across drafts, require decisions, redirect only eligible content (0.3282ms)
+✔ news stories span all desks; roundup rejects missing facts, primary support or period (0.8211ms)
+✔ search intersects topic and words, sorts without mutation, and reset restores eligible cards (0.5264ms)
+✖ catalog live handlers combine search/topic/sort, clear, empty and reset with focus return (1712.9386ms)
+✔ desktop/mobile gated links preserve order and add only the two authorized destinations (0.3943ms)
+✔ actual route functions/static params/metadata/sitemap share eligibility; Blog remains (140.5785ms)
+✔ actual proxy sends 404/410 before streaming and never contacts auth for content (9.6742ms)
+✔ every reusable block, article format, correction and listing renders in isolated SSR (140.0094ms)
+✔ public client dependency graph has no internal registry or C1 brief data (0.6921ms)
+✔ local SOUL media overlay keeps standings and BMIC graphic without the removed text accordion or teaser (19.9089ms)
+✔ canonical local view requires development and loopback port 3001 independently of proxy (62.3025ms)
+✔ canonical proxy rewrite is limited to known paths on local development port 3001 (93.1736ms)
+✔ rewritten server navigation uses the same active path as the canonical client URL (1.3025ms)
+✔ copy preserves exact multiline content and reports success only after clipboard write resolves (38.3372ms)
+✔ clipboard denial and unavailable API show recovery text without claiming a successful copy (11.6788ms)
+✔ India date formatting handles UTC day rollover and never fabricates invalid dates (14.2625ms)
+✔ team names emphasize exact aliases without images or partial-word matches (11.7936ms)
+✔ owner assignments include both esports guides without inventing human reviews (23.9087ms)
+✔ all 16 sourced team marks remain unavailable outside development plus loopback (40.2452ms)
+✔ Instagram teaser makes no iframe until an explicit click and keeps its original source link (3.7539ms)
+✔ new news-media exports remain private and unlisted originals cannot be requested (3.0053ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2521.1523
+
+✖ failing tests:
+
+test at tests\content-c2.test.mjs:153:1
+✖ catalog live handlers combine search/topic/sort, clear, empty and reset with focus return (1712.9386ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(node)
+  
+      at find (file:///C:/Users/onoto/.codex/worktrees/a3c0/infiralsV5/tests/content-c2.test.mjs:168:77)
+      at TestContext.<anonymous> (file:///C:/Users/onoto/.codex/worktrees/a3c0/infiralsV5/tests/content-c2.test.mjs:171:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -4,6 +4,7 @@
 .reference-header .wordmark { font-size:23px; gap:8px; color:inherit; }
 .reference-header .wordmark .brand-logo { width:43px; height:34px; }
 .reference-header .reference-nav { display:flex; gap:0; padding:8px 17px; background:#f3f3f3; color:inherit; border-radius:48px; }
+.reference-header.site-header .reference-register { border-radius:48px; }
 .reference-nav a { padding:9px 13px; font-size:12px; }
 .reference-nav a::after { bottom:3px; left:13px; width:calc(100% - 26px); }
 .reference-nav-actions { display:flex; align-items:center; gap:12px; }
@@ -684,7 +685,7 @@ html[data-motion="on"] .home-loader { display:flex; }
 /* Same hand-drawn yellow accent as Explore, including the active route. */
 .reference-nav a::after,.reference-nav .nav-label::after { display:none; }
 .nav-marker { position:absolute; left:9px; bottom:0; width:calc(100% - 18px); height:11px; overflow:visible; pointer-events:none; }
-.nav-marker path { fill:none; stroke:#fff100; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:130; stroke-dashoffset:130; transition:stroke-dashoffset .4s ease-out; }
+.nav-marker path { fill:none; stroke:#fff100; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:130; stroke-dashoffset:130; transition:stroke-dashoffset .4s ease-out; }
 .reference-nav a:is(:hover,:focus-visible,[aria-current]) .nav-marker path,.reference-nav .nav-label[data-current] .nav-marker path { stroke-dashoffset:0; }
 @media(prefers-reduced-motion:reduce) { :root:not([data-motion="on"]) .nav-marker path { transition:none; } }
 .reference-header:has(> .header-inner .reference-nav a:nth-child(1):is(:hover,:focus-visible)) .header-tone-layer .nav-label:nth-child(1) .nav-marker path { stroke-dashoffset:0; }

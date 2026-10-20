@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-19T11:41:29.9399165Z",
+  "origin": "http://localhost:3001",
+  "checks": [
+    {
+      "path": "/guides/minecraft/java-smp-server-setup",
+      "result": "Browser navigation reported ERR_BLOCKED_BY_CLIENT; no rendered draft or HTTP status inferred. Separate HTTP checks determine denial."
+    },
+    {
+      "path": "/blog",
+      "result": "Browser rendered existing Blog with three articles and shared root footer."
+    },
+    {
+      "action": "Open Discover on Blog",
+      "result": "Dialog contains Blogs, About us, Our Team; no Guides or News destinations."
+    },
+    {
+      "action": "390x844 mobile menu",
+      "result": "BLOGS, ABOUT US and CAREER retained; no Guides/News links. After close/settle, zero dialogs and no /guides or /news links. Viewport override reset."
+    }
+  ],
+  "limitations": "No C3 article publicly rendered, no real-content desktop/mobile acceptance claimed. Browser navigation error is distinct from HTTP 404 evidence. No site/provider settings changed."
+}
