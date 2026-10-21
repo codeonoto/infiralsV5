@@ -191,5 +191,4 @@
 .connections .profileLink:hover { text-decoration:none; border-color:var(--profile-accent,#869653); }
 /* Fit each linked account to its content with a small vertical inset. */
 .connections .connectionRow { min-height:0; padding:10px 14px; }
-
-.collections[data-visitor=true] .connections:has([data-profile-visitor-empty]){display:flex;flex-direction:column}.collections[data-visitor=true] .connections:has([data-profile-visitor-empty]) .connectionRows{flex:1;height:auto;min-height:0;justify-content:center}
+.collections[data-visitor=true] .connectionRows { overflow:visible; flex:0 0 auto; }

@@ -5,6 +5,7 @@ export type PosterLayout = { version: 5; theme: 'inherit' | 'light' | 'dark'; gr
 export const posterLayerDefaults: Record<PosterLayerId, { name: string; x: number; y: number; width: number; height: number; rotation: number; opacity: number }>;
 export function defaultPosterLayout(): PosterLayout;
 export function posterSocialSize(count: number): { width: number; height: number };
+export function posterFavouritesSize(count: number): { width: number; height: number };
 export function posterConnectionsSize(count: number): { width: number; height: number };
 export function posterAppearance<T extends { mode: 'light' | 'dark'; start: string; end: string }>(appearance: T, layout: PosterLayout): T;
 export function randomPosterGradient(mode: 'light' | 'dark', current: PosterGradient): PosterGradient;

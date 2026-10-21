@@ -3,12 +3,13 @@ import { musicURL } from "../../../lib/member-profile/music.mjs";
 
 import { MemberAvatar } from "@/components/accounts/member-avatar";
 import { ProfileGlassCard } from "@/components/ui/profile-glass-card";
+import { ProfileText } from "@/components/ui/profile-text";
 import { ProfileGlassOverview } from "./profile-glass-overview";
 import { profileCharacters } from "./profile-editor-model";
 import type { ProfileDraft } from "./profile-save-model";
 
 // Only the server's public allowlist reaches this component. Never accept an owner DTO.
-type PublicGameDisplay = { libraryGroup?: "story" | "fps"; platformOverride?: "mobile" | "pc"; rank?:string; icon?:string; art?:string; rankSystem?:string; mobile?:boolean; categories?:string[] };
+type PublicGameDisplay = { favorite?: boolean; libraryGroup?: "story" | "fps"; platformOverride?: "mobile" | "pc"; rank?:string; icon?:string; art?:string; rankSystem?:string; mobile?:boolean; categories?:string[] };
 export type ProfilePreview = {
   posterLayout?: import("@/lib/member-profile/poster-layout.mjs").PosterLayout | null;
   progress?: import("@/lib/member-profile/progress.mjs").PublicProgress;
@@ -22,7 +23,7 @@ export type ProfilePreview = {
 export function ProfileSafePreview({ value }: { value: ProfilePreview }) {
   const links = Object.fromEntries(value.connections.filter(link => ["youtube", "instagram", "x", "github", "discord", "linkedin", "twitch", "kick", "website", "spotify"].includes(link.provider)).map(link => [link.provider, { username: link.label, url: link.url }]));
   return <div data-public-preview>
-    <p><MemberAvatar username={value.username} avatar={value.avatarURL} size={56} alt="Profile photo" /> {value.displayName} · @{value.username}{value.pronouns !== "none" && ` · ${value.pronouns}`}{value.location && ` · ${value.location}`}</p>
+    <p><MemberAvatar username={value.username} avatar={value.avatarURL} size={56} alt="Profile photo" /> <ProfileText>{value.displayName}</ProfileText> · @{value.username}{value.pronouns !== "none" && ` · ${value.pronouns}`}{value.location && ` · ${value.location}`}</p>
     <ProfileGlassOverview progress={value.progress} quote={value.bio} displayName={value.displayName} completedWebsiteTasks={[]} records={[]} character={value.characterURL ? { id: "custom", name: "Custom character", category: "Custom", src: value.characterURL } : profileCharacters.find(item => item.id === value.character?.galleryId) ?? { id: "none", name: "No character", category: "Others", src: null }} socialConnections={links} spotify={musicURL(value.spotify)} visitor active reduceEffects onAdd={() => {}}
       statsPanel={<ProfileGlassCard><h2>Stats</h2><p>{value.stats.games} games · {value.stats.hours} hours</p><p>{value.stats.source}</p></ProfileGlassCard>}
       activityPanel={<ProfileGlassCard><h2>Game activities</h2><p>Game activities are not available yet.</p></ProfileGlassCard>} />

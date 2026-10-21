@@ -16,12 +16,12 @@ export async function withPublicGameDetails(db,value,owner) {
   const records=value.gameActivities?.available?value.gameActivities.records??[]:[];
   const ids=[...new Set([...value.favourites??[],...records].map(record=>record.gameId))];
   if(!ids.length)return value;
-  const {rows}=await db.query(`select l.game_id as "gameId",l.rank,to_jsonb(l)->>'library_group' as "libraryGroup",to_jsonb(l)->>'platform' as platform,c.metadata from member_profile.library l join member_profile.catalog c on c.game_id=l.game_id where l.owner_id=$1 and l.game_id=any($2::text[])`,[owner,ids]);
+  const {rows}=await db.query(`select l.game_id as "gameId",l.rank,l.favorite,to_jsonb(l)->>'library_group' as "libraryGroup",to_jsonb(l)->>'platform' as platform,c.metadata from member_profile.library l join member_profile.catalog c on c.game_id=l.game_id where l.owner_id=$1 and l.game_id=any($2::text[])`,[owner,ids]);
   const details=new Map(rows.map(row=>[row.gameId,row]));
   const enrich=record=>{
     const row=details.get(record.gameId);if(!row)return record;
     const game=withCurrentGameIcon({...row.metadata,id:record.gameId,name:record.title,category:record.category});
-    return {...record,rank:typeof row.rank==='string'?row.rank.slice(0,60):record.rank??'',
+    return {...record,favorite:row.favorite===true,rank:typeof row.rank==='string'?row.rank.slice(0,60):record.rank??'',
       icon:publicImage(game.icon),art:publicImage(game.art),rankSystem:gameRankSystem(game)??'',...(row.libraryGroup==="story"||row.libraryGroup==="fps"?{libraryGroup:row.libraryGroup}:{}),mobile:row.platform?row.platform==="mobile":isMobileGame(game),...(row.platform==="mobile"||row.platform==="pc"?{platformOverride:row.platform}:{}),
       categories:Array.isArray(game.categories)?game.categories.filter(item=>typeof item==='string').slice(0,20).map(item=>item.slice(0,60)):[]};
   };

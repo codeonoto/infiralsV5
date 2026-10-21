@@ -8,6 +8,7 @@ import {ProfileError,safeError,json} from './errors.mjs';
 import * as v from './validation.mjs';
 import {searchRegions} from './regions.mjs';
 import {memberSearchInput,searchMembers} from './member-search.mjs';
+import {admitPublicSearch,searchPublicProfiles} from './public-search.mjs';
 import {defaultProfileAvatar} from '../profile-avatar.mjs';
 import {connectionRequest} from './connections.mjs';
 import {withConnectionStatistics} from './connection-statistics.mjs';
@@ -48,13 +49,19 @@ export class ProfileApi {
     try {
       if (!this.configuration.enabled) throw new ProfileError('UNAVAILABLE');
       if (!this.repository || !this.configuration.authURL || !this.configuration.anonKey || !this.configuration.origin) throw new ProfileError('SERVICE_UNAVAILABLE');
-      const isMedia = path.startsWith('media/'), isPublic = path.startsWith('public/');
+      const isMedia = path.startsWith('media/'), isPublic = path.startsWith('public/') || path === 'public-search';
+      if(path==='public-search'&&request.method==='GET')admitPublicSearch(request);
       if (request.method !== 'GET') this.sameOrigin(request);
       subject = await this.subject(request,cookieToken,isMedia || isPublic);
       if (request.method !== 'GET' && !subject) throw new ProfileError('SESSION_EXPIRED');
       // Bind in-memory editor drafts to the authenticated account that loaded them.
       // Prevent a different account signed in in another tab from receiving an old draft.
       if (request.headers.has('x-profile-owner') && request.headers.get('x-profile-owner') !== createHash('sha256').update(subject ?? '').digest('hex')) throw new ProfileError('FORBIDDEN');
+      if (path === 'public-search' && request.method === 'GET') {
+        const params=new URL(request.url).searchParams;
+        if([...params.keys()].some(key=>key!=='q')||params.getAll('q').length>1)throw new ProfileError('INVALID_REQUEST');
+        return json(await searchPublicProfiles(this.repository,subject,params.get('q')??''));
+      }
       if(path==='navigation' && request.method==='GET')return json(await this.repository.navigation(subject));
       if(path==='progress/claim' && request.method==='POST') {
         v.keys(await v.body(request,128),[]);

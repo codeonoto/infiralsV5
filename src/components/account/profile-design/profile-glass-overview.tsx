@@ -14,6 +14,7 @@ import styles from "./profile-glass-overview.module.css";
 import { ProfileGameActivityCard, ProfileSpotifyCard } from "./profile-music-activity";
 import { ProfileStatusBadge, ProfileVerificationBadge } from "./profile-verification-badge";
 import { ProfileVisitorEmpty } from "./profile-visitor-empty";
+import { ProfileText } from "@/components/ui/profile-text";
 import {ProfileLoadingIndicator} from "./profile-panel-states";
 import { ProfileEmptyContent } from "./profile-panel-states";
 import { ProfileStoryStats } from "./profile-game-widgets";
@@ -88,8 +89,8 @@ export function ProfileGlassOverview({ quote, displayName, records, character, s
     <div className={styles.cards}>
       <ProfileGlassCard variant="custom" className={styles.hero} aria-labelledby="glass-hero-title">
         <div className={styles.heroOrbits} aria-hidden="true" />
-        <div className={styles.heroCopy}><h1 id="glass-hero-title">Hello, {displayName}</h1></div>
-        {quote && <p className={styles.heroMessage} data-bio="true">{quote}</p>}
+        <div className={styles.heroCopy}><h1 id="glass-hero-title">Hello, <ProfileText>{displayName}</ProfileText></h1></div>
+        {quote && <p className={styles.heroMessage} data-bio="true"><ProfileText>{quote}</ProfileText></p>}
         {character.src && <>{loadedCharacter !== character.src && failedCharacter !== character.src && <div className={styles.characterLoading}><ProfileLoadingIndicator label="Loading character…"/></div>}{failedCharacter === character.src && <span className={styles.characterLoading} role="status">Character unavailable</span>}<Image className={styles.character} data-hero-character="sharp" onLoad={()=>setLoadedCharacter(character.src!)} onError={()=>setFailedCharacter(character.src!)} src={character.src} alt={`${character.name} character artwork`} width={460} height={780} priority unoptimized /><div className={styles.characterBlur} aria-hidden="true"><Image className={styles.character} src={character.src} alt="" width={460} height={780} loading="eager" unoptimized /></div></>}
         <ProfileGlassCard className={styles.socialStrip} aria-label="Social profiles">
           <div className={styles.socialViewport}>

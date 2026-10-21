@@ -16,6 +16,9 @@ export function defaultPosterLayout() {
   return { version: 5, theme: 'inherit', gradient: null, patternOpacity: 9, layers: Object.entries(posterLayerDefaults).map(([id, { x, y, rotation, opacity }]) => ({ id, x, y, rotation, locked: false, opacity, hidden: false })) };
 }
 /** Render and pointer handles share the same account-dependent card bounds. */
+export function posterFavouritesSize(count) {
+  return { width: posterLayerDefaults.favourites.width, height: 72 + Math.max(1, Math.min(6, Math.trunc(count) || 1)) * 84 };
+}
 export function posterSocialSize(count) {
   return { width: count === 1 ? 240 : 326, height: count > 2 ? 302 : 185 };
 }

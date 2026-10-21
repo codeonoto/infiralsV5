@@ -33,8 +33,11 @@ const platforms = [
 ];
 
 
+export function profileCollectionConnections(connections: ProfileConnectionMap, socialConnections: ProfileConnectionMap) {
+ return { ...connections, ...Object.fromEntries(Object.entries(socialConnections).filter(([id,value])=>!belongsInSocialHub(id,value))) };
+}
 export function ProfileGameCollections({ displayName, connections, socialConnections = {}, selectedIds, records, onAdd, visitor = false }: { visitor?: boolean; displayName: string; socialConnections?: ProfileConnectionMap; connections: ProfileConnectionMap; onConnectionsChange: (connections: ProfileConnectionMap) => void; selectedIds: string[]; records: LibraryRecord[]; onEditGame: (id: string) => void; onAdd: (section: string) => void }) {
- const visibleConnections: ProfileConnectionMap = { ...connections, ...Object.fromEntries(Object.entries(socialConnections).filter(([id,value])=>!belongsInSocialHub(id,value))) };
+ const visibleConnections: ProfileConnectionMap = profileCollectionConnections(connections, socialConnections);
  const connectionPlatforms = [...platforms,...Object.keys(visibleConnections).filter(id=>!platforms.some(item=>item.id===id)).map(id=>({id,name:id.charAt(0).toUpperCase()+id.slice(1),Icon:Globe,color:"#74864e",paint:"#e4e9d6"}))];
  const maxHours = Math.max(1,...records.map(record => record.hours ?? 0));
   const username = displayName.replace(/\s+/g, "");

@@ -7,8 +7,10 @@ import { MemberAvatar } from "@/components/accounts/member-avatar";
 import { Chewy, Style_Script } from "next/font/google";
 import { useState, useEffect, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Heart, Check, ShareNetwork, UserPlus, X } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Heart, Check, ShareNetwork, UserPlus, UserCircleMinus, ArrowClockwise, X } from "@phosphor-icons/react";
 import { ProfileDownload } from "./profile-download";
+import { ProfileSearch } from "./profile-search";
+import { ProfileText } from "@/components/ui/profile-text";
 import { SiteHeader } from "@/components/site-header";
 import { profileFetch, ProfileClientError } from "@/lib/member-profile/client";
 import { ProfileGlassOverview } from "./profile-glass-overview";
@@ -18,7 +20,7 @@ import { ProfileLibraryGameCard } from "./profile-game-widgets";
 import { ProfileSelect, stringOptions } from "./profile-form-controls";
 import { gameCategories } from "@/lib/member-profile/game-catalog.mjs";
 import gameStyles from "./profile-my-games.module.css";
-import { ProfileGameCollections } from "./profile-game-collections";
+import { ProfileGameCollections, profileCollectionConnections } from "./profile-game-collections";
 import { profileToast } from "./profile-toast";
 import { profileCharacters, defaultProfileTheme } from "./profile-editor-model";
 import { profileGameCatalog, type LibraryRecord } from "./profile-games-model";
@@ -80,8 +82,9 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<{ action: Action; requestKey: string } | null>(null);
   const [fallback, setFallback] = useState("");
-  const theme = { "--profile-theme-start": value.appearance.start, "--profile-theme-end": value.appearance.end, "--profile-text-color": value.appearance.mode === "dark" ? "#fff9e8" : defaultProfileTheme.text } as CSSProperties;
   const connections = (gaming: boolean) => Object.fromEntries(value.connections.filter(link => ["riot", "steam", "epic", "xbox", "playstation"].includes(link.provider) === gaming).map(link => [link.provider, { username: link.label, displayName: link.displayName, url: link.url, verified: link.verified, ...(link.countSource ? { countSource: link.countSource } : {}), ...(link.count !== undefined ? { count: link.count } : {}), ...(link.subscriberCountHidden !== undefined ? { subscriberCountHidden: link.subscriberCountHidden } : {}), ...(link.statisticsUpdatedAt ? { statisticsUpdatedAt: link.statisticsUpdatedAt } : {}) }]));
+  const connectionRows = Math.ceil(Object.keys(profileCollectionConnections(connections(true), connections(false))).length / 2);
+  const theme = { "--profile-theme-start": value.appearance.start, "--profile-theme-end": value.appearance.end, "--profile-text-color": value.appearance.mode === "dark" ? "#fff9e8" : defaultProfileTheme.text, "--visitor-collections-height": `${Math.max(220, connectionRows * 68 + Math.max(0, connectionRows - 1) * 12 + 58)}px` } as CSSProperties;
   // Both sources are explicitly sanitized public projections, never owner DTOs.
   const records: LibraryRecord[] = value.favourites.map(record => {
     const catalog = [...profileGameCatalog,...mobileGames].find(game => game.id === record.gameId);
@@ -91,7 +94,7 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
   });
   const statisticsRecords: LibraryRecord[] = (value.gameActivities.records ?? []).map(record => {
     const catalog = [...profileGameCatalog,...mobileGames].find(game => game.id === record.gameId);
-    return { gameId: record.gameId, favorite: value.favourites.some(game => game.gameId === record.gameId), game: { ...catalog, id: record.gameId, name: record.title, category: record.category, genre: "", description: "", art: record.art ?? catalog?.art ?? "", icon: record.icon ?? catalog?.icon ?? "/assets/brand/infirals-icon.png", ranked: catalog?.ranked ?? false, rankSystem: record.rankSystem ?? catalog?.rankSystem ?? "", libraryGroup:record.libraryGroup,platformOverride:record.platformOverride,mobile:record.mobile??catalog?.mobile,categories:record.categories??catalog?.categories, provider: "", storeUrl: "", isFree: false }, hours: record.hours, completion: record.completion, rank: record.rank??"", mode: "manual", username: "", provider: "", status: "Playing" };
+    return { gameId: record.gameId, favorite: record.favorite === true, game: { ...catalog, id: record.gameId, name: record.title, category: record.category, genre: "", description: "", art: record.art ?? catalog?.art ?? "", icon: record.icon ?? catalog?.icon ?? "/assets/brand/infirals-icon.png", ranked: catalog?.ranked ?? false, rankSystem: record.rankSystem ?? catalog?.rankSystem ?? "", libraryGroup:record.libraryGroup,platformOverride:record.platformOverride,mobile:record.mobile??catalog?.mobile,categories:record.categories??catalog?.categories, provider: "", storeUrl: "", isFree: false }, hours: record.hours, completion: record.completion, rank: record.rank??"", mode: "manual", username: "", provider: "", status: "Playing" };
   });
   async function mutate(action: Action) {
     if (busy) return;
@@ -116,7 +119,7 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
     <SiteHeader profilePreview />
     <main id="main" className={styles.content}>
       <div className={styles.initialViewport}>
-      <header className={styles.identity}><ProfileGlassCard className={styles.identityCard}><MemberAvatar className={styles.initialsAvatar} username={value.username} avatar={value.avatarURL} alt={`${value.displayName} profile photo`} /><div className={styles.identityName}><h1>{value.displayName}</h1><div className={styles.identityMeta}><span className={styles.identityTag}>@{value.username}</span>{value.pronouns && value.pronouns !== "none" && <span className={styles.identityPronouns}>{value.pronouns}</span>}</div></div><ProfileHeartButton key={value.username} username={value.username} /></ProfileGlassCard><div className={styles.actions}>
+      <header className={styles.identity}><ProfileGlassCard className={styles.identityCard}><MemberAvatar className={styles.initialsAvatar} username={value.username} avatar={value.avatarURL} alt={`${value.displayName} profile photo`} /><div className={styles.identityName}><h1><ProfileText>{value.displayName}</ProfileText></h1><div className={styles.identityMeta}><span className={styles.identityTag}>@{value.username}</span>{value.pronouns && value.pronouns !== "none" && <span className={styles.identityPronouns}>{value.pronouns}</span>}</div></div><ProfileHeartButton key={value.username} username={value.username} /></ProfileGlassCard><ProfileSearch /><div className={styles.actions}>
         {pending ? <button disabled={busy} onClick={() => mutate(pending.action)}>Retry friend action</button> : <>
           {(friend?.state === "signed-out" || friend?.state === "none") && <button disabled={busy} onClick={() => mutate("send")}><UserPlus size={16} aria-hidden="true" />Add friend</button>}
           {friend?.state === "outgoing" && <button disabled={busy} onClick={() => mutate("cancel")}><X size={16} aria-hidden="true" />Cancel request</button>}
@@ -182,6 +185,13 @@ function VisitorGameGroup({ group, title, records, available, favoriteIds }: { f
 }
 
 export function VisitorUnavailable({ fontClass, service = false }: { fontClass: string; service?: boolean }) {
-  return <div className={`${base.page} ${styles.page} ${fontClass}`} data-profile-theme="light"><SiteHeader profilePreview /><main id="main" className={styles.content}><section className={styles.unavailable}><h1>{service ? "Profile service unavailable" : "Profile unavailable"}</h1><p>{service ? "The service or its configuration is unavailable. Try again later." : "This profile cannot be viewed right now."}</p><a href="">Try again</a></section></main></div>;
+  const theme = { "--profile-theme-start": defaultProfileTheme.start, "--profile-theme-end": defaultProfileTheme.end, "--profile-text-color": defaultProfileTheme.text } as CSSProperties;
+  return <div className={`${base.page} ${styles.page} ${fontClass}`} data-profile-theme="light" style={theme}><SiteHeader profilePreview /><main id="main" className={`${styles.content} ${styles.unavailableContent}`}><section className={styles.unavailable} aria-labelledby="unavailable-heading">
+    <div className={styles.unavailableIcon}><UserCircleMinus size={30} weight="light" aria-hidden="true" /></div>
+    <h1 id="unavailable-heading">{service ? "Profiles are unavailable" : "Profile unavailable"}</h1>
+    <p>{service ? "We couldn’t load this profile. Please try again." : "This profile cannot be viewed right now."}</p>
+    <a className={styles.retryProfile} href=""><ArrowClockwise size={15} aria-hidden="true" />Try again</a>
+    <div className={styles.discovery}><h2>Find another profile</h2><ProfileSearch expanded /></div>
+  </section></main></div>;
 }
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Dialog, Popover } from "radix-ui";
 import { ArrowsOutCardinal, ArrowCounterClockwise, ArrowUp, ArrowDown, Check, Stack, X, LockSimple, LockSimpleOpen, DownloadSimple, Sun, Moon, ImageSquare, SlidersHorizontal, FileImage, Eye, EyeSlash, Shuffle, CaretDown } from "@phosphor-icons/react";
-import { defaultPosterLayout, posterAppearance, randomPosterGradient, posterLayerDefaults, posterPosition, posterSocialSize, posterConnectionsSize, resolvePosterLayout, type PosterLayerId, type PosterLayer, type PosterLayout } from "@/lib/member-profile/poster-layout.mjs";
+import { defaultPosterLayout, posterAppearance, randomPosterGradient, posterLayerDefaults, posterPosition, posterSocialSize, posterConnectionsSize, posterFavouritesSize, resolvePosterLayout, type PosterLayerId, type PosterLayer, type PosterLayout } from "@/lib/member-profile/poster-layout.mjs";
 import { profileFetch } from "@/lib/member-profile/client";
 import { ProfileDialogContent, ProfileDialogOverlay } from "./profile-dialog";
 import ProfilePosterScene, { ProfilePosterArtwork } from "./profile-poster-scene";
@@ -134,7 +134,7 @@ export default function ProfilePosterEditor({ username, layout: value, dirty, bu
                 {layout.layers.map((item, order) => {
                   if (item.hidden || !hasContent(item.id)) return null;
                   const spec = posterLayerDefaults[item.id];
-                  const bounds = item.id === "socials" ? posterSocialSize(posterSocialConnections(poster.connections).length) : item.id === "connections" ? posterConnectionsSize(posterConnections(poster.connections).length) : spec;
+                  const bounds = item.id === "favourites" ? posterFavouritesSize(poster.favourites.length) : item.id === "socials" ? posterSocialSize(posterSocialConnections(poster.connections).length) : item.id === "connections" ? posterConnectionsSize(posterConnections(poster.connections).length) : spec;
                   return <button type="button" key={item.id} data-poster-handle={item.id} className={styles.handle} aria-label={`Move ${spec.name}`} aria-pressed={selected === item.id} disabled={working || item.locked} style={{ left: item.x, top: item.y, width: bounds.width, height: bounds.height, transform: `rotate(${item.rotation}deg) scale(${item.scale ?? 1})`, zIndex: 5 + order }} onPointerDown={event => startDrag(event, item.id)} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onKeyDown={event => {
                     const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
                     if (!direction) return; event.preventDefault(); setSelected(item.id);

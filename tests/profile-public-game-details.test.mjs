@@ -21,8 +21,20 @@ test('public game enrichment returns ranks and artwork without leaking owner or 
  assert.ok(result.gameActivities.records[0].icon.startsWith('/assets/'));
  assert.equal(result.favourites[0].rank,'Ace Master');
  assert.ok(!JSON.stringify(result).includes('PRIVATE'));
- assert.deepEqual(Object.keys(result.gameActivities.records[0]).sort(),['art','categories','category','completion','gameId','hours','icon','mobile','rank','rankSystem','title']);
+ assert.deepEqual(Object.keys(result.gameActivities.records[0]).sort(),['art','categories','category','completion','favorite','gameId','hours','icon','mobile','rank','rankSystem','title']);
  assert.equal(dto.gameActivities.records[0].rank,undefined);
+});
+
+test('public library favorites remain independent of the featured profile selection',async()=>{
+ const game=id=>({gameId:id,title:id,category:'RPG',hours:10,completion:30});
+ const featured=game('featured'),libraryFavorite=game('library-favorite');
+ const db={query:async(sql,args)=>{
+  assert.ok(sql.includes('l.favorite'));assert.deepEqual(args,['owner',['featured','library-favorite']]);
+  return {rows:[{gameId:'featured',favorite:false,metadata:{}},{gameId:'library-favorite',favorite:true,metadata:{}}]};
+ }};
+ const result=await withPublicGameDetails(db,{favourites:[featured],gameActivities:{available:true,records:[featured,libraryFavorite]}},'owner');
+ assert.equal(result.favourites[0].favorite,false);
+ assert.deepEqual(result.gameActivities.records.filter(record=>record.favorite).map(record=>record.gameId),['library-favorite']);
 });
 test('public artwork excludes external tracking URLs and unsafe local paths',async()=>{
  const record={gameId:'unknown',title:'Unknown game',category:'RPG',hours:1,completion:2};
@@ -37,4 +49,13 @@ test('Minecraft Pocket Edition is discoverable as a separate mobile library entr
  assert.ok(pocket);assert.equal(pocket.mobile,true);assert.match(pocket.icon,/minecraft/);
  assert.equal(hasLibraryGame(pocket,[{gameId:'minecraft',game:{id:'minecraft',name:'Minecraft'}}]),false);
  }
+});
+
+test('public display respects per-member placement and explicit PC override for mobile titles',async()=>{
+ const record={gameId:'mobile-bgmi',title:'Battlegrounds Mobile India',category:'FPS',hours:10,completion:70};
+ const db={query:async()=>({rows:[{gameId:record.gameId,rank:'',libraryGroup:'story',platform:'pc',metadata:{id:record.gameId,mobile:true}}]})};
+ const result=await withPublicGameDetails(db,{favourites:[],gameActivities:{available:true,records:[record]}},'owner');
+ assert.equal(result.gameActivities.records[0].libraryGroup,'story');
+ assert.equal(result.gameActivities.records[0].mobile,false);
+ assert.equal(result.gameActivities.records[0].platformOverride,'pc');
 });
