@@ -1,5 +1,5 @@
 export type PosterLayerId = 'favourites' | 'music' | 'character' | 'stats' | 'activities' | 'levels' | 'identity' | 'socials' | 'connections';
-export type PosterLayer = { id: PosterLayerId; x: number; y: number; rotation: number; locked: boolean; opacity: number; hidden: boolean };
+export type PosterLayer = { id: PosterLayerId; x: number; y: number; rotation: number; locked: boolean; opacity: number; hidden: boolean; scale?: number };
 export type PosterGradient = { start: string; end: string };
 export type PosterLayout = { version: 5; theme: 'inherit' | 'light' | 'dark'; gradient: PosterGradient | null; patternOpacity: number; layers: PosterLayer[] };
 export const posterLayerDefaults: Record<PosterLayerId, { name: string; x: number; y: number; width: number; height: number; rotation: number; opacity: number }>;

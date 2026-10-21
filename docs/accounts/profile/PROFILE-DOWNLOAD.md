@@ -81,3 +81,13 @@ The owner authorized Git push and production deployment. The release checkout st
 The Connections strip now uses dark marks on light cards and light marks on dark cards. Raster brand marks use the matching filter, and the X mark in Social profiles follows the poster theme. Browser checks confirmed computed colors and actual 2700 × 3600 PNG exports in both themes.
 
 The complete clean release passes `npm run build`, `npm run typecheck`, targeted ESLint, 38 focused tests, 12 HTTP/security boundary tests and 32 disposable database groups. The five hosted migrations were applied earlier; this release does not reapply them. Deployment status and live checks are recorded separately after the build is published.
+
+## Favorite Music and layer size — 21 October 2026
+
+The poster music heading is now `Favorite Music`. Its selected song, artist, cover and pause icon are preserved. Each selected layer has a Size slider from 60% to 140%, scaling its content and selection handle together around the center. Locked, hidden and empty layers keep their existing edit restrictions. Reset all restores default sizes.
+
+An optional numeric `scale` field extends version 5 layouts. Layouts without it render at 100% without rewriting saved rows. The client and private database normalizer reject nonnumeric or out-of-range sizes. The existing save RPC and public projection preserve valid sizes.
+
+Supabase CLI created `20261021043306_member_profile_poster_scale.sql`; it was sequenced as `20261021140004_member_profile_poster_scale.sql` after the previously applied poster migrations. Targeted dry run, reviewed-hash apply and hosted runtime Save/retry/public-read checks passed. The runtime check was rolled back; member rows, grants and other functions were preserved.
+
+Validation: 39 focused tests, 32 disposable database groups, typecheck, targeted lint and the full production build passed. Browser checks covered 60–140% geometry, matching selection bounds, lock, Save/reopen, PNG export and desktop/mobile panel geometry. Evidence: `poster-scale-db-*.json`, `poster-scale-hosted-runtime-20261021.json` and local `output/qa/poster-size-*` reports.

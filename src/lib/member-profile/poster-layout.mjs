@@ -52,13 +52,15 @@ export function parsePosterLayout(value) {
   const seen = new Set();
   const layers = value.layers.map(layer => {
     const keys = legacy ? ['id','x','y','rotation'] : current ? ['id','x','y','rotation','locked','opacity','hidden'] : ['id','x','y','rotation','locked','opacity'];
+    if (version === 5 && Object.hasOwn(layer, 'scale')) keys.push('scale');
+    if (Object.hasOwn(layer, 'scale') && (version !== 5 || !Number.isFinite(layer.scale) || layer.scale < .6 || layer.scale > 1.4)) throw new TypeError('Invalid poster scale');
     if (!exact(layer, keys) || typeof layer.id !== 'string' || !Object.hasOwn(posterLayerDefaults, layer.id) || version < 5 && layer.id === 'connections' || seen.has(layer.id) || ![layer.x,layer.y,layer.rotation].every(Number.isFinite) || !legacy && (typeof layer.locked !== 'boolean' || !Number.isFinite(layer.opacity) || layer.opacity < 0 || layer.opacity > 100) || current && typeof layer.hidden !== 'boolean') throw new TypeError('Invalid poster layer');
     seen.add(layer.id);
     const [width,height] = legacy ? legacySizes[layer.id] : [posterLayerDefaults[layer.id].width, previous && layer.id === 'socials' ? 264 : posterLayerDefaults[layer.id].height];
     if (layer.x < -width * .75 || layer.x > 900 - width / 4 || layer.y < 80 || layer.y > 1200 - height / 4 || Math.abs(layer.rotation) > 45) throw new TypeError('Poster layer is out of bounds');
     const adjustedX = legacy && layer.x >= 0 && layer.x + width <= 900 ? Math.min(layer.x, 875 - posterLayerDefaults[layer.id].width) : layer.x;
     const adjustedY = (legacy || previous) && layer.id === 'socials' && layer.y + height <= 1200 ? Math.min(layer.y, 860) : layer.y;
-    return { id: layer.id, ...posterPosition(layer.id, adjustedX, adjustedY, layer.rotation), locked: legacy ? false : layer.locked, opacity: legacy ? 92 : Math.round(layer.opacity), hidden: current ? layer.hidden : false };
+    return { id: layer.id, ...posterPosition(layer.id, adjustedX, adjustedY, layer.rotation), locked: legacy ? false : layer.locked, opacity: legacy ? 92 : Math.round(layer.opacity), hidden: current ? layer.hidden : false, ...(Object.hasOwn(layer, 'scale') ? { scale: Math.round(layer.scale * 100) / 100 } : {}) };
   });
   if (version < 5) layers.push(defaultPosterLayout().layers.find(layer => layer.id === 'connections'));
   return { version: 5, theme: legacy ? 'inherit' : value.theme, gradient, patternOpacity: version < 3 ? 4 : Math.round(value.patternOpacity), layers };

@@ -524,6 +524,7 @@ try {
     await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140001_member_profile_poster_pattern.sql',import.meta.url),'utf8'));
     await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140002_member_profile_poster_visibility_gradient.sql',import.meta.url),'utf8'));
     await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140003_member_profile_poster_connections.sql',import.meta.url),'utf8'));
+    await admin.query(await fs.readFile(new URL('../supabase/migrations/20261021140004_member_profile_poster_scale.sql',import.meta.url),'utf8'));
     const {defaultPosterLayout,parsePosterLayout}=await import('../src/lib/member-profile/poster-layout.mjs');
     const D='40000000-0000-4000-8000-000000000004';
     await admin.query('insert into auth.users(id,email) values($1,$2)',[D,'synthetic-poster@example.invalid']);
@@ -544,7 +545,7 @@ try {
       for(const older of [legacy,previous,v3,v4]) assert.deepEqual((await admin.query('select member_profile.normalize_poster_layout($1) value',[JSON.stringify(older)])).rows[0].value,parsePosterLayout(older));
       await save(posterServer,initial,0,initialKey);
       await save(posterServer,initial,0,initialKey);
-      const arranged=defaultPosterLayout();arranged.layers.reverse();arranged.layers[0].x=400;arranged.layers[0].rotation=-12;arranged.theme="dark";arranged.patternOpacity=16;arranged.gradient={start:"#123456",end:"#abcdef"};arranged.layers[0].hidden=true;arranged.layers[0].locked=true;arranged.layers[0].opacity=28;
+      const arranged=defaultPosterLayout();arranged.layers[0].scale=1.25;arranged.layers.reverse();arranged.layers[0].x=400;arranged.layers[0].rotation=-12;arranged.theme="dark";arranged.patternOpacity=16;arranged.gradient={start:"#123456",end:"#abcdef"};arranged.layers[0].hidden=true;arranged.layers[0].locked=true;arranged.layers[0].opacity=28;
       await save(posterServer,{...initial,posterLayout:arranged},1);
       const dto=await read(anon,'poster_member');assert.deepEqual(dto.posterLayout,arranged);assert.ok(!JSON.stringify(dto).includes('PRIVATE_'));
       const stored=(await admin.query('select data from member_profile.content where owner_id=$1',[D])).rows[0].data;
@@ -554,7 +555,7 @@ try {
     });
     await check('Poster layout rejects unknown fields, layers and bounds atomically; other members cannot change its layout',async()=>{
       const rev=await revision(D),saved=(await read(anon,'poster_member')).posterLayout;
-      for(const mutate of [l=>l.layers.pop(),l=>l.layers[0].id='socials',l=>l.layers[0].id='html',l=>l.layers[0].x=10000,l=>l.layers[0].rotation=46,l=>l.layers[0].privateData='PRIVATE_CANARY',l=>l.layers[0].locked='yes',l=>l.layers[0].opacity=101,l=>l.theme='css',l=>l.patternOpacity=101,l=>l.patternOpacity='4',l=>l.layers[0].hidden='yes',l=>l.gradient={start:'red',end:'#aabbcc'},l=>l.gradient={start:'#aabbcc',end:'#ddeeff',css:'CANARY'}]) {
+      for(const mutate of [l=>l.layers[0].scale=.59,l=>l.layers[0].scale=1.41,l=>l.layers[0].scale="1",l=>l.layers.pop(),l=>l.layers[0].id='socials',l=>l.layers[0].id='html',l=>l.layers[0].x=10000,l=>l.layers[0].rotation=46,l=>l.layers[0].privateData='PRIVATE_CANARY',l=>l.layers[0].locked='yes',l=>l.layers[0].opacity=101,l=>l.theme='css',l=>l.patternOpacity=101,l=>l.patternOpacity='4',l=>l.layers[0].hidden='yes',l=>l.gradient={start:'red',end:'#aabbcc'},l=>l.gradient={start:'#aabbcc',end:'#ddeeff',css:'CANARY'}]) {
         const bad=defaultPosterLayout();mutate(bad);await assert.rejects(save(posterServer,{...initial,posterLayout:bad},rev));
       }
       assert.equal(await revision(D),rev);assert.deepEqual((await read(anon,'poster_member')).posterLayout,saved);
