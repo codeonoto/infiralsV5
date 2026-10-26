@@ -110,7 +110,7 @@ a portable encrypted copy, the owner runs this in a normal interactive local
 terminal. The passphrase is entered twice there and must never be pasted in chat.
 
 ```powershell
-python scripts/hosting/oracle-backup.py portable-key --source "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026" --dpapi "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026.dpapi" --output "$env:USERPROFILE/.ssh/infirals-oracle-backup-portable.pem"
+python scripts/hosting/oracle-backup.py portable-key --source "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026" --dpapi "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026.dpapi" --output "$env:USERPROFILE/.ssh/infirals-oracle-backup-portable.pem" --verify-archive "C:/Users/onoto/AppData/Local/INFIRALS/OracleOps/backups/backup-YYYY-MM-DDTHHMMSSZ.infbackup"
 ```
 
 The command requires 16 or more characters, decrypts the existing RSA key only in
@@ -122,6 +122,15 @@ The new encrypted copy can recover both old RSA-wrapped media archives and new
 version-2 archives. The recovery script detects the old `INFIRALS-MEDIA-1` format
 and verifies its authenticated encryption; that older format has no embedded
 per-file manifest. This command does not authorize a new key on the VM.
+
+Replace the archive placeholder with the exact current encrypted server snapshot
+from the installed OracleOps backups folder. `--verify-archive` authenticates that
+snapshot with the newly reloaded portable key in memory before writing the key
+file. It uses the same two local passphrase entries, makes no extra prompt and
+extracts no plaintext. If verification fails, the new key file is not created;
+existing key files are always refused and preserved. A successful report includes
+`archiveVerifiedBeforeExport: true` and the archive's file/media counts. Without
+this optional argument, the export verifies the key roundtrip only.
 
 ## Recovery package and drill
 

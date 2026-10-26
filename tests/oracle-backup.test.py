@@ -223,6 +223,33 @@ class RecoveryTests(unittest.TestCase):
             pull.prune(folder, 2)
         self.assertTrue(original.exists())
 
+    def test_portable_key_export_verifies_archive_with_reloaded_key_before_publish(self):
+        self.create()
+        output = self.root / 'synthetic-portable.pem'
+        password = 'synthetic-only-passphrase-123'
+        with patch.object(backup.sys, 'stdin', SimpleNamespace(isatty=lambda: True)), patch.object(backup.getpass, 'getpass', side_effect=[password, password]), patch.object(backup, 'dpapi_private', return_value=self.private):
+            result = backup.portable_key('synthetic-source', 'synthetic-dpapi', output, self.archive)
+        self.assertTrue(result['portableKeyCreated'])
+        self.assertTrue(result['archiveVerifiedBeforeExport'])
+        self.assertTrue(result['archiveVerification']['verified'])
+        self.assertEqual(result['archiveVerification']['mediaFiles'], 1)
+        self.assertIn(b'BEGIN ENCRYPTED PRIVATE KEY', output.read_bytes())
+        reloaded = backup.load_private(output, password.encode())
+        self.assertEqual(backup.fingerprint(reloaded.public_key()), backup.fingerprint(self.public))
+        self.assertTrue(backup.verify_archive(self.archive, reloaded)['verified'])
+
+    def test_bad_archive_leaves_no_portable_key_export(self):
+        self.create()
+        broken = bytearray(self.archive.read_bytes())
+        broken[-1] ^= 1
+        self.archive.write_bytes(broken)
+        output = self.root / 'blocked-portable.pem'
+        password = 'synthetic-only-passphrase-123'
+        with patch.object(backup.sys, 'stdin', SimpleNamespace(isatty=lambda: True)), patch.object(backup.getpass, 'getpass', side_effect=[password, password]), patch.object(backup, 'dpapi_private', return_value=self.private):
+            with self.assertRaises(Exception):
+                backup.portable_key('synthetic-source', 'synthetic-dpapi', output, self.archive)
+        self.assertFalse(output.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

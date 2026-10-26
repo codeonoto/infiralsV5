@@ -462,7 +462,7 @@ def database_payload(filename, private):
     return metadata, dump
 
 
-def portable_key(source, protected, output):
+def portable_key(source, protected, output, verify_archive_path=None):
     """Owner-interactive rewrap of existing RSA key; never writes a plaintext key."""
     if not sys.stdin.isatty():
         raise ValueError('INTERACTIVE_LOCAL_TERMINAL_REQUIRED')
@@ -479,6 +479,10 @@ def portable_key(source, protected, output):
     restored = serialization.load_pem_private_key(encoded, password.encode('utf8'))
     if fingerprint(restored.public_key()) != fingerprint(key.public_key()):
         raise ValueError('PORTABLE_KEY_ROUNDTRIP_FAILED')
+    # Validate the owner's chosen ciphertext using the newly reloaded portable
+    # key before publishing that key. No extra password prompt or plaintext
+    # extraction is needed, and a bad archive cannot leave a partial export.
+    archive_verification = verify_archive(verify_archive_path, restored) if verify_archive_path is not None else None
     output.parent.mkdir(parents=True, exist_ok=True)
     descriptor = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
@@ -494,8 +498,12 @@ def portable_key(source, protected, output):
     except BaseException:
         output.unlink(missing_ok=True)
         raise
-    return {'portableKeyCreated': True, 'encrypted': True, 'passphraseVerified': True,
-            'recipientSha256': fingerprint(key.public_key()), 'dpapiRequiredForPortableCopy': False}
+    result = {'portableKeyCreated': True, 'encrypted': True, 'passphraseVerified': True,
+              'recipientSha256': fingerprint(key.public_key()), 'dpapiRequiredForPortableCopy': False,
+              'archiveVerifiedBeforeExport': archive_verification is not None}
+    if archive_verification is not None:
+        result['archiveVerification'] = archive_verification
+    return result
 
 
 def main():
@@ -518,6 +526,7 @@ def main():
     portable.add_argument('--source', required=True)
     portable.add_argument('--dpapi', required=True)
     portable.add_argument('--output', required=True)
+    portable.add_argument('--verify-archive', help='Authenticate this encrypted archive with the new portable key before exporting it; no extraction or additional passphrase prompt.')
     for mode in ['database-payload', 'verify-dpapi']:
         internal = commands.add_parser(mode, help='Internal owner-PC task helper; never run database-payload in a visible terminal.')
         internal.add_argument('--archive', required=True)
@@ -564,7 +573,7 @@ def main():
                 sys.stdout.buffer.flush()
                 return 0
         elif args.action == 'portable-key':
-            result = portable_key(args.source, args.dpapi, args.output)
+            result = portable_key(args.source, args.dpapi, args.output, args.verify_archive)
         else:
             if not sys.stdin.isatty():
                 raise ValueError('INTERACTIVE_LOCAL_TERMINAL_REQUIRED')

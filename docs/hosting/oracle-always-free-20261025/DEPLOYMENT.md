@@ -135,13 +135,15 @@ rollback test have passed. Enabling the timer is the final activation step.
    does not silently deploy old or unrelated code.
 3. The source tree is checked, archived and extracted into an isolated build
    directory. At least 10 GiB free space is required.
-4. As `infirals-build`, in its own restricted systemd unit, it runs locked `npm ci`, lint, TypeScript, the scoped media
+4. As `infirals-build`, in its own restricted systemd unit, it runs locked `npm ci --include=dev`, lint, TypeScript, the scoped media
    safety test and a webpack production build. Only public build settings are
    available. The unit can write only its build leaf and home cache, hides runtime
    media/credentials, and kills lifecycle/background descendants before root
    copies artifacts. The exact commit is embedded as Next's `deploymentId`.
    Its `PartOf` relationship stops it if the parent deploy service stops, and its
    25-minute runtime cap is shorter than the parent service's 30-minute timeout.
+   `NODE_ENV` remains `production`; the explicit install flag retains the ESLint,
+   TypeScript and build tooling that npm would otherwise omit in this environment.
 5. The standalone server and supplied public assets are copied into a new
    root-owned release. Build symlinks cannot escape the copied release.
 6. The inactive app slot starts on loopback 3100 or 3101. Candidate mode disables

@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publicBuildConfig,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
+import {publicBuildConfig,buildCommandPlan,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
 const sha='a'.repeat(40);
 const files=['package-lock.json','next.config.ts','tests/profile-disk-storage.test.mjs'];
 const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join('');
@@ -22,6 +26,31 @@ test('build process receives public configuration without runtime credentials',(
   assert.equal(publicBuildConfig(config,sha).NEXT_PUBLIC_HOSTING_PLATFORM,'oracle');
   assert.throws(()=>publicBuildConfig({...config,SUPABASE_SECRET_KEY:'synthetic-private-key'},sha));
   assert.throws(()=>publicBuildConfig(config,'not-a-sha'));
+});
+test('the production build install actually retains a locked developer tool, without network or lifecycle scripts',()=>{
+  const directory=mkdtempSync(path.join(os.tmpdir(),'infirals-build-install-'));
+  try {
+    mkdirSync(path.join(directory,'dev-tool'));
+    writeFileSync(path.join(directory,'dev-tool/package.json'),JSON.stringify({name:'oracle-build-dev-tool',version:'1.0.0'}));
+    const npmConfig=path.join(directory,'empty-npmrc'),npmGlobalConfig=path.join(directory,'empty-global-npmrc');writeFileSync(npmConfig,'');writeFileSync(npmGlobalConfig,'');
+    const config=publicBuildConfig({NEXT_PUBLIC_SUPABASE_URL:'https://example.supabase.co',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic-public-key'},sha);
+    assert.equal(config.NODE_ENV,'production');
+    const runner=process.platform==='win32'?[process.execPath,[path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js')]]:['npm',[]];
+    const command=buildCommandPlan(process.execPath)[0];
+    const env={PATH:process.env.PATH,HOME:directory,USERPROFILE:directory,SystemRoot:process.env.SystemRoot,TEMP:directory,TMP:directory,...config,npm_config_cache:path.join(directory,'cache'),npm_config_userconfig:npmConfig,npm_config_globalconfig:npmGlobalConfig};
+    const pack=spawnSync(runner[0],[...runner[1],'pack','./dev-tool','--offline','--ignore-scripts','--no-audit','--no-fund'],{cwd:directory,env,encoding:'utf8',timeout:30000});
+    assert.equal(pack.status,0,pack.stderr||pack.error?.message);
+    const dependency='file:oracle-build-dev-tool-1.0.0.tgz';
+    writeFileSync(path.join(directory,'package.json'),JSON.stringify({name:'oracle-build-fixture',version:'1.0.0',private:true,devDependencies:{'oracle-build-dev-tool':dependency}}));
+    writeFileSync(path.join(directory,'package-lock.json'),JSON.stringify({name:'oracle-build-fixture',version:'1.0.0',lockfileVersion:3,requires:true,packages:{'':{name:'oracle-build-fixture',version:'1.0.0',devDependencies:{'oracle-build-dev-tool':dependency}},'node_modules/oracle-build-dev-tool':{version:'1.0.0',resolved:dependency,dev:true}}}));
+    const result=spawnSync(runner[0],[...runner[1],...command[1],'--offline','--ignore-scripts'],{cwd:directory,env,encoding:'utf8',timeout:30000});
+    assert.equal(result.status,0,result.stderr||result.error?.message);
+    assert.equal(JSON.parse(readFileSync(path.join(directory,'node_modules/oracle-build-dev-tool/package.json'),'utf8')).name,'oracle-build-dev-tool');
+  } finally {
+    assert.equal(path.dirname(path.resolve(directory)),path.resolve(os.tmpdir()));
+    assert.ok(path.basename(directory).startsWith('infirals-build-install-'));
+    rmSync(directory,{recursive:true,force:true});
+  }
 });
 test('trusted parent checks reject build-owned, writable, symlinked and redirected ancestors',()=>{
   const directory='/srv/infirals-build/releases';

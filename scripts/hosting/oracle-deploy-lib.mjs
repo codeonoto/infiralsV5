@@ -43,6 +43,9 @@ export function publicBuildConfig(config,sha) {
   if(!result.NEXT_PUBLIC_SUPABASE_URL||!result.NEXT_PUBLIC_SUPABASE_ANON_KEY&&!result.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)throw Error('PUBLIC_AUTH_CONFIG_MISSING');
   return {...result,NODE_ENV:'production',NEXT_PUBLIC_HOSTING_PLATFORM:'oracle',INFIRALS_BUILD_WEBPACK:'yes',NEXT_TELEMETRY_DISABLED:'1',DEPLOYMENT_VERSION:sha};
 }
+export function buildCommandPlan(nodeExecutable) {
+  return [['npm',['ci','--include=dev','--no-audit','--no-fund']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
+}
 export function upstreamText(port,sha) {
   if(![3100,3101].includes(port)||!shaPattern.test(sha)&&sha!=='migration-20261026')throw Error('UPSTREAM_INVALID');
   return `upstream infirals_app { server 127.0.0.1:${port}; keepalive 16; }\nmap $host $infirals_release { default "${sha}"; }\n`;
