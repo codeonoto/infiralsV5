@@ -139,4 +139,7 @@ test('DB export failure is recorded with no successful restore claim and no raw 
  assert.equal(result.ok,false);assert.equal(result.database.code,'BACKUP_STEP_FAILED');
  assert.equal(result.restoreVerification.code,'NO_CURRENT_DATABASE_BACKUP_TO_VERIFY');
  assert.equal(JSON.stringify(result).includes('synthetic credential'),false);
+ const untyped=await runBackupJob({pullMedia:async()=>{throw undefined;},findRecentDatabase:async()=>null,createDatabase:async()=>{throw 'synthetic private detail';},findVerifiedRestore:async()=>false,verifyDatabaseArchive:async()=>{},saveReport:async()=>{}});
+ assert.equal(untyped.ok,false);assert.equal(untyped.media.code,'BACKUP_STEP_FAILED');assert.equal(untyped.database.code,'BACKUP_STEP_FAILED');
+ assert.equal(JSON.stringify(untyped).includes('synthetic private detail'),false);
 });

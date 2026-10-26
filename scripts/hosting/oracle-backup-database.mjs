@@ -17,6 +17,10 @@ const maxDump=256*1024*1024;
 const maxMetadata=4*1024*1024;
 const archiveName=/^backup-\d{4}-\d{2}-\d{2}T\d{6}Z\.infbackup$/;
 
+function safeFailureCode(error,fallback) {
+ return typeof error?.message==='string'&&/^[A-Z0-9_]+$/.test(error.message)?error.message:fallback;
+}
+
 async function loadDependencies(options) {
  const root=path.resolve(options['dependencies-root']??options.root??defaultRoot);
  const require=createRequire(path.join(root,'package.json'));
@@ -197,7 +201,7 @@ async function verifyDatabase(options) {
  const filename=options.archive?path.resolve(options.archive):await latestArchive(paths.folder);
  const packed=await processBytes(paths.python,[paths.script,'database-payload','--archive',filename,'--dpapi-source',paths.privateSource,'--dpapi',paths.protectedSource],{root:paths.root,env:paths.pythonEnv});
  const {metadata,dump}=unpackPayload(packed);
- let runtime,db,started=false,runtimeDir,failure;
+ let runtime,db,started=false,runtimeDir,failure,failed=false;
  try {
   runtimeDir=await fs.mkdtemp(path.join(os.tmpdir(),'infirals-oracle-database-restore-'));
   if(process.platform==='win32')await processBytes('icacls',[runtimeDir,'/inheritance:r','/grant:r',(process.env.USERNAME||os.userInfo().username)+':(OI)(CI)(F)'],{root:paths.root,env:baseEnvironment(),max:65536});
@@ -226,6 +230,7 @@ async function verifyDatabase(options) {
   await fs.writeFile(path.join(paths.folder,'last-restore-verification.json'),JSON.stringify(report,null,2)+'\n');
   return report;
  } catch(error) {
+  failed=true;
   failure=error;
   throw error;
  } finally {
@@ -233,8 +238,8 @@ async function verifyDatabase(options) {
   if(db)await db.end().catch(()=>{});
   let processStopped=!started;
   if(started)await runtime.stop().then(()=>{processStopped=true;}).catch(()=>{});
-  if(failure&&runtimeDir) {
-   const code=/^[A-Z0-9_]+$/.test(failure.message)?failure.message:'DATABASE_RESTORE_FAILED';
+  if(failed&&runtimeDir) {
+   const code=safeFailureCode(failure,'DATABASE_RESTORE_FAILED');
    await fs.writeFile(path.join(paths.folder,'last-failed-restore.json'),JSON.stringify({action:'database-restore-verification',ok:false,checkedAt:new Date().toISOString(),archive:filename,code,runtimeDirectory:runtimeDir,processStopped,testDatabaseRemoved:false,hostedRestorePerformed:false,rawDetailsWithheld:true},null,2)+'\n').catch(()=>{});
   }
   // Keep a failed drill directory private for explicit owner cleanup; never issue
@@ -243,7 +248,7 @@ async function verifyDatabase(options) {
 }
 
 export async function runBackupJob({pullMedia,findRecentDatabase,createDatabase,findVerifiedRestore,verifyDatabaseArchive,saveReport}) {
- const safeFailure=error=>({ok:false,code:/^[A-Z0-9_]+$/.test(error.message)?error.message:'BACKUP_STEP_FAILED',rawDetailsWithheld:true});
+ const safeFailure=error=>({ok:false,code:safeFailureCode(error,'BACKUP_STEP_FAILED'),rawDetailsWithheld:true});
  let media,database,verified,previous,currentArchive;
  try {media=await pullMedia();}
  catch(error){media=safeFailure(error);}
@@ -300,7 +305,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  // explicitly after flushing the one safe report so failed scheduled tasks
  // retain their nonzero status instead of being reported as successful.
  main().then(result=>{process.stdout.write(JSON.stringify(result)+'\n',()=>process.exit(result.ok===false?1:0));}).catch(error=>{
-  const code=/^[A-Z0-9_]+$/.test(error.message)?error.message:'DATABASE_BACKUP_OR_RECOVERY_FAILED';
+  const code=safeFailureCode(error,'DATABASE_BACKUP_OR_RECOVERY_FAILED');
   process.stderr.write(JSON.stringify({ok:false,code,rawDetailsWithheld:true,hostedRestorePerformed:false})+'\n',()=>process.exit(1));
  });
 }

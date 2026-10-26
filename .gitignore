@@ -12,3 +12,5 @@ out/
 docs/launch/cloudflare-before.json
 output/qa/
 output/
+__pycache__/
+*.pyc
