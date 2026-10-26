@@ -4,7 +4,8 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {spawn,spawnSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import {publicBuildConfig,buildCommandPlan,archiveExtractArgs,archivePipeline,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
+import {runInNewContext} from 'node:vm';
+import {publicBuildConfig,buildCommandPlan,productionNextConfig,archiveExtractArgs,archivePipeline,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
 const sha='a'.repeat(40);
 const files=['package-lock.json','next.config.ts','tests/profile-disk-storage.test.mjs'];
 const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join('');
@@ -71,6 +72,17 @@ test('build process receives public configuration without runtime credentials',(
   assert.equal(publicBuildConfig(config,sha).NEXT_PUBLIC_HOSTING_PLATFORM,'oracle');
   assert.throws(()=>publicBuildConfig({...config,SUPABASE_SECRET_KEY:'synthetic-private-key'},sha));
   assert.throws(()=>publicBuildConfig(config,'not-a-sha'));
+});
+test('different commit configurations return distinct build IDs and manifest paths without changing other settings',async()=>{
+  const source='const config: NextConfig = { output: "standalone", poweredByHeader: false, async redirects() { return [{source: "/old", destination: "/new", permanent: true}]; } }; config;';
+  const configurations=[sha,'b'.repeat(40)].map(commit=>runInNewContext(productionNextConfig(source,commit).replace('const config: NextConfig = {','const config = {'),{}));
+  const buildIds=await Promise.all(configurations.map(config=>config.generateBuildId()));
+  assert.deepEqual(buildIds,[sha,'b'.repeat(40)]);
+  assert.deepEqual(configurations.map(config=>config.deploymentId),buildIds);
+  assert.notEqual(path.posix.join('_next/static',buildIds[0],'_buildManifest.js'),path.posix.join('_next/static',buildIds[1],'_buildManifest.js'));
+  for(const config of configurations) {assert.equal(config.output,'standalone');assert.equal(config.poweredByHeader,false);assert.equal((await config.redirects())[0].destination,'/new');}
+  for(const property of ['deploymentId: "custom",','generateBuildId: async () => "custom",'])assert.throws(()=>productionNextConfig(source.replace('output:',property+' output:'),sha),/BUILD_ID_CONFIG_CONFLICT/);
+  assert.throws(()=>productionNextConfig(source,'bad; arbitrary source'),/COMMIT_INVALID/);
 });
 test('the production build install actually retains a locked developer tool, without network or lifecycle scripts',()=>{
   const directory=mkdtempSync(path.join(os.tmpdir(),'infirals-build-install-'));

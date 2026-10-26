@@ -56,6 +56,16 @@ export function publicBuildConfig(config,sha) {
 export function buildCommandPlan(nodeExecutable) {
   return [['npm',['ci','--include=dev','--no-audit','--no-fund']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
 }
+export function productionNextConfig(source,sha) {
+  if(!shaPattern.test(sha))throw Error('COMMIT_INVALID');
+  if(!/output:\s*["']standalone["']/.test(source))throw Error('STANDALONE_CONFIG_REQUIRED');
+  const anchor='const config: NextConfig = {';
+  if(source.split(anchor).length!==2)throw Error('NEXT_CONFIG_FORMAT_UNRECOGNIZED');
+  // Reject custom properties rather than silently overriding a future config.
+  // Literal validated SHAs do not depend on the runtime process environment.
+  if(/\b(?:deploymentId|generateBuildId)\b/.test(source))throw Error('BUILD_ID_CONFIG_CONFLICT');
+  return source.replace(anchor,anchor+`\n  deploymentId: "${sha}",\n  generateBuildId: async () => "${sha}",`);
+}
 export function upstreamText(port,sha) {
   if(![3100,3101].includes(port)||!shaPattern.test(sha)&&sha!=='migration-20261026')throw Error('UPSTREAM_INVALID');
   return `upstream infirals_app { server 127.0.0.1:${port}; keepalive 16; }\nmap $host $infirals_release { default "${sha}"; }\n`;

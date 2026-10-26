@@ -141,7 +141,8 @@ rollback test have passed. Enabling the timer is the final activation step.
    safety test and a webpack production build. Only public build settings are
    available. The unit can write only its build leaf and home cache, hides runtime
    media/credentials, and kills lifecycle/background descendants before root
-   copies artifacts. The exact commit is embedded as Next's `deploymentId`.
+   copies artifacts. The exact commit is embedded as Next's `deploymentId` and
+   returned by its explicit `generateBuildId` function.
    Its `PartOf` relationship stops it if the parent deploy service stops, and its
    25-minute runtime cap is shorter than the parent service's 30-minute timeout.
    `NODE_ENV` remains `production`; the explicit install flag retains the ESLint,
@@ -174,8 +175,13 @@ the first deployment, create `release.json` in the existing legacy release with
 ## Static assets and open browser tabs
 
 Next's source documentation warns about stale JS/CSS and RSC navigation across
-builds. The runner embeds `DEPLOYMENT_VERSION` as `deploymentId` so mismatched
-navigation can trigger Next's reload behavior. It also merges hashed static files
+builds. The trusted build helper embeds the commit SHA as `deploymentId` so
+mismatched navigation can trigger Next's reload behavior. It also sets
+`generateBuildId` to return that same SHA. Next 16 uses a constant build ID when
+only `deploymentId` is set; the explicit function gives each commit separate
+manifest paths under `/_next/static/<buildId>/`. Existing custom values for either
+property stop the build for review rather than being silently replaced.
+The manager also merges hashed static files
 into `/srv/infirals/shared/next-static` and links each standalone runtime's
 `.next/static` to that root-owned store. Different bytes at an existing path are
 rejected instead of replacing a cached asset. Old static files are retained;
