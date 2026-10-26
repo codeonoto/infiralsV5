@@ -16,6 +16,14 @@ const schemasAllowed=['public','auth','storage','member_profile','esports_studio
 const maxDump=256*1024*1024;
 const maxMetadata=4*1024*1024;
 const archiveName=/^backup-\d{4}-\d{2}-\d{2}T\d{6}Z\.infbackup$/;
+const backupDayFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
+
+export function canReuseDailyBackup(checkedAt,now=Date.now()) {
+ if(typeof checkedAt!=='string')return false;
+ const created=new Date(checkedAt),current=new Date(now);
+ const age=current.getTime()-created.getTime();
+ return Number.isFinite(age)&&age>=0&&age<23*60*60*1000&&backupDayFormatter.format(created)===backupDayFormatter.format(current);
+}
 
 function safeFailureCode(error,fallback) {
  return typeof error?.message==='string'&&/^[A-Z0-9_]+$/.test(error.message)?error.message:fallback;
@@ -278,8 +286,7 @@ async function daily(options) {
   findRecentDatabase:async()=>{
    const previous=JSON.parse(await fs.readFile(path.join(paths.folder,'last-backup.json'),'utf8'));
    const info=await fs.lstat(previous.archive);
-   const age=Date.now()-new Date(previous.checkedAt).getTime();
-   const recent=age>=0&&age<23*60*60*1000&&previous.encrypted===true&&info.isFile()&&!info.isSymbolicLink()&&path.dirname(previous.archive)===paths.folder&&archiveName.test(path.basename(previous.archive))&&previous.encryptedSha256===await encryptedArchiveHash(previous.archive);
+   const recent=canReuseDailyBackup(previous.checkedAt)&&previous.encrypted===true&&info.isFile()&&!info.isSymbolicLink()&&path.dirname(previous.archive)===paths.folder&&archiveName.test(path.basename(previous.archive))&&previous.encryptedSha256===await encryptedArchiveHash(previous.archive);
    return recent?previous:null;
   },
   createDatabase:()=>backupDatabase(options),

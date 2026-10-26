@@ -204,6 +204,11 @@ drill on the next run; a previous successful drill is reused only when the exact
 archive path and ciphertext hash still match. Never place `PGPASSWORD` in command
 arguments or logs.
 
+A DB archive is reused only on the same `Asia/Kolkata` calendar date and while
+less than 23 hours old. A next-day `03:00 IST` run creates a new copy even after
+a manual afternoon backup the previous day. Same-day logon runs can reuse their
+verified copy. Invalid and future backup timestamps cannot skip a new backup.
+
 The CLI exits with a nonzero status after a failed job or recovery drill, after
 flushing its safe JSON report. A dependency's shutdown hook cannot turn a failed
 scheduled task into a successful run.

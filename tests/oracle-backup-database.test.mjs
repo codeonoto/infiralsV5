@@ -6,7 +6,17 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {validateConnection,validateMetadata,framePayload,unpackPayload,runBackupJob,pathsFor,encryptedArchiveHash,successfulRestoreMatches,certificatePath,assertRestoreLoopback} from '../scripts/hosting/oracle-backup-database.mjs';
+import {validateConnection,validateMetadata,framePayload,unpackPayload,runBackupJob,pathsFor,encryptedArchiveHash,successfulRestoreMatches,certificatePath,assertRestoreLoopback,canReuseDailyBackup} from '../scripts/hosting/oracle-backup-database.mjs';
+
+test('daily backup reuse follows IST calendar day as well as age',()=>{
+ const manual='2026-10-26T13:07:00+05:30';
+ assert.equal(canReuseDailyBackup(manual,Date.parse('2026-10-27T03:00:00+05:30')),false,'next scheduled IST day requires a new copy even within 23 hours');
+ assert.equal(canReuseDailyBackup(manual,Date.parse('2026-10-26T18:00:00+05:30')),true,'same-day logon can reuse the verified copy');
+ assert.equal(canReuseDailyBackup('2026-10-26T20:00:00Z',Date.parse('2026-10-27T00:30:00Z')),true,'one IST day may span two UTC dates');
+ assert.equal(canReuseDailyBackup('2026-10-26T00:01:00+05:30',Date.parse('2026-10-26T23:30:00+05:30')),false,'age safeguard still applies within the same IST day');
+ for(const created of ['invalid-date','2026-10-26T19:00:00+05:30',null,undefined])assert.equal(canReuseDailyBackup(created,Date.parse('2026-10-26T18:00:00+05:30')),false);
+ assert.equal(canReuseDailyBackup(manual,NaN),false);
+});
 
 test('restore address guard permits the bound host including PostgreSQL inet host mask only',()=>{
  for(const address of ['127.0.0.1','127.0.0.1/32'])assert.doesNotThrow(()=>assertRestoreLoopback(address));
