@@ -66,6 +66,7 @@ export async function searchPublicProfiles(repository,subject,input) {
         join member_profile.state s on s.owner_id=a.user_id
         left join (select owner_id,sum(xp)::bigint xp from member_profile.xp_events group by owner_id) progress on progress.owner_id=a.user_id
       where s.available and s.profile_revision>0
+        and lower(a.username)<>'onototesting'
         and not exists(select 1 from member_profile.blocks b where (b.owner_id=$3::uuid and b.target_id=a.user_id) or (b.target_id=$3::uuid and b.owner_id=a.user_id))
     ) select user_id,username,"displayName",xp from candidates
       where $1='' or position($1 in term)>0 or exists(select 1 from unnest($2::text[]) g where position(g in term)>0)

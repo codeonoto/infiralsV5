@@ -14,7 +14,7 @@ const validDate = (value: string | null, now: number) => !!value && /^\d{4}-\d{2
 /** Binds every editorial/public field, including evidence and rights, to the decision. */
 export function contentFingerprint(record: ContentRecord) {
   const { id, revision, kind, format, topic, slug, canonicalPath, language, audience, region, title, summary, body, contributors, sources, media, heroId, relatedIds, community, evidence, guide, news, corrections, revisionHistory, checks, aliases } = record;
-  return createHash("sha256").update(JSON.stringify({ id, revision, kind, format, topic, slug, canonicalPath, language, audience, region, title, summary, body, contributors, sources, media, heroId, relatedIds, community, evidence, guide, news, corrections, revisionHistory, checks, aliases })).digest("hex");
+  return createHash("sha256").update(JSON.stringify({ ...(record.coverageDate ? { coverageDate: record.coverageDate, shortTitle: record.shortTitle, shortSummary: record.shortSummary } : {}), id, revision, kind, format, topic, slug, canonicalPath, language, audience, region, title, summary, body, contributors, sources, media, heroId, relatedIds, community, evidence, guide, news, corrections, revisionHistory, checks, aliases })).digest("hex");
 }
 
 export function recordErrors(record: ContentRecord, records: readonly ContentRecord[], now = Date.now()): string[] {
@@ -35,7 +35,7 @@ export function recordErrors(record: ContentRecord, records: readonly ContentRec
   fail(new Set(ids).size === ids.length && ids.every(id => slugPattern.test(id) && !["sources", "corrections", "related"].includes(id)), "invalid/duplicate heading ID");
   fail(new Set(record.sources.map(s => s.id)).size === record.sources.length && new Set(record.media.map(m => m.id)).size === record.media.length, "duplicate source/media ID");
   for (const block of record.body) {
-    fail(["paragraph", "heading", "list", "step", "code", "image", "callout", "table", "source"].includes(block.type), "unknown block");
+    fail(["paragraph", "heading", "list", "step", "code", "image", "video", "callout", "table", "source"].includes(block.type), "unknown block");
     if (block.type === "paragraph") fail(block.text.every(text => !text.href || isHttps(text.href)), "unsafe prose link");
     if (block.type === "source") fail(record.sources.some(source => source.id === block.sourceId), "unknown source block");
     if (block.type === "image") fail(record.media.some(media => media.id === block.mediaId), "unknown image block");
@@ -83,10 +83,11 @@ function mediaProjection(m: ContentRecord["media"][number]) {
 }
 function card(record: ContentRecord): ContentCard {
   const hero = record.media.find(m => m.id === record.heroId);
-  return { id: record.id, kind: record.kind, format: record.format, topic: record.topic, path: record.canonicalPath, title: record.title, summary: record.summary, publishedAt: record.publishedAt!, updatedAt: record.updatedAt, hero: hero ? mediaProjection(hero) : null };
+  return { id: record.id, kind: record.kind, format: record.format, topic: record.topic, path: record.canonicalPath, title: record.title, summary: record.summary, ...(record.coverageDate ? { coverageDate: record.coverageDate, shortTitle: record.shortTitle, shortSummary: record.shortSummary } : {}), publishedAt: record.publishedAt!, updatedAt: record.updatedAt, hero: hero ? mediaProjection(hero) : null };
 }
 function blockProjection(b: Block): Block {
   switch (b.type) {
+    case "video": return { type:b.type, provider:b.provider, videoId:b.videoId, title:b.title };
     case "paragraph": return { type: b.type, text: b.text.map(t => ({ text: t.text, ...(t.href ? { href: t.href } : {}) })) };
     case "heading": return { type: b.type, id: b.id, title: b.title, level: b.level };
     case "step": return { type: b.type, id: b.id, title: b.title, text: b.text };

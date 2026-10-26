@@ -1,0 +1,25 @@
+[Unit]
+Description=Check the reviewed INFIRALS production Git branch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Environment=HOME=/root
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=INFIRALS_DEPLOY_PARENT_UNIT=infirals-deploy.service
+LoadCredentialEncrypted=git-passphrase:/etc/credstore.encrypted/infirals-git-passphrase
+ExecStart=/usr/bin/flock -n /run/lock/infirals-deploy.lock /usr/local/bin/node /usr/local/lib/infirals/oracle-deploy-access.mjs
+TimeoutStartSec=1800
+KillMode=control-group
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=read-only
+ProtectSystem=full
+ReadWritePaths=/etc/nginx/conf.d /etc/infirals/slots /etc/systemd/system
+MemoryMax=6G
+TasksMax=512
+StandardOutput=journal
+StandardError=journal

@@ -4,6 +4,6 @@
 .controls button { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:46px; min-width:98px; padding:7px 8px 7px 20px; border:1px solid var(--content-accent,#255b56); border-radius:999px; background:transparent; color:var(--content-accent,#255b56); font:800 13px/1.4 var(--font-guide),Arial,sans-serif; cursor:pointer; }
 .controls button > span { display:grid; place-items:center; flex-shrink:0; width:31px; height:31px; border-radius:50%; background:transparent; color:inherit; }
 .controls button:hover { background:color-mix(in srgb,var(--content-accent,#255b56) 10%,transparent); }
-.controls button[aria-pressed="true"] { background:color-mix(in srgb,var(--content-accent,#255b56) 10%,transparent); outline:2px solid var(--content-accent,#255b56); outline-offset:3px; }
+.controls button[aria-pressed="true"] { background:color-mix(in srgb,var(--content-accent,#255b56) 10%,transparent); }
 .controls button:focus-visible { outline:3px solid var(--content-accent,#255b56); outline-offset:4px; }
 .controls button:disabled { opacity:.65; cursor:wait; }

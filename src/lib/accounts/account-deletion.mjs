@@ -2,7 +2,7 @@ import 'server-only';
 
 export class AccountDeletionService {
  /** @param {import('../member-profile/repository.mjs').Repository} repository @param {import('@supabase/supabase-js').SupabaseClient} admin @param {{run:()=>Promise<unknown>}|null} emailDelivery */
- constructor(repository,admin,emailDelivery=null) {this.repository=repository;this.admin=admin;this.emailDelivery=emailDelivery;}
+ constructor(repository,admin,emailDelivery=null,storage=null) {this.repository=repository;this.admin=admin;this.emailDelivery=emailDelivery;this.storage=storage;}
  async deliverEmails() {try{return await this.emailDelivery?.run();}catch{return {retry:1};}}
  async call(subject,name,args=[]) {
   const allowed=['account_deletion_status','schedule_account_deletion','cancel_account_deletion','expedite_account_deletion','account_deletion_assets','retry_account_deletion'];
@@ -30,7 +30,7 @@ export class AccountDeletionService {
      const keys=await this.call(subject,'account_deletion_assets',[token]);
      const validKey=key=>typeof key==='string' && key.startsWith(subject+'/') && /^[0-9a-f-]{36}\.webp$/i.test(key.slice(subject.length+1));
      if (!Array.isArray(keys) || keys.some(key=>!validKey(key))) throw Error('INVALID_MANIFEST');
-     const all=new Set(keys),bucket=this.admin.storage.from('profile-media');
+     const all=new Set(keys),bucket=this.storage??this.admin.storage.from('profile-media');
      // Include orphaned objects in this owner's exact flat folder, without touching peers.
      for(let offset=0;;offset+=1000) {
       if(offset>=10000) throw Error('MANIFEST_LIMIT');

@@ -1,0 +1,28 @@
+[Unit]
+Description=INFIRALS website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infirals
+Group=infirals
+WorkingDirectory=/srv/infirals/releases/migration-20261026
+Environment=INFIRALS_CONFIG_FILE=/etc/infirals/production.json
+ExecStart=/usr/local/bin/node /srv/infirals/oracle-run.mjs start
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/infirals
+MemoryMax=3G
+TasksMax=256
+LimitNOFILE=8192
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

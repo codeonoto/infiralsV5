@@ -1,0 +1,8 @@
+{
+  "repository": "git@github.com:codeonoto/infiralsV5.git",
+  "branch": "codex/oracle-production",
+  "origin": "https://infirals.in",
+  "root": "/srv/infirals",
+  "buildRoot": "/srv/infirals-build",
+  "slots": { "blue": 3100, "green": 3101 }
+}

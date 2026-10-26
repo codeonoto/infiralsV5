@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily encrypted INFIRALS recovery snapshot
+
+[Timer]
+OnCalendar=*-*-* 20:30:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+Unit=infirals-backup.service
+
+[Install]
+WantedBy=timers.target

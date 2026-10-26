@@ -13,6 +13,6 @@ function redactMetricsUrl<T extends { url: string }>(event: T): T | null {
 }
 
 export function SiteInsights() {
-  if (process.env.NODE_ENV !== "production") return null;
+  if (process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_HOSTING_PLATFORM === "oracle") return null;
   return <><Analytics beforeSend={redactMetricsUrl}/><SpeedInsights beforeSend={redactMetricsUrl}/></>;
 }

@@ -44,6 +44,18 @@ export function GamePublisherLogoIcon({publisher,size=32,className}:{publisher:s
 }
 export const XboxLogoIcon = brandIcon(faXbox);
 export const PlaystationLogoIcon = brandIcon(faPlaystation);
+export function PlaystationDarkPngLogoIcon({ size = 18 }: { size?: number }) {
+  return <Image src="/assets/brand/playstation-dark.png" width={size} height={size} alt="" aria-hidden="true" unoptimized />;
+}
+export function XboxDarkPngLogoIcon({ size = 18 }: { size?: number }) {
+  return <Image src="/assets/brand/xbox-dark.png" width={size} height={size} alt="" aria-hidden="true" unoptimized />;
+}
+export function PlaystationColorPngLogoIcon({ size = 18 }: { size?: number }) {
+  return <Image src="/assets/brand/playstation-blue.png" width={size} height={size} alt="" aria-hidden="true" unoptimized />;
+}
+export function XboxColorPngLogoIcon({ size = 18 }: { size?: number }) {
+  return <Image src="/assets/brand/xbox-green.png" width={size} height={size} alt="" aria-hidden="true" unoptimized />;
+}
 // Font Awesome has no Riot/Epic marks; keep their supplied brand assets here too.
 export function RiotGamesLogoIcon({ size = 24 }: { size?: number }) {
   return <Image src="/assets/profile-design/platforms/riot-games.svg" width={size} height={size} alt="" aria-hidden="true" />;

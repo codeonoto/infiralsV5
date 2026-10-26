@@ -1,0 +1,108 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicBuildConfig,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
+const sha='a'.repeat(40);
+const files=['package-lock.json','next.config.ts','tests/profile-disk-storage.test.mjs'];
+const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join('');
+const target={repository:'git@github.com:codeonoto/infiralsV5.git',branch:'codex/oracle-production',origin:'https://infirals.in',root:'/srv/infirals',buildRoot:'/srv/infirals-build',slots:{blue:3100,green:3101}};
+test('deploy target is confined to the reviewed production branch and fixed local slots',()=>{
+  assert.equal(validateConfig(target),target);
+  for(const changes of [{branch:'main'},{repository:'git@github.com:attacker/repo.git'},{root:'/'},{slots:{blue:22,green:443}}])assert.throws(()=>validateConfig({...target,...changes}));
+  assert.throws(()=>upstreamText(22,sha));assert.throws(()=>upstreamText(3100,'bad; arbitrary nginx;'));
+});
+test('archives cannot import private/generated paths, symlinks or submodules',()=>{
+  assert.deepEqual(validateGitEntries(entries),files);
+  for(const filename of ['../outside','src/../../outside','.env.local','config/private.key','output/media.enc','node_modules/a.js','src\\outside'])assert.throws(()=>validateGitEntries(entries+'100644 blob '+sha+'\t'+filename+'\0'));
+  for(const mode of ['120000 blob','160000 commit'])assert.throws(()=>validateGitEntries(entries+mode+' '+sha+'\tpublic/escape\0'));
+  assert.throws(()=>validateGitEntries(''));
+});
+test('build process receives public configuration without runtime credentials',()=>{
+  const config={NEXT_PUBLIC_SUPABASE_URL:'https://example.supabase.co',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic-public-key'};
+  assert.equal(publicBuildConfig(config,sha).DEPLOYMENT_VERSION,sha);
+  assert.equal(publicBuildConfig(config,sha).NEXT_PUBLIC_HOSTING_PLATFORM,'oracle');
+  assert.throws(()=>publicBuildConfig({...config,SUPABASE_SECRET_KEY:'synthetic-private-key'},sha));
+  assert.throws(()=>publicBuildConfig(config,'not-a-sha'));
+});
+test('trusted parent checks reject build-owned, writable, symlinked and redirected ancestors',()=>{
+  const directory='/srv/infirals-build/releases';
+  const safe={uid:0,mode:0o40750,isDirectory:()=>true,isSymbolicLink:()=>false};
+  const inspected=[];
+  const options={stat:filename=>{inspected.push(filename);return safe;},realpath:filename=>filename};
+  assertTrustedParents(directory,options);
+  assert.deepEqual(inspected,['/','/srv','/srv/infirals-build',directory]);
+  for(const unsafe of [{uid:1001},{mode:0o40770},{mode:0o40757},{isSymbolicLink:()=>true},{isDirectory:()=>false}]) {
+    assert.throws(()=>assertTrustedParents(directory,{...options,stat:filename=>filename==='/srv/infirals-build'?{...safe,...unsafe}:safe}),/TRUSTED_PARENT_UNSAFE/);
+  }
+  assert.throws(()=>assertTrustedParents(directory,{...options,realpath:filename=>filename==='/srv'?'/tmp':filename}),/TRUSTED_PARENT_UNSAFE/);
+  assert.throws(()=>assertTrustedParents('/srv/../tmp',options),/TRUSTED_PARENT_PATH_INVALID/);
+});
+test('rollback requires the saved slot, path, service and release manifest to identify the same release',()=>{
+  const saved={sha,release:'/srv/infirals/releases/1793000000-'+sha,port:3101,service:'infirals-slot@green'};
+  assert.equal(validateSavedRelease(saved,'green',{sha}),saved);
+  for(const changes of [{sha:'b'.repeat(40)},{port:3100},{service:'infirals-slot@blue'},{release:'/srv/infirals/releases/1793000000-'+'b'.repeat(40)}])assert.throws(()=>validateSavedRelease({...saved,...changes},'green',{sha}));
+  assert.throws(()=>validateSavedRelease(saved,'green',{sha:'b'.repeat(40)}));
+  const legacy={sha:'migration-20261026',release:'/srv/infirals/releases/migration-20261026',port:3100,service:'infirals'};
+  assert.equal(validateSavedRelease(legacy,'blue',{sha:legacy.sha}),legacy);
+  assert.throws(()=>validateSavedRelease({...legacy,service:'infirals-slot@blue'},'blue',{sha:legacy.sha}));
+});
+function transaction(failAt) {
+  const calls=[];
+  const operations=Object.fromEntries(['prepare','verifyCandidate','productionCandidate','switchUpstream','verifyLive','restoreUpstream','stopCandidate','commitState','drainPrevious'].map(name=>[name,async()=>{calls.push(name);if(name===failAt)throw Error(name);} ]));
+  return {calls,run:()=>releaseTransaction(operations)};
+}
+test('failed build or candidate checks never switch production or stop the old release',async()=>{
+  for(const stage of ['prepare','verifyCandidate','productionCandidate']) {
+    const flow=transaction(stage);await assert.rejects(flow.run(),new RegExp(stage));
+    assert.equal(flow.calls.includes('switchUpstream'),false);assert.equal(flow.calls.includes('commitState'),false);assert.equal(flow.calls.includes('drainPrevious'),false);assert.equal(flow.calls.at(-1),'stopCandidate');
+  }
+});
+test('partial upstream switch or failed live health restores routing before stopping the candidate',async()=>{
+  for(const stage of ['switchUpstream','verifyLive','commitState']) {
+    const flow=transaction(stage);await assert.rejects(flow.run(),new RegExp(stage));
+    assert.deepEqual(flow.calls.slice(-2),['restoreUpstream','stopCandidate']);assert.equal(flow.calls.includes('drainPrevious'),false);
+  }
+});
+test('previous slot drains only after the healthy release is committed; drain failure keeps the healthy release',async()=>{
+  const success=transaction();assert.deepEqual(await success.run(),{deployed:true,drainFailed:false});
+  assert.deepEqual(success.calls.slice(-3),['verifyLive','commitState','drainPrevious']);
+  const drain=transaction('drainPrevious');assert.deepEqual(await drain.run(),{deployed:true,drainFailed:true});assert.equal(drain.calls.includes('restoreUpstream'),false);assert.equal(drain.calls.includes('stopCandidate'),false);
+});
+test('failed candidate cannot overwrite the saved rollback configuration or boot enablement',async()=>{
+  for(const failAt of ['prepare','verifyCandidate','productionCandidate','switchUpstream','verifyLive','commitState']) {
+    const oldSha='b'.repeat(40),oldSlot={release:'/old-release',sha:oldSha,port:3101,candidate:false};
+    const before={slot:structuredClone(oldSlot),boot:{old:true,candidate:false},routing:'old',running:{old:true,candidate:false},saved:{active:'old'}};
+    const machine=structuredClone(before),calls=[];
+    const step=(name,operation)=>async()=>{calls.push(name);operation?.();if(failAt===name)throw Error(name);};
+    await assert.rejects(releaseTransaction({
+      prepare:step('prepare',()=>{machine.slot={release:'/failed-release',sha,port:3101,candidate:true};machine.running.candidate=true;}),
+      verifyCandidate:step('verifyCandidate'),productionCandidate:step('productionCandidate',()=>{machine.slot.candidate=false;}),
+      switchUpstream:step('switchUpstream',()=>{machine.routing='candidate';}),verifyLive:step('verifyLive'),
+      // Model failure after enabling the new service but before persisting state.
+      commitState:step('commitState',()=>{machine.boot.candidate=true;}),
+      restoreUpstream:step('restoreUpstream',()=>{machine.routing=before.routing;}),
+      stopCandidate:step('stopCandidate',()=>{machine.running.candidate=false;}),
+      restoreCandidateState:step('restoreCandidateState',()=>{machine.slot=structuredClone(before.slot);}),
+      restoreBootState:step('restoreBootState',()=>{machine.boot=structuredClone(before.boot);}),
+      drainPrevious:step('drainPrevious',()=>{machine.running.old=false;machine.boot.old=false;})
+    }),new RegExp(failAt));
+    assert.deepEqual(machine,before,failAt);
+    assert.deepEqual(calls.slice(-3),['stopCandidate','restoreCandidateState','restoreBootState']);
+    assert.equal(calls.includes('drainPrevious'),false);
+  }
+});
+test('all cleanup operations run after a stop failure, but failed routing recovery keeps the live candidate running',async()=>{
+  const calls=[];
+  await assert.rejects(releaseTransaction({
+    prepare:async()=>{throw Error('build');},stopCandidate:async()=>{calls.push('stop');throw Error('stop');},
+    restoreCandidateState:async()=>{calls.push('config');},restoreBootState:async()=>{calls.push('boot');}
+  }),AggregateError);
+  assert.deepEqual(calls,['stop','config','boot']);
+  // Force the initial failure at live verification, then fail routing recovery.
+  const recovery=[];
+  const noop=async()=>{};
+  await assert.rejects(releaseTransaction({prepare:noop,verifyCandidate:noop,productionCandidate:noop,switchUpstream:noop,
+    verifyLive:async()=>{throw Error('live');},restoreUpstream:async()=>{throw Error('routing');},
+    stopCandidate:async()=>{recovery.push('stop');},restoreCandidateState:async()=>{recovery.push('config');},restoreBootState:async()=>{recovery.push('boot');},commitState:noop,drainPrevious:noop
+  }),/routing/);
+  assert.deepEqual(recovery,[]);
+});

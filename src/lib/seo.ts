@@ -29,6 +29,36 @@ export function breadcrumbSchema(items: Breadcrumb[]) {
   };
 }
 
+export function collectionSchema(collection: {
+  path: string;
+  name: string;
+  description: string;
+  items: { path: string; title: string }[];
+}) {
+  const url = absoluteSiteUrl(collection.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: collection.name,
+    description: collection.description,
+    inLanguage: "en",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListUnordered",
+      numberOfItems: collection.items.length,
+      itemListElement: collection.items.map(item => ({
+        "@type": "WebPage",
+        "@id": absoluteSiteUrl(item.path),
+        url: absoluteSiteUrl(item.path),
+        name: item.title,
+      })),
+    },
+  };
+}
+
 export function articleSchema(article: ArticleInput) {
   const url = absoluteSiteUrl(article.path);
   return {

@@ -8,11 +8,12 @@
 .content :is(h2,h3,section[id]) { scroll-margin-top:135px; }
 .content select { font:inherit; min-height:44px; max-width:100%; border:1px solid #8ba99b; border-radius:12px; background:#fff; color:#255b56; padding:8px; }
 .content time { overflow-wrap:anywhere; }
-.content .newsCatalog { min-width:0; padding:0; background:transparent; }
+.content .newsCatalog { min-width:0; padding:0; background:transparent; grid-column:1 / -1; }
 .content .newsCatalog>div { padding-inline:0; }
-.content .newsCatalog [class*="cardGrid"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.content .newsCatalog [class*="cardGrid"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .content .readLink { color:#fff; }
-@media(max-width:700px) { .content .newsCatalog [class*="cardGrid"] { grid-template-columns:1fr; } }
+@media(max-width:1000px) { .content .newsCatalog [class*="cardGrid"] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .content .newsCatalog [class*="cardGrid"] { grid-template-columns:1fr; } }
 .content [class*="hero"]>figure,.content [class*="hero"]>figure>picture { height:100%; }
 .content [class*="hero"]>figure>picture>img { width:100%; height:100%; object-fit:cover; }
 .content [class*="hero"]>figure>figcaption { position:absolute; bottom:58px; left:24px; padding:6px; background:#fffffff0; font-size:11px; }
@@ -321,3 +322,47 @@
 @media(max-width:600px) { .content .readingBody > .articleIllustration { margin:24px 0 30px; } }
 
 .bmsdVisual { transform:translateY(-65px); } @media(max-width:850px) { .bmsdVisual { transform:none; } }
+
+.content .infoFigure { position:relative; height:100%; }
+.content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .infoFigure picture>img { object-position:50% 15%; }
+.content .imageCreditInfo.imageCreditInfo { position:absolute; z-index:2; bottom:58px; right:18px; left:auto; padding:0; background:transparent; margin:0; }
+.imageCreditInfo summary { display:grid; place-items:center; width:44px; height:44px; list-style:none; cursor:pointer; border:1px solid #ffffffb3; border-radius:50%; color:#171717; background:#fffdf4; }
+.imageCreditInfo summary::-webkit-details-marker { display:none; }
+.imageCreditInfo summary:hover { background:#ffdf37; }
+.imageCreditInfo summary:focus-visible { outline:3px solid #ffdf37; outline-offset:3px; }
+.imageCreditInfo details>div { position:absolute; bottom:54px; right:0; width:max-content; max-width:min(250px,75vw); padding:12px 16px; border:1px solid #ddce91; border-radius:10px; color:#312a0e; background:#fffced; font:13px/1.5 Arial,Helvetica,sans-serif; }
+.imageCreditInfo details>div p { margin:0; }
+.content .platformName { display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
+.content .platformName img { width:18px; height:18px; object-fit:contain; align-self:center; transform:translateY(2px); }
+.content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .readingBody.readingBody>h2 { margin-top:64px; padding-top:0; }
+.content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .articleTheme [class*="chapter"]::before { background:#f3c600; }
+:global(body):has(main.content[data-article-id="N-GAME-MW4-LAUNCH-20261022"]) :global(.reference-header.site-header .reference-register) { background:#ffd029; color:#282205; }
+.content .topicCard[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .readLink.readLink { background:#ffd029; color:#282205; }
+@media(max-width:600px) {
+  .content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .readingBody.readingBody>h2 { margin-top:48px; }
+}
+.content[data-article-id="N-GAME-PBZ-20261022"] .readingBody.readingBody>h2 { margin-top:64px; padding-top:0; }
+.content[data-article-id="N-GAME-PBZ-20261022"] .infoFigure picture>img { object-position:68% 30%; }
+@media(max-width:600px) {
+  .content[data-article-id="N-GAME-PBZ-20261022"] .readingBody.readingBody>h2 { margin-top:48px; }
+}
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable { border-color:var(--content-line); background:var(--content-surface); box-shadow:none; scrollbar-color:var(--content-line) var(--content-surface); }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable caption { background:var(--content-soft); color:var(--content-ink); border-color:var(--content-line); }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable :is(th,td) { border-color:var(--content-line); }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable thead th { background:var(--content-soft); }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable tbody tr:nth-child(even) { background:#edf3f2; }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable tbody tr:hover { background:#e1eceb; }
+
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable caption { text-align:center; padding:7px 14px; line-height:1.4; }
+.content[data-article-id="N-GAME-PBZ-20261022"] .dataTable thead th { text-align:center; }
+
+/* Owner article defaults: space between prose and the next section. */
+.content .articleTheme .readingBody.readingBody > h2 { margin-top:64px; margin-bottom:20px; }
+/* Owner-cropped PMGO originals retain their entire composition. */
+.content[data-article-id^="N-ES-PMGO-S2-"] .articleCover { width:100%; height:auto; overflow:hidden; }
+.content[data-article-id^="N-ES-PMGO-S2-"] .articleCover > figure,
+.content[data-article-id^="N-ES-PMGO-S2-"] .articleCover > figure > picture { width:100%; height:auto; margin:0; }
+.content[data-article-id^="N-ES-PMGO-S2-"] .articleCover > figure > picture > img { display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; }
+.content .topicCard[data-article-id^="N-ES-PMGO-S2-"] .coverMedia { aspect-ratio:3.1; }
+.content .topicCard[data-article-id^="N-ES-PMGO-S2-"] .coverMedia img { width:100%; height:100%; object-fit:cover; object-position:50% 100%; }
+@media(max-width:600px) { .content .articleTheme .readingBody.readingBody > h2 { margin-top:48px; } }

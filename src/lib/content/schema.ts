@@ -5,6 +5,7 @@ export type ContentRecord = {
   id: string; revision: number; kind: ContentKind; format: ContentFormat; topic: ContentTopic; slug: string; canonicalPath: string;
   language: "en"; audience: "beginner"; region: string;
   title: string; summary: string; body: Block[];
+  coverageDate?: string; shortTitle?: string; shortSummary?: string;
   contributors: { name: string; role: "writer" | "researcher" | "tester" | "editor"; profile: string | null; consent: boolean; identityRef: string }[];
   state: "draft" | "review" | "approved" | "published" | "correction" | "withdrawn";
   createdAt: string | null; reviewedAt: string | null; approvedAt: string | null; publishedAt: string | null; updatedAt: string | null;

@@ -10,6 +10,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { Repository } from "./repository.mjs";
 import { Media } from "./media.mjs";
+import { DiskProfileStorage } from "./disk-storage.mjs";
 import { ProfileApi, testModeration } from "./api.mjs";
 import { createModeration } from "./moderation.mjs";
 import { json } from "./errors.mjs";
@@ -46,7 +47,9 @@ function boundary() {
       }
     } catch { /* Configuration failure becomes the existing bounded 503. */ }
   }
-  const storage = enabled && secret && authURL ? createStorageClient(authURL, secret, {
+  const storage = enabled && process.env.MEMBER_PROFILE_STORAGE_BACKEND === "disk"
+    ? new DiskProfileStorage(process.env.MEMBER_PROFILE_MEDIA_ROOT)
+    : enabled && secret && authURL ? createStorageClient(authURL, secret, {
     auth: { persistSession: false, autoRefreshToken: false },
   }).storage.from("profile-media") : null;
   // Live uploads stay unavailable until an approved policy and moderation adapter exist.
@@ -83,7 +86,7 @@ export function accountDeletions() {
  if(!repository||!url||!secret||process.env.MEMBER_PROFILE_AUTH_URL!==url)throw new Error("SERVICE_UNAVAILABLE");
  const admin=createStorageClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.timeout(15000)})}});
  const emailDelivery=process.env.ACCOUNT_EMAIL_OUTBOX_ENABLED==="true"?new AccountEmailDelivery(repository):null;
- deletionService=new AccountDeletionService(repository,admin,emailDelivery);
+ deletionService=new AccountDeletionService(repository,admin,emailDelivery,boundary().media.storage);
  startAccountDeletionWorker(deletionService,()=>repository.pruneNotifications());
  return deletionService;
 }

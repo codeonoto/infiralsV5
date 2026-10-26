@@ -8,6 +8,7 @@ export type LegalSection = {
 
 export type LegalDocument = {
   title: string;
+  updatedAt?: string;
   introduction: string[];
   sections: LegalSection[];
 };
@@ -185,6 +186,7 @@ export const termsDocument: LegalDocument = {
 
 export const privacyDocument: LegalDocument = {
   "title": "Privacy & cookies",
+  "updatedAt": "2026-10-26",
   "introduction": [
     "This notice explains how INFIRALS handles information when you browse the website, create an account, use a member profile, connect another service or request launch announcements. It also explains the choices available for cookies and browser storage.",
     "Some profile information is public, while account and security records are private. Read the visibility information below before adding content. For a privacy request, contact official@infirals.in; for account or profile assistance, contact help@infirals.in."
@@ -233,7 +235,7 @@ export const privacyDocument: LegalDocument = {
       "title": "Images, music and external media",
       "paragraphs": [
         "Profile images are processed for display and storage limits. The upload pipeline normalises supported images and removes embedded metadata before delivery. Automated screening may send the processed image to OpenAI for content-safety assessment. Do not upload an image you are not entitled to share or include unnecessary sensitive information in an image.",
-        "Profile media is stored in a private storage bucket and delivered through access checks. An image attached to a public profile may still be displayed to visitors who are permitted to view that profile. Private storage does not make content shown publicly confidential.",
+        "Profile media is stored privately on our Oracle Cloud server and delivered through access checks. An image attached to a public profile may still be displayed to visitors who are permitted to view that profile. Private storage does not make content shown publicly confidential.",
         "A music link or external player can contact the selected media provider, including services such as Spotify, YouTube, SoundCloud, JioSaavn or Audius where supported. Loading a preview or playing media may share your IP address, browser information and requested track or video with that provider. The provider may apply its own cookies, account settings or regional restrictions. Our cookie controls do not control storage on a separate provider’s website."
       ]
     },
@@ -260,7 +262,7 @@ export const privacyDocument: LegalDocument = {
       "id": "profile-access",
       "title": "Profile access, providers and requests",
       "paragraphs": [
-        "Supabase supports account authentication, database records and private media storage. The prepared image-moderation adapter uses OpenAI to assess normalized uploaded image content before it is accepted; it does not send your date of birth, email or account identity with that image request. Provider processing terms and any international transfers must be reviewed before activating this release.",
+        "Supabase supports account authentication and database records. Oracle Cloud stores uploaded profile images privately. The image-moderation adapter uses OpenAI to assess normalized uploaded image content before it is accepted; it does not send your date of birth, email or account identity with that image request. Provider processing terms and any international transfers must be reviewed before activating this release.",
         "Operational access is limited to the people and service credentials needed to operate the service and review requests. The current INFIRALS owner handles support, moderation and incidents. Planned event or staff reviewers should receive an eligibility result where possible rather than unrestricted access to your full date of birth.",
         "Request a date-of-birth correction or report unsafe profile content at help@infirals.in. Privacy access, correction, deletion and consent-withdrawal requests can be sent to official@infirals.in. We may need to confirm that you control the relevant account. Do not send passwords, verification codes or identity documents with an initial request.",
         "Saved profile data, normalized media and retry receipts are retained to operate the profile and recover interrupted changes. A production retention and deletion schedule, including protected recovery copies and any required records, is still being reviewed before release. We do not promise immediate erasure from every backup. Required guardian consent and other applicable age safeguards are separate from agreeing to this notice; a public launch remains subject to that review."
@@ -412,7 +414,7 @@ export const privacyDocument: LegalDocument = {
       "id": "providers",
       "title": "Service providers and external destinations",
       "paragraphs": [
-        "Vercel hosts the website. Supabase provides account authentication, database services and profile-media storage. Cloudflare provides the notification service, its subscriber database, security checks and scheduled account-deletion invocation. Resend delivers application emails. OpenAI may process normalised profile images for automated content screening.",
+        "Oracle Cloud hosts the website and uploaded profile media. Supabase provides account authentication and database services. Earlier media copies remain in private Supabase storage during the migration, and the previous Vercel deployment remains available for rollback. Cloudflare provides the notification service, its subscriber database, security checks and scheduled account-deletion invocation. Resend delivers application emails. OpenAI may process normalised profile images for automated content screening.",
         "Service providers process information needed to deliver and secure their functions. Information may be processed in countries where a provider operates its infrastructure or support services. We do not represent every provider as storing all information in a single country.",
         "External identity, catalog and media services receive the information needed when you choose their features. Review their privacy notices and authorisation screens. INFIRALS does not control their independent processing, cookies or account policies."
       ],
@@ -432,6 +434,10 @@ export const privacyDocument: LegalDocument = {
         {
           "label": "Vercel privacy policy",
           "href": "https://vercel.com/legal/privacy-policy"
+        },
+        {
+          "label": "Oracle services privacy policy",
+          "href": "https://www.oracle.com/legal/privacy/services-privacy-policy/"
         },
         {
           "label": "Supabase privacy policy",
@@ -455,7 +461,7 @@ export const privacyDocument: LegalDocument = {
       "id": "third-parties",
       "title": "Analytics, advertising and third-party content",
       "paragraphs": [
-        "We use Vercel Web Analytics to understand page visits and Vercel Speed Insights to measure website performance. These tools report traffic and performance statistics without installing analytics cookies. The cookie preference controls optional notification memory; it does not switch off these cookie-free measurements. We do not use advertising cookies or enable open and click tracking for notification emails.",
+        "Vercel Web Analytics and Speed Insights are disabled on the Oracle-hosted website. The cookie preference controls optional notification memory. We do not use advertising cookies or enable open and click tracking for notification emails.",
         "Metrics can include the public page path, referral information, browser and device type, approximate country, and performance measurements. We remove query parameters and URL fragments from reported page URLs and exclude notification confirmation and unsubscribe pages. We do not send notification email addresses or confirmation tokens as custom analytics events.",
         "External social links and third-party media operate under the destination provider's own privacy practices. Visiting a creator channel, joining Discord or activating external media may involve that provider's cookies or account settings. The INFIRALS preference dialog does not control cookies saved by a separate website."
       ]

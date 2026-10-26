@@ -21,7 +21,7 @@ export function BlogCatalog() {
   const topics = ["All", ...new Set(blogPosts.map(post => post.topic))];
   const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = blogPosts.filter(post => words.every(word => (post.title + " " + post.excerpt + " " + post.topic + " " + post.author).toLowerCase().includes(word)));
-  const posts = matches.filter(post => (topic === "All" || post.topic === topic) && (format === "All" || post.format === format)).sort((a, b) => sort === "title" ? a.title.localeCompare(b.title) : b.published.localeCompare(a.published));
+  const posts = matches.filter(post => (topic === "All" || post.topic === topic) && (format === "All" || post.format === format)).sort((a, b) => sort === "title" ? a.title.localeCompare(b.title) : Date.parse(b.published) - Date.parse(a.published) || a.slug.localeCompare(b.slug));
   const reset = () => { setSearch(""); setTopic("All"); setFormat("All"); setSort("latest"); field.current?.focus(); };
   return <section id="blog-library" className={h.library + " " + c.catalog} aria-label="Blog library"><div className={h.sectionInner}>
     <div className={h.sectionHeading}><div><span className={h.eyebrow}>The blog</span><h2>Find your next read.</h2></div></div>

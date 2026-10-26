@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { ArticleVideo } from "./article-video";
+import { InfoIcon } from "@phosphor-icons/react/dist/ssr";
 import { ArticleText } from "./article-text";
 import { Fragment, type ReactNode } from "react";
 import type { Block, ContentCard, PublicArticle, PublicMedia } from "@/lib/content/types";
@@ -10,8 +12,8 @@ import { articleSubheading } from "@/lib/content/headings";
 import s from "../dev/content-c1/content-prototype.module.css";
 import c from "./content.module.css";
 
-export function ContentImage({ media, priority = false }: { media: PublicMedia; priority?: boolean }) {
-  return <figure><picture>{media.mobileSrc && <source media="(max-width:600px)" srcSet={media.mobileSrc} />}<Image src={media.src} width={media.width} height={media.height} alt={media.alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} unoptimized /></picture>{(media.caption || media.credit) && <figcaption>{media.caption} {media.credit}</figcaption>}</figure>;
+export function ContentImage({ media, priority = false, creditMode = "caption" }: { media: PublicMedia; priority?: boolean; creditMode?: "caption" | "info" | "none" }) {
+  return <figure className={creditMode === "info" ? c.infoFigure : undefined}><picture>{media.mobileSrc && <source media="(max-width:600px)" srcSet={media.mobileSrc} />}<Image src={media.src} width={media.width} height={media.height} alt={media.alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} unoptimized /></picture>{creditMode !== "none" && (media.caption || media.credit) && (creditMode === "info" ? <figcaption className={c.imageCreditInfo}><details><summary aria-label="Image credit"><InfoIcon size={22} aria-hidden="true" /></summary><div>{media.caption && <p>{media.caption}</p>}{media.credit && <p>{media.credit}</p>}</div></details></figcaption> : <figcaption>{media.caption} {media.credit}</figcaption>)}</figure>;
 }
 export type ContentSlots = { replace?: Partial<Record<number, ReactNode>>; after?: Partial<Record<number, ReactNode>> };
 export function ContentBlocks({ article, slots }: { article: PublicArticle; slots?: ContentSlots }) {
@@ -22,6 +24,7 @@ function ContentBlock({ block: b, article }: { block: Block; article: PublicArti
   const text = (value: string, fullName = false) => <TeamText text={value} enabled={teams} fullName={fullName} />;
   const prose = (value: string) => <ArticleText text={value} teams={teams} />;
   switch (b.type) {
+    case "video": return <ArticleVideo videoId={b.videoId} title={b.title} />;
     case "paragraph": return <p>{b.text.map((t, i) => t.href ? <a key={i} href={t.href}>{prose(t.text)}</a> : <span key={i}>{prose(t.text)}</span>)}</p>;
     case "heading": return b.level === 2 ? <h2 id={b.id}>{article.kind === "news" && <span className={c.sectionNumber}>{article.body.filter(item => item.type === "heading" && item.level === 2).indexOf(b) + 1}.</span>}{text(b.title)}</h2> : <h3 id={b.id}>{text(articleSubheading(article, b).title)}</h3>;
     case "step": return <section id={b.id}><h2>{text(b.title)}</h2><p>{prose(b.text)}</p></section>;
@@ -36,7 +39,7 @@ function ContentBlock({ block: b, article }: { block: Block; article: PublicArti
 export function RelatedReading({ cards }: { cards: ContentCard[] }) {
   return cards.length ? <section id="related"><h2>Related reading</h2><div className={c.readingCards}>{cards.map(card => <ContentCardView key={card.id} card={card} />)}</div></section> : null;
 }
-export function ArticleReferences({ article }: { article: PublicArticle }) {
+export function ArticleReferences({ article, showRelated = true }: { article: PublicArticle; showRelated?: boolean }) {
   const teams = article.kind === "news";
-  return <><section id="sources"><h2>Sources &amp; evidence</h2><p><ArticleText text={article.evidence.disclosure} teams={teams} /></p>{article.evidence.testedVersions.length > 0 && <p>Tested versions: <ArticleText text={article.evidence.testedVersions.join(", ")} /></p>}{article.evidence.lastVerifiedAt && <p className={c.verifiedDate}>Last verified: <time dateTime={article.evidence.lastVerifiedAt}>{formatContentDateTime(article.evidence.lastVerifiedAt)}</time></p>}<ul className={c.sourceList}>{article.sources.map(source => <li key={source.id}><a href={source.url}><TeamText text={source.title} enabled={teams} /></a> <span>({source.publisher})</span></li>)}</ul></section>{article.corrections.length > 0 && <section id="corrections"><h2>Corrections</h2>{article.corrections.map((correction, i) => <div key={i}><time dateTime={correction.at}>{formatContentDateTime(correction.at)}</time><p><ArticleText text={correction.what} teams={teams} /></p><p><ArticleText text={correction.why} teams={teams} /></p><ul className={c.sourceList}>{correction.sourceIds.map(id => { const source = article.sources.find(s => s.id === id); return source ? <li key={id}><a href={source.url}>{source.title}</a></li> : null; })}</ul></div>)}</section>}<RelatedReading cards={article.related} />{article.community && <p><a href={article.community.url}>{article.community.label}</a></p>}</>;
+  return <><section id="sources"><h2>Sources &amp; evidence</h2><p><ArticleText text={article.evidence.disclosure} teams={teams} /></p>{article.evidence.testedVersions.length > 0 && <p>Tested versions: <ArticleText text={article.evidence.testedVersions.join(", ")} /></p>}{article.evidence.lastVerifiedAt && <p className={c.verifiedDate}>Last verified: <time dateTime={article.evidence.lastVerifiedAt}>{formatContentDateTime(article.evidence.lastVerifiedAt)}</time></p>}<ul className={c.sourceList}>{article.sources.map(source => <li key={source.id}><a href={source.url}><TeamText text={source.title} enabled={teams} /></a> <span>({source.publisher})</span></li>)}</ul></section>{article.corrections.length > 0 && <section id="corrections"><h2>Corrections</h2>{article.corrections.map((correction, i) => <div key={i}><time dateTime={correction.at}>{formatContentDateTime(correction.at)}</time><p><ArticleText text={correction.what} teams={teams} /></p><p><ArticleText text={correction.why} teams={teams} /></p><ul className={c.sourceList}>{correction.sourceIds.map(id => { const source = article.sources.find(s => s.id === id); return source ? <li key={id}><a href={source.url}>{source.title}</a></li> : null; })}</ul></div>)}</section>}{showRelated && <RelatedReading cards={article.related} />}{article.community && <p><a href={article.community.url}>{article.community.label}</a></p>}</>;
 }

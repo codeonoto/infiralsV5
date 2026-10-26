@@ -17,6 +17,7 @@
   --content-ink:#273b4b;
   --content-muted:#526574;
 }
+.theme[data-topic="games"], :global(body):has(main.theme[data-topic="games"]), :global(html):has(main.theme[data-topic="games"]),
 .theme[data-topic="esports"], :global(body):has(main.theme[data-topic="esports"]), :global(html):has(main.theme[data-topic="esports"]) {
   --content-accent:#9d4935;
   --content-accent-hover:#7d3525;
@@ -36,4 +37,44 @@
 }
 .theme[data-topic="education"], :global(body):has(main.theme[data-topic="education"]), :global(html):has(main.theme[data-topic="education"]) {
   --content-accent:#956322; --content-accent-hover:#704713; --content-soft:#f6dfb7; --content-surface:#fffaf2; --content-line:#d8b57b; --content-ink:#4e3e2c; --content-muted:#76654f;
+}
+
+/* Owner-selected MW4 yellow, scoped to this article and its listing card. */
+.theme[data-article-id^="N-ES-PMGO-S2-"],
+:global(body):has(main.theme[data-article-id^="N-ES-PMGO-S2-"]),
+:global(html):has(main.theme[data-article-id^="N-ES-PMGO-S2-"]) {
+  --content-accent:#922333;
+  --content-accent-hover:#701725;
+  --content-soft:#f2d9dc;
+  --content-surface:#fff7f6;
+  --content-line:#cd9ba2;
+  --content-ink:#44292e;
+  --content-muted:#71565c;
+}
+.theme[data-article-id="N-GAME-MW4-LAUNCH-20261022"],
+:global(body):has(main.theme[data-article-id="N-GAME-MW4-LAUNCH-20261022"]),
+:global(html):has(main.theme[data-article-id="N-GAME-MW4-LAUNCH-20261022"]) {
+  --content-accent:#786000;
+  --content-accent-hover:#594700;
+  --content-soft:#fff09c;
+  --content-surface:#fffced;
+  --content-line:#d7bc4d;
+  --content-ink:#312a0e;
+  --content-muted:#6a5b2f;
+}
+/* Match the existing Guide typography, with the banner's muted steel palette. */
+.theme[data-article-id="N-GAME-PBZ-20261022"],
+:global(body):has(main.theme[data-article-id="N-GAME-PBZ-20261022"]),
+:global(html):has(main.theme[data-article-id="N-GAME-PBZ-20261022"]) {
+  --content-accent:#365960;
+  --content-accent-hover:#27434a;
+  --content-soft:#dce8e8;
+  --content-surface:#f6f9f8;
+  --content-line:#a2b8b9;
+  --content-ink:#243b3f;
+  --content-muted:#52676b;
+}
+
+.theme[data-topic="valorant"], :global(body):has(main.theme[data-topic="valorant"]), :global(html):has(main.theme[data-topic="valorant"]) {
+  --content-accent:#8d354e; --content-accent-hover:#6a2539; --content-soft:#f2dce5; --content-surface:#fff8fb; --content-line:#cfa4b3; --content-ink:#412c36; --content-muted:#735c67;
 }

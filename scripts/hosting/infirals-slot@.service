@@ -1,0 +1,27 @@
+[Unit]
+Description=INFIRALS application slot %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infirals
+Group=infirals
+WorkingDirectory=/srv/infirals
+ExecStart=/usr/local/bin/node /usr/local/lib/infirals/oracle-deploy-slot.mjs %i
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/infirals/shared/profile-media /srv/infirals/releases
+MemoryMax=3G
+TasksMax=256
+LimitNOFILE=8192
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

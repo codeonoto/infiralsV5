@@ -1,0 +1,519 @@
+{
+  "event": "PUBG MOBILE Global Open 2026 Season 2",
+  "checkedAt": "2026-10-22T18:10:53.026Z",
+  "sourceA": "https://www.sportsdunia.com/esports/pubg-mobile-pmgo-2026-season-2-group-a-points-table",
+  "sourceA2": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/standings",
+  "sourceB": "https://www.sportsdunia.com/esports/pubg-mobile-pmgo-2026-season-2-group-b-points-table",
+  "sourceB2": "https://www.talkesport.com/mobile-gaming/defending-champions-4thrives-eliminated-from-pmgo-2026-season-2-on-home-turf/",
+  "sourceC": "https://www.youtube.com/live/IZnmvmkP5pY",
+  "flagNotes": "Tournament representation flags, not player nationality. Royall displayed neutral in supplied official broadcast; Team NEXT country awaits verification and uses neutral marker. Do not infer a flag from qualifier region.",
+  "days": [
+    {
+      "key": "day1",
+      "day": 1,
+      "date": "2026-10-20",
+      "stage": "GROUP A",
+      "qualifiers": 6,
+      "rows": [
+        {
+          "code": "S2G",
+          "name": "S2G Esports",
+          "country": "tr",
+          "matches": 6,
+          "wins": 0,
+          "placement": 17,
+          "eliminations": 43,
+          "total": 60
+        },
+        {
+          "code": "BTR",
+          "name": "Bigetron by Vitality",
+          "country": "id",
+          "matches": 6,
+          "wins": 1,
+          "placement": 22,
+          "eliminations": 37,
+          "total": 59
+        },
+        {
+          "code": "HORAA",
+          "name": "Horaa Esports",
+          "country": "np",
+          "matches": 6,
+          "wins": 1,
+          "placement": 13,
+          "eliminations": 40,
+          "total": 53
+        },
+        {
+          "code": "INF",
+          "name": "INFLUENCE RAGE",
+          "country": "br",
+          "matches": 6,
+          "wins": 1,
+          "placement": 18,
+          "eliminations": 34,
+          "total": 52
+        },
+        {
+          "code": "not",
+          "name": "OLD NOT",
+          "country": "uz",
+          "matches": 6,
+          "wins": 1,
+          "placement": 19,
+          "eliminations": 28,
+          "total": 47
+        },
+        {
+          "code": "AKG",
+          "name": "AK Gold Esports",
+          "country": "id",
+          "matches": 6,
+          "wins": 0,
+          "placement": 14,
+          "eliminations": 28,
+          "total": 42
+        },
+        {
+          "code": "4K",
+          "name": "4K Esports",
+          "country": "iq",
+          "matches": 6,
+          "wins": 1,
+          "placement": 13,
+          "eliminations": 27,
+          "total": 40
+        },
+        {
+          "code": "LF",
+          "name": "LF Esports",
+          "country": "pk",
+          "matches": 6,
+          "wins": 0,
+          "placement": 13,
+          "eliminations": 21,
+          "total": 34
+        },
+        {
+          "code": "RL",
+          "name": "Royall Esports",
+          "country": null,
+          "matches": 6,
+          "wins": 0,
+          "placement": 9,
+          "eliminations": 25,
+          "total": 34
+        },
+        {
+          "code": "GEEK",
+          "name": "Geekay Esports",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 13,
+          "eliminations": 20,
+          "total": 33
+        },
+        {
+          "code": "SLB",
+          "name": "Selibon Esports",
+          "country": "tr",
+          "matches": 6,
+          "wins": 1,
+          "placement": 11,
+          "eliminations": 21,
+          "total": 32
+        },
+        {
+          "code": "ROW",
+          "name": "RoW Esports",
+          "country": "br",
+          "matches": 6,
+          "wins": 0,
+          "placement": 10,
+          "eliminations": 18,
+          "total": 28
+        },
+        {
+          "code": "Ula",
+          "name": "AlUla Club",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 1,
+          "eliminations": 21,
+          "total": 22
+        },
+        {
+          "code": "T2K",
+          "name": "Trained to Kill",
+          "country": "np",
+          "matches": 6,
+          "wins": 0,
+          "placement": 4,
+          "eliminations": 17,
+          "total": 21
+        },
+        {
+          "code": "SP",
+          "name": "Sharper Esports",
+          "country": "th",
+          "matches": 6,
+          "wins": 0,
+          "placement": 8,
+          "eliminations": 11,
+          "total": 19
+        },
+        {
+          "code": "Hc",
+          "name": "Hustler Crew",
+          "country": "gb",
+          "matches": 6,
+          "wins": 0,
+          "placement": 7,
+          "eliminations": 8,
+          "total": 15
+        }
+      ]
+    },
+    {
+      "key": "day2",
+      "day": 2,
+      "date": "2026-10-21",
+      "stage": "GROUP B",
+      "qualifiers": 6,
+      "rows": [
+        {
+          "code": "WOL",
+          "name": "Wolves Esports",
+          "country": "us",
+          "matches": 6,
+          "wins": 1,
+          "placement": 24,
+          "eliminations": 40,
+          "total": 64
+        },
+        {
+          "code": "VPE",
+          "name": "Vampire Esports",
+          "country": "th",
+          "matches": 6,
+          "wins": 1,
+          "placement": 18,
+          "eliminations": 45,
+          "total": 63
+        },
+        {
+          "code": "ULF",
+          "name": "ULF Esports",
+          "country": "tr",
+          "matches": 6,
+          "wins": 1,
+          "placement": 16,
+          "eliminations": 40,
+          "total": 56
+        },
+        {
+          "code": "MGLZ",
+          "name": "The MongolZ",
+          "country": "mn",
+          "matches": 6,
+          "wins": 1,
+          "placement": 16,
+          "eliminations": 38,
+          "total": 54
+        },
+        {
+          "code": "REG",
+          "name": "Regnum Carya",
+          "country": "tr",
+          "matches": 6,
+          "wins": 1,
+          "placement": 22,
+          "eliminations": 31,
+          "total": 53
+        },
+        {
+          "code": "BUF",
+          "name": "BUF Esports",
+          "country": "tr",
+          "matches": 6,
+          "wins": 1,
+          "placement": 18,
+          "eliminations": 30,
+          "total": 48
+        },
+        {
+          "code": "A7",
+          "name": "Alpha7 Esports",
+          "country": "br",
+          "matches": 6,
+          "wins": 0,
+          "placement": 15,
+          "eliminations": 29,
+          "total": 44
+        },
+        {
+          "code": "777x",
+          "name": "777 Esports",
+          "country": "pk",
+          "matches": 6,
+          "wins": 0,
+          "placement": 16,
+          "eliminations": 25,
+          "total": 41
+        },
+        {
+          "code": "VCS",
+          "name": "The Vicious",
+          "country": "ro",
+          "matches": 6,
+          "wins": 0,
+          "placement": 13,
+          "eliminations": 24,
+          "total": 37
+        },
+        {
+          "code": "R8",
+          "name": "R8 Esports",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 7,
+          "eliminations": 20,
+          "total": 27
+        },
+        {
+          "code": "iKURD",
+          "name": "iKURD ESPORTS",
+          "country": "iq",
+          "matches": 6,
+          "wins": 0,
+          "placement": 5,
+          "eliminations": 21,
+          "total": 26
+        },
+        {
+          "code": "CS",
+          "name": "Cryptics",
+          "country": "ma",
+          "matches": 6,
+          "wins": 0,
+          "placement": 8,
+          "eliminations": 12,
+          "total": 20
+        },
+        {
+          "code": "18S",
+          "name": "18 Esports",
+          "country": "za",
+          "matches": 6,
+          "wins": 0,
+          "placement": 5,
+          "eliminations": 13,
+          "total": 18
+        },
+        {
+          "code": "AE",
+          "name": "Alter Ego Ares",
+          "country": "id",
+          "matches": 6,
+          "wins": 0,
+          "placement": 1,
+          "eliminations": 13,
+          "total": 14
+        },
+        {
+          "code": "next",
+          "name": "Team NEXT",
+          "country": null,
+          "matches": 6,
+          "wins": 0,
+          "placement": 5,
+          "eliminations": 6,
+          "total": 11
+        },
+        {
+          "code": "4T",
+          "name": "4Thrives Esports",
+          "country": "pk",
+          "matches": 6,
+          "wins": 0,
+          "placement": 3,
+          "eliminations": 8,
+          "total": 11
+        }
+      ]
+    },
+    {
+      "key": "day3",
+      "day": 3,
+      "date": "2026-10-22",
+      "stage": "SURVIVAL STAGE",
+      "qualifiers": 4,
+      "rows": [
+        {
+          "code": "4K",
+          "name": "4K Esports",
+          "country": "iq",
+          "matches": 6,
+          "wins": 1,
+          "placement": 28,
+          "eliminations": 37,
+          "total": 65
+        },
+        {
+          "code": "A7",
+          "name": "Alpha7 Esports",
+          "country": "br",
+          "matches": 6,
+          "wins": 1,
+          "placement": 20,
+          "eliminations": 40,
+          "total": 60
+        },
+        {
+          "code": "Ula",
+          "name": "AlUla Club",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 17,
+          "eliminations": 33,
+          "total": 50
+        },
+        {
+          "code": "AE",
+          "name": "Alter Ego Ares",
+          "country": "id",
+          "matches": 6,
+          "wins": 1,
+          "placement": 14,
+          "eliminations": 35,
+          "total": 49
+        },
+        {
+          "code": "iKURD",
+          "name": "iKURD ESPORTS",
+          "country": "iq",
+          "matches": 6,
+          "wins": 1,
+          "placement": 12,
+          "eliminations": 32,
+          "total": 44
+        },
+        {
+          "code": "RL",
+          "name": "Royall Esports",
+          "country": null,
+          "matches": 6,
+          "wins": 0,
+          "placement": 18,
+          "eliminations": 25,
+          "total": 43
+        },
+        {
+          "code": "VCS",
+          "name": "The Vicious",
+          "country": "ro",
+          "matches": 6,
+          "wins": 1,
+          "placement": 16,
+          "eliminations": 25,
+          "total": 41
+        },
+        {
+          "code": "GEEK",
+          "name": "Geekay Esports",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 18,
+          "eliminations": 22,
+          "total": 40
+        },
+        {
+          "code": "T2K",
+          "name": "Trained to Kill",
+          "country": "np",
+          "matches": 6,
+          "wins": 0,
+          "placement": 7,
+          "eliminations": 28,
+          "total": 35
+        },
+        {
+          "code": "SLB",
+          "name": "Selibon Esports",
+          "country": "tr",
+          "matches": 6,
+          "wins": 1,
+          "placement": 11,
+          "eliminations": 17,
+          "total": 28
+        },
+        {
+          "code": "R8",
+          "name": "R8 Esports",
+          "country": "sa",
+          "matches": 6,
+          "wins": 0,
+          "placement": 6,
+          "eliminations": 20,
+          "total": 26
+        },
+        {
+          "code": "18S",
+          "name": "18 Esports",
+          "country": "za",
+          "matches": 6,
+          "wins": 0,
+          "placement": 8,
+          "eliminations": 17,
+          "total": 25
+        },
+        {
+          "code": "ROW",
+          "name": "RoW Esports",
+          "country": "br",
+          "matches": 6,
+          "wins": 0,
+          "placement": 6,
+          "eliminations": 18,
+          "total": 24
+        },
+        {
+          "code": "777x",
+          "name": "777 Esports",
+          "country": "pk",
+          "matches": 6,
+          "wins": 0,
+          "placement": 2,
+          "eliminations": 21,
+          "total": 23
+        },
+        {
+          "code": "LF",
+          "name": "LF Esports",
+          "country": "pk",
+          "matches": 6,
+          "wins": 0,
+          "placement": 9,
+          "eliminations": 13,
+          "total": 22
+        },
+        {
+          "code": "CS",
+          "name": "Cryptics",
+          "country": "ma",
+          "matches": 6,
+          "wins": 0,
+          "placement": 0,
+          "eliminations": 9,
+          "total": 9
+        }
+      ]
+    }
+  ]
+}

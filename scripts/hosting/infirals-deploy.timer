@@ -1,0 +1,12 @@
+[Unit]
+Description=Poll the INFIRALS production Git branch once per minute
+
+[Timer]
+OnBootSec=120
+OnUnitInactiveSec=60
+RandomizedDelaySec=10
+Persistent=true
+Unit=infirals-deploy.service
+
+[Install]
+WantedBy=timers.target
