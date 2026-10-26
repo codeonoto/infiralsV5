@@ -134,7 +134,9 @@ rollback test have passed. Enabling the timer is the final activation step.
    must descend from the active Git commit. Force-resetting the production branch
    does not silently deploy old or unrelated code.
 3. The source tree is checked, archived and extracted into an isolated build
-   directory. At least 10 GiB free space is required.
+   directory. GNU tar uses `--ignore-zeros` to consume the Git archive pipe through
+   EOF, including trailing padding; the pipe and both child exit statuses must
+   still succeed. At least 10 GiB free space is required.
 4. As `infirals-build`, in its own restricted systemd unit, it runs locked `npm ci --include=dev`, lint, TypeScript, the scoped media
    safety test and a webpack production build. Only public build settings are
    available. The unit can write only its build leaf and home cache, hides runtime

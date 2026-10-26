@@ -1,14 +1,59 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
-import {spawnSync} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import {publicBuildConfig,buildCommandPlan,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
+import {publicBuildConfig,buildCommandPlan,archiveExtractArgs,archivePipeline,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
 const sha='a'.repeat(40);
 const files=['package-lock.json','next.config.ts','tests/profile-disk-storage.test.mjs'];
 const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join('');
 const target={repository:'git@github.com:codeonoto/infiralsV5.git',branch:'codex/oracle-production',origin:'https://infirals.in',root:'/srv/infirals',buildRoot:'/srv/infirals-build',slots:{blue:3100,green:3101}};
+const gnuTar=process.env.INFIRALS_TEST_GNU_TAR??(process.platform==='win32'?null:'tar');
+
+test('actual Git archive is fully consumed by GNU tar and extracted byte-for-byte',{skip:!gnuTar},async()=>{
+  const directory=mkdtempSync(path.join(os.tmpdir(),'infirals-git-archive-'));
+  const run=(args)=>{const result=spawnSync('git',args,{cwd:directory,encoding:'utf8'});assert.equal(result.status,0,result.stderr||result.error?.message);return result.stdout;};
+  try {
+    run(['init','--quiet']);run(['config','core.autocrlf','false']);mkdirSync(path.join(directory,'nested'));
+    const payload=Buffer.alloc(3*1024*1024,61);
+    writeFileSync(path.join(directory,'nested/payload.bin'),payload);
+    writeFileSync(path.join(directory,'README.txt'),'Synthetic archive fixture\n');
+    run(['add','.']);run(['-c','user.name=Archive fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+    const commit=run(['rev-parse','HEAD']).trim(),destination=path.join(directory,'extracted');mkdirSync(destination);
+    const producer=spawn('git',['-C',directory,'archive','--format=tar',commit],{stdio:['ignore','pipe','inherit']});
+    const consumer=spawn(gnuTar,archiveExtractArgs(destination),{stdio:['pipe','inherit','inherit']});
+    await archivePipeline(producer,consumer);
+    assert.deepEqual(readFileSync(path.join(destination,'nested/payload.bin')),payload);
+    assert.equal(readFileSync(path.join(destination,'README.txt'),'utf8'),'Synthetic archive fixture\n');
+    // Delayed trailing zero padding reproduces the real pipe-close race reliably.
+    // The producer exits successfully either way; only full stdin consumption
+    // distinguishes a valid extraction from the old prematurely closed pipe.
+    const archiveFile=path.join(directory,'fixture.tar');run(['archive','--format=tar','--output='+archiveFile,commit]);
+    for(const readToEof of [false,true]) {
+      const paddedDestination=path.join(directory,readToEof?'with-eof':'without-eof');mkdirSync(paddedDestination);
+      const paddedProducer=spawn(process.execPath,['-e',"const fs=require('fs');process.stdout.on('error',()=>process.exit(0));process.stdout.write(fs.readFileSync(process.argv[1]),()=>setTimeout(()=>process.stdout.end(Buffer.alloc(128*1024)),50));",archiveFile],{stdio:['ignore','pipe','ignore']});
+      const args=archiveExtractArgs(paddedDestination).filter(value=>readToEof||value!=='--ignore-zeros');
+      const paddedConsumer=spawn(gnuTar,args,{stdio:['pipe','ignore','ignore']});
+      try {
+        if(readToEof) {await archivePipeline(paddedProducer,paddedConsumer);assert.deepEqual(readFileSync(path.join(paddedDestination,'nested/payload.bin')),payload);}
+        else await assert.rejects(archivePipeline(paddedProducer,paddedConsumer),error=>['EPIPE','ERR_STREAM_PREMATURE_CLOSE'].includes(error.code));
+      } finally {paddedProducer.kill();paddedConsumer.kill();}
+    }
+  } finally {
+    assert.equal(path.dirname(path.resolve(directory)),path.resolve(os.tmpdir()));
+    assert.ok(path.basename(directory).startsWith('infirals-git-archive-'));
+    rmSync(directory,{recursive:true,force:true});
+  }
+});
+test('archive pipeline still rejects early pipe closure and a nonzero producer exit',async()=>{
+  for(const failure of ['early-close','producer-exit']) {
+    const producer=spawn(process.execPath,['-e',failure==='early-close'?"process.stdout.on('error',()=>process.exit(0));process.stdout.write(Buffer.alloc(2*1024*1024));":"process.stdout.end('fixture',()=>process.exit(7));"],{stdio:['ignore','pipe','ignore']});
+    const consumer=spawn(process.execPath,['-e',failure==='early-close'?"process.stdin.once('data',()=>process.exit(0));":"process.stdin.resume();"],{stdio:['pipe','ignore','ignore']});
+    try {await assert.rejects(archivePipeline(producer,consumer));}
+    finally {producer.kill();consumer.kill();}
+  }
+});
 test('deploy target is confined to the reviewed production branch and fixed local slots',()=>{
   assert.equal(validateConfig(target),target);
   for(const changes of [{branch:'main'},{repository:'git@github.com:attacker/repo.git'},{root:'/'},{slots:{blue:22,green:443}}])assert.throws(()=>validateConfig({...target,...changes}));

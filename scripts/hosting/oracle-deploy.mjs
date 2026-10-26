@@ -2,12 +2,11 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,lstatSync,realpathSync,copyFileSync,renameSync,symlinkSync,statfsSync,unlinkSync} from 'node:fs';
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {pipeline} from 'node:stream/promises';
 import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,shaPattern,upstreamText,releaseTransaction} from './oracle-deploy-lib.mjs';
+import {validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,archiveExtractArgs,archivePipeline,shaPattern,upstreamText,releaseTransaction} from './oracle-deploy-lib.mjs';
 
 if(process.getuid?.()!==0)throw Error('DEPLOY_REQUIRES_ROOT_MANAGER');
 const config=validateConfig(JSON.parse(readFileSync('/etc/infirals/deploy.json','utf8')));
@@ -108,9 +107,8 @@ function mergeStatic(source,destination) {
 }
 async function extract(sha,destination) {
   const git=spawn('git',['--git-dir='+mirror,'archive','--format=tar',sha],{stdio:['ignore','pipe','inherit']});
-  const tar=spawn('runuser',['-u','infirals-build','--','tar','-xf','-','--no-same-owner','--no-same-permissions','-C',destination],{stdio:['pipe','inherit','inherit']});
-  const exited=child=>new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('ARCHIVE_EXTRACTION_FAILED')));});
-  await Promise.all([pipeline(git.stdout,tar.stdin),exited(git),exited(tar)]);
+  const tar=spawn('runuser',['-u','infirals-build','--','tar',...archiveExtractArgs(destination)],{stdio:['pipe','inherit','inherit']});
+  await archivePipeline(git,tar);
 }
 if(args.includes('--status')) {
   console.log(JSON.stringify({activeSlot:state.activeSlot,current:state.slots[state.activeSlot],failedSha:state.failedSha??null,lastResult:state.lastResult??null}));

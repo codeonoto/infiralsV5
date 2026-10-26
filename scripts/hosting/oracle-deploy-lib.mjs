@@ -1,7 +1,17 @@
 import path from 'node:path';
 import {lstatSync,realpathSync} from 'node:fs';
+import {pipeline} from 'node:stream/promises';
 
 export const shaPattern=/^[0-9a-f]{40}$/;
+export function archiveExtractArgs(destination) {
+  // GNU tar normally closes stdin at the archive's zero-block marker. Read the
+  // complete Git stream, including its padding, before closing the pipe.
+  return ['-xf','-','--ignore-zeros','--no-same-owner','--no-same-permissions','-C',destination];
+}
+export async function archivePipeline(producer,consumer) {
+  const exited=child=>new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',(code,signal)=>code===0?resolve():reject(Error('ARCHIVE_EXTRACTION_FAILED: '+(signal??code))));});
+  await Promise.all([pipeline(producer.stdout,consumer.stdin),exited(producer),exited(consumer)]);
+}
 // Check every ancestor. A build-owned parent would let an npm lifecycle process
 // rename the leaf after validation and redirect a later privileged write.
 export function assertTrustedParents(directory,{stat=lstatSync,realpath=realpathSync}={}) {

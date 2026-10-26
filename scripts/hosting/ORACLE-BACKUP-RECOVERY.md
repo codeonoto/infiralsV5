@@ -110,7 +110,7 @@ a portable encrypted copy, the owner runs this in a normal interactive local
 terminal. The passphrase is entered twice there and must never be pasted in chat.
 
 ```powershell
-python scripts/hosting/oracle-backup.py portable-key --source "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026" --dpapi "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026.dpapi" --output "$env:USERPROFILE/.ssh/infirals-oracle-backup-portable.pem" --verify-archive "C:/Users/onoto/AppData/Local/INFIRALS/OracleOps/backups/backup-YYYY-MM-DDTHHMMSSZ.infbackup"
+python scripts/hosting/oracle-backup.py portable-key --source "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026" --dpapi "$env:USERPROFILE/.ssh/infirals-oracle-migration-20261026.dpapi" --output "$env:USERPROFILE/.ssh/infirals-oracle-backup-portable.pem" --verify-archive "C:/Users/onoto/.infirals-oracle-ops/backups/backup-YYYY-MM-DDTHHMMSSZ.infbackup"
 ```
 
 The command requires 16 or more characters, decrypts the existing RSA key only in
