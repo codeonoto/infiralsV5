@@ -5,9 +5,9 @@ export function isEsportsWorkspacePath(pathname: string): boolean {
     && pathname !== "/esports/about" && !pathname.startsWith("/esports/about/");
 }
 
-/** Only the site/About exits need strips from the esports workspace. */
+/** Account flows and internal Studio navigation stay instant. */
 export function isInstantEsportsNavigation(from: string, to: string): boolean {
   const account = to === "/auth" || to.startsWith("/auth/") || to === "/account" || to.startsWith("/account/");
-  const admin=from.startsWith("/admin/esports")||to.startsWith("/admin/esports");
-  return isEsportsWorkspacePath(from) && (account||admin&&isEsportsWorkspacePath(to));
+  const withinStudio=from.startsWith("/admin/esports")&&to.startsWith("/admin/esports");
+  return isEsportsWorkspacePath(from) && (account||withinStudio);
 }

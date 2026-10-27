@@ -200,7 +200,7 @@ export function RouteTransition() {
       document.documentElement.dataset.siteNavigated = "true";
       if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname) || isInstantEsportsNavigation(pathname, destination.pathname)) { router.push(target); return; }
       router.prefetch(target);
-      cover(() => router.push(target),isEsportsWorkspacePath(pathname)&&isEsportsWorkspacePath(destination.pathname)&&!pathname.startsWith("/admin/")&&!destination.pathname.startsWith("/admin/"));
+      cover(() => router.push(target),isEsportsWorkspacePath(pathname)&&isEsportsWorkspacePath(destination.pathname));
     }
     function handleClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
