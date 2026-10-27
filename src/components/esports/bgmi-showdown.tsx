@@ -26,7 +26,7 @@ function TeamCode({ team }: { team: Pick<BmsdTeam,"logoSrc"|"logoBackground"> })
 }
 
 function ChickenDinner() {
-  return <span className={live.chicken} aria-hidden="true"><Image src="/dev/esports-artwork/chicken?v=filled" alt="" width={32} height={32} unoptimized /></span>;
+  return <span className={live.chicken} aria-hidden="true"><Image src="/dev/esports-artwork/chicken?v=oracle-20261027" alt="" width={32} height={32} unoptimized /></span>;
 }
 function WinMark({data}:{data:Pick<BmsdCheckpoint,"winLabel">}) {
   return data.winLabel==="Booyah"?<Image src="/assets/esports/booyah.png" alt="" width={26} height={26} unoptimized aria-hidden="true"/>:<ChickenDinner />;
