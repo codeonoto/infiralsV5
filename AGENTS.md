@@ -114,3 +114,17 @@ Owner-approved recurring human cast replaces anonymous Xiaohei blobs in illustra
 ## Article inline-code formatting (owner instruction, 20 October 2026)
 
 Use Discord-style inline code for exact filesystem paths, filenames, commands, configuration keys/values, menu paths and setting controls, software versions, dates and times inside Blog/Guides/News paragraphs, lists and step instructions. Reuse src/components/content/article-text.tsx and src/lib/content/inline-code.mjs. For new content, wrap precise literals or setting labels in single backticks when automatic recognition is insufficient. Preserve wording, links, facts and dates; do not turn entire paragraphs, section headings, normal scores or source/citation labels into code. Keep multiline commands in the existing CodeBlock component. Inline code must inherit the article theme, remain selectable, and wrap on mobile. This rule applies to future articles.
+
+
+## Focused UI workflow (owner instruction, 27 October 2026)
+
+Default to a lightweight workflow for small UI changes: inspect only relevant files, use only applicable required skills, implement the requested scope, and run focused validation appropriate to the change. Do not repeat successful checks, builds, browser captures, or file/document reads unless a new edit, failure, or unresolved concern justifies it. Do not turn minor spacing, color, text, or component edits into a full redesign, broad audit, research task, or documentation project. Reuse approved components and design defaults. Use broader checks for new pages, substantial redesigns, shared behavior, or material risk. Do not spawn subagents unless the user or applicable instructions explicitly request them. Keep tool output and progress reports concise. This scope-specific workflow supersedes blanket full-build or whole-site verification expectations for minor UI-only edits; preserve mandatory relevant skills and meaningful correctness checks.
+
+### Owner-approved page-work defaults (27 October 2026)
+
+1. Small edit: relevant files, required skill, focused checks.
+2. New page: reuse existing approved components and relevant design guidance.
+3. Large redesign: planning and broader browser checks.
+4. Reread the same files/docs or rerun passed checks only when a new reason justifies it.
+5. Use subagents only when the user asks. This owner preference takes precedence over optional skill suggestions to delegate.
+6. Do not add redesign, research, or documentation outside the requested scope.
