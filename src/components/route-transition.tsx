@@ -42,6 +42,9 @@ export function RouteTransition() {
       arrivalPending.current = false;
       document.documentElement.dataset.siteNavigated = "true";
     }
+    // The esports landing page resolves to the saved game after mounting.
+    // Keep its in-flight reveal instead of covering the screen a second time.
+    if (changed && fromPath !== null && isEsportsWorkspacePath(fromPath) && isEsportsWorkspacePath(pathname) && pending.current && element.dataset.phase === "enter") return;
     const instantEsportsArrival = (!changed && isEsportsWorkspacePath(pathname)) || (changed && fromPath !== null && isInstantEsportsNavigation(fromPath, pathname));
     if (isAccountFlowRoute(pathname) || instantEsportsArrival || (!changed && pathname === "/")) {
       arrivalPending.current = false;
@@ -153,7 +156,8 @@ export function RouteTransition() {
       pending.current = true;
       document.documentElement.dataset.siteNavigated = "true";
       if (timeout.current) clearTimeout(timeout.current);
-      const theme=esports?document.querySelector<HTMLElement>('[data-ui-theme="default"][data-esports-scroll-theme]'):null;
+      // Studio's scroll surface is nested inside its theme owner.
+      const theme=esports?document.querySelector<HTMLElement>('[data-ui-theme="default"]'):null;
       element.dataset.esports=String(esports);
       const styles=theme?getComputedStyle(theme):null;
       const color=styles?.getPropertyValue("--es-bg").trim()||transitionColor;
@@ -200,7 +204,7 @@ export function RouteTransition() {
       document.documentElement.dataset.siteNavigated = "true";
       if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname) || isInstantEsportsNavigation(pathname, destination.pathname)) { router.push(target); return; }
       router.prefetch(target);
-      cover(() => router.push(target),isEsportsWorkspacePath(pathname)&&isEsportsWorkspacePath(destination.pathname));
+      cover(() => router.push(target),isEsportsWorkspacePath(destination.pathname));
     }
     function handleClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
