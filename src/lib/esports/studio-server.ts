@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { StudioRepository, StudioError } from "./studio-repository.mjs";
 import type { StudioDocument, StudioRecord } from "./studio-model";
 import { projectStudioEvent, studioFeed, studioScheduled } from "./studio-model";
-import type { CompletedEsportsEvent,ScheduledEsportsEvent } from "./types";
+import type { CompletedEsportsEvent,ScheduledEsportsEvent,GameId } from "./types";
 import type { NewsroomDocument } from "./newsroom";
 import { cache } from "react";
 import { readFileSync } from "node:fs";
@@ -21,7 +21,7 @@ export async function studioActor(request?:Request){
   const {data,error}=await (await createClient()).auth.getUser(bearer);
   return !error?data.user?.id??null:null;
 }
-export type StudioAccess={state:"ready"|"setup"|"sign-in"|"forbidden"|"unavailable";role?:"owner"|"editor";records:StudioRecord[];eventIds:string[];members:{id:string;role:string;eventIds:string[];label?:string}[];deleted?:{id:string;name:string;game?:string;revision:number;at:string}[];deletedIds?:string[]};
+export type StudioAccess={state:"ready"|"setup"|"sign-in"|"forbidden"|"unavailable";role?:"owner"|"coowner"|"admin"|"game_editor"|"article_editor"|"editor";records:StudioRecord[];gameIds?:string[];eventIds:string[];members:{id:string;role:string;eventIds:string[];gameIds?:string[];label?:string}[];deleted?:{id:string;name:string;game?:string;revision:number;at:string}[];deletedIds?:string[]};
 function accountAdmin(){
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.SUPABASE_SECRET_KEY)return null;
   return createAdminClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.timeout(12000)})}});
@@ -62,4 +62,15 @@ export const publishedStudioRecords=cache(async():Promise<{id:string;document:St
 export const studioPublicState=cache(async()=>{
  const records=await publishedStudioRecords();
  return records.map(r=>({...r,event:projectStudioEvent(r.document,r.at),scheduled:studioScheduled(r.document,r.at),feed:studioFeed(r.document,r.at)}));
+});
+
+/** Polling needs this game's publications, never the historical event catalog. */
+export const studioLiveState=cache(async(game:GameId)=>{
+ if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return [];
+ const repo=studioRepository();if(!repo)throw Error("ESPORTS_DATABASE_UNAVAILABLE");
+ const records=await repo.publicLiveSnapshot(game) as {id:string;published:StudioDocument;publishedAt:string}[];
+ return records.map(row=>{
+  const at=new Date(row.publishedAt).toISOString(),document=row.published;
+  return {id:row.id,document,at,event:projectStudioEvent(document,at),scheduled:studioScheduled(document,at),feed:studioFeed(document,at)};
+ });
 });

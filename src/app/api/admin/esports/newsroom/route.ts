@@ -4,7 +4,7 @@ import { newsroomErrors } from "@/lib/esports/newsroom";
 import { StudioError } from "@/lib/esports/studio-repository.mjs";
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"};
 const reply=(value:unknown,status=200)=>Response.json(value,{status,headers});
-function failure(error:unknown){const code=error instanceof StudioError?error.code:"UNAVAILABLE";return reply({error:code==="CONFLICT"?"News changed in another session. Export your draft, then reload before saving.":code==="FORBIDDEN"?"Studio owner access required.":code==="INVALID_EVENT"?"Choose an available event for the selected game.":"Newsroom is unavailable. Try again."},code==="FORBIDDEN"?403:code==="CONFLICT"?409:code==="INVALID_EVENT"?400:503);}
+function failure(error:unknown){const code=error instanceof StudioError?error.code:"UNAVAILABLE";return reply({error:code==="CONFLICT"?"News changed in another session. Export your draft, then reload before saving.":code==="FORBIDDEN"?"You do not have permission for this action.":code==="INVALID_EVENT"?"Choose an available event for the selected game.":"Newsroom is unavailable. Try again."},code==="FORBIDDEN"?403:code==="CONFLICT"?409:code==="INVALID_EVENT"?400:503);}
 export async function GET(request:Request){
  if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return reply({error:"Not available."},404);
  const actor=await studioActor(request),repo=studioRepository();if(!actor)return reply({error:"Sign in to continue."},401);if(!repo)return reply({error:"Newsroom is unavailable."},503);

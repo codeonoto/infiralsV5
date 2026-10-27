@@ -1,3 +1,4 @@
+import {managesAllGames,canManageGame} from "@/lib/esports/studio-permissions.mjs";
 import { storeEsportsImage } from "@/lib/esports/media-storage";
 import { grantUploadedMedia } from "@/lib/esports/media-upload-access";
 import sharp from "sharp";
@@ -13,8 +14,11 @@ export async function POST(request:Request){
   if(!studioOriginAllowed(request,process.env.ESPORTS_STUDIO_ORIGIN,process.env.NODE_ENV==="development"))return reply({error:"Request origin not allowed."},403);
   const actor=await studioActor(request),repo=studioRepository();if(!actor)return reply({error:"Sign in to upload images."},401);if(!repo)return reply({error:"Storage is unavailable."},503);
   try{
-    const access=await repo.read(actor),event=new URL(request.url).searchParams.get("event")??"";
-    if(!/^[a-z0-9-]{3,96}$/.test(event)||event==="newsroom"&&access.role!=="owner"||access.role!=="owner"&&!access.eventIds.includes(event))return reply({error:"Event access required."},403);
+    const event=new URL(request.url).searchParams.get("event")??"";
+    const shared=["newsroom","rankings"].includes(event),game=new URL(request.url).searchParams.get("game")??"";
+    if(!/^[a-z0-9-]{3,96}$/.test(event))return reply({error:"Event access required."},403);
+    const access=await repo.authorization(actor,shared?undefined:event);
+    if(shared&&!managesAllGames(access.role)&&!canManageGame({role:access.role,game_ids:access.gameIds},game))return reply({error:"Event access required."},403);
     if(Number(request.headers.get("content-length")??0)>9*1024*1024)return reply({error:"Choose an image under 8 MB."},413);
     const form=await request.formData(),file=form.get("image");
     if(!(file instanceof File)||file.size>8*1024*1024)return reply({error:"Choose an image under 8 MB."},400);

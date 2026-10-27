@@ -1,4 +1,5 @@
 import "server-only";
+import {canOpenEsports} from "./studio-permissions.mjs";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { accountNavigation } from "@/lib/accounts/navigation-server";
@@ -29,7 +30,7 @@ export const esportsInitialSession = cache(async (): Promise<EsportsSession> => 
       const repo = studioRepository(), actor = await studioActor();
       if (repo && actor) {
         const { role } = await repo.versions(actor);
-        studioAllowed = role === "owner" || role === "editor";
+        studioAllowed = canOpenEsports(role);
       }
     } catch { /* A failed permission check must not reveal the Studio link. */ }
   }

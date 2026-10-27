@@ -5,7 +5,7 @@ import { fetchRankingSource } from "@/lib/esports/ranking-import.mjs";
 import { StudioError } from "@/lib/esports/studio-repository.mjs";
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"};
 const reply=(value:unknown,status=200)=>Response.json(value,{status,headers});
-function failure(error:unknown){const code=error instanceof StudioError?error.code:"";return reply({error:code==="FORBIDDEN"?"Studio owner access required.":code==="CONFLICT"?"Rankings changed in another session. Export your draft before reloading.":"Ranking request failed. Saved rankings are unchanged."},code==="FORBIDDEN"?403:code==="CONFLICT"?409:503);}
+function failure(error:unknown){const code=error instanceof StudioError?error.code:"";return reply({error:code==="FORBIDDEN"?"You do not have permission for this action.":code==="CONFLICT"?"Rankings changed in another session. Export your draft before reloading.":"Ranking request failed. Saved rankings are unchanged."},code==="FORBIDDEN"?403:code==="CONFLICT"?409:503);}
 export async function GET(request:Request){
  if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return reply({error:"Not available."},404);
  const actor=await studioActor(request),repo=studioRepository();if(!actor)return reply({error:"Sign in to continue."},401);if(!repo)return reply({error:"Rankings unavailable."},503);

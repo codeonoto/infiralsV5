@@ -1,3 +1,4 @@
+import {canOpenEsports,studioRoles,studioGameIds} from "@/lib/esports/studio-permissions.mjs";
 import { studioActor, studioRepository,studioMemberLabels,studioResolveAccount } from "@/lib/esports/studio-server";
 import { StudioError } from "@/lib/esports/studio-repository.mjs";
 import { liveLeaseMs, projectStudioEvent, validateStudioDocument, type StudioDocument } from "@/lib/esports/studio-model";
@@ -15,7 +16,7 @@ export async function GET(request:Request){
     const query=request?new URL(request.url).searchParams:null;
     if(query?.has("access")){
       const {role}=await repo.versions(actor);
-      return reply({allowed:role==="owner"||role==="editor"});
+      return reply({allowed:canOpenEsports(role)});
     }
     if(query?.has("versions")){
       const result=await repo.versions(actor);
@@ -51,11 +52,11 @@ export async function POST(request:Request){
       return reply(await repo.trashEvent(actor,body.id,body.revision,body.action==="restore-event"));
     }
     if(body.action==="access"){
-      const access=await repo.read(actor);if(access.role!=="owner")throw new StudioError("FORBIDDEN");
+      const access=await repo.authorization(actor);if(access.role!=="owner")throw new StudioError("FORBIDDEN");
       const account=body.account??body.userId;
-      if(typeof account!=="string"||account.length>254||!["owner","editor","revoke"].includes(body.role)||!Array.isArray(body.eventIds)||body.eventIds.length>100||body.eventIds.some((id:unknown)=>typeof id!=="string"||!/^[a-z0-9-]{3,96}$/.test(id)))return reply({error:"Enter a valid account, role and event assignments."},400);
+      if(typeof account!=="string"||account.length>254||![...studioRoles.filter(role=>role!=="owner"),"revoke"].includes(body.role)||!Array.isArray(body.gameIds)||body.gameIds.length>studioGameIds.length||body.gameIds.some((id:unknown)=>typeof id!=="string"||!studioGameIds.includes(id)))return reply({error:"Enter a valid account, role and game assignments."},400);
       const userId=await studioResolveAccount(account);if(!userId)return reply({error:"That account could not be found."},400);
-      await repo.grant(actor,userId,body.role,body.eventIds);return reply({ok:true});
+      await repo.grant(actor,userId,body.role,body.gameIds);return reply({ok:true});
     }
     if(!["save","publish","start","break","confirm-live","finalize"].includes(body.action)||!Number.isInteger(body.revision)||body.revision<0)return reply({error:"Invalid studio action."},400);
     const d=body.document as StudioDocument;
@@ -63,7 +64,7 @@ export async function POST(request:Request){
     let errors:string[];
     try{errors=validateStudioDocument(d,body.action!=="save");}catch{return reply({error:"The event data is incomplete or invalid."},400);}
     if(errors.length)return reply({error:errors.join(" "),errors},400);
-    const access=await repo.read(actor),current=access.records.find((r:{id:string})=>r.id===d.event.id);
+    const current=await repo.record(actor,d.event.id,d.event.game);
     const previous=current?.published as StudioDocument|undefined;
     if(previous&&body.action!=="save"&&previous.matches.some(old=>old.status==="completed"&&JSON.stringify(old.results)!==JSON.stringify(d.matches.find(m=>m.id===old.id)?.results))&&!d.note.trim())return reply({error:"Add a correction note before changing published results."},400);
     // Clients cannot forge or extend a LIVE lease by changing a JSON timestamp.
@@ -94,6 +95,8 @@ function failure(e:unknown){
   if(e instanceof StudioError){
     if(e.code==="CONFLICT")return reply({error:"Another editor saved this event. Reload the saved version before continuing."},409);
     if(e.code==="EXPIRED")return reply({error:"The 28-day restore period has ended. This event can no longer be restored."},410);
+    if(e.code==="PROTECTED_OWNER")return reply({error:"Owner access is reserved for the two designated accounts."},403);
+    if(e.code==="INVALID_ROLE")return reply({error:"Choose a role and assign at least one game for a Game Editor."},400);
     if(e.code==="SELF_ACCESS")return reply({error:"You cannot change your own studio access."},400);
     return reply({error:"You do not have access to this action or event."},403);
   }

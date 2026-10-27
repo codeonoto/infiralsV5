@@ -1,5 +1,7 @@
 import pg from 'pg';
+import {versionedSnapshot,invalidateSnapshots} from './public-snapshot-cache.mjs';
 import {createHash} from 'node:crypto';
+import {managesAllGames,canOpenEsports,canManageEvent,canManageAccess,canDeleteContent,studioRoles,studioGameIds,removedContent,canManageCollection,scopedDocument,mergeScopedDocument} from './studio-permissions.mjs';
 const registry=Symbol.for('infirals.esports-studio.pools.v3');
 const pools=globalThis[registry]??=new Map();
 const publicSnapshots=globalThis[Symbol.for('infirals.esports-studio.public-cache.v1')]??=new Map();
@@ -19,35 +21,47 @@ export class StudioRepository {
   }
   async transaction(fn,mutates=false){
     const db=await this.pool.connect();let broken=false;
-    try{await db.query('begin');await db.query('set local role esports_studio_adapter');const result=await fn(db);await db.query('commit');if(mutates)publicSnapshots.delete(this.key);return result;}
+    try{await db.query('begin');await db.query('set local role esports_studio_adapter');const result=await fn(db);await db.query('commit');if(mutates)invalidateSnapshots(publicSnapshots,this.key);return result;}
     catch(e){broken=/timeout|connection|socket|ECONN|terminated/i.test(e.message??'');if(!broken)await db.query('rollback').catch(()=>{broken=true;});throw e;}finally{db.release(broken);}
   }
-  async access(db,actor,eventId){
+  async access(db,actor,eventId,newGame){
     // This check runs inside every write transaction. Revocation is serialized.
-    const member=(await db.query('select user_id,role,event_ids from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
-    if(!member||eventId&&member.role!=='owner'&&!member.event_ids.includes(eventId))throw new StudioError('FORBIDDEN');
+    const member=(await db.query('select user_id,role,event_ids,game_ids from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
+    if(!member)throw new StudioError('FORBIDDEN');
+    if(eventId){const game=(await db.query('select game from esports_studio.events where id=$1',[eventId])).rows[0]?.game??newGame;if(!canManageEvent(member,eventId,game))throw new StudioError('FORBIDDEN');}
     return member;
   }
+  async visibleEventIds(db,member){
+    if(!canOpenEsports(member.role))return [];
+    if(member.role==='editor')return member.event_ids;
+    return (await db.query('select id from esports_studio.events where $1::boolean or game=any($2::text[])',[managesAllGames(member.role),member.game_ids])).rows.map(row=>row.id);
+  }
+  async authorization(actor,eventId,newGame){return this.transaction(async db=>{
+    const member=await this.access(db,actor,eventId,newGame);
+    return {role:member.role,gameIds:member.game_ids};
+  });}
   async read(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor);
-    const rows=(await db.query("select id,revision,draft,published,published_at as \"publishedAt\",updated_at as \"updatedAt\" from esports_studio.events where not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) and ($1='owner' or id=any($2::text[])) order by updated_at desc",[member.role,member.event_ids])).rows;
+    const eventIds=await this.visibleEventIds(db,member);
+    const rows=(await db.query("select id,revision,draft,published,published_at as \"publishedAt\",updated_at as \"updatedAt\" from esports_studio.events where not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) and id=any($1::text[]) order by updated_at desc",[eventIds])).rows;
     for(const row of rows)row.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[row.id])).rows;
-    const members=member.role==='owner'?(await db.query('select user_id as id,role,event_ids as "eventIds" from esports_studio.members order by created_at')).rows:[];
-    const deleted=member.role==='owner'?(await db.query("select e.id,e.game,e.revision,e.draft->'event'->>'name' as name,t.deleted_at as at from esports_studio.events e join esports_studio.event_trash t on t.id=e.id where not exists(select 1 from esports_studio.event_purges p where p.id=t.id) order by t.deleted_at desc")).rows:[];return {role:member.role,eventIds:member.event_ids,records:rows,members,deleted,deletedIds:member.role==='owner'?(await db.query('select id from esports_studio.event_trash')).rows.map(row=>row.id):[]};
+    const members=member.role==='owner'?(await db.query('select user_id as id,role,event_ids as "eventIds",game_ids as "gameIds" from esports_studio.members order by created_at')).rows:[];
+    const deleted=member.role==='owner'?(await db.query("select e.id,e.game,e.revision,e.draft->'event'->>'name' as name,t.deleted_at as at from esports_studio.events e join esports_studio.event_trash t on t.id=e.id where not exists(select 1 from esports_studio.event_purges p where p.id=t.id) order by t.deleted_at desc")).rows:[];return {role:member.role,gameIds:member.game_ids,eventIds,records:rows,members,deleted,deletedIds:member.role==='owner'?(await db.query('select id from esports_studio.event_trash')).rows.map(row=>row.id):[]};
   });}
   async versions(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor);
-    return {role:member.role,versions:(await db.query("select id,revision,published_at as \"publishedAt\" from esports_studio.events where not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) and ($1='owner' or id=any($2::text[]))",[member.role,member.event_ids])).rows};
+    const eventIds=await this.visibleEventIds(db,member);
+    return {role:member.role,versions:(await db.query("select id,revision,published_at as \"publishedAt\" from esports_studio.events where not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) and ($1::boolean or id=any($2::text[]))",[managesAllGames(member.role),eventIds])).rows};
   });}
-  async record(actor,id){return this.transaction(async db=>{
-    await this.access(db,actor,id);
+  async record(actor,id,newGame){return this.transaction(async db=>{
+    await this.access(db,actor,id,newGame);
     const row=(await db.query('select id,revision,draft,published,published_at as "publishedAt",updated_at as "updatedAt" from esports_studio.events where id=$1 and not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id)',[id])).rows[0];
     if(row)row.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[id])).rows;
     return row??null;
   });}
   async write(actor,id,expected,document,action){return this.transaction(async db=>{
     await db.query('select pg_advisory_xact_lock(hashtext($1))',['esports-studio-event:'+id]);
-    const member=await this.access(db,actor,id);
+    const member=await this.access(db,actor,id,document.event.game);
     const current=(await db.query('select revision,game,exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) as deleted_at from esports_studio.events where id=$1 for update',[id])).rows[0];
     if(!current&&(await db.query('select 1 from esports_studio.event_trash where id=$1',[id])).rowCount)throw new StudioError('DELETED');
     if(current?.deleted_at)throw new StudioError('DELETED');
@@ -55,7 +69,7 @@ export class StudioRepository {
       const same=(await db.query('select draft=$2::jsonb as same from esports_studio.events where id=$1',[id,JSON.stringify(document)])).rows[0].same;
       if(same){const record=(await db.query('select id,revision,draft,published,published_at as "publishedAt",updated_at as "updatedAt" from esports_studio.events where id=$1',[id])).rows[0];record.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[id])).rows;return {revision:record.revision,record};}
     }
-    if(!current&&member.role!=='owner')throw new StudioError('FORBIDDEN');
+    if(!current&&!canManageEvent(member,id,document.event.game))throw new StudioError('FORBIDDEN');
     if((current?.revision??0)!==expected)throw new StudioError('CONFLICT');
     if(current&&current.game!==document.event.game)throw new StudioError('INVALID');
     const publish=action!=='save';
@@ -66,14 +80,16 @@ export class StudioRepository {
     record.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[id])).rows;
     return {revision:expected+1,record};
   },true);}
-  async grant(actor,target,role,eventIds){return this.transaction(async db=>{
+  async grant(actor,target,role,gameIds=[]){return this.transaction(async db=>{
     // A global lock prevents concurrent owner removals from leaving no owner.
     await db.query("select pg_advisory_xact_lock(hashtext('esports-studio-members'))");
     const member=await this.access(db,actor);
-    if(member.role!=='owner')throw new StudioError('FORBIDDEN');
+    if(!canManageAccess(member.role))throw new StudioError('FORBIDDEN');
+    if(role!=='revoke'&&(!studioRoles.includes(role)||role==='owner'||!Array.isArray(gameIds)||gameIds.some(game=>!studioGameIds.includes(game))||role==='game_editor'&&!gameIds.length))throw new StudioError('INVALID_ROLE');
+    if((await db.query('select 1 from esports_studio.owner_accounts where user_id=$1',[target])).rowCount)throw new StudioError('PROTECTED_OWNER');
     if(actor===target)throw new StudioError('SELF_ACCESS');
     if(role==='revoke')await db.query('delete from esports_studio.members where user_id=$1',[target]);
-    else await db.query('insert into esports_studio.members(user_id,role,event_ids) values($1,$2,$3) on conflict(user_id) do update set role=excluded.role,event_ids=excluded.event_ids',[target,role,eventIds]);
+    else await db.query("insert into esports_studio.members(user_id,role,event_ids,game_ids) values($1,$2,'{}',$3) on conflict(user_id) do update set role=excluded.role,event_ids=excluded.event_ids,game_ids=excluded.game_ids",[target,role,role==='game_editor'?gameIds:[]]);
   });}
   async trashEvent(actor,id,expected,restore=false){return this.transaction(async db=>{
     await db.query('select pg_advisory_xact_lock(hashtext($1))',['esports-studio-event:'+id]);
@@ -89,11 +105,13 @@ export class StudioRepository {
     return {ok:true};
   },true);}
   async forceDeleteEvent(actor,id,expected){return this.transaction(async db=>{const member=await this.access(db,actor);if(member.role!=='owner')throw new StudioError('FORBIDDEN');const result=await db.query('select esports_studio.force_delete_event($1,$2,$3) count',[actor,id,expected]);return {ok:result.rows[0].count===1};},true);}
-  async newsroom(actor){return this.transaction(async db=>{const member=await this.access(db,actor);if(member.role!=='owner')throw new StudioError('FORBIDDEN');return (await db.query("select revision,document from esports_studio.newsroom where id='main'")).rows[0];});}
+  async newsroom(actor){return this.transaction(async db=>{const member=await this.access(db,actor);if(!canManageCollection(member))throw new StudioError('FORBIDDEN');const row=(await db.query("select revision,document from esports_studio.newsroom where id='main'")).rows[0];return {...row,document:scopedDocument(member,row.document,'posts')};});}
   async writeNewsroom(actor,expected,document){return this.transaction(async db=>{
-    const member=await this.access(db,actor);if(member.role!=='owner')throw new StudioError('FORBIDDEN');
+    const member=await this.access(db,actor);if(!canManageCollection(member))throw new StudioError('FORBIDDEN');
     const current=(await db.query("select revision,document,document=$1::jsonb as same from esports_studio.newsroom where id='main' for update",[JSON.stringify(document)])).rows[0];
-    if(current.same)return {revision:current.revision,document:current.document};
+    document=mergeScopedDocument(member,current.document,document,'posts');if(!document)throw new StudioError('FORBIDDEN');
+    if(!canDeleteContent(member.role)&&(removedContent(current.document,document,'posts')||removedContent(current.document,document,'categories')))throw new StudioError('FORBIDDEN');
+    if(current.same)return {revision:current.revision,document:scopedDocument(member,current.document,'posts')};
     if(current.revision!==expected)throw new StudioError('CONFLICT');
     const known=(await db.query('select e.id,e.game,exists(select 1 from esports_studio.event_trash t where t.id=e.id) as deleted_at from esports_studio.events e')).rows;
     for(const post of document.posts)for(const content of [post.draft,post.published].filter(Boolean))if(content.eventId&&!known.some(event=>event.id===content.eventId&&event.game===content.game&&(!event.deleted_at||current.document.posts.some(before=>before.id===post.id&&[before.draft,before.published].filter(Boolean).some(old=>old.eventId===content.eventId&&old.game===content.game)))))throw new StudioError('INVALID_EVENT');
@@ -102,29 +120,40 @@ export class StudioRepository {
     const stable=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
     for(const post of document.posts){const before=current.document.posts.find(p=>p.id===post.id);post.updatedAt=before&&stable(before.draft)===stable(post.draft)?before.updatedAt:now;post.publishedAt=post.published?(before?.published&&stable(before.published)===stable(post.published)?before.publishedAt:now):null;}
     const row=(await db.query("update esports_studio.newsroom set revision=revision+1,document=$1,updated_at=now(),updated_by=$2 where id='main' returning revision,document",[JSON.stringify(document),actor])).rows[0];
-    await db.query('insert into esports_studio.newsroom_history(revision,document,actor_id) values($1,$2,$3)',[row.revision,JSON.stringify(document),actor]);return row;
+    await db.query('insert into esports_studio.newsroom_history(revision,document,actor_id) values($1,$2,$3)',[row.revision,JSON.stringify(document),actor]);return {...row,document:scopedDocument(member,row.document,'posts')};
   },true);}
-  async rankings(actor){return this.transaction(async db=>{const member=await this.access(db,actor);if(member.role!=='owner')throw new StudioError('FORBIDDEN');return (await db.query("select revision,document from esports_studio.rankings where id='main'")).rows[0];});}
+  async rankings(actor){return this.transaction(async db=>{const member=await this.access(db,actor);if(!canManageCollection(member))throw new StudioError('FORBIDDEN');const row=(await db.query("select revision,document from esports_studio.rankings where id='main'")).rows[0];return {...row,document:scopedDocument(member,row.document,'boards')};});}
   async writeRankings(actor,expected,document){return this.transaction(async db=>{
-   const member=await this.access(db,actor);if(member.role!=='owner')throw new StudioError('FORBIDDEN');
+   const member=await this.access(db,actor);if(!canManageCollection(member))throw new StudioError('FORBIDDEN');
    const current=(await db.query("select revision,document,document=$1::jsonb same from esports_studio.rankings where id='main' for update",[JSON.stringify(document)])).rows[0];
+   document=mergeScopedDocument(member,current.document,document,'boards');if(!document)throw new StudioError('FORBIDDEN');
+   if(!canDeleteContent(member.role)&&removedContent(current.document,document,'boards'))throw new StudioError('FORBIDDEN');
    if(current.same)return {revision:current.revision,document:current.document};if(current.revision!==expected)throw new StudioError('CONFLICT');
    const stable=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
    for(const record of document.boards){const before=current.document.boards.find(b=>b.id===record.id);record.publishedAt=record.published?(before?.published&&stable(before.published)===stable(record.published)?before.publishedAt:new Date().toISOString()):null;}
    const row=(await db.query("update esports_studio.rankings set revision=revision+1,document=$1,updated_at=now(),updated_by=$2 where id='main' returning revision,document",[JSON.stringify(document),actor])).rows[0];
-   await db.query('insert into esports_studio.rankings_history(revision,document,actor_id) values($1,$2,$3)',[row.revision,JSON.stringify(document),actor]);return row;
+   await db.query('insert into esports_studio.rankings_history(revision,document,actor_id) values($1,$2,$3)',[row.revision,JSON.stringify(document),actor]);return {...row,document:scopedDocument(member,row.document,'boards')};
   },true);}
   async publicSnapshot(){
-    const existing=publicSnapshots.get(this.key);if(existing&&existing.expires>Date.now())return existing.promise;
-    const promise=this.transaction(async db=>(await db.query(`select jsonb_build_object(
+    return versionedSnapshot(publicSnapshots,this.key,version=>this.transaction(async db=>
+      (await db.query(`with payload as materialized (
+select jsonb_build_object(
     'catalog',(select coalesce(jsonb_agg(c.event order by c.id),'[]'::jsonb) from esports_studio.catalog c where not exists(select 1 from esports_studio.event_trash t where t.id=c.id)),
     'published',(select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'published',e.published,'publishedAt',e.published_at) order by e.published_at desc),'[]'::jsonb) from esports_studio.events e where e.published is not null and not exists(select 1 from esports_studio.event_trash t where t.id=e.id)),
     'rankings',(select coalesce(jsonb_agg(item->'published'),'[]'::jsonb) from esports_studio.rankings r cross join lateral jsonb_array_elements(r.document->'boards') item where item->'published'<>'null'::jsonb),
     'newsroom',(select jsonb_set(document,'{posts}',(select coalesce(jsonb_agg(post-'draft'),'[]'::jsonb) from jsonb_array_elements(document->'posts') post)) from esports_studio.newsroom where id='main'),
     'deleted',(select coalesce(jsonb_agg(id),'[]'::jsonb) from esports_studio.event_trash)
-  ) as snapshot`)).rows[0].snapshot);
-    const entry={promise,expires:Infinity};publicSnapshots.set(this.key,entry);
-    try{const snapshot=await promise;entry.expires=Date.now()+5000;return snapshot;}catch(error){if(publicSnapshots.get(this.key)===entry)publicSnapshots.delete(this.key);throw error;}
+  ) as snapshot
+      ) select md5(snapshot::text) as version,case when md5(snapshot::text)=$1::text then null else snapshot end as snapshot from payload`,[version])).rows[0]));
+  }
+  async publicLiveSnapshot(game){
+    if(!['bgmi','pubgm','ffmax'].includes(game))throw new StudioError('INVALID');
+    return versionedSnapshot(publicSnapshots,this.key+':live:'+game,version=>this.transaction(async db=>
+      (await db.query(`with payload as materialized (
+        select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'published',e.published,'publishedAt',e.published_at) order by e.id),'[]'::jsonb) as snapshot
+        from esports_studio.events e where e.game=$1 and e.published is not null
+        and not exists(select 1 from esports_studio.event_trash t where t.id=e.id)
+      ) select md5(snapshot::text) as version,case when md5(snapshot::text)=$2::text then null else snapshot end as snapshot from payload`,[game,version])).rows[0]));
   }
   async publicNewsroom(){return this.transaction(async db=>(await db.query("select document from esports_studio.newsroom where id='main'")).rows[0]?.document);}
   async deletedEventIds(){return this.transaction(async db=>(await db.query('select id from esports_studio.event_trash')).rows.map(row=>row.id));}
