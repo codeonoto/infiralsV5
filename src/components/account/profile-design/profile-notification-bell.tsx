@@ -37,7 +37,7 @@ export function NotificationBadge({ count, tone = "mixed", decorative = false }:
   return value > 0 ? <span className="notification-unread-badge" data-category={decorative ? mirrored.tone : tone} aria-hidden="true">{value > 99 ? "99+" : value}</span> : null;
 }
 
-export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }) {
+export function ProfileNotificationBell({ navbar = false, appearance, panelStyle }: { navbar?: boolean; appearance?: "esports"; panelStyle?: CSSProperties }) {
   const runtime = useProfileRuntime();
   const runtimeOwnerKey = runtime?.ownerKey;
   const enabled = navbar || Boolean(runtime);
@@ -53,7 +53,7 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
   const actionLock = useRef(false);
   const [theme, setTheme] = useState<CSSProperties>({});
   const trigger = useRef<HTMLButtonElement>(null);
-  const panel = useNavbarPanelTone(open, navbar);
+  const panel = useNavbarPanelTone(open, navbar && appearance !== "esports");
   const generation = useRef(0);
   const openRef = useRef(false);
   const refreshing = useRef(false);
@@ -176,14 +176,14 @@ export function ProfileNotificationBell({ navbar = false }: { navbar?: boolean }
     openRef.current=value;
     if (value && trigger.current) {
       const computed = getComputedStyle(trigger.current);
-      setTheme(Object.fromEntries(["--profile-glass-background", "--profile-text-color", "--profile-glass-border", "--font-profile-card"].map(key => [key, computed.getPropertyValue(key)])) as CSSProperties);
+      setTheme(Object.fromEntries(["--profile-glass-background", "--profile-text-color", "--profile-glass-border", "--font-profile-card", "--es-accent", "--es-accent-soft", "--font-esports-ui"].map(key => [key, computed.getPropertyValue(key)])) as CSSProperties);
       void load();
     }
     if(value)setSessionRead(readIds(ownerKey));
     setOpen(value);
-  }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={theme} className="notification-menu" data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
+  }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={{ ...theme, ...panelStyle }} className="notification-menu" data-appearance={appearance} data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
     {content()}
-    {navbar && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone notification-menu-tone" data-skin={skin} aria-hidden="true" inert>{content(true)}</div>)}
+    {navbar && appearance !== "esports" && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone notification-menu-tone" data-skin={skin} aria-hidden="true" inert>{content(true)}</div>)}
   </Popover.Content></Popover.Portal></Popover.Root>;
 }
 

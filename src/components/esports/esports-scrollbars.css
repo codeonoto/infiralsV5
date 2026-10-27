@@ -1,0 +1,16 @@
+/* Scoped to the esports workspace and its themed account portals. */
+html:has([data-esports-scroll-theme]),[data-esports-scroll-theme],[data-esports-scroll-theme] *,[data-appearance="esports"],[data-appearance="esports"] * {
+  scrollbar-width:thin!important;
+  scrollbar-color:var(--es-scroll-accent) var(--es-scroll-track)!important;
+}
+@supports selector(::-webkit-scrollbar) {
+  html:has([data-esports-scroll-theme]),[data-esports-scroll-theme],[data-esports-scroll-theme] *,[data-appearance="esports"],[data-appearance="esports"] * { scrollbar-color:auto!important; scrollbar-width:auto!important; }
+  html:has([data-esports-scroll-theme])::-webkit-scrollbar,[data-esports-scroll-theme]::-webkit-scrollbar,[data-esports-scroll-theme] *::-webkit-scrollbar,[data-appearance="esports"]::-webkit-scrollbar,[data-appearance="esports"] *::-webkit-scrollbar { width:11px; height:11px; }
+  html:has([data-esports-scroll-theme])::-webkit-scrollbar-track,[data-esports-scroll-theme]::-webkit-scrollbar-track,[data-esports-scroll-theme] *::-webkit-scrollbar-track,[data-appearance="esports"]::-webkit-scrollbar-track,[data-appearance="esports"] *::-webkit-scrollbar-track { border:1px dashed var(--es-scroll-line); border-radius:0; background:var(--es-scroll-track); }
+  html:has([data-esports-scroll-theme])::-webkit-scrollbar-thumb,[data-esports-scroll-theme]::-webkit-scrollbar-thumb,[data-esports-scroll-theme] *::-webkit-scrollbar-thumb,[data-appearance="esports"]::-webkit-scrollbar-thumb,[data-appearance="esports"] *::-webkit-scrollbar-thumb { min-width:36px; min-height:36px; border:2px solid var(--es-scroll-track); border-radius:0; background:repeating-linear-gradient(135deg,var(--es-scroll-accent) 0 3px,var(--es-scroll-track) 3px 5px); }
+  html:has([data-esports-scroll-theme])::-webkit-scrollbar-thumb:hover,[data-esports-scroll-theme]::-webkit-scrollbar-thumb:hover,[data-esports-scroll-theme] *::-webkit-scrollbar-thumb:hover,[data-appearance="esports"]::-webkit-scrollbar-thumb:hover,[data-appearance="esports"] *::-webkit-scrollbar-thumb:hover { background:repeating-linear-gradient(135deg,var(--es-scroll-ink) 0 3px,var(--es-scroll-track) 3px 5px); }
+  html:has([data-esports-scroll-theme])::-webkit-scrollbar-corner,[data-esports-scroll-theme]::-webkit-scrollbar-corner,[data-esports-scroll-theme] *::-webkit-scrollbar-corner,[data-appearance="esports"]::-webkit-scrollbar-corner,[data-appearance="esports"] *::-webkit-scrollbar-corner { background:var(--es-scroll-track); }
+}
+@media(forced-colors:active) {
+  html:has([data-esports-scroll-theme]),[data-esports-scroll-theme],[data-esports-scroll-theme] *,[data-appearance="esports"],[data-appearance="esports"] * { scrollbar-color:auto!important; }
+}

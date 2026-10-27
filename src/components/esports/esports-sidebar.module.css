@@ -1,0 +1,201 @@
+/* The rail and navigation contrast with the accent-lit content canvas. */
+.rail {
+  position:fixed; inset:0 auto 0 0; z-index:60;
+  width:calc(var(--es-rail-width) + var(--es-frame-inset)); height:100dvh;
+  --rail-inline-padding:14px;
+  display:flex; flex-direction:column; padding:calc(var(--es-topbar-height) + 28px) var(--rail-inline-padding) 21px;
+  background:var(--es-chrome); border-right:0; border-radius:0;
+  color:var(--es-ink); font:500 13px/1.45 var(--font-esports-ui);
+}
+.rail :is(a,button) { -webkit-tap-highlight-color:transparent; }
+.rail::before { content:""; position:absolute; inset:0 0 auto; height:var(--es-topbar-height); background:var(--es-topbar); pointer-events:none; }
+.rail :is(a,button):focus-visible { outline:2px solid var(--es-accent); outline-offset:3px; }
+.brand { position:absolute; top:0; left:22px; height:calc(var(--es-topbar-height) - 1px); display:flex; align-items:center; gap:12px; color:var(--es-ink); text-decoration:none; }
+.brandLockup { display:flex; align-items:stretch; gap:10px; }
+.brandStamp { display:grid; place-items:center; flex:none; width:38px; border:1px solid var(--es-soft-line); border-radius:10px; color:var(--es-ink); }
+.brandStamp > svg { width:28px; height:25px; }
+.brandWord { font:400 24px/1 var(--font-esports-default-display),sans-serif; letter-spacing:normal; }
+.brandWord small { display:block; margin:0; color:var(--es-accent-ink); font:600 11px/1.2 var(--font-esports-poster-ui),sans-serif; letter-spacing:.05em; }
+.rail[data-collapsed="true"] .brandLockup { height:38px; }
+.scrollArea { flex:1; min-height:0; width:calc(100% + 2 * var(--rail-inline-padding)); margin-inline:calc(-1 * var(--rail-inline-padding)); overflow:auto; scrollbar-width:thin; scrollbar-color:var(--es-soft-line) transparent; padding:14px 0 24px; }
+.platform + .platform { margin-top:30px; }
+.platformHeading { display:flex; align-items:center; justify-content:flex-start; gap:8px; padding:0 var(--rail-inline-padding) 11px; color:var(--es-muted); font:500 11px/1.4 var(--font-esports-ui); text-transform:uppercase; }
+.platformIcon { display:flex; flex:none; }.platformIcon > svg { width:16px; height:16px; }
+.games { display:grid; gap:5px; padding-inline:var(--rail-inline-padding); }
+.rail .games button { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:44px; padding:10px 12px; border:1px solid transparent; border-radius:0; background:transparent; color:var(--es-muted); cursor:pointer; text-align:left; font:400 21px/1.4 var(--font-esports-default-display),sans-serif; text-transform:uppercase; }
+.games button:hover { border-color:var(--es-soft-line); color:var(--es-ink); }
+.games button[aria-pressed="true"] { background:var(--es-print-red); border-color:transparent; color:var(--es-print-text); }
+.gameShort { display:none; }
+.utilities { display:grid; flex:none; gap:4px; margin-inline:calc(-1 * var(--rail-inline-padding)); padding:14px var(--rail-inline-padding) 0; border-top:1px dashed var(--es-soft-line); }
+.themeSection { flex:none; margin-inline:calc(-1 * var(--rail-inline-padding)); border-top:1px dashed var(--es-soft-line); }
+.rail[data-collapsed="true"] .themeSection { padding-inline:0; }
+.utilities a { display:flex; align-items:center; gap:9px; min-height:36px; padding:5px 0; color:var(--es-muted); text-decoration:none; text-transform:uppercase; font:500 10px/1.4 var(--font-esports-ui); }
+.utilities a:hover { color:var(--es-ink); }
+.utilityIcon { display:grid; place-items:center; flex:none; width:20px; height:20px; }
+.utilityIcon > svg { width:17px; height:17px; }
+.collapseToggle { position:absolute; right:-17px; bottom:22px; display:grid; place-items:center; width:34px; height:34px; padding:0; border:5px solid var(--es-chrome)!important; border-radius:50%; background:var(--es-accent); color:#fff7ed; cursor:pointer; }
+.collapseToggle:hover { background:var(--es-print-red-hover); }
+.rail[data-collapsed="true"] { --rail-inline-padding:8px; }
+.rail[data-collapsed="true"] .brand { left:0; right:0; justify-content:center; }
+.rail[data-collapsed="true"] .brandWord,
+.rail[data-collapsed="true"] .gameName,
+.rail[data-collapsed="true"] .platformHeading > span:last-child,
+.rail[data-collapsed="true"] .utilities a > span:last-child { display:none; }
+.rail[data-collapsed="true"] .platformHeading { justify-content:center; padding-inline:var(--rail-inline-padding); }
+.rail[data-collapsed="true"] .platformIcon > svg { width:18px; height:18px; }
+.rail[data-collapsed="true"] .games button { justify-content:center; padding-inline:2px; }
+.rail[data-collapsed="true"] .gameShort { display:block; font:400 14px/1.4 var(--font-esports-default-display),sans-serif; }
+.rail[data-collapsed="true"] .utilities { padding:16px var(--rail-inline-padding) 0; }
+.rail[data-collapsed="true"] .utilities a { justify-content:center; padding-inline:0; }
+
+/* Geometry is available before hydration; the fixed arc joins CSS-sized lines. */
+.railDivider { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.railDivider::before,.railDivider::after { content:""; position:absolute; right:0; width:0; border-right:1px dashed var(--es-soft-line); }
+.railDivider::before { top:0; bottom:60px; }
+.railDivider::after { bottom:0; height:18px; }
+.railDivider > svg { position:absolute; right:0; bottom:18px; overflow:visible; }
+.railDivider path { fill:none; stroke:var(--es-soft-line); stroke-width:1; stroke-dasharray:4 4; }
+.brandDivider { position:absolute; top:calc(var(--es-topbar-height) - 1px); left:0; right:0; border-top:1px dashed var(--es-soft-line); pointer-events:none; }
+.topBar {
+  position:sticky; top:0; z-index:55; display:grid; grid-template-columns:auto minmax(160px,1fr) auto; align-items:center; gap:24px;
+  min-height:var(--es-section-bar-height); margin-bottom:30px; padding:18px 0;
+  border-bottom:1px dashed var(--es-soft-line); background:var(--es-topbar); color:var(--es-ink); font:400 12px/1.4 var(--font-esports-ui);
+}
+.topBar::after { content:""; position:absolute; bottom:-1px; right:100%; width:var(--es-content-gap); height:100%; border-bottom:1px dashed var(--es-soft-line); background:var(--es-topbar); pointer-events:none; }
+.topBar::before { content:""; position:absolute; bottom:-1px; left:100%; width:var(--es-content-right); height:100%; border-bottom:1px dashed var(--es-soft-line); background:var(--es-topbar); pointer-events:none; }
+.sectionLinks { display:flex; align-items:center; gap:5px; margin:0; padding:4px; border:1px solid var(--es-line); border-radius:24px; }
+.sectionLinks a { display:flex; justify-content:center; align-items:center; min-height:32px; padding:6px 12px; border:1px dashed var(--es-soft-line); border-radius:20px; white-space:nowrap; color:var(--es-muted); text-decoration:none; font-size:11px; }
+.sectionLinks a:hover { background:var(--es-accent-soft); color:var(--es-ink); }
+.sectionLinks a[aria-current="page"] { background:var(--es-selected); color:var(--es-inverse); border-color:var(--es-selected); }
+.topSearch { position:relative; width:100%; min-width:0; max-width:360px; justify-self:center; }
+.searchField { display:flex; align-items:center; gap:10px; min-width:0; min-height:40px; padding:0 34px 0 13px; border:1px dashed var(--es-soft-line); border-radius:14px; background:var(--es-bg); }
+.searchField > svg { flex:none; color:var(--es-muted); }
+.searchField input { min-width:0; width:100%; padding:10px 0; border:0; outline:none; background:transparent; color:var(--es-ink); font:400 12px/1.4 var(--font-esports-ui); }
+.searchField:focus-within { border-color:var(--es-soft-line); }
+.topSearch .searchField input:focus,.topSearch .searchField input:focus-visible { border:0!important; outline:0!important; box-shadow:none!important; }
+.searchField input::-webkit-search-cancel-button { display:none; }
+.clearSearch { position:absolute; right:3px; top:4px; display:grid; place-items:center; width:30px; height:32px; padding:0; border:0; background:transparent; color:var(--es-muted); cursor:pointer; }
+.searchResults { position:absolute; z-index:2; top:calc(100% + 9px); left:0; width:100%; max-width:100%; box-sizing:border-box; padding:8px; border:1px dashed var(--es-soft-line); border-radius:0; background:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 6%,transparent),transparent 80%),var(--es-bg); box-shadow:0 10px 24px #00000014; }
+.searchCaption { display:block; padding:5px 8px 12px; margin-bottom:3px; border-bottom:1px dashed var(--es-soft-line); color:var(--es-muted); font:500 10px/1.5 var(--font-esports-ui); }
+.searchResults ul { display:grid; gap:8px; list-style:none; margin:0; padding:8px 0 0; max-height:45dvh; overflow:auto; }
+.topSearch .searchResults a { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; gap:10px; min-height:76px; padding:12px; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-bg); color:var(--es-ink); text-decoration:none; }
+.topSearch .searchResults a[data-result-kind="event"] { grid-template-columns:64px minmax(0,1fr) 42px; }
+.topSearch .searchResults a:focus-visible { outline-offset:-3px; }
+.searchResults a:hover,.searchResults a:focus-visible { background:var(--es-accent-soft); }
+.searchResultIcon { display:grid; place-items:center; box-sizing:border-box; width:64px; height:44px; padding:4px; overflow:hidden; border:1px dashed var(--es-soft-line); background:var(--es-accent-soft); color:var(--es-accent-ink); }
+.searchResultIcon img { display:block; width:100%; height:100%; object-fit:contain; }
+.searchResultIcon[data-image-kind="photo"] { padding:0; }
+.searchResultIcon[data-image-kind="photo"] img { object-fit:cover; }
+.searchResultCopy { display:grid; gap:5px; min-width:0; }
+.searchEventLogo { display:grid; place-items:center; width:42px; height:44px; overflow:hidden; }
+.searchEventLogo img { display:block; width:100%; height:100%; object-fit:contain; }
+:global([data-color-mode="light"]) .searchEventLogo[data-logo-tone="light"] img { filter:brightness(0); }
+:global([data-color-mode="dark"]) .searchEventLogo[data-logo-tone="dark"] img { filter:brightness(0) invert(1); }
+.searchResults strong { min-width:0; overflow-wrap:anywhere; font:600 13px/1.4 var(--font-esports-ui); }
+.searchResults small { color:var(--es-muted); font-size:10px; }
+.searchResults p { padding:10px 8px; margin:0; color:var(--es-muted); font-size:12px; }
+.searchResultTags { grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:5px; min-width:0; }
+.searchResultTags > span { display:inline-flex; align-items:center; gap:4px; min-width:0; max-width:100%; padding:3px 5px; border:1px dashed var(--search-tag-ink); border-radius:0; background:var(--search-tag-bg); color:var(--search-tag-ink); font:600 9px/1.5 var(--font-esports-ui); text-transform:uppercase; overflow-wrap:anywhere; }
+.searchResultTags i { width:4px; height:4px; flex:none; border-radius:50%; background:currentColor; }
+.searchResultTags svg { flex:none; }
+.searchResultTags [data-tag="status"] { --search-tag-bg:#def4eb; --search-tag-ink:#12684e; }
+.searchResultTags [data-status="Live"] { --search-tag-bg:#fde1df; --search-tag-ink:#9a251f; }
+.searchResultTags [data-status="Upcoming"],.searchResultTags [data-tag="tier"] { --search-tag-bg:#faedc6; --search-tag-ink:#845711; }
+.searchResultTags [data-tag="game"] { --search-tag-bg:#e0eafa; --search-tag-ink:#215da2; }
+.searchResultTags [data-tag="series"] { --search-tag-bg:#e9e7e2; --search-tag-ink:#4d5058; }
+:global([data-color-mode="dark"]) .searchResultTags [data-tag="status"] { --search-tag-bg:#193b30; --search-tag-ink:#8cddbd; }
+:global([data-color-mode="dark"]) .searchResultTags [data-status="Live"] { --search-tag-bg:#462421; --search-tag-ink:#ffb2a8; }
+:global([data-color-mode="dark"]) .searchResultTags [data-status="Upcoming"],:global([data-color-mode="dark"]) .searchResultTags [data-tag="tier"] { --search-tag-bg:#45371e; --search-tag-ink:#f3cf7e; }
+:global([data-color-mode="dark"]) .searchResultTags [data-tag="game"] { --search-tag-bg:#21354e; --search-tag-ink:#a7cef9; }
+:global([data-color-mode="dark"]) .searchResultTags [data-tag="series"] { --search-tag-bg:#303238; --search-tag-ink:#d5d7dc; }
+.accountActions {
+  --profile-control-bg:var(--es-bg); --profile-control-border:var(--es-line); --profile-text-color:var(--es-ink);
+  --profile-glass-background:var(--es-bg); --profile-glass-border:var(--es-line);
+  display:flex; align-items:center; justify-content:flex-end; gap:8px; min-width:110px;
+}
+.register { display:flex; justify-content:center; align-items:center; min-height:38px; padding:9px 17px; border-radius:22px; background:var(--es-selected); color:var(--es-inverse)!important; white-space:nowrap; text-decoration:none; font-size:11px; }
+.register:hover { background:var(--es-accent); color:var(--es-print-text)!important; }
+.accountLoading { display:block; width:105px; height:38px; border-radius:22px; background:var(--es-surface); }
+.accountActions .accountUtilities { display:flex; align-items:center; gap:7px; }
+.accountActions .accountUtilities > * { width:36px; height:36px; min-width:36px; min-height:36px; color:var(--es-ink); }
+.accountActions .accountUtilities > :last-child { width:70px; min-width:70px; height:36px; padding:3px 4px 3px 8px; gap:4px; }
+.accountUtilities strong { font-size:15px; min-height:24px; }
+.accountUtilities img { width:27px; height:27px; }
+.accountUtilities svg { width:20px; height:20px; }
+.accountActions :global(.profile-menu-avatar) { width:36px; height:36px; margin:0 7px 8px; font-size:17px; border-width:2px; }
+.mobileNavigation { display:none; }
+.drawer {
+  --rail-inline-padding:8px;
+  position:fixed; inset:0 auto 0 0; box-sizing:border-box; width:min(380px,calc(100vw - 24px)); max-width:none;
+  height:100dvh; max-height:none; margin:0; padding:0; border:0; border-right:1px dashed var(--es-soft-line); border-radius:0 18px 18px 0;
+  background:var(--es-chrome); color:var(--es-ink); font:400 14px/1.5 var(--font-esports-ui); color-scheme:var(--es-color-scheme,light); overflow:hidden;
+}
+.drawer::backdrop { background:#080b12a6; }
+.drawer[open] { display:flex; flex-direction:column; }
+.drawerHeader { display:flex; align-items:center; justify-content:space-between; gap:20px; flex:none; padding:20px; border-bottom:1px dashed var(--es-soft-line); background:var(--es-topbar); }
+.drawerBrand { display:flex; color:var(--es-ink); text-decoration:none; }
+.mobileNavigation .drawerTrigger,.drawer .drawerClose { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:1px dashed var(--es-accent-ink); border-radius:0; background:var(--es-accent-soft); color:var(--es-accent-ink); cursor:pointer; }
+.mobileNavigation .drawerTrigger:hover,.drawer .drawerClose:hover { background:var(--es-accent); color:var(--es-print-text); }
+.drawerBody { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; padding:20px 20px max(20px,env(safe-area-inset-bottom)); }
+.drawer .topSearch { display:block; max-width:none; width:100%; margin:0 0 20px; }
+.drawer .searchField { min-height:46px; padding-right:42px; }
+.drawer .searchField input { font-size:16px; }
+.drawer .clearSearch { width:40px; height:40px; top:3px; }
+.drawer .searchResults { z-index:2; width:100%; max-width:100%; box-sizing:border-box; background:var(--es-chrome); }
+.drawerSections { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:26px; }
+.drawerSections a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:46px; padding:10px 12px; border:1px dashed var(--es-soft-line); color:var(--es-ink); text-decoration:none; font-size:12px; }
+.drawerSections a[aria-current="page"] { background:var(--es-accent); color:var(--es-print-text); border-color:var(--es-accent); }
+.drawerPlatform + .drawerPlatform { margin-top:24px; }
+.drawerPlatform h2 { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:var(--es-muted); font:500 11px/1.5 var(--font-esports-ui); text-transform:uppercase; }
+.drawerGames { display:grid; gap:6px; }
+.drawer .drawerGames button { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:48px; padding:10px 12px; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-bg); color:var(--es-ink); font:400 22px/1.3 var(--font-esports-default-display); text-align:left; cursor:pointer; }
+.drawerGames button[aria-pressed="true"] { background:var(--es-accent-soft); border-color:var(--es-accent); color:var(--es-accent-ink); }
+.drawerGames button:hover { background:var(--es-surface); }
+.drawerAppearance { margin:26px -20px 0; padding:4px 0 6px; border-block:1px dashed var(--es-soft-line); }
+.drawerUtilities { display:grid; gap:6px; padding-top:16px; }
+.drawer .drawerUtilities a { display:flex; align-items:center; gap:10px; min-height:44px; color:var(--es-muted); text-decoration:none; font-size:12px; }
+.drawer :is(a,button):focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:3px; }
+@media(max-width:1250px) {
+  .topBar { grid-template-columns:minmax(0,1fr) auto; gap:14px 20px; }
+  .sectionLinks { justify-self:start; }.accountActions { grid-column:2; grid-row:1; }
+  .topSearch { grid-column:1/-1; grid-row:2; max-width:460px; }
+}
+@media(max-width:900px) {
+  .rail { width:200px; }.rail[data-collapsed="true"] { width:calc(var(--es-rail-width) + var(--es-frame-inset)); }
+  .rail[data-collapsed="false"] { box-shadow:16px 0 40px #24141b30; }
+  .topBar { margin-bottom:22px; padding-block:14px; }
+}
+@media(max-width:600px) {
+  .rail[data-collapsed="true"] { --rail-inline-padding:5px; }
+  .rail[data-collapsed="true"] .brandLockup { height:28px; }
+  .rail[data-collapsed="true"] .brandStamp { width:28px; }.brandStamp > svg { width:27px; }
+  .topBar { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .sectionLinks { grid-column:1; grid-row:2; width:100%; gap:3px; padding:3px; border-radius:15px; flex-wrap:wrap; }
+  .sectionLinks a { flex:1 1 40%; min-height:30px; padding:5px 4px; font-size:10px; }
+  .accountActions { grid-column:1; grid-row:1; justify-self:end; gap:5px; }
+  .accountActions .accountUtilities { gap:5px; }.accountActions .accountUtilities > :last-child { width:60px; min-width:60px; }
+  .accountActions :global(.profile-menu-avatar) { margin-inline:4px; }
+  .topSearch { grid-column:1; grid-row:3; max-width:none; }.searchField input { font-size:16px; }
+  .searchResults { max-width:100%; width:100%; }
+  .games button { min-height:44px; }.utilities { gap:4px; }
+}
+@media(prefers-reduced-motion:no-preference) { .games button,.sectionLinks a,.collapseToggle { transition:background-color 160ms ease,color 160ms ease; } }
+
+/* Mobile uses a single account bar; navigation lives in the modal app drawer. */
+@media(max-width:900px) {
+  .rail { display:none; }
+  .topBar { grid-template-columns:44px minmax(0,1fr); min-height:72px; padding:12px 0; gap:12px; }
+  .mobileNavigation { display:block; grid-column:1; grid-row:1; }
+  .topBar > .sectionLinks,.topBar > .topSearch { display:none; }
+  .topBar > .accountActions { grid-column:2; grid-row:1; justify-self:end; }
+  .accountActions .accountUtilities > * { width:44px; height:44px; min-width:44px; min-height:44px; }
+  .accountActions .accountUtilities > :last-child { width:66px; min-width:66px; height:44px; }
+  .register { min-height:44px; }
+  .topBar .accountLoading { height:44px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .drawer[open] { animation:drawer-enter 200ms cubic-bezier(.16,1,.3,1); }
+  .drawer[open]::backdrop { animation:drawer-backdrop-enter 180ms ease-out; }
+  @keyframes drawer-enter { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+  @keyframes drawer-backdrop-enter { from { opacity:0; } to { opacity:1; } }
+}

@@ -1,0 +1,61 @@
+/* Opt-in esports appearance; other navbar and profile surfaces keep their themes. */
+[data-appearance="esports"] {
+  --profile-glass-background:var(--es-bg,#fbf4e8); --profile-glass-border:var(--es-soft-line,#b5a18e);
+  --profile-text-color:var(--es-ink,#211a1b); --profile-control-bg:var(--es-bg,#fbf4e8); --profile-control-border:var(--es-soft-line,#b5a18e);
+  --profile-accent:var(--es-accent,#2569B1); --profile-theme-start:var(--es-surface,#fff3e5);
+  --font-profile-card:var(--font-esports-ui,Arial,sans-serif);
+}
+[data-appearance="esports"] :is(.notification-bell-trigger,[aria-label^="INF coins:"]) {
+  border:1px dashed var(--es-soft-line,#b5a18e); border-radius:12px; background:var(--es-bg,#fbf4e8); color:var(--es-ink,#211a1b);
+  box-shadow:none; font-family:var(--font-esports-ui,Arial,sans-serif);
+}
+[data-appearance="esports"] .notification-bell-trigger:hover { background:var(--es-accent-soft,#e6e6e3); }
+[data-appearance="esports"] [aria-label^="INF coins:"] strong { font:500 15px/1 var(--font-esports-ui,Arial,sans-serif); color:var(--es-ink,#211a1b); }
+[data-appearance="esports"] .profile-menu-avatar {
+  border:1px solid var(--es-soft-line,#b5a18e); background:var(--es-surface,#f1e8dc); color:var(--es-ink,#211a1b); box-shadow:none;
+}
+[data-appearance="esports"] .profile-menu-xp-ring { stroke-width:4; }
+[data-appearance="esports"] .profile-menu-xp-ring circle:nth-of-type(2) { stroke:var(--es-accent,#2569B1); }
+[data-appearance="esports"] .profile-menu-level-badge {
+  min-width:25px; height:15px; bottom:-9px; border:1px solid var(--es-bg,#fbf4e8); border-radius:4px;
+  background:var(--es-accent,#2569B1); color:#fff3e5; box-shadow:none; font:500 9px/1 var(--font-esports-ui,Arial,sans-serif);
+}
+:root body .profile-account-dropdown.desktop-dropdown[data-appearance="esports"],:root body .notification-menu.notification-menu[data-appearance="esports"] {
+  --menu-base-background:var(--es-bg,#fbf4e8);
+  border:1px dashed var(--es-soft-line,#b5a18e)!important; border-radius:0!important; background:var(--es-bg,#fbf4e8)!important; color:var(--es-ink,#211a1b);
+  backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:0 12px 32px #00000018;
+  mask-image:none; -webkit-mask-image:none; color-scheme:var(--es-color-scheme,light);
+  font:400 12px/1.5 var(--font-esports-ui,Arial,sans-serif);
+}
+:root body .profile-account-dropdown.desktop-dropdown[data-appearance="esports"]::before,
+:root body .notification-menu.notification-menu[data-appearance="esports"]::before { display:none; }
+[data-appearance="esports"] .desktop-dropdown-heading { color:var(--es-muted,#705e60); font:500 10px/1.4 var(--font-esports-ui,Arial,sans-serif); letter-spacing:.05em; }
+[data-appearance="esports"] .desktop-dropdown-link { padding:12px 6px; font:400 13px/1.4 var(--font-esports-ui,Arial,sans-serif); color:var(--es-ink,#211a1b); }
+[data-appearance="esports"] .desktop-dropdown-link:is(:hover,:focus-visible) { background:var(--es-accent-soft,#e6e6e3); border-radius:7px; }
+[data-appearance="esports"] .notification-menu-heading h2 { font:500 17px/1.2 var(--font-esports-ui,Arial,sans-serif); letter-spacing:normal; }
+[data-appearance="esports"] .notification-menu-filters { border:1px dashed var(--es-soft-line,#b5a18e); border-radius:12px; background:transparent; }
+[data-appearance="esports"] .notification-menu-filters > :is([aria-pressed="true"],[data-active]) { background:var(--es-accent,#2569B1); color:#fff3e5; }
+[data-appearance="esports"] .notification-menu-filters > button[aria-pressed="true"]:hover { background:var(--es-accent,#2569B1); }
+[data-appearance="esports"] .notification-menu-list li { border:1px solid var(--es-line,#dfd1c7); border-radius:8px; background:transparent; }
+[data-appearance="esports"] .notification-menu-empty { border:1px dashed var(--es-soft-line,#b5a18e); border-radius:8px; }
+[data-appearance="esports"] :is(button,a):focus-visible { outline:2px solid var(--es-accent,#2569B1); outline-offset:3px; }
+
+.esports-account-controls[data-appearance="esports"] :is(.notification-bell-trigger,[aria-label^="INF coins:"]) {
+  border:1px dashed var(--es-soft-line,#b5a18e); border-radius:11px; background:var(--es-bg,#fbf4e8); color:var(--es-ink,#211a1b); box-shadow:none;
+}
+.esports-account-controls[data-appearance="esports"] [aria-label^="INF coins:"] { background:var(--es-accent-soft); }
+.esports-account-controls[data-appearance="esports"] .profile-menu-avatar > .profile-menu-level-badge[data-level-tier] {
+  min-width:30px; height:18px; padding:0 7px; bottom:-11px; border:1px solid var(--es-bg,#fbf4e8); border-radius:5px;
+  background:var(--es-accent); color:#fff3e5; box-shadow:none; font:500 10px/1 var(--font-esports-ui);
+}
+.esports-account-controls[data-appearance="esports"] .profile-menu-level-badge[data-level-tier]::before { display:none; }
+.esports-account-controls[data-appearance="esports"] .profile-menu-xp-ring { overflow:visible; stroke-width:4; }
+.esports-account-controls[data-appearance="esports"] .profile-menu-xp-ring circle:first-of-type { stroke:var(--es-line,#dfd1c7); }
+.esports-account-controls[data-appearance="esports"] .profile-menu-xp-ring image { display:block; filter:none; }
+.notification-menu[data-appearance="esports"] .notification-menu-copy strong { font:500 13px/1.4 var(--font-esports-ui); }
+.notification-menu[data-appearance="esports"] .notification-menu-copy time { font:400 10px/1.4 var(--font-esports-ui); }
+.notification-menu[data-appearance="esports"] .notification-menu-avatar { border-radius:8px; background:var(--es-accent-soft); color:var(--es-accent-ink); }
+.notification-menu[data-appearance="esports"] .notification-menu-actions :is(button,a),
+.notification-menu[data-appearance="esports"] .notification-mark-read { border:1px dashed var(--es-soft-line,#b5a18e); border-radius:7px; background:var(--es-bg,#fbf4e8); }
+.notification-menu[data-appearance="esports"] .notification-request-actions button:first-child { background:var(--es-accent); color:#fff3e5; border-color:var(--es-accent); }
+.notification-menu[data-appearance="esports"] .notification-menu-empty p { font-family:var(--font-esports-ui); }

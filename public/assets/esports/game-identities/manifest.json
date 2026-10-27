@@ -1,0 +1,47 @@
+{
+  "purpose": "INFIRALS game desk identity tiles. Existing supplied game artwork plus esports descriptor; not official league logos.",
+  "games": [
+    {
+      "id": "bgmi",
+      "label": "BGMI",
+      "source": "/assets/esports/games/bgmi.webp",
+      "asset": "/assets/esports/game-identities/bgmi-esports.webp"
+    },
+    {
+      "id": "pubgm",
+      "label": "PUBG MOBILE",
+      "source": "/assets/esports/games/pubg.webp",
+      "asset": "/assets/esports/game-identities/pubgm-esports.webp"
+    },
+    {
+      "id": "ffmax",
+      "label": "FREE FIRE MAX",
+      "source": "/assets/esports/games/free-fire.webp",
+      "asset": "/assets/esports/game-identities/ffmax-esports.webp"
+    },
+    {
+      "id": "codm",
+      "label": "CALL OF DUTY MOBILE",
+      "source": "/assets/esports/games/cod-mobile.webp",
+      "asset": "/assets/esports/game-identities/codm-esports.webp"
+    },
+    {
+      "id": "valorant",
+      "label": "VALORANT",
+      "source": "/assets/esports/games/valorant.webp",
+      "asset": "/assets/esports/game-identities/valorant-esports.webp"
+    },
+    {
+      "id": "cs2",
+      "label": "COUNTER-STRIKE 2",
+      "source": "/assets/esports/games/counter-strike.webp",
+      "asset": "/assets/esports/game-identities/cs2-esports.webp"
+    },
+    {
+      "id": "pubg",
+      "label": "PUBG BATTLEGROUNDS",
+      "source": "/assets/esports/games/pubg.webp",
+      "asset": "/assets/esports/game-identities/pubg-esports.webp"
+    }
+  ]
+}

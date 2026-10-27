@@ -1,0 +1,179 @@
+.panel { min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-ink); container-type:inline-size; }
+.statisticsScope { align-self:center; color:var(--es-muted); font-size:11px; }
+.panelHeader { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; padding:18px; background:var(--es-accent); color:var(--es-print-text); }
+.panel.panel.panel .panelHeader h2 { margin:0; color:inherit; font:400 30px/1.2 var(--font-esports-default-display),sans-serif; letter-spacing:0; }
+.panelHeader > span { font-size:12px; }
+.divider { margin:32px 0; border:0; border-top:1px dashed var(--es-soft-line); }
+.filters { display:flex; align-items:end; flex-wrap:wrap; gap:16px; padding:20px; border-bottom:1px dashed var(--es-soft-line); }
+.filters label,.teamToolbar label { display:grid; flex:1 1 130px; gap:8px; min-width:0; color:var(--es-muted); font:400 11px/1.4 var(--font-esports-ui),sans-serif; }
+.filters select,.filters input,.teamToolbar input,.teamToolbar select { box-sizing:border-box; width:100%; min-height:42px; max-width:100%; padding:9px 11px; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-surface-raised); color:var(--es-ink); font:400 12px/1.5 var(--font-esports-ui),sans-serif; }
+.filters .search { flex:1.7 1 180px; }.search > span { display:flex; align-items:center; gap:7px; }
+.filters input:focus,.teamToolbar input:focus { outline:0; box-shadow:none; }
+.filters select:focus-visible,.teamToolbar select:focus-visible { outline:2px solid var(--es-accent); outline-offset:3px; }
+.tableScroll { min-width:0; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--es-muted) var(--es-bg); }
+.tableScroll:focus-visible { outline:2px solid var(--es-accent); outline-offset:-3px; }
+.tableScroll table { width:100%; border-collapse:collapse; font:400 12px/1.5 var(--font-esports-ui),sans-serif; font-variant-numeric:tabular-nums; }
+.tableScroll .statisticsTable { table-layout:fixed; min-width:1160px; }
+.statisticsTable tbody tr > :first-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tableScroll .statisticsTable tbody th { min-width:0; overflow-wrap:anywhere; }
+.tableScroll :is(th,td) { padding:15px 12px; border-right:1px dashed var(--es-soft-line); border-bottom:1px dashed var(--es-soft-line); text-align:center; }
+.tableScroll tr > :last-child { border-right:0; }.tableScroll tbody tr:last-child > * { border-bottom:0; }
+.tableScroll thead { background:var(--es-surface-raised); color:var(--es-muted); }
+.tableScroll thead th { white-space:nowrap; font-size:10px; font-weight:500; }.tableScroll tbody th { text-align:left; font-weight:500; min-width:170px; }
+.tableScroll thead th:has(> .sortButton) { padding:0; }
+.tableScroll .sortButton { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:45px; padding:15px 12px; border:0; border-radius:0; background:transparent; color:inherit; font:inherit; white-space:nowrap; cursor:pointer; }
+.sortButton svg { flex:none; color:var(--es-muted); }.tableScroll th[aria-sort="ascending"] .sortButton,.tableScroll th[aria-sort="descending"] .sortButton,.sortButton:hover,.sortButton:hover svg { color:var(--es-accent-ink); }
+.tableScroll th[aria-sort="ascending"] svg,.tableScroll th[aria-sort="descending"] svg { color:inherit; }.sortButton:focus-visible { outline:2px solid var(--es-accent); outline-offset:-3px; }
+.tableScroll .total { background:color-mix(in srgb,var(--es-accent) 12%,transparent); color:var(--es-accent-ink); font-size:16px; font-weight:600; }
+.tableScroll .statisticsTable[data-stat-column="1"] tr > :nth-child(1),
+.tableScroll .statisticsTable[data-stat-column="2"] tr > :nth-child(2),
+.tableScroll .statisticsTable[data-stat-column="3"] tr > :nth-child(3),
+.tableScroll .statisticsTable[data-stat-column="4"] tr > :nth-child(4),
+.tableScroll .statisticsTable[data-stat-column="5"] tr > :nth-child(5),
+.tableScroll .statisticsTable[data-stat-column="6"] tr > :nth-child(6),
+.tableScroll .statisticsTable[data-stat-column="7"] tr > :nth-child(7),
+.tableScroll .statisticsTable[data-stat-column="8"] tr > :nth-child(8),
+.tableScroll .statisticsTable[data-stat-column="9"] tr > :nth-child(9),
+.tableScroll .statisticsTable[data-stat-column="10"] tr > :nth-child(10) { background-color:color-mix(in srgb,var(--es-accent) 15%,var(--es-bg)); color:var(--es-accent-ink); }
+.tableScroll small { display:block; margin-top:5px; color:var(--es-muted); font-size:10px; font-weight:400; }
+.panel .teamName,.teamName { display:flex; align-items:center; gap:10px; min-width:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--es-ink); font:500 12px/1.5 var(--font-esports-ui),sans-serif; text-align:left; }
+button.teamName { cursor:pointer; }button.teamName:hover { color:var(--es-accent-ink); }.teamName > span:last-child { overflow-wrap:anywhere; }
+.logo { box-sizing:border-box; display:inline-grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; flex:none; width:36px; height:36px; padding:4px; overflow:hidden; border:1px dashed var(--es-soft-line); background:#28292e; }
+.panel .logo > img { display:block; min-width:0; min-height:0; max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; }.wwcd { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.pagination { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:18px 20px; border-top:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:11px; }
+.pagination button { display:grid; place-items:center; width:34px; height:34px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); }.pagination button:disabled { opacity:.35; cursor:default; }
+.matchList { padding:20px; }.match { border:1px dashed var(--es-soft-line); }.match + .match { border-top:0; }
+.match > summary { display:flex; align-items:center; gap:16px; padding:16px; list-style:none; cursor:pointer; }
+.match > summary::-webkit-details-marker,.stage > summary::-webkit-details-marker { display:none; }
+.matchNumber { color:var(--es-accent-ink); font:400 28px/1 var(--font-esports-default-display),sans-serif; }.matchInfo { display:grid; flex:1; gap:6px; }
+.matchInfo strong { font-size:16px; font-weight:600; }.matchInfo small,.matchInfo time { color:var(--es-muted); font-size:10px; line-height:1.6; }
+.matchWinner { display:flex; align-items:center; gap:9px; width:28%; font-size:12px; line-height:1.5; }.matchWinner strong { font-weight:500; }
+.matchTotal { display:grid; min-width:84px; gap:6px; color:var(--es-accent-ink); font:600 24px/1.2 var(--font-esports-ui),sans-serif; text-align:center; }.matchTotal small { color:var(--es-muted); font-size:9px; font-weight:400; }
+.match > summary > svg { flex:none; color:var(--es-accent-ink); }.match[open] > summary { background:var(--es-accent-soft); border-bottom:1px dashed var(--es-soft-line); }.match[open] > summary > svg { transform:rotate(180deg); }
+.teamToolbar { display:flex; gap:20px; padding:20px; border-bottom:1px dashed var(--es-soft-line); }.teamToolbar label:first-child { flex:3; }
+.teamGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; padding:20px; }.teamCard { min-width:0; padding:18px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.teamCard > .teamName { min-height:42px; font-size:15px; }.teamSeed { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; color:var(--es-muted); font-size:10px; }
+.roster { margin-top:24px; border-top:1px dashed var(--es-soft-line); padding-top:16px; color:var(--es-ink); }
+.rosterHeading { display:flex; align-items:center; justify-content:space-between; gap:10px; }.roster.roster.roster.roster.roster h3 { margin:0; color:var(--es-ink); font:500 13px/1.5 var(--font-esports-ui),sans-serif; text-transform:none; letter-spacing:0; }
+.rosterHeading > span { display:flex; align-items:center; gap:6px; color:var(--es-muted); font-size:10px; }
+.roster ul { list-style:none; margin:12px 0 0; padding:0; }.roster li { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:38px; border-bottom:1px dashed var(--es-soft-line); font:400 12px/1.5 var(--font-esports-ui),sans-serif; }
+.roster li strong { font-weight:500; }.roster li > span { color:var(--es-muted); font-size:10px; }.roster li > span[data-igl] { padding:3px 7px; background:var(--es-accent-soft); color:var(--es-accent-ink); font-weight:600; }
+.staff { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:16px; color:var(--es-muted); font-size:10px; }.staff > span { display:grid; gap:5px; }.staff strong { color:var(--es-ink); font-weight:500; }
+.segmented { display:flex; gap:0; border-bottom:1px dashed var(--es-soft-line); }.segmented button { padding:13px 22px; border:0; border-right:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-muted); font-size:12px; }.segmented button[aria-pressed="true"] { background:var(--es-accent-soft); color:var(--es-accent-ink); }
+.stageList { padding:20px; }.stage { border:1px dashed var(--es-soft-line); }.stage + .stage { margin-top:16px; }.stage > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px; list-style:none; cursor:pointer; background:var(--es-surface-raised); }
+.panel.panel.panel .stage h3 { margin:0 0 9px; color:var(--es-ink); font:400 26px/1.25 var(--font-esports-default-display),sans-serif; letter-spacing:0; }.stage summary span { color:var(--es-muted); font-size:11px; line-height:1.7; }.stage summary > svg { flex:none; color:var(--es-accent-ink); }.stage[open] > summary > svg { transform:rotate(180deg); }
+.stageBody { border-top:1px dashed var(--es-soft-line); padding:20px; }.rules { display:grid; gap:0; }.rules p { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px; margin:0; padding:10px 0; border-bottom:1px dashed var(--es-soft-line); font:400 12px/1.6 var(--font-esports-ui),sans-serif; }.rules p > span:first-child { color:var(--es-muted); min-width:90px; }.rules strong { font-weight:500; color:var(--es-accent-ink); }
+.groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:24px; }.groups h4 { margin:0; color:var(--es-muted); font:500 12px/1.4 var(--font-esports-ui),sans-serif; }.groups ul { list-style:none; margin:12px 0 0; padding:0; }.groups li { padding:8px 0; border-bottom:1px dashed var(--es-soft-line); }.groups .logo { width:28px; height:28px; padding:3px; }.groups .teamName { font-size:11px; }
+.matchDays { display:flex; flex-wrap:wrap; gap:12px; padding-top:24px; }.matchDays > span { display:grid; gap:7px; padding:10px 16px; border:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:10px; }.matchDays strong { color:var(--es-ink); font-size:12px; font-weight:500; }
+.pointsGrid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); }.pointsGrid > div { display:grid; gap:10px; padding:18px 6px; border-right:1px dashed var(--es-soft-line); border-bottom:1px dashed var(--es-soft-line); text-align:center; }.pointsGrid span { color:var(--es-muted); font-size:10px; }.pointsGrid strong { color:var(--es-accent-ink); font-size:20px; font-weight:600; }.tiebreakers { display:flex; flex-wrap:wrap; gap:16px 40px; margin:0; padding:20px 20px 20px 40px; color:var(--es-muted); font-size:12px; }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }.facts > div { padding:20px; border-right:1px dashed var(--es-soft-line); border-bottom:1px dashed var(--es-soft-line); }.facts dt { color:var(--es-muted); font-size:11px; }.facts dd { margin:10px 0 0; color:var(--es-ink); font:500 15px/1.6 var(--font-esports-ui),sans-serif; }
+.topPlayers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:0; padding:0; }.topPlayers li { display:flex; flex-direction:column; gap:16px; padding:20px; border-right:1px dashed var(--es-soft-line); }.topPlayers li > span { color:var(--es-muted); font:400 25px/1 var(--font-esports-default-display),sans-serif; }.topPlayers li > div { display:grid; gap:8px; }.topPlayers li > div strong { color:var(--es-ink); font:400 27px/1.2 var(--font-esports-default-display),sans-serif; }.topPlayers li > div > span { color:var(--es-muted); font-size:11px; }.topPlayers li > strong { margin-top:auto; color:var(--es-accent-ink); font:600 23px/1.3 var(--font-esports-ui),sans-serif; }.topPlayers small { margin-left:6px; color:var(--es-muted); font-size:10px; font-weight:400; }
+.partners { display:flex; flex-wrap:wrap; gap:0; }.partners > div { display:grid; gap:12px; padding:22px; border-right:1px dashed var(--es-soft-line); }.partners span { color:var(--es-muted); font-size:10px; }.partners strong { color:var(--es-ink); font-size:15px; font-weight:500; }
+.prizeTotals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; border-bottom:1px dashed var(--es-soft-line); }.prizeTotals > div { padding:24px; }.prizeTotals > div + div { border-left:1px dashed var(--es-soft-line); }.prizeTotals dt { color:var(--es-muted); font-size:11px; }.prizeTotals dd { margin:12px 0 0; color:var(--es-accent-ink); font:600 26px/1.3 var(--font-esports-ui),sans-serif; }.qualification { display:block; color:var(--es-muted); font-size:10px; line-height:1.7; }
+.empty { margin:0; padding:32px 20px; color:var(--es-muted); font-size:13px; }
+@container(max-width:1050px) { .teamGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }.topPlayers { grid-template-columns:repeat(3,minmax(0,1fr)); }.topPlayers li { border-bottom:1px dashed var(--es-soft-line); }.groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container(max-width:600px) { .teamGrid,.groups { grid-template-columns:minmax(0,1fr); }.facts { grid-template-columns:repeat(2,minmax(0,1fr)); }.facts dd { font-size:13px; }.topPlayers { grid-template-columns:repeat(2,minmax(0,1fr)); }.match > summary { flex-wrap:wrap; gap:12px; padding:14px; }.matchInfo { flex:1 1 65%; }.matchWinner { width:auto; flex:1; padding-left:36px; }.matchTotal { min-width:62px; font-size:20px; }.matchTotal small { font-size:8px; }.filters { padding:16px; gap:12px; }.filters label { flex-basis:40%; }.filters .search { flex-basis:100%; }.teamToolbar { flex-wrap:wrap; padding:16px; }.pointsGrid { grid-template-columns:repeat(4,minmax(0,1fr)); }.stageBody { padding:16px; }.stageList,.teamGrid,.matchList { padding:16px; }.prizeTotals dd { font-size:20px; }.prizeTotals > div { padding:20px 16px; } }
+.rules p > span:last-child { display:inline-flex; align-items:center; gap:8px; }
+.groups:has(> section:only-child) { grid-template-columns:minmax(0,1fr); }
+.groups > section:only-child > ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 20px; }
+@container(max-width:900px) { .groups > section:only-child > ul { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container(max-width:400px) { .groups > section:only-child > ul { grid-template-columns:minmax(0,1fr); } }
+/* Roster names share the same sub-box treatment in team cards and dialogs. */
+.roster .rosterGrid,.roster .staff { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; list-style:none; padding:0; margin:14px 0 0; }
+.roster .staff { padding-top:14px; border-top:1px dashed var(--es-soft-line); }
+.roster li { box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 10px; min-width:0; min-height:52px; padding:10px; border:1px dashed var(--es-soft-line); background:var(--es-bg); font:400 12px/1.5 var(--font-esports-ui),sans-serif; }
+.roster li strong { min-width:0; overflow-wrap:anywhere; color:var(--es-ink); font-size:12px; font-weight:500; }
+.roster li > span { flex:none; padding:3px 6px; background:var(--es-surface-raised); color:var(--es-muted); font-size:9px; font-weight:500; }
+.roster li[data-igl] { border-color:var(--es-accent-ink); background:repeating-linear-gradient(120deg,color-mix(in srgb,var(--es-accent) 20%,transparent) 0 2px,transparent 2px 8px),color-mix(in srgb,var(--es-accent) 8%,var(--es-bg)); }
+.roster li[data-igl] > span { background:var(--es-bg); color:var(--es-accent-ink); font-weight:600; }
+/* Short bracket routes retain each stage's actual promotion/relegation edges. */
+.routeDiagrams { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.routeDiagrams:has(> section:only-child) { grid-template-columns:minmax(0,1fr); }
+.routeGroup { display:grid; grid-template-columns:82px 28px minmax(0,1fr); align-items:center; min-width:0; padding:16px; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.routeSource { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:0; min-height:68px; padding:12px 7px; border:1px dashed var(--es-accent-ink); background:var(--es-accent-soft); color:var(--es-accent-ink); text-align:center; }
+.routeSource strong { font:500 12px/1.5 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere; }
+.routeFork { position:relative; align-self:stretch; min-width:0; }
+.routeFork::before { content:""; position:absolute; left:50%; top:36px; bottom:36px; border-left:1px dashed var(--es-accent-ink); }
+.routeFork::after { content:""; position:absolute; left:0; right:50%; top:50%; border-top:1px dashed var(--es-accent-ink); }
+.routeFork[data-single]::before { display:none; }
+.routeBranches { display:grid; align-self:center; gap:12px; min-width:0; margin:0; padding:0; list-style:none; }
+.routeBranches > li { position:relative; display:grid; grid-template-columns:58px 22px minmax(0,1fr); align-items:center; min-width:0; min-height:72px; }
+.routeBranches > li::before { content:""; position:absolute; left:-14px; width:14px; top:50%; border-top:1px dashed var(--es-accent-ink); }
+.routeRank { display:flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:42px; padding:8px 4px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); font:500 11px/1.45 var(--font-esports-ui),sans-serif; text-align:center; }
+.routeArrow { position:relative; display:flex; align-items:center; justify-content:flex-end; height:100%; color:var(--es-accent-ink); }
+.routeArrow::before { content:""; position:absolute; top:50%; right:5px; left:0; border-top:1px dashed currentColor; }
+.routeArrow > svg { position:relative; flex:none; background:var(--es-bg); }
+.routeDestination { display:flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:56px; padding:10px 8px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); font:500 12px/1.5 var(--font-esports-ui),sans-serif; text-align:center; overflow-wrap:anywhere; }
+@container(max-width:1250px) { .routeDiagrams { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container(max-width:850px) { .routeDiagrams { grid-template-columns:minmax(0,1fr); } }
+@container(max-width:450px) { .routeGroup { grid-template-columns:62px 20px minmax(0,1fr); padding:12px; }.routeBranches > li { grid-template-columns:48px 18px minmax(0,1fr); }.routeBranches > li::before { left:-10px; width:10px; }.routeSource strong,.routeDestination { font-size:11px; }.routeDestination { padding:9px 5px; } }
+.coverageNote { margin:0; padding:18px 24px; color:var(--es-muted); font:400 12px/1.7 var(--font-esports-ui),sans-serif; }
+.finalsBracket { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:72px; padding:24px; }
+.qualifierColumn { display:grid; gap:24px; min-width:0; }
+.qualifierCard,.finalsCard { position:relative; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.qualifierCard > header,.finalsCard > header { display:flex; align-items:center; gap:12px; padding:16px; border-bottom:1px dashed var(--es-soft-line); background:var(--es-accent-soft); }
+.qualifierCard header > div,.finalsCard header > div { flex:1; min-width:0; }
+.panel.panel.panel :is(.qualifierCard,.finalsCard,.earlierStages) h3 { margin:0 0 7px; color:var(--es-ink); font:400 26px/1.2 var(--font-esports-default-display),sans-serif; letter-spacing:0; }
+.qualifierCard time,.finalsCard time,.earlierStages time { color:var(--es-muted); font-size:11px; }
+.slotBadge { display:grid; place-items:center; gap:4px; flex:none; min-width:48px; padding:8px; background:var(--es-bg); color:var(--es-accent-ink); font-size:9px; }
+.slotBadge strong { font:400 29px/1 var(--font-esports-default-display),sans-serif; }
+.qualifiedTeams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:8px; }
+.qualifiedTeams > button { min-width:0; padding:8px; border:1px dashed var(--es-soft-line); background:var(--es-bg); font-size:11px; }
+.qualifiedTeams .logo { width:28px; height:28px; padding:3px; }
+.qualifiedTeams .teamName > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.qualifierCard > footer { padding:12px 16px; border-top:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:11px; line-height:1.6; }
+.finalConnector { position:absolute; top:50%; left:100%; display:flex; align-items:center; justify-content:flex-end; width:72px; height:28px; transform:translateY(-50%); color:var(--es-accent-ink); }
+.finalConnector::before { content:""; position:absolute; left:0; right:0; border-top:1px dashed currentColor; }
+.finalConnector > span { position:absolute; top:24px; left:4px; right:4px; color:var(--es-muted); font-size:10px; text-align:center; }
+.finalConnector > svg { position:relative; background:var(--es-bg); }
+.finalsCard::before { content:""; position:absolute; top:10%; bottom:10%; left:-37px; border-left:1px dashed var(--es-accent-ink); }
+.finalsCard > header { background:var(--es-accent); color:var(--es-print-text); }
+.panel.panel.panel .finalsCard h3,.finalsCard time { color:inherit; }
+.finalAllocations { display:flex; border-bottom:1px dashed var(--es-soft-line); }
+.finalAllocations > span { display:grid; flex:1; gap:6px; padding:14px 10px; color:var(--es-muted); font-size:10px; text-align:center; }
+.finalAllocations > span + span { border-left:1px dashed var(--es-soft-line); }
+.finalAllocations strong { color:var(--es-accent-ink); font:400 27px/1 var(--font-esports-default-display),sans-serif; }
+.finalTeamGroups > section + section { border-top:1px dashed var(--es-soft-line); }
+.finalTeamGroups h4 { margin:0; padding:14px 14px 0; color:var(--es-muted); font:500 11px/1.4 var(--font-esports-ui),sans-serif; }
+.finalsCard > footer { padding:16px; border-top:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.finalsCard > footer > span { display:flex; align-items:center; gap:8px; color:var(--es-muted); font-size:11px; line-height:1.6; }
+.finalsCard footer svg { flex:none; }
+.finalProgress { display:grid; grid-template-columns:1fr auto; gap:12px; margin-top:18px; color:var(--es-muted); font-size:11px; }
+.finalProgress strong { color:var(--es-accent-ink); font-weight:500; }
+.finalProgress progress { grid-column:1/-1; appearance:none; width:100%; height:12px; border:1px dashed var(--es-soft-line); background:var(--es-surface); }
+.finalProgress progress::-webkit-progress-bar { background:var(--es-surface); }
+.finalProgress progress::-webkit-progress-value { background:repeating-linear-gradient(120deg,var(--es-accent) 0 2px,transparent 2px 7px); }
+.finalProgress progress::-moz-progress-bar { background:repeating-linear-gradient(120deg,var(--es-accent) 0 2px,transparent 2px 7px); }
+.earlierStages { margin:0 24px 24px; border:1px dashed var(--es-soft-line); container-type:inline-size; }
+.earlierStages > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px; color:var(--es-muted); font-size:12px; cursor:pointer; list-style:none; }
+.earlierStages > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:18px; border-top:1px dashed var(--es-soft-line); }
+.earlierStage { min-width:0; padding:16px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.earlierStage.earlierStage.earlierStage > header > h3 { margin:0 0 7px; color:var(--es-ink); font:400 26px/1.2 var(--font-esports-default-display),sans-serif; letter-spacing:0; }
+.earlierStage > p { margin:0 0 16px; color:var(--es-muted); font:400 12px/1.7 var(--font-esports-ui),sans-serif; }
+.earlierStages section > header { padding:0 0 16px; }
+.earlierStages .routeDiagrams { grid-template-columns:minmax(0,1fr); }
+@container(max-width:850px) { .finalsBracket { grid-template-columns:minmax(0,1fr); gap:52px; }.qualifierColumn { gap:42px; }.finalConnector { top:100%; left:0; right:0; width:100%; height:32px; transform:none; justify-content:center; }.finalConnector::before { left:50%; right:auto; top:0; height:100%; border-top:0; border-left:1px dashed currentColor; }.finalConnector > svg { align-self:flex-end; transform:rotate(90deg); }.finalConnector > span { top:6px; left:calc(50% + 16px); right:auto; white-space:nowrap; }.finalsCard::before { display:none; }.earlierStages > div { grid-template-columns:minmax(0,1fr); } }
+@container(max-width:450px) { .finalsBracket { padding:16px; }.qualifiedTeams { grid-template-columns:minmax(0,1fr); }.earlierStages { margin:0 16px 16px; }.finalsCard > header,.qualifierCard > header { padding:14px; } }
+@container(max-width:450px) { .earlierStages > div { padding:12px; }.earlierStage { padding:10px; }.earlierStage .routeGroup { grid-template-columns:minmax(0,1fr); padding:8px; }.earlierStage .routeFork { height:18px; }.earlierStage .routeFork::before { top:0; bottom:0; }.earlierStage .routeFork::after { display:none; }.earlierStage .routeBranches > li { grid-template-columns:44px 18px minmax(0,1fr); }.earlierStage .routeBranches > li::before { display:none; }.earlierStage :is(.routeRank,.routeDestination) { font-size:10px; }.earlierStage .routeSource { flex-direction:row; min-height:48px; padding:8px; }.earlierStage .routeSource strong { font-size:11px; } }
+@container(max-width:600px) {
+  .finalsBracket { padding:12px; gap:54px; }
+  .qualifierColumn { gap:24px; }
+  .qualifierCard .finalConnector { position:relative; inset:auto; justify-content:center; gap:8px; width:auto; height:auto; min-height:44px; margin:0; padding:10px 12px; border-top:1px dashed var(--es-soft-line); background:var(--es-accent-soft); transform:none; }
+  .qualifierCard .finalConnector::before { display:none; }
+  .qualifierCard .finalConnector > span { position:static; white-space:normal; color:var(--es-accent-ink); font-size:11px; }
+  .qualifierCard .finalConnector > svg { align-self:center; background:transparent; transform:rotate(-45deg); }
+  .finalsCard::before { display:block; top:-54px; bottom:auto; left:50%; height:54px; border-left:1px dashed var(--es-accent-ink); }
+  .finalsCard::after { content:""; position:absolute; top:-9px; left:calc(50% - 5px); width:10px; height:10px; border-right:1px solid var(--es-accent-ink); border-bottom:1px solid var(--es-accent-ink); transform:rotate(45deg); }
+  .qualifiedTeams { grid-template-columns:minmax(0,1fr); padding:10px; }
+  .qualifiedTeams > button { min-height:48px; font-size:12px; }
+  .finalAllocations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .finalAllocations > span { min-width:0; padding:12px 6px; overflow-wrap:anywhere; }
+  .finalAllocations > span + span { border-left:0; }
+  .finalAllocations > span:nth-child(even) { border-left:1px dashed var(--es-soft-line); }
+  .finalAllocations > span:nth-child(n+3) { border-top:1px dashed var(--es-soft-line); }
+}
+
+.panel,.teamCard,.match,.stage,.groups > section,.facts > div,
+.routeGroup,.routeDestination,.qualifierCard,.finalsCard,.earlierStage {
+  background-image:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 10%,transparent) 0%,color-mix(in srgb,var(--es-accent) 6%,transparent) 30%,color-mix(in srgb,var(--es-accent) 2%,transparent) 60%,transparent 90%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--es-accent) 3%,transparent),transparent 70%);
+}

@@ -1,0 +1,25 @@
+.navigation { margin:0 0 18px; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.menu { position:relative; display:flex; flex-wrap:wrap; }
+.navigation .menu a { display:flex; align-items:center; flex:none; min-height:46px; padding:10px 18px; border-right:1px dashed var(--es-soft-line); color:var(--es-muted); font:400 13px/1.4 var(--font-esports-ui); white-space:nowrap; }
+.navigation .menu a[aria-current="page"] { background:var(--es-accent); color:var(--es-print-text); }
+.navigation .menu a:hover:not([aria-current="page"]) { background:var(--es-accent-soft); color:var(--es-ink); }
+.navigation .menu a:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:-4px; }
+.scrollButton { display:none; }
+@media(max-width:900px) {
+  .navigation {
+    position:fixed; inset:auto 0 0; z-index:54; display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center;
+    gap:4px; margin:0; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); border-width:1px 0 0;
+    background:var(--es-topbar); box-shadow:0 -8px 24px #00000012;
+  }
+  .menu { flex-wrap:nowrap; gap:6px; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; scroll-snap-type:x proximity; }
+  .menu::-webkit-scrollbar { display:none; }
+  .navigation .menu a { justify-content:center; min-height:46px; padding:10px 15px; border:1px dashed var(--es-soft-line); scroll-snap-align:center; }
+  .navigation .menu a[aria-current="page"] { border-color:var(--es-accent); }
+  .navigation .scrollButton { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-bg); color:var(--es-ink); cursor:pointer; }
+  .navigation .scrollButton:disabled { opacity:.3; cursor:default; }
+  .navigation .scrollButton:not(:disabled):hover { background:var(--es-accent-soft); }
+}
+
+@media(min-width:901px) { .navigation { position:sticky; top:calc(var(--es-topbar-height,82px) + var(--event-title-height,100px)); z-index:42; background:var(--es-bg); } }
+
+@media(max-width:900px){.navigation { position:sticky; inset:auto; top:var(--es-topbar-height,72px); padding-bottom:8px; }}

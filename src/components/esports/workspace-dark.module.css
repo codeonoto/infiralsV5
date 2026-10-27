@@ -1,0 +1,58 @@
+.page.page {
+  --es-rail-width:224px;
+  --es-section-bar-height:70px;
+  --es-bg:#242126; --es-surface:#2a282e; --es-ink:#f7f3ed; --es-muted:#b5afb9;
+  --es-line:#423e48; --es-accent:#c8afff; --es-accent-soft:#3b304c;
+  --page-accent:#c8afff; --page-surface:#242126; --page-text:#f7f3ed;
+  --page-muted:#b5afb9; --page-soft-surface:#2a282e;
+  position:relative; isolation:isolate; min-height:100svh;
+}
+.page .layout {
+  display:block; margin-left:var(--es-rail-width);
+  padding:calc(var(--es-section-bar-height) + 48px) clamp(24px,3vw,64px) 64px; min-height:100svh;
+}
+.mainPanel { min-width:0; }
+.mainPanel:focus { outline:none; }
+.emptyValue { display:block; margin-top:32px; font-size:36px; line-height:1.4; font-weight:400; }
+.page.page[data-esports-theme="poster"] {
+  --es-bg:#060608; --es-surface:#19191b; --es-ink:#eee9e1; --es-muted:#bfb0a4;
+  --es-line:#60473e; --es-accent:#f1c82d; --es-accent-soft:#45151c;
+  --page-accent:#f1c82d; --page-surface:#060608; --page-text:#eee9e1;
+  --page-muted:#bfb0a4; --page-soft-surface:#1b1719;
+}
+.posterBackground {
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 950px 650px at 24% 180px,#28282b18,transparent 75%),
+    linear-gradient(124deg,#09090b,#030305 55%,#070709);
+}
+.posterBackground::before {
+  content:""; position:absolute; inset:0; opacity:.32;
+  background-image:radial-gradient(#eeeef012 .65px,transparent .8px),radial-gradient(#0005 .6px,transparent .9px);
+  background-size:4px 4px,7px 5px; background-position:0 0,2px 3px;
+}
+.posterBackground::after {
+  content:""; position:fixed; inset:0 0 0 var(--es-rail-width); opacity:.4;
+  background:
+    radial-gradient(ellipse 75vw 70vh at 105% 28%,#a411265c,transparent 74%),
+    radial-gradient(ellipse 58vw 60vh at -12% 85%,#780f1f3d,transparent 76%);
+  animation:esports-red-breathe 13s ease-in-out infinite;
+  animation-play-state:var(--es-glow-play-state,running);
+}
+.backgroundShapes { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.backgroundShapes > span { position:absolute; display:block; background-repeat:no-repeat; background-position:center; background-size:contain; }
+.backgroundTear { width:min(850px,85vw); height:340px; top:750px; right:-170px; background-image:url('/assets/esports/generated/torn-ribbon-v1.webp'); transform:rotate(-16deg); opacity:.085; }
+.backgroundRing { width:700px; height:700px; top:1580px; left:calc(var(--es-rail-width) - 250px); background-image:url('/assets/esports/generated/brush-ring-v1.webp'); opacity:.035; transform:rotate(12deg); }
+.backgroundBolts { width:380px; height:440px; top:120px; left:calc(var(--es-rail-width) + 20px); background-image:url('/assets/esports/generated/lightning-splash-v1.webp'); opacity:.025; transform:rotate(-12deg); }
+@keyframes esports-red-breathe { 0%,100% { opacity:.28; } 48% { opacity:.78; } 74% { opacity:.48; } }
+@media(prefers-reduced-motion:reduce) { .posterBackground::after { animation:none; opacity:.42; } }
+@media(max-width:1200px) { .page.page { --es-rail-width:208px; } }
+@media(max-width:900px) { .page.page { --es-rail-width:88px; } }
+@media(max-width:750px) {
+  .page.page { --es-rail-width:78px; --es-section-bar-height:54px; }
+  .page .layout { padding:calc(var(--es-section-bar-height) + 22px) 18px 45px; }
+}
+@media(max-width:390px) {
+  .page.page { --es-rail-width:74px; }
+  .page .layout { padding-inline:12px; }
+}

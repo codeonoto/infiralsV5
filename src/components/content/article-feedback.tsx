@@ -32,7 +32,6 @@ export function ArticleFeedback({ articleId }: { articleId: string }) {
     }).catch(() => {
       if (controller.signal.aborted) return;
       setState("unavailable");
-      notify.error("Feedback is unavailable right now.", { id: "article-feedback-" + articleId });
     });
     return () => controller.abort();
   }, [endpoint, articleId]);

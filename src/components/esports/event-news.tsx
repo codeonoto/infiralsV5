@@ -1,0 +1,82 @@
+"use client";
+
+import Image from "next/image";
+import { formatEsportsDate,formatEsportsDateTime } from "@/lib/esports/date-time";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRightIcon, BroadcastIcon, ChartBarIcon, TrophyIcon } from "@phosphor-icons/react";
+import type { EventNewsEntry } from "@/lib/esports/types";
+import { filterEventNews } from "@/lib/esports/event-news";
+import { EsportsSelect } from "./esports-select";
+import s from "./event-news.module.css";
+
+const date=(value:string)=>formatEsportsDate(new Date(value+"T00:00:00Z"));
+export function EventNewsChart({chart}:{chart:NonNullable<EventNewsEntry["chart"]>}) {
+  const maximum=Math.max(0,...chart.points.map(point=>point.value));
+  const magnitude=10**Math.floor(Math.log10((maximum||1)/4));
+  const step=([1,2,2.5,5,10].find(value=>value*magnitude>=(maximum||1)/4)??10)*magnitude;
+  const ceiling=Math.ceil((maximum||1)/step)*step;
+  const intervals=Math.round(ceiling/step);
+  const number=new Intl.NumberFormat("en-GB");
+  const axisNumber=new Intl.NumberFormat("en-GB",{notation:"compact",maximumFractionDigits:1});
+  return <figure className={s.chart} aria-label={chart.title} style={{"--chart-intervals":intervals} as CSSProperties}>
+    <figcaption><strong>{chart.title}</strong><span>{chart.unit}</span></figcaption>
+    <ul className={s.chartPlot}>{chart.points.map(point=><li key={point.label}>
+      <div className={s.chartLabel}><span>{point.label}</span><strong>{number.format(point.value)}</strong></div>
+      <div className={s.chartTrack} aria-hidden="true"><span style={{width:(100*Math.max(0,point.value)/ceiling)+"%"}} /></div>
+    </li>)}</ul>
+    <div className={s.chartAxis} aria-hidden="true">{Array.from({length:intervals+1},(_,index)=><span key={index} style={{left:(100*index/intervals)+"%"}}>{axisNumber.format(step*index)}</span>)}</div>
+  </figure>;
+}
+export function EventNews({entries,title="News",stickyFilters=false}:{entries:EventNewsEntry[];title?:string;stickyFilters?:boolean}) {
+  const [category,setCategory]=useState("All"),[event,setEvent]=useState("all"),[query,setQuery]=useState(""),[sort,setSort]=useState("newest");
+  const titleId=useId();
+  const listRef=useRef<HTMLOListElement>(null);
+  const rows=filterEventNews(entries,{category,event,query,sort});
+  const events=[...new Map(entries.filter(entry=>entry.eventId).map(entry=>[entry.eventId!,entry.eventName||entry.eventId!])).entries()];
+  const categories=["All",...new Set(entries.map(entry=>entry.category).filter(Boolean)),"__uncategorized__"];
+  useEffect(()=>{
+    const list=listRef.current;
+    if(!list)return;
+    const cards=Array.from(list.children) as HTMLLIElement[];
+    let frame=0;
+    function measure(){
+      if(!list)return;
+      const gap=parseFloat(getComputedStyle(list).getPropertyValue("--news-gap"))||0;
+      for(const card of cards){
+        const story=card.firstElementChild;
+        if(!story)continue;
+        const span=`span ${Math.ceil(story.getBoundingClientRect().height+gap)}`;
+        if(card.style.gridRowEnd!==span)card.style.gridRowEnd=span;
+      }
+      list.dataset.masonry="ready";
+    }
+    const observer=new ResizeObserver(()=>{
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(measure);
+    });
+    for(const card of cards)if(card.firstElementChild)observer.observe(card.firstElementChild);
+    measure();
+    return ()=>{
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      delete list.dataset.masonry;
+      for(const card of cards)card.style.removeProperty("grid-row-end");
+    };
+  },[entries,category,event,query,sort]);
+  return <section className={s.panel} aria-labelledby={titleId}><header className={s.header}><h2 id={titleId}>{title}</h2><span>{entries.length} stories</span></header>
+    <div className={s.newsTools} data-sticky={stickyFilters}>
+      <div className={s.searchTools}><label>Search news<input type="search" value={query} placeholder="Title, team or event" onChange={event=>setQuery(event.target.value)}/></label><EsportsSelect label="Event" value={event} onValueChange={setEvent} options={[{value:"all",label:"All events"},{value:"none",label:"Game news only"},...events.map(([value,label])=>({value,label}))]}/><EsportsSelect label="Sort" value={sort} onValueChange={setSort} options={[{value:"newest",label:"Newest first"},{value:"oldest",label:"Oldest first"}]}/></div>
+      <div className={s.filters}><div className={s.categoryTabs} role="group" aria-label="News category">{categories.map(value=><button className={s.categoryTab} key={value} type="button" aria-pressed={category===value} onClick={()=>setCategory(value)}><span>{value==="All"?"All categories":value==="__uncategorized__"?"No category":value}</span></button>)}</div><div className={s.filterActions}><span className={s.storyCount} aria-live="polite">{rows.length} {rows.length===1?"story":"stories"}</span><button className={s.clearFilters} type="button" disabled={category==="All"&&event==="all"&&!query&&sort==="newest"} onClick={()=>{setCategory("All");setEvent("all");setQuery("");setSort("newest");}}>Clear filters</button></div></div>
+    </div>
+    <ol ref={listRef} className={s.list}>{rows.map(entry=>{const Icon=entry.category==="Records"?ChartBarIcon:entry.category==="Watch parties"?BroadcastIcon:TrophyIcon;return <li key={entry.id} data-event-news={entry.id} data-news-category={entry.category} style={entry.categoryColor?{"--news-color":entry.categoryColor,"--news-ink":"var(--es-ink)","--news-fill":`color-mix(in srgb,${entry.categoryColor} 18%,var(--es-bg))`,"--news-hatch":`color-mix(in srgb,${entry.categoryColor} 55%,var(--es-bg))`} as CSSProperties:undefined}><article className={s.story}>
+      <div className={s.strip} aria-hidden="true" />
+      <header className={s.cardHeader}><span><Icon size={15} aria-hidden="true" />{entry.category||"News"}</span><time dateTime={entry.displayAt??entry.publishedOn}>{entry.displayAt?formatEsportsDateTime(entry.displayAt):date(entry.publishedOn)}</time></header>
+      <div className={s.body}><span className={s.eventLabel}>{entry.eventName||entry.eventId||"Game news"}</span><h3>{entry.title}</h3><p>{entry.summary}</p>
+        {!!entry.metrics?.length&&<dl className={s.metrics}>{entry.metrics.map(metric=><div key={metric.label+metric.value}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
+        {entry.chart&&<EventNewsChart chart={entry.chart} />}{entry.charts?.map((chart,index)=><EventNewsChart key={index} chart={chart}/>)}{entry.images?.map((image,index)=><Image className={s.newsImage} key={image.src+index} src={image.src} alt={image.alt} width={960} height={540} unoptimized/>)}
+        {entry.note&&<p className={s.note}>{entry.note}</p>}
+      </div>
+      <footer className={s.sources}>{entry.sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer"><span>{source.label}</span><ArrowUpRightIcon size={15} aria-hidden="true" /></a>)}</footer>
+    </article></li>})}</ol>{!rows.length&&<p className={s.empty}>No news matches these filters.</p>}
+  </section>;
+}

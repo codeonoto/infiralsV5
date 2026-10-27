@@ -1,0 +1,11 @@
+.medalRow.medalRow[data-medal="1"] { --medal-color:#b58435; }
+.medalRow.medalRow[data-medal="2"] { --medal-color:#8995a3; }
+.medalRow.medalRow[data-medal="3"] { --medal-color:#a86d49; }
+.medalRow.medalRow[data-medal] > :is(td,th),.medalTile.medalTile[data-medal] {
+  background-color:color-mix(in srgb,var(--medal-color) 10%,var(--es-bg));
+  background-image:repeating-linear-gradient(120deg,color-mix(in srgb,var(--medal-color) 18%,transparent) 0 2px,transparent 2px 9px);
+}
+.medalTile.medalTile[data-medal="1"] { --medal-color:#b58435; }
+.medalTile.medalTile[data-medal="2"] { --medal-color:#8995a3; }
+.medalTile.medalTile[data-medal="3"] { --medal-color:#a86d49; }
+.medalRow.medalRow[data-medal]:hover > :is(td,th) { background-color:color-mix(in srgb,var(--medal-color) 18%,var(--es-bg)); }

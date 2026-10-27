@@ -1,0 +1,69 @@
+/* Route-scoped paper/charcoal palette; runtime tokens also reach account portals. */
+.page.page.page[data-ui-theme="default"] {
+  --es-bg:#fbf4e8; --es-surface:#f1e8dc; --es-ink:#211a1b; --es-muted:#705e60;
+  --es-line:#dfd1c7; --es-soft-line:#b5a18e; --es-accent:#2569B1; --es-accent-soft:#e6e6e3;
+  --es-print-red:#2569B1; --es-print-red-deep:#1b4c7f; --es-print-red-hover:#1f5895;
+  --es-print-red-light:#3f7ab8; --es-print-text:#fff3e5;
+  --es-surface-raised:#f0e0d5; --es-rail-width:202px; --es-frame-gap:0px; --es-frame-inset:14px;
+  --es-section-bar-height:82px;
+  --es-topbar-height:82px; --es-content-gap:30px; --es-content-right:32px;
+  --page-accent:var(--es-accent); --page-surface:var(--es-bg); --page-text:var(--es-ink);
+  --page-muted:var(--es-muted); --page-soft-surface:var(--es-surface);
+  --font-esports-ui:var(--font-esports-default),sans-serif;
+  --font-esports-poster:var(--font-esports-ui);
+  --font-esports-poster-ui:var(--font-esports-ui);
+  --font-esports:var(--font-esports-ui);
+  padding:0; min-height:100svh; background:var(--es-bg);
+  color:var(--es-ink); color-scheme:var(--es-color-scheme,light); font:400 14px/1.5 var(--font-esports-ui);
+  letter-spacing:normal; scrollbar-color:var(--es-soft-line) var(--es-bg);
+}
+.page.page.page[data-sidebar-collapsed="true"] { --es-rail-width:66px; }
+.page.page.page > div {
+  position:relative; min-height:calc(100svh - 2 * var(--es-frame-gap)); margin:0;
+  padding:0 var(--es-content-right) 48px calc(var(--es-frame-inset) + var(--es-rail-width) + 30px);
+  background:transparent; border-radius:0; isolation:isolate;
+}
+.page[data-content-mode="empty"] > div { min-height:calc(100svh - 2 * var(--es-frame-gap)); }
+.page[data-ui-theme="default"] ::selection { background:var(--es-accent); color:#fff7ed; }
+.page.page[data-ui-theme="default"] :is(input,select) { color-scheme:var(--es-color-scheme,light); caret-color:var(--es-accent-ink); }
+.page.page.page select { background:var(--es-bg); color:var(--es-ink); border:1px solid var(--es-soft-line); border-radius:18px; font-weight:400; }
+.page[data-ui-theme="default"] :is(a,button,input,select,summary):focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:4px; }
+.page[data-ui-theme="default"] input::placeholder { color:var(--es-muted); }
+.page[data-ui-theme="default"] :is(button,select,summary) { text-transform:none; letter-spacing:normal; }
+.page[data-ui-theme="default"] [data-card-art] { display:none; }
+.sidebarBackdrop { display:none; }
+.ambient { position:fixed; inset:var(--es-topbar-height) 0 0 calc(var(--es-frame-inset) + var(--es-rail-width)); z-index:-1; overflow:hidden; pointer-events:none; contain:strict; }
+.page .ambient > span { position:absolute; width:100%; height:100%; background:radial-gradient(ellipse 46% 46% at 50% 50%,var(--es-accent),transparent 100%); opacity:var(--es-gradient-opacity); animation:accent-drift 24s ease-in-out infinite alternate!important; animation-play-state:paused!important; }
+.page .ambient > span + span { background:radial-gradient(ellipse 44% 48% at 50% 50%,var(--es-accent),transparent 100%); animation-name:accent-return!important; animation-duration:31s!important; }
+.page .ambient[data-running="true"] > span { animation-play-state:running!important; }
+@keyframes accent-drift { from { transform:translate3d(-22%,-10%,0) scale(1.1); } to { transform:translate3d(18%,20%,0) scale(1.22); } }
+@keyframes accent-return { from { transform:translate3d(18%,12%,0); } to { transform:translate3d(-14%,-18%,0) scale(1.15); } }
+@media(min-width:1700px) { .page.page.page[data-ui-theme="default"] { --es-content-right:44px; } }
+@media(max-width:900px) {
+  .page.page.page[data-ui-theme="default"] { --es-frame-inset:10px; --es-rail-width:62px; --es-content-gap:22px; --es-content-right:22px; }
+  .page.page.page > div { padding:0 var(--es-content-right) 36px calc(var(--es-frame-inset) + var(--es-rail-width) + 22px); }
+  .sidebarBackdrop { position:fixed; inset:0; z-index:59; display:block; background:#26141b40; }
+}
+@media(max-width:600px) {
+  .page.page.page[data-ui-theme="default"] { --es-frame-inset:6px; --es-rail-width:54px; --es-content-gap:17px; --es-content-right:14px; }
+  .page.page.page > div { padding:0 var(--es-content-right) 28px calc(var(--es-frame-inset) + var(--es-rail-width) + 17px); }
+}
+
+@media(max-width:900px) {
+  .page.page.page[data-ui-theme="default"],.page.page.page[data-sidebar-collapsed="true"] { --es-frame-inset:0px; --es-rail-width:0px; --es-content-gap:16px; --es-content-right:16px; }
+  .page.page.page > div { padding:0 16px 32px; }
+  .page.page.page[data-event-detail="true"] > div { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  .sidebarBackdrop { display:none; }
+  .ambient { left:0; }
+}
+
+/* Empty/Data must keep the same viewport width when document scrolling changes. */
+:global(html):has(.page) { scrollbar-gutter:stable; }
+@supports(scrollbar-gutter:stable) {
+  /* Radix's body gap would otherwise reserve the existing gutter a second time. */
+  :global(body[data-scroll-locked]):has(.page) { margin-right:0!important; padding-right:0!important; --removed-body-scroll-bar-size:0px!important; }
+}
+.page[data-ui-theme="default"] input[type="search"]:focus-visible { outline:0!important; box-shadow:none!important; }
+@supports not (scrollbar-gutter:stable) {
+  :global(html):has(.page) { overflow-y:scroll; }
+}

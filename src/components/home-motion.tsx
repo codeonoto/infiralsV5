@@ -70,7 +70,6 @@ export function HomeMotion({children}: {children: ReactNode}) {
       };
       const hero = root.current?.querySelector<HTMLElement>(".home-hero");
       if (hero) ScrollTrigger.create({trigger:hero,start:() => innerWidth > 600 ? "top top" : `top ${document.querySelector("header")?.getBoundingClientRect().height || 82}px`,end:() => `+=${hero.offsetHeight * .82}`,pin:true,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true});
-      if (window.matchMedia("(min-width: 601px)").matches) gsap.from(".home-title-line > span", {yPercent:110, duration:1.1, stagger:.1, ease:"power3.out"});
       // Scale the complete chapter, including its text, from its top edge.
       gsap.utils.toArray<HTMLElement>(".home-black, .home-white").forEach(element => gsap.fromTo(element,{scale:.7,y:() => Math.min(innerHeight*.08,80),transformOrigin:"50% 0%"},{scale:1,y:0,ease:"none",onUpdate:() => window.dispatchEvent(new Event("infirals:surface")),scrollTrigger:{trigger:element,start:() => element.matches(".home-black") ? layoutTop(element)-innerHeight : "top bottom",end:() => element.matches(".home-black") ? layoutTop(element)-innerHeight*.7 : "top 25%",scrub:element.matches(".home-black") ? true : 1.15,invalidateOnRefresh:true}}));
       gsap.utils.toArray<HTMLElement>(".home-reveal").forEach(element => gsap.from(element,{x:-55,duration:1.1,ease:"power3.out",onStart:() => fade(element),scrollTrigger:{trigger:element,start:() => layoutTop(element)-innerHeight*.94,once:true}}));
