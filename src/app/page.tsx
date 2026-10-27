@@ -3,6 +3,7 @@ export const metadata = homeMetadata;
 import { KeywordText } from "@/components/keyword-text";
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLoader } from "@/components/home-loader";
 import { HomeMotion } from "@/components/home-motion";
 import { HeroVideo } from "@/components/hero-video";
 import { HomeHeroCopy } from "@/components/home-hero-copy";
@@ -31,7 +32,7 @@ function RevealHeading({ children }: { children: string }) {
 }
 export default function HomePage() {
   preload("/assets/landing/teddy-first-frame.webp", {as:"image", fetchPriority:"high"});
-  return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeMotion>
+  return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeLoader /><HomeMotion>
     <section className="home-hero" data-nav-tone="canvas">
       <HeroGlow />
       <div className="home-container hero-composition">

@@ -1136,3 +1136,6 @@ html[data-motion="on"] .home-loader { display:flex; }
 .teddy-load-error { position:absolute; z-index:2; bottom:12%; left:50%; transform:translateX(-50%); padding:9px 13px; border-radius:20px; background:#f4f4f4; color:#242424; font:13px/1.2 Arial,Helvetica,sans-serif; pointer-events:auto; }
 @keyframes teddy-loading-spin { to { transform:rotate(360deg); } }
 @media(prefers-reduced-motion:reduce) { .teddy-loading-status::before { animation:none; } }
+
+/* Keep the coin surface on the same adaptive glass tone as notifications. */
+.reference-header .reference-utilities > [aria-label^="INF coins:"] { background:var(--nav-control-bg); color:var(--nav-control-fg); border-color:transparent; }

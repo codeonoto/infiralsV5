@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { useMotionPreference } from "@/lib/motion-preference";
 import { isAccountFlowRoute } from "@/lib/accounts/navigation";
+import { isEsportsWorkspacePath, isInstantEsportsNavigation } from "@/lib/esports/shell";
 import "./route-transition.css";
 
 const navigationEvent = "infirals:navigate";
@@ -30,7 +31,8 @@ export function RouteTransition() {
   useLayoutEffect(() => {
     const element = surface.current;
     if (!element) return;
-    const changed = previousPath.current !== null && previousPath.current !== pathname;
+    const fromPath = previousPath.current;
+    const changed = fromPath !== null && fromPath !== pathname;
     previousPath.current = pathname;
     // A profile reload hands straight to its section skeleton; route entries still use strips.
     if (!changed && pathname === "/account/profile/edit" && performance.getEntriesByType("navigation").some(entry => (entry as PerformanceNavigationTiming).type === "reload")) {
@@ -40,7 +42,8 @@ export function RouteTransition() {
       arrivalPending.current = false;
       document.documentElement.dataset.siteNavigated = "true";
     }
-    if (isAccountFlowRoute(pathname)) {
+    const instantEsportsArrival = (!changed && isEsportsWorkspacePath(pathname)) || (changed && fromPath !== null && isInstantEsportsNavigation(fromPath, pathname));
+    if (isAccountFlowRoute(pathname) || instantEsportsArrival || (!changed && pathname === "/")) {
       arrivalPending.current = false;
       delete document.documentElement.dataset.routeRefresh;
       tween.current?.kill();
@@ -67,7 +70,7 @@ export function RouteTransition() {
       if (timeout.current) clearTimeout(timeout.current);
       delete document.documentElement.dataset.routeRefresh;
       element.dataset.phase = "enter";
-      const color = transitionColor;
+      const color = element.dataset.esports === "true" ? element.dataset.color || transitionColor : transitionColor;
       element.dataset.to = color;
       element.dataset.color = color;
       const finish = () => {
@@ -143,14 +146,19 @@ export function RouteTransition() {
   }, [pathname, motion]);
 
   useEffect(() => {
-    function cover(onCovered: () => void) {
+    function cover(onCovered: () => void,esports=false) {
       const element = surface.current;
       if (!element) return;
       tween.current?.kill();
       pending.current = true;
       document.documentElement.dataset.siteNavigated = "true";
       if (timeout.current) clearTimeout(timeout.current);
-      const color = transitionColor;
+      const theme=esports?document.querySelector<HTMLElement>('[data-ui-theme="default"][data-esports-scroll-theme]'):null;
+      element.dataset.esports=String(esports);
+      const styles=theme?getComputedStyle(theme):null;
+      const color=styles?.getPropertyValue("--es-bg").trim()||transitionColor;
+      element.style.setProperty("--transition-accent",styles?.getPropertyValue("--es-accent").trim()||"#2569b1");
+      element.style.setProperty("--transition-ink",styles?.getPropertyValue("--es-ink").trim()||"#211a1b");
       element.dataset.phase = "leave";
       element.dataset.from = color;
       element.dataset.color = color;
@@ -190,9 +198,9 @@ export function RouteTransition() {
       if (destination.pathname === pathname) { router.push(target); return; }
       if (pending.current) return;
       document.documentElement.dataset.siteNavigated = "true";
-      if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname)) { router.push(target); return; }
+      if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname) || isInstantEsportsNavigation(pathname, destination.pathname)) { router.push(target); return; }
       router.prefetch(target);
-      cover(() => router.push(target));
+      cover(() => router.push(target),isEsportsWorkspacePath(pathname)&&isEsportsWorkspacePath(destination.pathname)&&!pathname.startsWith("/admin/")&&!destination.pathname.startsWith("/admin/"));
     }
     function handleClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -210,7 +218,7 @@ export function RouteTransition() {
     function handleHistory() {
       if (window.location.pathname === pathname) return;
       document.documentElement.dataset.siteNavigated = "true";
-      if (motion && !isAccountFlowRoute(pathname) && !isAccountFlowRoute(window.location.pathname)) {
+      if (motion && !isAccountFlowRoute(pathname) && !isAccountFlowRoute(window.location.pathname) && !isInstantEsportsNavigation(pathname, window.location.pathname)) {
         // History already changed URL; cover synchronously before its destination paints.
         const element = surface.current;
         if (!element) return;
@@ -240,6 +248,6 @@ export function RouteTransition() {
   }, [pathname, router, motion]);
   useEffect(() => () => { tween.current?.kill(); if (timeout.current) clearTimeout(timeout.current); }, []);
   return <div ref={surface} className="site-route-transition" data-phase="idle" aria-hidden="true">
-    {Array.from({ length: 5 }, (_, index) => <div key={index} className="site-transition-tile" style={{ top: `${index * 20}%` }}><div className="site-transition-logo" style={{ top: `${50 - index * 20}vh` }} /></div>)}
+    {Array.from({ length: 5 }, (_, index) => <div key={index} className="site-transition-tile" style={{ top: `${index * 20}%`, backgroundPosition: `0 -${index * 20}vh` }}><div className="site-transition-logo" style={{ top: `${50 - index * 20}vh` }} /></div>)}
   </div>;
 }

@@ -70,3 +70,5 @@ html[data-motion="off"] .site-route-transition { display: none; }
   bottom: .05em;
   opacity: .23;
 }
+.site-route-transition[data-esports="true"] .site-transition-tile { background-size:100vw 100vh; background-image:repeating-linear-gradient(120deg,color-mix(in srgb,var(--transition-accent) 35%,transparent) 0 3px,transparent 3px 14px); }
+.site-route-transition[data-esports="true"] .site-transition-logo { background:var(--transition-ink); }

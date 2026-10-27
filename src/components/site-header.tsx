@@ -11,6 +11,7 @@ import { YoutubeLogoIcon, DiscordLogoIcon, InstagramLogoIcon, LinkedinLogoIcon }
 import { Popover } from "radix-ui";
 import "./desktop-navigation.css";
 import { discordUrl, navigation } from "@/content/site";
+import { isEsportsWorkspacePath } from "@/lib/esports/shell";
 import { BrandLogo } from "./brand-logo";
 import { RegisterButton } from "./register-button";
 const ProfileMenu = dynamic(() => import("./accounts/profile-menu").then(module => module.ProfileMenu), {ssr:false});
@@ -72,7 +73,13 @@ function PageLabel({ pathname }: { pathname: string }) {
   return label ? <span className="wordmark-page" aria-hidden="true">{label}</span> : null;
 }
 
-export function SiteHeader({ profilePreview = false, contentNavigation = { guides: false, news: false } }: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
+export function SiteHeader(props: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
+  const pathname = usePathname();
+  if (isEsportsWorkspacePath(pathname)) return null;
+  return <SiteHeaderContent {...props} />;
+}
+
+function SiteHeaderContent({ profilePreview = false, contentNavigation = { guides: false, news: false } }: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
   const groups = desktopGroups.map(group => group.label === "Discover" ? { ...group, items: [...contentNavigationLinks(contentNavigation), ...group.items] } : group);
   const mobileGroups = mobilePageGroups.map((group, index) => index === 2 ? [...contentNavigationLinks(contentNavigation, true), ...group] : group);
   const pathname = contentNavigationPath(usePathname());
@@ -134,7 +141,7 @@ export function SiteHeader({ profilePreview = false, contentNavigation = { guide
   }, [pathname]);
   if ((pathname.startsWith("/u/") || pathname === "/dev/profile-design" || pathname === "/account/profile/edit") && !profilePreview) return null;
   if (pathname === "/realms") return <RealmsHeader />;
-  return <header ref={header} className="site-header reference-header" data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-tone={pathname === "/esports" || pathname === "/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/careers")}>
+  return <header ref={header} className="site-header reference-header" data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-tone={pathname === "/esports/about" || pathname === "/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/careers")}>
     {pathname === "/" && <div className="header-hero-glass" aria-hidden="true" style={{backdropFilter:"blur(18px)",WebkitBackdropFilter:"blur(18px)"}}/>}
     <div className="header-inner">
       <Link className="wordmark" href="/" aria-label="INFIRALS home" aria-current={pathname === "/" ? "page" : undefined} onClick={event => { if (pathname === "/") {event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({top:0,behavior:"instant"});} }}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></Link>

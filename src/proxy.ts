@@ -60,7 +60,7 @@ export async function proxy(request: NextRequest) {
   const supabase = createServerClient(
     profileApi ? process.env.MEMBER_PROFILE_AUTH_URL! : process.env.NEXT_PUBLIC_SUPABASE_URL!,
     profileApi ? process.env.MEMBER_PROFILE_AUTH_KEY! : process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    { global: { headers: { "User-Agent": (request.headers.get("user-agent") ?? "").slice(0, 512) } }, cookieOptions: { sameSite: "lax", secure: request.nextUrl.protocol === "https:" }, cookies: {
+    { global: { headers: { "User-Agent": (request.headers.get("user-agent") ?? "").slice(0, 512) } }, cookieOptions: { sameSite: "lax", secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:" }, cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(values) {
         values.forEach(({ name, value }) => request.cookies.set(name, value));
@@ -75,4 +75,4 @@ export async function proxy(request: NextRequest) {
   return visitorStatus(request, response);
 }
 
-export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*", "/guides/:path*", "/news/:path*"] };
+export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/admin/:path*", "/api/admin/:path*", "/esports/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*", "/guides/:path*", "/news/:path*"] };
