@@ -1,0 +1,38 @@
+"""Synthetic encrypted recovery tests; no server, account or network access."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+spec = importlib.util.spec_from_file_location('supabase_backup', Path(__file__).resolve().parents[1] / 'scripts/hosting/oracle-supabase-backup.py')
+backup = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(backup)
+
+
+class SupabaseRecoveryTests(unittest.TestCase):
+    def test_full_database_credentials_and_templates_roundtrip_only_inside_ciphertext(self):
+        key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+        payloads = {'database/supabase.dump': b'PGDMPsynthetic', 'database/supabase-roles.sql': b'synthetic-role-secret', 'config/supabase.env': b'SYNTHETIC_SECRET=private', 'config/supabase-templates.json': b'[{"html":"approved template"}]'}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / 'backup.infbackup'
+            result = backup.recovery.create_archive(None, key.public_key(), archive, {}, payloads)
+            self.assertEqual(result['files'], 4)
+            for content in payloads.values():
+                self.assertNotIn(content, archive.read_bytes())
+            self.assertTrue(backup.recovery.verify_archive(archive, key)['verified'])
+            target = root / 'restored'
+            backup.recovery.extract_archive(archive, key, target)
+            for name, content in payloads.items():
+                self.assertEqual((target / name).read_bytes(), content)
+
+    def test_scope_does_not_admit_arbitrary_files_or_escape_paths(self):
+        for name in ['config/ssh-private-key', '../supabase.env', '/config/supabase.env', 'config/supabase.env/child']:
+            self.assertFalse(backup.recovery.valid_name(name))
+        self.assertTrue(backup.recovery.valid_name('config/production.json'))
+        self.assertEqual(backup.recovery.limit_for('database/supabase.dump'), 256 * 1024 * 1024)
+
+
+if __name__ == '__main__':
+    unittest.main()

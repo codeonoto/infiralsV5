@@ -94,6 +94,20 @@ test('database connection guard accepts only existing hosted project and strips 
  for(const target of ['postgresql://postgres:synthetic@localhost/postgres','postgresql://postgres.other:synthetic@aws-0-ap-south-1.pooler.supabase.com/postgres','https://db.uvyolagblkpfmagfxskg.supabase.co/postgres'])assert.throws(()=>validateConnection(target));
 });
 
+test('feedback backup metadata roundtrips while prior archives remain supported',()=>{
+ const {metadata,dump}=fixture();
+ assert.doesNotThrow(()=>validateMetadata(metadata));
+ metadata.schemas.push('content_feedback');
+ metadata.checks['content_feedback.votes']={rows:3,fingerprint:'b'.repeat(32)};
+ metadata.checks['content_feedback.write_limits']={rows:2,fingerprint:'c'.repeat(32)};
+ const recovered=unpackPayload(framePayload(metadata,dump));
+ assert.deepEqual(recovered.metadata,metadata);
+ assert.deepEqual(recovered.dump,dump);
+ const missingSchema=structuredClone(metadata);
+ missingSchema.schemas=missingSchema.schemas.filter(value=>value!=='content_feedback');
+ assert.throws(()=>validateMetadata(missingSchema),/RECOVERY_CHECKS_INVALID/);
+});
+
 test('framed internal database pipe validates metadata, dump type, size and hash',()=>{
  const {metadata,dump}=fixture();
  const framed=framePayload(metadata,dump);
