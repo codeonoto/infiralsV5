@@ -59,13 +59,19 @@ export function patchEditorArticle(article:EditorArticle,fields:Partial<EditorAr
   if(next.kind==="news"&&next.coverageFollowsPublish)next.coverageDate=next.publishedAt.slice(0,10);
   return next;
 }
-export function articleCompletion(article:EditorArticle,reviewed=false){
+export function sameEditorArticle(a:EditorArticle,b:EditorArticle){
+  const canonical=(value:unknown):unknown=>Array.isArray(value)?value.map(canonical):value&&typeof value==="object"?Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).sort(([a],[b])=>a.localeCompare(b)).map(([key,value])=>[key,canonical(value)])):value;
+  return JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+}
+export function articleCompletion(article:EditorArticle,publishedArticle?:EditorArticle){
   const sectionsReady=(rows:EditorSection[]):boolean=>rows.length>0&&rows.every(row=>!!row.title.trim()&&(!!row.text.trim()||!!row.image||!!row.codeBlocks?.some(block=>block.text.trim()))&&(!row.children.length||sectionsReady(row.children)));
   const details=!!article.title.trim()&&!!article.summary.trim()&&!!article.author&&!!article.topic&&Number.isFinite(Date.parse(article.publishedAt));
   const cover=!!article.banner?.src;
-  const sections=sectionsReady(article.sections),review=reviewed&&details&&cover&&sections&&!!article.banner?.alt.trim();
-  const count=[details,cover,sections,review].filter(Boolean).length;
-  return {details,cover,sections,review,count,percent:count*25};
+  const validSource=(source:EditorArticle["sources"][number])=>{try{const url=new URL(source.url);return !!source.title.trim()&&["https:","http:"].includes(url.protocol)&&!url.username&&!url.password;}catch{return false;}};
+  const sections=sectionsReady(article.sections),review=details&&cover&&sections&&!!article.banner?.alt.trim()&&article.sources.every(validSource)&&article.relatedIds.length<=3&&new Set(article.relatedIds).size===article.relatedIds.length&&!article.relatedIds.includes(article.id);
+  const published=!!publishedArticle&&sameEditorArticle(article,publishedArticle);
+  const count=[details,cover,sections,review,published].filter(Boolean).length;
+  return {details,cover,sections,review,published,count,percent:count*20};
 }
 export function updateSection(rows:EditorSection[],id:string,update:(row:EditorSection)=>EditorSection):EditorSection[]{return rows.map(row=>row.id===id?update(row):{...row,children:updateSection(row.children,id,update)});}
 export function removeSection(rows:EditorSection[],id:string):EditorSection[]{return rows.filter(row=>row.id!==id).map(row=>({...row,children:removeSection(row.children,id)}));}

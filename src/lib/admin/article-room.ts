@@ -5,7 +5,7 @@ import type {Block} from "@/lib/content/types";
 import {editorialAssignments} from "@/content/editorial/assignments";
 import {istInput,topicAccent,existingArticleAccent,type EditorArticle,type EditorCatalog,type EditorImage,type EditorSection} from "./article-editor-model";
 
-export type RoomArticle={id:string;title:string;summary:string;kind:"news"|"guide"|"blog";topic:string;state:string;author:string;date:string|null;path:string|null;body:string;editor?:EditorArticle;pendingChanges?:boolean};
+export type RoomArticle={id:string;title:string;summary:string;kind:"news"|"guide"|"blog";topic:string;state:string;author:string;date:string|null;path:string|null;body:string;editor?:EditorArticle;publishedEditor?:EditorArticle;pendingChanges?:boolean};
 const image=(media:{src:string;alt:string;caption?:string;credit?:string}):EditorImage=>({src:media.src,alt:media.alt,caption:media.caption??"",credit:media.credit??""});
 function sectionsFromBlocks(blocks:Block[],media:EditorImage[],ids:{id:string;src:string}[]):EditorSection[]{
   const rows:EditorSection[]=[];let current:EditorSection|undefined,parent:EditorSection|undefined;

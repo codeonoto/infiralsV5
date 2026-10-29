@@ -8,7 +8,7 @@ import {Dialog} from "radix-ui";
 
 import {XIcon,NotePencilIcon,PlusIcon,TrashIcon,ImageIcon,TextAlignLeftIcon,StackIcon,LinkIcon,CheckCircleIcon,ArrowRightIcon,ArrowLeftIcon,ArrowSquareOutIcon,PaletteIcon,CalendarBlankIcon} from "@phosphor-icons/react";
 
-import {articleKinds,topicAccent,articleCompletion,patchEditorArticle,type EditorArticle,type EditorCatalog,type EditorTopic} from "@/lib/admin/article-editor-model";
+import {articleKinds,topicAccent,articleCompletion,sameEditorArticle,patchEditorArticle,type EditorArticle,type EditorCatalog,type EditorTopic} from "@/lib/admin/article-editor-model";
 
 import type {RoomArticle} from "@/lib/admin/article-room";
 
@@ -35,7 +35,7 @@ import s from "./editor.module.css";
 
 
 
-export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,onPublish}:{initial:EditorArticle;catalog:EditorCatalog;topics:EditorTopic[];articles:RoomArticle[];onClose:()=>void;onApply:(article:EditorArticle)=>Promise<void>;onPublish:(article:EditorArticle)=>Promise<void>}){
+export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,onClose,onApply,onPublish}:{initial:EditorArticle;publishedArticle?:EditorArticle;catalog:EditorCatalog;topics:EditorTopic[];articles:RoomArticle[];onClose:()=>void;onApply:(article:EditorArticle)=>Promise<void>;onPublish:(article:EditorArticle)=>Promise<void>}){
 
   const body=useRef<HTMLDivElement>(null);
 
@@ -43,16 +43,17 @@ export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,o
 
   const appearance={...parentAppearance,style:{...parentAppearance.style,"--admin-popover-layer":140,"--admin-control-font-size":"14px","--admin-control-surface":"var(--admin-input,var(--admin-surface))"} as CSSProperties};
 
-  const [draft,setDraft]=useState(()=>structuredClone(initial)),[tab,setTab]=useState("details"),[dirty,setDirty]=useState(false),[search,setSearch]=useState("");
+  const [draft,setDraft]=useState(()=>structuredClone(initial)),[tab,setTab]=useState("details"),[search,setSearch]=useState("");
 
+  const dirty=!sameEditorArticle(draft,initial);
   const [saving,setSaving]=useState(false);
   const [uploads,setUploads]=useState(0);
   const reportUpload=useCallback((busy:boolean)=>setUploads(count=>Math.max(0,count+(busy?1:-1))),[]);
-  const [reviewed,setReviewed]=useState(false),[previewing,setPreviewing]=useState(false);
+  const [previewing,setPreviewing]=useState(false);
 
   useEffect(()=>{if(!dirty)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue="";};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);},[dirty]);
 
-  function patch(fields:Partial<EditorArticle>){setDraft(current=>patchEditorArticle(current,fields));setDirty(true);setReviewed(false);}
+  function patch(fields:Partial<EditorArticle>){setDraft(current=>patchEditorArticle(current,fields));}
 
   function close(){if(saving||uploads)return;if(!dirty||window.confirm("Discard unsaved changes?"))onClose();}
 
@@ -76,7 +77,7 @@ export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,o
 
       if(!response.ok||typeof result.url!=="string"||!result.url.startsWith("/article-preview/"))throw Error(result.error||"The preview could not be prepared.");
 
-      target.location.replace(result.url);setReviewed(true);
+      target.location.replace(result.url);
 
     }catch(error){target.close();notify.error(error instanceof Error?error.message:"The preview could not be prepared.");}
 
@@ -84,13 +85,13 @@ export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,o
 
   }
 
-  const completion=articleCompletion(draft,reviewed);
+  const completion=articleCompletion(draft,publishedArticle);
 
   const options=topics.filter(topic=>topic.kind===draft.kind);
 
   const authors=Array.from(new Set([...catalog.authors,...(draft.author?[draft.author]:[])]));
 
-  const tabs=[{id:"details",label:"Article details",description:"Headline, author & topic",ready:completion.details},{id:"cover",label:"Cover & frames",description:"Banner and card placement",ready:completion.cover},{id:"sections",label:"Sections",description:"Article outline & content",ready:completion.sections},{id:"sources",label:"Review & links",description:"Sources and related articles",ready:completion.review}];
+  const tabs=[{id:"details",label:"Article details",description:"Headline, author & topic",ready:completion.details},{id:"cover",label:"Cover & frames",description:"Banner and card placement",ready:completion.cover},{id:"sections",label:"Sections",description:"Article outline & content",ready:completion.sections},{id:"sources",label:"Review & links",description:"Sources and related articles",ready:completion.review},{id:"publish",label:"Publish",description:"Publish the current version",ready:completion.published}];
 
   const step=tabs.findIndex(item=>item.id===tab);
 
@@ -102,7 +103,7 @@ export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,o
 
     <div className={s.editorShell}>
 
-      <aside className={s.editorSidebar}><div className={s.assemblyProgress}><div><strong>Article setup</strong><output>{completion.percent}%</output></div><AdminProgress value={completion.percent} label="Article setup completion"/><small>{completion.count} of 4 steps complete</small></div><nav aria-label="Article editor steps">{tabs.map((item,index)=><button type="button" key={item.id} aria-label={item.label} aria-current={tab===item.id?"step":undefined} onClick={()=>changeTab(item.id)}><span className={s.stepNumber} data-complete={item.ready}>{item.ready?<CheckCircleIcon size={20} weight="fill" aria-hidden="true"/>:index+1}</span><span><strong>{item.label}</strong></span></button>)}</nav></aside>
+      <aside className={s.editorSidebar}><div className={s.assemblyProgress}><div><strong>Article setup</strong><output>{completion.percent}%</output></div><AdminProgress value={completion.percent} label="Article setup completion"/><small>{completion.count} of 5 steps complete</small></div><nav aria-label="Article editor steps">{tabs.map((item,index)=><button type="button" key={item.id} aria-label={item.label} aria-current={tab===item.id?"step":undefined} onClick={()=>changeTab(item.id)}><span className={s.stepNumber} data-complete={item.ready}>{item.ready?<CheckCircleIcon size={20} weight="fill" aria-hidden="true"/>:index+1}</span><span><strong>{item.label}</strong></span></button>)}</nav></aside>
 
       <div key={tab} ref={body} className={`${s.dialogBody} ${s.stepContent}`}>
 
@@ -134,11 +135,13 @@ export function ArticleEditor({initial,catalog,topics,articles,onClose,onApply,o
 
         {tab==="sources"&&<><div className={s.workspaceHeading}><div><h2>Sources & related reading</h2></div></div><div className={s.detailsGrid}><AdminPanel title="Sources" icon={LinkIcon} action={<AdminButton variant="secondary" icon={PlusIcon} onClick={()=>patch({sources:[...draft.sources,{id:crypto.randomUUID(),title:"",url:"",publisher:""}]})}>Add source</AdminButton>}><div className={s.stack}>{!draft.sources.length&&<AdminEmpty title="Add your first source" detail="Link the original material that supports your article." icon={LinkIcon}/>}{draft.sources.map((source,index)=><div className={s.sourceCard} key={source.id}><header><strong>Source {index+1}</strong><AdminButton variant="ghost" icon={TrashIcon} aria-label={`Remove source ${index+1}`} onClick={()=>patch({sources:draft.sources.filter(item=>item.id!==source.id)})}/></header>{([['title','Source title'],['url','Source URL'],['publisher','Publisher']] as const).map(([key,label])=><AdminField key={key} label={label}><input type={key==="url"?"url":"text"} value={source[key]} onChange={event=>patch({sources:draft.sources.map(item=>item.id===source.id?{...item,[key]:event.target.value}:item)})} placeholder={key==="url"?"https://…":undefined}/></AdminField>)}</div>)}</div></AdminPanel><AdminPanel title="Related articles" icon={StackIcon} detail={<AdminBadge>{draft.relatedIds.length}/3 selected</AdminBadge>}><div className={s.stack}><AdminField label="Search related articles"><input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Find an article…"/></AdminField><div className={s.relatedChoices}>{related.map(row=><label key={row.id} className={s.relatedChoice}><input type="checkbox" checked={draft.relatedIds.includes(row.id)} disabled={!draft.relatedIds.includes(row.id)&&draft.relatedIds.length>=3} onChange={event=>patch({relatedIds:event.target.checked?[...draft.relatedIds,row.id]:draft.relatedIds.filter(id=>id!==row.id)})}/><CoverImage image={row.editor?.banner??null} frame="related"/><span><strong>{row.title||"Untitled article"}</strong><small>{row.kind} · {row.topic}</small></span></label>)}</div>{!related.length&&<p className={s.help}>No articles match this search.</p>}</div></AdminPanel></div></>}
 
+        {tab==="publish"&&<><div className={s.workspaceHeading}><h2>{completion.published?"Published":"Publish article"}</h2></div><AdminPanel title={completion.published?"This version is published":publishedArticle?"Unpublished changes":"Ready for publication"} icon={CheckCircleIcon}><p className={s.help}>{completion.published?"Your current article matches the published version.":publishedArticle?"Save draft keeps these changes private. Publish article updates the live article.":"Save draft keeps your article private. Publish article makes this version available to readers."}</p><div className={s.reviewChecks}>{tabs.slice(0,4).map(item=><span key={item.id} data-ready={item.ready}><CheckCircleIcon size={16} aria-hidden="true"/>{item.label}</span>)}</div>{!completion.review&&<p className={s.help}>Complete the article fields and check the links before publishing.</p>}</AdminPanel></>}
+
       </div>
 
     </div>
 
-    <footer className={s.dialogFooter}><span>Draft changes stay private until published<span>Step {step+1} of {tabs.length}</span><span className={s.pendingDot} data-dirty={dirty} aria-label={dirty?"Pending changes":"Editing"}/></span><div className={s.actions}>{step>0&&<AdminButton variant="ghost" icon={ArrowLeftIcon} onClick={()=>changeTab(tabs[step-1].id)}>Back</AdminButton>}<AdminButton variant={step===tabs.length-1?"primary":"secondary"} icon={CheckCircleIcon} disabled={saving||uploads>0} aria-busy={saving} onClick={async()=>{setSaving(true);try{await onApply(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{saving?"Saving…":"Save draft"}</AdminButton>{step===tabs.length-1&&<AdminButton disabled={saving||uploads>0} onClick={async()=>{setSaving(true);try{await onPublish(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>Publish article</AdminButton>}{step<tabs.length-1&&<AdminButton icon={ArrowRightIcon} onClick={()=>changeTab(tabs[step+1].id)}>Continue</AdminButton>}</div></footer>
+    <footer className={s.dialogFooter}><span>Draft changes stay private until published<span>Step {step+1} of {tabs.length}</span><span className={s.pendingDot} data-dirty={dirty} aria-label={dirty?"Pending changes":"Editing"}/></span><div className={s.actions}>{step>0&&<AdminButton variant="ghost" icon={ArrowLeftIcon} onClick={()=>changeTab(tabs[step-1].id)}>Back</AdminButton>}<AdminButton variant={step===tabs.length-1?"primary":"secondary"} icon={CheckCircleIcon} disabled={saving||uploads>0} aria-busy={saving} onClick={async()=>{setSaving(true);try{await onApply(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{saving?"Saving…":"Save draft"}</AdminButton>{step===tabs.length-1&&<AdminButton disabled={saving||uploads>0||completion.published||!completion.review} onClick={async()=>{setSaving(true);try{await onPublish(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{completion.published?"Published":"Publish article"}</AdminButton>}{step<tabs.length-1&&<AdminButton icon={ArrowRightIcon} onClick={()=>changeTab(tabs[step+1].id)}>Continue</AdminButton>}</div></footer>
 
   </Dialog.Content></Dialog.Portal></Dialog.Root></ArticleUploadContext.Provider></AdminAppearanceContext.Provider>;
 

@@ -161,7 +161,7 @@ export function ArticleRoom({articles,data,catalog={authors:[],media:[],topics:[
 
       {section!=="creator"&&<ArticleAnalytics key={section} articles={categoryRows} topics={topics} statistics={statistics} onOpen={open} onTopic={(id,kind)=>{navigate(kind);setTopicFilter(id);}}/>}</>}
 
-    </div></main>{creating&&<ArticleCreate initialKind={creating} topics={topics} onClose={()=>setCreating(null)} onContinue={article=>{setCreating(null);setEditing(article);}} onReturnFocus={()=>createOpener.current?.focus()}/>} {editing&&<ArticleEditor key={editing.id} initial={editing} catalog={{...catalog,authors:Array.from(new Set([...workspace.authors.map(authorLabel),...records.map(row=>row.author)]))}} topics={topics} articles={records} onClose={()=>setEditing(null)} onApply={apply} onPublish={workspace.publishArticle}/>}</div></AdminAppearanceContext.Provider>;
+    </div></main>{creating&&<ArticleCreate initialKind={creating} topics={topics} onClose={()=>setCreating(null)} onContinue={article=>{setCreating(null);setEditing(article);}} onReturnFocus={()=>createOpener.current?.focus()}/>} {editing&&<ArticleEditor key={editing.id} initial={editing} publishedArticle={records.find(row=>row.id===editing.id)?.publishedEditor} catalog={{...catalog,authors:Array.from(new Set([...workspace.authors.map(authorLabel),...records.map(row=>row.author)]))}} topics={topics} articles={records} onClose={()=>setEditing(null)} onApply={apply} onPublish={workspace.publishArticle}/>}</div></AdminAppearanceContext.Provider>;
 
 }
 

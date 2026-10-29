@@ -34,12 +34,12 @@ test('preview validation rejects unsafe media and unbounded fields',()=>{
  assert.equal(validPreviewArticle({...draft,relatedIds:['1','2','3','4']}),false);
  assert.equal(validPreviewArticle({...draft,sections:[{...draft.sections[0],imageWidth:200}]}),false);
 });
-test('progress follows completed article fields and a reviewed current draft',()=>{
+test('progress follows five field and publication steps',()=>{
  const draft=newEditorArticle();assert.equal(articleCompletion(draft).percent,0);
  Object.assign(draft,{title:'Title',summary:'Summary',topic:'minecraft',author:'Existing author',banner:{src:'/a.webp',alt:'Cover',caption:'',credit:''}});
  Object.assign(draft.sections[0],{title:'Section',text:'Text'});
- assert.equal(articleCompletion(draft).percent,75);
- assert.equal(articleCompletion(draft,true).percent,100);
+ assert.equal(articleCompletion(draft).percent,80);
+ assert.equal(articleCompletion(draft,structuredClone(draft)).percent,100);
  draft.banner.alt='';
  assert.equal(articleCompletion(draft,true).cover,true);
  assert.equal(articleCompletion(draft,true).review,false);

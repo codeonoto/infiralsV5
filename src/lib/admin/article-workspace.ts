@@ -18,7 +18,7 @@ export const workspaceDirectory=()=>{
 };
 export function validPublishedPath(value:unknown):value is string{return typeof value==="string"&&/^\/(blog\/[a-z0-9][a-z0-9-]{0,199}|(news|guides)\/[a-z0-9][a-z0-9-]{0,99}\/[a-z0-9][a-z0-9-]{0,199})$/.test(value);}
 export function articlePublishErrors(article:EditorArticle){
-  const ready=articleCompletion(article,true),errors=articlePreviewErrors(article);
+  const ready=articleCompletion(article),errors=articlePreviewErrors(article);
   if(!ready.details||!ready.cover||!ready.sections||!article.banner?.alt.trim())errors.push("Complete the title, summary, author, topic, cover alt text and every section before publishing.");
   if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(article.topic))errors.push("Choose a valid topic.");
   if(Date.parse(article.publishedAt+"+05:30")>Date.now()+60000)errors.push("Choose a publication time that has already arrived.");

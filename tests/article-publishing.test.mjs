@@ -5,9 +5,38 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {newEditorArticle} from '../src/lib/admin/article-editor-model.ts';
+import {articleCompletion} from '../src/lib/admin/article-editor-model.ts';
+import {projectArticleWorkspace} from '../src/lib/admin/article-workspace-projection.ts';
 import {writeArticleWorkspace,readArticleWorkspace,validWorkspaceCommand,articlePublishErrors,workspaceDirectory} from '../src/lib/admin/article-workspace.ts';
 
 const complete=()=>({...newEditorArticle('news'),title:'Test publication',summary:'A verified test summary.',author:'Test author',topic:'games',publishedAt:'2026-10-01T10:00',coverageDate:'2026-10-01',banner:{src:'/images/creator-studio.webp',alt:'A recording setup',caption:'',credit:''},sections:[{id:'first',title:'First section',text:'Article body.',image:null,placement:'above',children:[]}]});
+
+test('five-step progress survives reopen, draft edits, unchanged saves and republishing',async()=>{
+ const directory=await mkdtemp(path.join(tmpdir(),'article-progress-'));
+ const article=complete(),url='/news/games/progress-test';
+ const reopen=async()=>{const saved=await readArticleWorkspace(directory);return projectArticleWorkspace([],[],saved).records[0];};
+ try{
+  assert.equal(articleCompletion(article).percent,80);
+  await writeArticleWorkspace({action:'publish',revision:0,article,path:url},directory);
+  let record=await reopen();assert.equal(articleCompletion(record.editor,record.publishedEditor).percent,100);
+  await writeArticleWorkspace({action:'article',revision:1,article:JSON.parse(JSON.stringify(article))},directory);
+  record=await reopen();assert.equal(articleCompletion(record.editor,record.publishedEditor).published,true);
+  const edited={...article,title:'Changed title'};
+  await writeArticleWorkspace({action:'article',revision:2,article:edited},directory);
+  record=await reopen();assert.equal(articleCompletion(record.editor,record.publishedEditor).percent,80);assert.equal(record.pendingChanges,true);
+  await writeArticleWorkspace({action:'publish',revision:3,article:edited,path:url},directory);
+  record=await reopen();assert.equal(articleCompletion(record.editor,record.publishedEditor).percent,100);assert.equal(record.pendingChanges,false);
+ }finally{await rm(directory,{recursive:true,force:true});}
+});
+
+test('review validates added links without requiring a preview or optional related articles',()=>{
+ const article=complete();assert.equal(articleCompletion(article).review,true);
+ for(const url of ['','javascript:alert(1)','https://user:pass@example.com'])assert.equal(articleCompletion({...article,sources:[{id:'s',title:'Source',url,publisher:''}]}).review,false);
+ assert.equal(articleCompletion({...article,sources:[{id:'s',title:'Source',url:'https://example.com/source',publisher:''}]}).review,true);
+ assert.equal(articleCompletion({...article,relatedIds:[article.id]}).review,false);
+ const reordered=Object.fromEntries(Object.entries(article).reverse());
+ assert.equal(articleCompletion(reordered,article).published,true);
+});
 test('publish persists a separate snapshot; later draft saves do not change public content',async()=>{
   const directory=await mkdtemp(path.join(tmpdir(),'article-publish-'));
   try{

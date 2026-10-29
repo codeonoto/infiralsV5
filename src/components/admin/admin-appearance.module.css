@@ -70,3 +70,5 @@
 
 
 .articleTheme .articleSearch:focus-within{outline:none;box-shadow:none}.articleTheme :global(.recharts-wrapper):focus,.articleTheme :global(.recharts-surface):focus{outline:none!important}
+
+.appearance[data-mode=dark]::selection,.appearance[data-mode=dark] ::selection{background:var(--admin-accent-soft);color:var(--admin-ink)}

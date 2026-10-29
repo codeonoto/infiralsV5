@@ -361,3 +361,5 @@
 @media(max-width:600px) { .content .articleTheme .readingBody.readingBody > h2 { margin-top:48px; } }
 
 .content .articleReading{row-gap:16px}.content .articleHeader{padding-bottom:16px}.content .articleTheme .readingBody.readingBody>:first-child{margin-top:0}.content .articleTheme .readingBody.readingBody>section:first-child>h2:first-child{margin-top:0}
+
+.content::selection,.content ::selection{background:#087e60;color:#fff}
