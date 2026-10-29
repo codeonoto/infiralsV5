@@ -9,3 +9,4 @@
 @media(max-width:600px) { .share.share.share { padding:26px 0 0; }.share::before { left:0; right:0; top:0; bottom:auto; width:auto; height:1px; background:linear-gradient(to right,transparent,var(--content-line,#cdd5cf) 22%,var(--content-line,#cdd5cf) 78%,transparent); } }
 
 .share.share .controls button:disabled { opacity:.6; cursor:wait; }
+.share.share .previewNote{font:12px/1.6 Arial,Helvetica,sans-serif;color:var(--content-muted,#53615b);margin:12px 0 0}.share[data-preview=true] .controls button:disabled{opacity:.6;cursor:default}

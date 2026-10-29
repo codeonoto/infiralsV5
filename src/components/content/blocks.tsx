@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArticleVideo } from "./article-video";
-import { InfoIcon } from "@phosphor-icons/react/dist/ssr";
+import { ImageCredit } from "./image-credit";
 import { ArticleText } from "./article-text";
 import { Fragment, type ReactNode } from "react";
 import type { Block, ContentCard, PublicArticle, PublicMedia } from "@/lib/content/types";
@@ -12,14 +12,14 @@ import { articleSubheading } from "@/lib/content/headings";
 import s from "../dev/content-c1/content-prototype.module.css";
 import c from "./content.module.css";
 
-export function ContentImage({ media, priority = false, creditMode = "caption" }: { media: PublicMedia; priority?: boolean; creditMode?: "caption" | "info" | "none" }) {
-  return <figure className={creditMode === "info" ? c.infoFigure : undefined}><picture>{media.mobileSrc && <source media="(max-width:600px)" srcSet={media.mobileSrc} />}<Image src={media.src} width={media.width} height={media.height} alt={media.alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} unoptimized /></picture>{creditMode !== "none" && (media.caption || media.credit) && (creditMode === "info" ? <figcaption className={c.imageCreditInfo}><details><summary aria-label="Image credit"><InfoIcon size={22} aria-hidden="true" /></summary><div>{media.caption && <p>{media.caption}</p>}{media.credit && <p>{media.credit}</p>}</div></details></figcaption> : <figcaption>{media.caption} {media.credit}</figcaption>)}</figure>;
+export function ContentImage({ media, priority = false, creditMode = "caption",creditPlacement="image" }: { media: PublicMedia; priority?: boolean; creditMode?: "caption" | "info" | "none";creditPlacement?:"image"|"cover" }) {
+  return <figure className={creditMode === "info" ? c.infoFigure : undefined}><picture>{media.mobileSrc && <source media="(max-width:600px)" srcSet={media.mobileSrc} />}<Image src={media.src} width={media.width} height={media.height} alt={media.alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} unoptimized /></picture>{creditMode !== "none" && (media.caption || media.credit) && (creditMode === "info" ? <ImageCredit caption={media.caption} credit={media.credit} placement={creditPlacement}/> : <figcaption>{media.caption} {media.credit}</figcaption>)}</figure>;
 }
 export type ContentSlots = { replace?: Partial<Record<number, ReactNode>>; after?: Partial<Record<number, ReactNode>> };
-export function ContentBlocks({ article, slots }: { article: PublicArticle; slots?: ContentSlots }) {
-  return article.body.map((block, index) => <Fragment key={index}>{slots?.replace && Object.hasOwn(slots.replace, index) ? slots.replace[index] : <ContentBlock block={block} article={article} />}{slots?.after?.[index]}</Fragment>);
+export function ContentBlocks({ article, slots, imageCreditMode="caption" }: { article: PublicArticle; slots?: ContentSlots;imageCreditMode?:"caption"|"info" }) {
+  return article.body.map((block, index) => <Fragment key={index}>{slots?.replace && Object.hasOwn(slots.replace, index) ? slots.replace[index] : <ContentBlock block={block} article={article} imageCreditMode={imageCreditMode} />}{slots?.after?.[index]}</Fragment>);
 }
-function ContentBlock({ block: b, article }: { block: Block; article: PublicArticle }) {
+function ContentBlock({ block: b, article,imageCreditMode }: { block: Block; article: PublicArticle;imageCreditMode:"caption"|"info" }) {
   const teams = article.kind === "news";
   const text = (value: string, fullName = false) => <TeamText text={value} enabled={teams} fullName={fullName} />;
   const prose = (value: string) => <ArticleText text={value} teams={teams} />;
@@ -30,7 +30,7 @@ function ContentBlock({ block: b, article }: { block: Block; article: PublicArti
     case "step": return <section id={b.id}><h2>{text(b.title)}</h2><p>{prose(b.text)}</p></section>;
     case "list": { const Tag = b.ordered ? "ol" : "ul"; return <Tag>{b.items.map((item, i) => <li key={i}>{prose(item)}</li>)}</Tag>; }
     case "code": return <CodeBlock caption={b.caption} language={b.language} text={b.text} />;
-    case "image": { const media = article.media.find(m => m.id === b.mediaId); return media ? <ContentImage media={media} /> : null; }
+    case "image": { const media = article.media.find(m => m.id === b.mediaId); return media ? <ContentImage media={media} creditMode={imageCreditMode}/> : null; }
     case "callout": return <aside className={s.disclosure}><div><strong>{text(b.title)}</strong><p>{prose(b.text)}</p></div></aside>;
     case "table": return <div className={c.tablePanel}>{b.columns.length > 5 && <p className={c.tableHint}>Scroll across to see every column.</p>}<div className={c.dataTable} role="region" tabIndex={0} aria-label={b.caption + ", horizontally scrollable"}><table style={{ minWidth: Math.max(580, b.columns.length * 100) }}><caption>{b.caption}</caption><thead><tr>{b.columns.map((col, i) => <th scope="col" key={i}>{col}</th>)}</tr></thead><tbody>{b.rows.map((row, i) => <tr key={i} data-qualified={teams && row.includes("Qualified") ? "true" : undefined}>{row.map((value, j) => j === 0 ? <th scope="row" key={j}>{text(value)}</th> : <td key={j} data-column={b.columns[j]}>{text(value, teams && j === 1)}</td>)}</tr>)}</tbody></table></div></div>;
     case "source": { const source = article.sources.find(s => s.id === b.sourceId); return source ? <ul className={c.sourceList}><li><a href={source.url}>{source.title}</a> <span>({source.publisher})</span></li></ul> : null; }

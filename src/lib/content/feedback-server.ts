@@ -1,3 +1,5 @@
+import {publicWorkspace} from "./published-workspace";
+import {articlePublicId} from "../admin/article-editor-model";
 import "server-only";
 import { blogPosts } from "@/content/blog";
 import { publicContent } from "./registry";
@@ -11,7 +13,7 @@ export function feedbackEligible(articleId: string, request: Request) {
   if (publicContent.list("guide").some(article => article.id === articleId) || publicContent.list("news").some(article => article.id === articleId)) return true;
   return localContentAvailable(request.headers.get("host")) && Object.values(localContentArticles).includes(articleId);
 }
-export function articleFeedbackRequest(request: Request, articleId: string) {
+export async function articleFeedbackRequest(request: Request, articleId: string) {
   let store = null;
   const origin = process.env.CONTENT_FEEDBACK_ORIGIN ?? "";
   const secret = process.env.CONTENT_FEEDBACK_SECRET ?? "";
@@ -21,5 +23,6 @@ export function articleFeedbackRequest(request: Request, articleId: string) {
     try { store = new FeedbackRepository(databaseUrl, ca); }
     catch { /* Invalid configuration fails closed without logging credentials. */ }
   }
-  return createFeedbackHandler({ store, origin, secret, eligible: feedbackEligible })(request, articleId);
+  const published=(await publicWorkspace()).published??[];
+  return createFeedbackHandler({ store, origin, secret, eligible:(id:string,req:Request)=>feedbackEligible(id,req)||published.some(row=>articlePublicId(row.article.id)===id) })(request, articleId);
 }

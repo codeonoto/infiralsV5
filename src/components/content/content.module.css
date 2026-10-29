@@ -325,13 +325,6 @@
 
 .content .infoFigure { position:relative; height:100%; }
 .content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .infoFigure picture>img { object-position:50% 15%; }
-.content .imageCreditInfo.imageCreditInfo { position:absolute; z-index:2; bottom:58px; right:18px; left:auto; padding:0; background:transparent; margin:0; }
-.imageCreditInfo summary { display:grid; place-items:center; width:44px; height:44px; list-style:none; cursor:pointer; border:1px solid #ffffffb3; border-radius:50%; color:#171717; background:#fffdf4; }
-.imageCreditInfo summary::-webkit-details-marker { display:none; }
-.imageCreditInfo summary:hover { background:#ffdf37; }
-.imageCreditInfo summary:focus-visible { outline:3px solid #ffdf37; outline-offset:3px; }
-.imageCreditInfo details>div { position:absolute; bottom:54px; right:0; width:max-content; max-width:min(250px,75vw); padding:12px 16px; border:1px solid #ddce91; border-radius:10px; color:#312a0e; background:#fffced; font:13px/1.5 Arial,Helvetica,sans-serif; }
-.imageCreditInfo details>div p { margin:0; }
 .content .platformName { display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
 .content .platformName img { width:18px; height:18px; object-fit:contain; align-self:center; transform:translateY(2px); }
 .content[data-article-id="N-GAME-MW4-LAUNCH-20261022"] .readingBody.readingBody>h2 { margin-top:64px; padding-top:0; }
@@ -366,3 +359,5 @@
 .content .topicCard[data-article-id^="N-ES-PMGO-S2-"] .coverMedia { aspect-ratio:3.1; }
 .content .topicCard[data-article-id^="N-ES-PMGO-S2-"] .coverMedia img { width:100%; height:100%; object-fit:cover; object-position:50% 100%; }
 @media(max-width:600px) { .content .articleTheme .readingBody.readingBody > h2 { margin-top:48px; } }
+
+.content .articleReading{row-gap:16px}.content .articleHeader{padding-bottom:16px}.content .articleTheme .readingBody.readingBody>:first-child{margin-top:0}.content .articleTheme .readingBody.readingBody>section:first-child>h2:first-child{margin-top:0}

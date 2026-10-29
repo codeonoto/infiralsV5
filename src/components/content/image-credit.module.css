@@ -1,0 +1,11 @@
+/* The established News image-credit treatment, shared by all article images. */
+.credit{position:absolute;right:18px;bottom:14px;z-index:2;color:#171717;font:13px/1.5 Arial,Helvetica,sans-serif}
+.credit[data-placement=cover]{bottom:calc(10% + 12px)}
+.credit>summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer;border:1px solid #ffffffb3;border-radius:50%;color:#171717;background:#fffdf4}
+.credit>summary::-webkit-details-marker{display:none}
+.credit>summary:hover{background:#ffdf37}
+.credit>summary:focus-visible{outline:3px solid #ffdf37;outline-offset:3px}
+.credit>div{position:absolute;bottom:54px;right:0;width:max-content;max-width:min(250px,75vw);padding:12px 16px;border:1px solid #ddce91;border-radius:10px;color:#312a0e;background:#fffced;font:13px/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.credit>div>p{margin:0!important;font:inherit!important;color:inherit!important}
+.credit>div>p+p{margin-top:6px!important}
+@media(max-width:600px){.credit{right:12px}.credit>summary{width:36px;height:36px}.credit>div{bottom:46px}}

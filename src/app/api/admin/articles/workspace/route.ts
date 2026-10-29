@@ -1,0 +1,51 @@
+import {normalizeArticleUploads} from "@/lib/admin/article-media";
+import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
+import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
+import {readArticleWorkspace,writeArticleWorkspace,validWorkspaceCommand,articlePublishErrors} from "@/lib/admin/article-workspace";
+import {articleRoomRecords,articleEditorCatalog} from "@/lib/admin/article-room";
+import {validPreviewArticle} from "@/lib/admin/article-preview-store";
+
+export const runtime="nodejs";
+const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
+async function allowed(){const identity=await requireAdminIdentity();return canEditArticles(identity.role);}
+export async function GET(){
+  if(!await allowed())return reply({error:"Not allowed."},403);
+  try{return reply(await readArticleWorkspace());}catch{return reply({error:"Saved articles could not be loaded. Try again."},500);}
+}
+export async function POST(request:Request){
+  const identity=await requireAdminIdentity();
+  if(!canEditArticles(identity.role))return reply({error:"Not allowed."},403);
+  if(request.headers.get("origin")!==new URL(request.url).origin)return reply({error:"Save from the Article Room on this site."},403);
+  if(!request.headers.get("content-type")?.startsWith("application/json"))return reply({error:"Invalid save request."},415);
+  const limit=15*1024*1024;
+  if(Number(request.headers.get("content-length"))>limit)return reply({error:"Article is too large. Use smaller images."},413);
+  let value:unknown;
+  try{
+    const reader=request.body?.getReader();if(!reader)return reply({error:"Missing article."},400);
+    const decoder=new TextDecoder();let body="",size=0;
+    while(true){const chunk=await reader.read();if(chunk.done)break;size+=chunk.value.byteLength;if(size>limit){await reader.cancel();return reply({error:"Article is too large. Use smaller images."},413);}body+=decoder.decode(chunk.value,{stream:true});}
+    value=JSON.parse(body+decoder.decode());
+  }catch{return reply({error:"Invalid save request."},400);}
+  const command=value as {action?:string;article?:import("@/lib/admin/article-editor-model").EditorArticle;path?:string};
+  if(command?.action==="publish"&&validPreviewArticle(command.article)){
+    try{
+      const saved=await readArticleWorkspace(),base=articleRoomRecords(),original=base.find(row=>row.id===command.article!.id),previous=saved.published?.find(row=>row.article.id===command.article!.id);
+      if(original&&original.kind!==command.article!.kind)return reply({error:"Keep the type of an existing published article. Create a new article to use another type."},400);
+      const errors=articlePublishErrors(command.article);if(errors.length)return reply({error:errors[0]},400);
+      if(![...articleEditorCatalog().topics,...saved.topics].some(row=>row.id===command.article!.topic&&row.kind===command.article!.kind))return reply({error:"Save this topic before publishing the article."},400);
+      const visible=new Set([...base.filter(row=>row.path).map(row=>row.id),...(saved.published??[]).map(row=>row.article.id)]);
+      if(command.article.relatedIds.some(id=>id===command.article!.id||!visible.has(id)))return reply({error:"Related articles must already be published."},400);
+      const slug=command.article.title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,120)||"article";
+      const suffix=command.article.id.replace(/[^a-z0-9]/gi,"").slice(-12).toLowerCase();
+      command.path=previous?.path??original?.path??(command.article.kind==="blog"?`/blog/${slug}-${suffix}`:`/${command.article.kind==="guide"?"guides":"news"}/${command.article.topic}/${slug}-${suffix}`);
+    }catch{return reply({error:"The publication could not be prepared. Check persistent article storage."},503);}
+  }
+  if(!validWorkspaceCommand(value))return reply({error:"Check the article fields before saving."},400);
+  try{return reply(await writeArticleWorkspace(await normalizeArticleUploads(value),undefined,identity.actor));}catch(error){
+    if(error instanceof Error&&error.message==="AUTHOR_CONFLICT")return reply({error:"This name or gamertag belongs to another saved author."},409);
+    if(error instanceof Error&&error.message==="REVISION_CONFLICT")return reply({error:"Another tab saved changes. Reload the Article Room before saving again."},409);
+    if(error instanceof Error&&error.message==="WORKSPACE_FULL")return reply({error:"Article storage is full. Use smaller images or remove unused drafts."},413);
+    if(error instanceof Error&&["PATH_CONFLICT","PUBLISHED_DISCARD"].includes(error.message))return reply({error:"Published article URLs are protected."},409);
+    return reply({error:"The article could not be saved. Try again."},500);
+  }
+}

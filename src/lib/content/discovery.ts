@@ -3,7 +3,7 @@ import type { ContentCard, ContentNavigation } from "./types";
 export const initialContentFilters = { query: "", topic: "all", sort: "latest" as "latest" | "title" };
 export function filterContent(cards: readonly ContentCard[], filters: typeof initialContentFilters) {
   const words = filters.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return cards.filter(card => (filters.topic === "all" || card.topic === filters.topic) && words.every(word => `${card.title} ${card.summary} ${card.topic}`.toLowerCase().includes(word))).sort((a, b) => filters.sort === "title" ? a.title.localeCompare(b.title) : Date.parse(b.id === "N-ES-BMSD-2026" ? "2026-10-18" : b.coverageDate ?? b.publishedAt) - Date.parse(a.id === "N-ES-BMSD-2026" ? "2026-10-18" : a.coverageDate ?? a.publishedAt) || a.id.localeCompare(b.id));
+  return cards.filter(card => (filters.topic === "all" || card.topic === filters.topic) && words.every(word => `${card.title} ${card.summary} ${card.topicLabel??card.topic}`.toLowerCase().includes(word))).sort((a, b) => filters.sort === "title" ? a.title.localeCompare(b.title) : Date.parse(b.id === "N-ES-BMSD-2026" ? "2026-10-18" : b.coverageDate ?? b.publishedAt) - Date.parse(a.id === "N-ES-BMSD-2026" ? "2026-10-18" : a.coverageDate ?? a.publishedAt) || a.id.localeCompare(b.id));
 }
 // Count each topic against the search only, so switching topics stays predictable.
 export function contentTopicCounts(cards: readonly ContentCard[], query: string) {

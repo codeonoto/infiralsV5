@@ -18,6 +18,7 @@ import { mediaDeliveryAllowed } from "./media-policy.mjs";
 import { AccountDeletionService } from "@/lib/accounts/account-deletion.mjs";
 import { AccountEmailDelivery } from "@/lib/accounts/account-email-delivery.mjs";
 import { startAccountDeletionWorker } from "@/lib/accounts/account-deletion-worker";
+import {localProductionProfile} from "./local-production-api";
 
 let api: ProfileApi | undefined;
 function boundary() {
@@ -75,7 +76,8 @@ export async function profileRequest(request: Request, path: string) {
       token = result.data.session?.access_token ?? null;
     } catch { return json({ error: { code: "SERVICE_UNAVAILABLE", message: "Session service unavailable." } }, 503); }
   }
-  return boundary().handle(request, path, token);
+  const production=await localProductionProfile(request,path,token);
+  return production??boundary().handle(request, path, token);
 }
 
 let deletionService:AccountDeletionService|undefined;

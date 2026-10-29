@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { DiscordLogoIcon, YoutubeLogoIcon, LinkedinLogoIcon, InstagramLogoIcon } from "@/components/brand-icons";
 import { discordUrl } from "@/content/site";
@@ -21,6 +21,9 @@ const socials = [
 ];
 export function SiteFooter({ profilePreview = false, contentNavigation = { guides: false, news: false }, latest = [] }: { profilePreview?: boolean; contentNavigation?: ContentNavigation; latest?: readonly FooterArticleSection[] } = {}) {
   const pathname = usePathname();
+  const [publishedLatest,setPublishedLatest]=useState<readonly FooterArticleSection[]|null>(null);
+  useEffect(()=>{const controller=new AbortController();void fetch("/api/content/latest",{signal:controller.signal,cache:"no-store"}).then(r=>r.ok?r.json():null).then(value=>{if(Array.isArray(value)&&!controller.signal.aborted)setPublishedLatest(value);}).catch(()=>{});return()=>controller.abort();},[pathname]);
+  latest=publishedLatest??latest;
   const footer = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = footer.current;

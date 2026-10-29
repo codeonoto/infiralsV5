@@ -40,6 +40,28 @@ export class StudioRepository {
     const member=await this.access(db,actor,eventId,newGame);
     return {role:member.role,gameIds:member.game_ids};
   });}
+  async adminMembers(actor){return this.transaction(async db=>{
+    const member=await this.access(db,actor);
+    if(![...studioRoles,'editor'].includes(member.role))throw new StudioError('FORBIDDEN');
+    return (await db.query('select user_id as id,role,event_ids as "eventIds",game_ids as "gameIds" from esports_studio.members order by created_at')).rows;
+  });}
+  async overview(actor){return this.transaction(async db=>{
+    const member=await this.access(db,actor),ids=await this.visibleEventIds(db,member);
+    const counts=(await db.query(`select count(*)::int total,
+      count(*) filter(where draft->>'status'='upcoming')::int upcoming,
+      count(*) filter(where draft->>'status'='ongoing')::int ongoing,
+      count(*) filter(where draft->>'status'='completed')::int completed,
+      count(*) filter(where published is not null)::int published
+      from esports_studio.events e where id=any($1::text[])
+      and not exists(select 1 from esports_studio.event_trash t where t.id=e.id)`,[ids])).rows[0];
+    const recent=(await db.query(`select id,game,draft->'event'->>'name' name,draft->>'status' status,updated_at as "updatedAt"
+      from esports_studio.events e where id=any($1::text[])
+      and not exists(select 1 from esports_studio.event_trash t where t.id=e.id)
+      order by updated_at desc,id limit 4`,[ids])).rows;
+    const staff=managesAllGames(member.role)?Number((await db.query('select count(*) n from esports_studio.members')).rows[0].n):null;
+    const created=(await db.query('select min(h.created_at) as at from esports_studio.events e join esports_studio.history h on h.event_id=e.id where e.id=any($1::text[]) and not exists(select 1 from esports_studio.event_trash t where t.id=e.id) group by e.id',[ids])).rows.map(row=>new Date(row.at).toISOString());
+    return {counts,recent,staff,created};
+  });}
   async read(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor);
     const eventIds=await this.visibleEventIds(db,member);

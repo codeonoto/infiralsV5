@@ -23,6 +23,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ asse
   const newsMedia = newsMediaAssets.find(media => media.asset === asset);
   const file = illustration?.file ?? newsMedia?.file ?? cover?.file ?? (team ? team.id + ".webp" : files.get(asset));
   if (!file) return new Response(null, { status: 404, headers });
-  const bytes = await readFile(path.join(process.cwd(), illustration ? "" : newsMedia ? "assets/content/news-media" : cover ? "assets/content/article-covers" : team ? "assets/content/team-logos" : "assets/content/c1-guide", file));
+  const relativeFile = illustration ? file.slice("assets/".length)
+    : path.join(newsMedia ? "content/news-media" : cover ? "content/article-covers" : team ? "content/team-logos" : "content/c1-guide", file);
+  const bytes = await readFile(path.join(process.cwd(), "assets", relativeFile));
   return new Response(new Uint8Array(bytes), { headers: { ...headers, "Content-Type": "image/webp", "X-Content-Type-Options": "nosniff" } });
 }

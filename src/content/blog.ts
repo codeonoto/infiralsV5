@@ -10,6 +10,8 @@ export type BlogSection = {
   image?: { src: string; alt: string };
 };
 export type BlogPost = {
+  accent?:string;imageStyle?:{objectPosition:string;transform:string;transformOrigin:string};
+  authorProfiles?: import("@/lib/content/author-profile").PublicAuthorProfile[];
   slug: string;
   title: string;
   excerpt: string;

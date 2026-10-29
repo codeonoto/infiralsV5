@@ -37,7 +37,7 @@ export function NotificationBadge({ count, tone = "mixed", decorative = false }:
   return value > 0 ? <span className="notification-unread-badge" data-category={decorative ? mirrored.tone : tone} aria-hidden="true">{value > 99 ? "99+" : value}</span> : null;
 }
 
-export function ProfileNotificationBell({ navbar = false, appearance, panelStyle }: { navbar?: boolean; appearance?: "esports"; panelStyle?: CSSProperties }) {
+export function ProfileNotificationBell({ navbar = false, appearance, panelStyle }: { navbar?: boolean; appearance?: "esports"|"admin"; panelStyle?: CSSProperties }) {
   const runtime = useProfileRuntime();
   const runtimeOwnerKey = runtime?.ownerKey;
   const enabled = navbar || Boolean(runtime);
@@ -53,7 +53,7 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
   const actionLock = useRef(false);
   const [theme, setTheme] = useState<CSSProperties>({});
   const trigger = useRef<HTMLButtonElement>(null);
-  const panel = useNavbarPanelTone(open, navbar && appearance !== "esports");
+  const panel = useNavbarPanelTone(open, navbar && !appearance);
   const generation = useRef(0);
   const openRef = useRef(false);
   const refreshing = useRef(false);
@@ -183,7 +183,7 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
     setOpen(value);
   }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={{ ...theme, ...panelStyle }} className="notification-menu" data-appearance={appearance} data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
     {content()}
-    {navbar && appearance !== "esports" && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone notification-menu-tone" data-skin={skin} aria-hidden="true" inert>{content(true)}</div>)}
+    {navbar && !appearance && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone notification-menu-tone" data-skin={skin} aria-hidden="true" inert>{content(true)}</div>)}
   </Popover.Content></Popover.Portal></Popover.Root>;
 }
 

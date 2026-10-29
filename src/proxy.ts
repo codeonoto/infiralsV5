@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { accountsEnabled } from "@/lib/accounts";
 import { profileDesignAvailable } from "@/lib/dev/profile-design-access.mjs";
 import { publicContent } from "@/lib/content/registry";
+import {publicWorkspace} from "@/lib/content/published-workspace";
 import { localContentAvailable, localContentPath } from "@/lib/dev/content-local-access";
 
 async function visitorStatus(request: NextRequest, response: NextResponse) {
@@ -34,7 +35,11 @@ export async function proxy(request: NextRequest) {
     if (withdrawn) return new NextResponse(`This article has been withdrawn. ${withdrawn.reason}`, { status: 410, headers: { ...headers, "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" } });
     const redirect = publicContent.redirect(path);
     if (redirect) return NextResponse.redirect(new URL(redirect, request.url), 308);
-    if (!publicContent.paths.includes(path)) return new NextResponse(null, { status: 404, headers });
+    if (!publicContent.paths.includes(path)) {
+      const saved=await publicWorkspace();
+      const published=(saved.published??[]).some(row=>row.path===path||row.path.split("/").slice(0,-1).join("/")===path);
+      if(!published)return new NextResponse(null, { status: 404, headers });
+    }
     return NextResponse.next();
   }
   if (request.nextUrl.pathname === "/dev/content-c1" || request.nextUrl.pathname.startsWith("/dev/content-c1/")) {

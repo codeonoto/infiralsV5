@@ -34,7 +34,10 @@ test('roles separate owner actions, game scope and article editing',()=>{
 });
 
 test('migration and repository enforce protected owners and game boundaries in PostgreSQL',async()=>{
-  const folder=await fs.mkdtemp(path.join(os.tmpdir(),'infirals-studio-roles-'));
+  // Windows PostgreSQL drops privileges; the workspace retains its writable ACL.
+  const testRoot=process.platform==='win32'?path.resolve('output/qa'):os.tmpdir();
+  await fs.mkdir(testRoot,{recursive:true});
+  const folder=await fs.mkdtemp(path.join(testRoot,'infirals-studio-roles-'));
   const server=net.createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const port=server.address().port;await new Promise(resolve=>server.close(resolve));
   const password=randomUUID();
@@ -64,6 +67,10 @@ test('migration and repository enforce protected owners and game boundaries in P
     repo=new StudioRepository(url);
     await repo.grant(owner,editor,'game_editor',['bgmi']);
     await repo.grant(owner,article,'article_editor');
+    assert.equal((await repo.adminMembers(article)).length,5);
+    assert.equal((await repo.adminMembers(editor)).length,5);
+    await assert.rejects(repo.adminMembers(randomUUID()),{code:'FORBIDDEN'});
+    await assert.rejects(repo.grant(article,editor,'admin'),{code:'FORBIDDEN'});
     await assert.rejects(repo.grant(owner,secondOwner,'admin'),{code:'PROTECTED_OWNER'});
     await assert.rejects(repo.grant(owner,editor,'owner'),{code:'INVALID_ROLE'});
     await assert.rejects(repo.grant(coowner,editor,'admin'),{code:'FORBIDDEN'});
@@ -77,6 +84,13 @@ test('migration and repository enforce protected owners and game boundaries in P
     assert.deepEqual((await repo.versions(editor)).versions.map(row=>row.id),['bgmi-event']);
     assert.equal((await repo.read(coowner)).records.length,2);
     assert.equal((await repo.read(article)).records.length,0);
+    const editorOverview=await repo.overview(editor);
+    assert.equal(editorOverview.counts.total,1);
+    assert.deepEqual(editorOverview.recent.map(row=>row.id),['bgmi-event']);
+    assert.equal(editorOverview.staff,null);
+    assert.equal(JSON.stringify(editorOverview).includes('"draft"'),false);
+    assert.equal((await repo.overview(article)).counts.total,0);
+    assert.equal((await repo.overview(coowner)).staff,5);
     await assert.rejects(repo.record(editor,'pubgm-event'),{code:'FORBIDDEN'});
     await assert.rejects(repo.revision(editor,'pubgm-event',1),{code:'FORBIDDEN'});
     await assert.rejects(repo.write(editor,'pubgm-new',0,document('pubgm'),'save'),{code:'FORBIDDEN'});
@@ -112,6 +126,7 @@ test('migration and repository enforce protected owners and game boundaries in P
     await assert.rejects(repo.publicLiveSnapshot('unassigned-game'),{code:'INVALID'});
   }finally{
     await repo?.close();await db.end().catch(()=>{});if(started)await runtime.stop();
+    assert.ok(path.resolve(folder).startsWith(path.resolve(testRoot)+path.sep));
     await fs.rm(folder,{recursive:true,force:true});
   }
 });

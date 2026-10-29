@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
-import { blogPosts } from "@/content/blog";
+import { blogPosts as defaultPosts, type BlogPost } from "@/content/blog";
 import { blogTheme } from "@/lib/content/blog-theme";
 import { BlogCard } from "./blog-card";
 import { ContentSelect } from "../content/content-select";
@@ -11,7 +11,7 @@ import c from "../content/content.module.css";
 import theme from "../content/themes.module.css";
 import s from "./blog-guide.module.css";
 
-export function BlogCatalog() {
+export function BlogCatalog({posts:blogPosts=defaultPosts}:{posts?:BlogPost[]}) {
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("All");
   const [format, setFormat] = useState("All");

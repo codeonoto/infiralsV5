@@ -12,13 +12,13 @@ import { createClient } from "@/lib/supabase/client";
 import styles from "@/components/account/profile-design/profile-social-rail.module.css";
 import "../desktop-navigation.css";
 
-export function ProfileMenu({ displayName, avatar = "", xpFill = 0, level = 0, decorative = false, navbar = false, appearance, xpRocket = "/assets/profile-design/xp-rocket.png", panelStyle, onMyProfile, onBeforeSignOut }: { displayName: string; avatar?: string; xpFill?: number; level?:number; decorative?: boolean; navbar?: boolean; appearance?: "esports"; xpRocket?: string; panelStyle?: CSSProperties; onMyProfile?: () => void; onBeforeSignOut?: () => boolean }) {
+export function ProfileMenu({ displayName, avatar = "", xpFill = 0, level = 0, decorative = false, navbar = false, appearance, xpRocket = "/assets/profile-design/xp-rocket.png", panelStyle, onMyProfile, onBeforeSignOut }: { displayName: string; avatar?: string; xpFill?: number; level?:number; decorative?: boolean; navbar?: boolean; appearance?: "esports"|"admin"; xpRocket?: string; panelStyle?: CSSProperties; onMyProfile?: () => void; onBeforeSignOut?: () => boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
-  const panel = useNavbarPanelTone(open, navbar && appearance !== "esports");
+  const panel = useNavbarPanelTone(open, navbar && !appearance);
   const [theme, setTheme] = useState<CSSProperties>({});
   const arc = Math.max(0, Math.min(100, xpFill)) * .75;
   const angle = 135 + arc * 3.6;
@@ -46,7 +46,7 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, level = 0, d
       finally { setBusy(false); }
     }}><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20} aria-hidden="true" /></button>
     {error && <p role="alert">{error}</p>}
-    {navbar && appearance !== "esports" && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span><span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
+    {navbar && !appearance && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span><span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
   </Popover.Content></Popover.Portal></Popover.Root>;
 }
 

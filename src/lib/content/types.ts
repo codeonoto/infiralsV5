@@ -19,8 +19,10 @@ export type Block =
 export type PublicMedia = { id: string; src: string; mobileSrc: string | null; alt: string; caption: string; credit: string; width: number; height: number };
 export type PublicSource = { id: string; title: string; url: string; publisher: string; publishedAt: string | null; accessedAt: string };
 export type PublicCorrection = { at: string; what: string; why: string; sourceIds: string[] };
-export type ContentCard = { id: string; kind: ContentKind; format: ContentFormat; topic: ContentTopic; path: string; title: string; summary: string; publishedAt: string; coverageDate?: string; shortTitle?: string; shortSummary?: string; updatedAt: string | null; hero: PublicMedia | null };
+export type ContentCard = { topicLabel?:string;accent?:string;coverStyle?:{objectPosition:string;transform:string;transformOrigin:string};relatedStyle?:{objectPosition:string;transform:string;transformOrigin:string}; id: string; kind: ContentKind; format: ContentFormat; topic: ContentTopic; path: string; title: string; summary: string; publishedAt: string; coverageDate?: string; shortTitle?: string; shortSummary?: string; updatedAt: string | null; hero: PublicMedia | null };
 export type PublicArticle = ContentCard & {
+  authorProfiles?: import("./author-profile").PublicAuthorProfile[];
+  showPublishedTime?: boolean;
   body: Block[];
   contributors: { name: string; role: string; profile: string | null }[];
   sources: PublicSource[];
