@@ -1,11 +1,12 @@
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
+import {studioOriginAllowed} from "@/lib/esports/studio-origin";
 import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
 import {saveArticlePreview,validPreviewArticle,articlePreviewErrors} from "@/lib/admin/article-preview-store";
 
 export async function POST(request:Request){
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))return Response.json({error:"Not allowed."},{status:403});
-  if(request.headers.get("origin")!==new URL(request.url).origin)return Response.json({error:"Open the editor on this site to preview."},{status:403});
+  if(!studioOriginAllowed(request,process.env.ESPORTS_STUDIO_ORIGIN,process.env.NODE_ENV==="development"))return Response.json({error:"Open the editor on this site to preview."},{status:403});
   if(!request.headers.get("content-type")?.startsWith("application/json"))return Response.json({error:"Invalid preview."},{status:415});
   const limit=15*1024*1024;
   if(Number(request.headers.get("content-length"))>limit)return Response.json({error:"Preview is too large. Use smaller images."},{status:413});

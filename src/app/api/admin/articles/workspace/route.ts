@@ -1,4 +1,5 @@
 import {normalizeArticleUploads} from "@/lib/admin/article-media";
+import {studioOriginAllowed} from "@/lib/esports/studio-origin";
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
 import {readArticleWorkspace,writeArticleWorkspace,validWorkspaceCommand,articlePublishErrors} from "@/lib/admin/article-workspace";
@@ -15,7 +16,7 @@ export async function GET(){
 export async function POST(request:Request){
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))return reply({error:"Not allowed."},403);
-  if(request.headers.get("origin")!==new URL(request.url).origin)return reply({error:"Save from the Article Room on this site."},403);
+  if(!studioOriginAllowed(request,process.env.ESPORTS_STUDIO_ORIGIN,process.env.NODE_ENV==="development"))return reply({error:"Save from the Article Room on this site."},403);
   if(!request.headers.get("content-type")?.startsWith("application/json"))return reply({error:"Invalid save request."},415);
   const limit=15*1024*1024;
   if(Number(request.headers.get("content-length"))>limit)return reply({error:"Article is too large. Use smaller images."},413);
