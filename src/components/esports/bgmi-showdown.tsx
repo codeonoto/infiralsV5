@@ -78,7 +78,7 @@ export function BgmiShowdown({ data, view, completed = false, eventTab = "overvi
       <EsportsEventNavigation event={eventRecord} activeTab={eventTab} mode={eventStatus} />
       {eventTab === "overview" && <>{eventStatus!=="upcoming"&&eventRecord?.archive?.organizers.length ? <p className={live.eventOrganizers}>Organized by <strong>{eventRecord.archive.organizers.join(", ")}</strong></p> : null}{eventStatus==="completed"&&eventRecord && <><EventPodium event={eventRecord} onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}{eventStatus!=="upcoming"&&<SplitStandings data={data} posterEvent={eventRecord} inspectTeam={inspectTeam} medals />}{eventStatus==="completed"&&eventRecord && <><hr className={live.sectionDivider} /><EventAwards event={eventRecord} /></>}{eventRecord?.championRush&&<><hr className={live.sectionDivider} /><ChampionRush event={eventRecord} /></>}{eventStatus!=="upcoming"&&data.smashRule.enabled!==false&&<><hr className={live.sectionDivider} /><SmashRule data={data} /></>}{eventRecord && <>{eventStatus!=="upcoming"&&<hr className={live.sectionDivider} />}{eventStatus==="upcoming"?<UpcomingEventOverview event={eventRecord}/>:<EventArchiveOverview event={eventRecord} />}</>}</>}
       {eventTab === "awards" && eventRecord && <EventAwards event={eventRecord} />}
-      {eventTab === "matches" && <>{eventRecord?.archive && <><EventArchivePanel event={eventRecord} view="matches" onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}<div className={live.watchGrid}><LiveBroadcast data={data} title={`Day ${data.day} stream`} /><DaySchedule data={data} /></div><PreviousDays data={data} /></>}
+      {eventTab === "matches" && <>{eventRecord?.archive && <><EventArchivePanel event={eventRecord} view="matches" onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}<div className={live.watchGrid}><LiveBroadcast data={data} title={`Day ${data.day} stream`} /><DaySchedule data={data} /></div><SplitStandings data={data} posterEvent={eventRecord} inspectTeam={inspectTeam}/><PreviousDays data={data} posterEvent={eventRecord} inspectTeam={inspectTeam} /></>}
       {eventTab === "teams" && (eventRecord?.archive ? <EventArchivePanel event={eventRecord} view="teams" onTeamClick={inspectTeam} /> : <FinalTeams data={data} inspectTeam={inspectTeam} />)}
       {(["format","prizes","statistics"] as const).map(tab=>eventTab === tab && eventRecord?.archive ? <EventArchivePanel key={tab} event={eventRecord} view={tab} onTeamClick={inspectTeam} /> : null)}
       {eventTab === "progression" && (eventRecord?.archive && (eventRecord.id!=="bmsd-2026"||eventRecord.archive?.stages.some(s=>s.teamIds)) ? <EventArchiveProgression event={eventRecord} onTeamClick={inspectTeam} /> : <Qualification data={data} inspectTeam={inspectTeam} />)}
@@ -117,7 +117,7 @@ function BgmiLiveFeed({ data, inspectTeam, posterEvent }: { posterEvent?:Complet
     <hr className={live.sectionDivider} />
     <SplitStandings data={data} posterEvent={posterEvent} inspectTeam={inspectTeam} />
     {data.smashRule.enabled!==false&&<><hr className={live.sectionDivider} /><SmashRule data={data} /></>}
-    <PreviousDays data={data} />
+    <PreviousDays data={data} posterEvent={posterEvent} inspectTeam={inspectTeam} />
     {!data.provider&&<><hr className={live.sectionDivider} /><FinalTeams data={data} inspectTeam={inspectTeam} /><hr className={live.sectionDivider} /><Qualification data={data} inspectTeam={inspectTeam} /></>}
   </>;
 }
@@ -152,7 +152,7 @@ function LiveBroadcast({ data, idPrefix = "live", title = "Livestream" }: { data
   </section>;
 }
 
-function PreviousDays({ data }: { data: BmsdCheckpoint }) {
+function PreviousDays({ data,posterEvent,inspectTeam }: { data: BmsdCheckpoint;posterEvent?:CompletedEsportsEvent;inspectTeam:(team:BmsdTeam)=>void }) {
   return getPreviousBgmiDays(data).map(day => {
     const snapshot = projectBgmiPastDay(data, day);
     return <section key={day.id} className={live.previousDay} data-previous-day={day.day} aria-labelledby={`${day.id}-title`}>
@@ -162,6 +162,7 @@ function PreviousDays({ data }: { data: BmsdCheckpoint }) {
         <LiveBroadcast data={snapshot} idPrefix={day.id} title={`Day ${day.day} stream`} />
         <DaySchedule data={snapshot} idPrefix={day.id} />
       </div>
+      {snapshot.teams.length?<SplitStandings data={snapshot} posterEvent={posterEvent?{...posterEvent,status:"Ongoing"}:undefined} inspectTeam={inspectTeam} caption={`Standings after Day ${day.day}`}/>:<p>Standings for this day have not been recorded.</p>}
     </section>;
   });
 }

@@ -342,6 +342,7 @@ export interface BmsdBroadcast {
 }
 
 export interface BmsdPastDay {
+  standings?: {teams:BmsdTeam[];after:number};
   id: string;
   day: number;
   date: string;
@@ -357,6 +358,8 @@ export type BmsdPastDayOverride = { id: string } & Partial<Omit<BmsdPastDay, "id
 };
 
 export interface BmsdCheckpoint {
+  eventLogoSrc?:string;
+  eventLogoVariants?:{light:string;dark:string};
   id: string;
   event: string;
   fullName: string;
