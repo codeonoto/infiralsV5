@@ -6,7 +6,7 @@ export function getPreviousBgmiDays(data: BmsdCheckpoint): BmsdPastDay[] {
 
 export function projectBgmiPastDay(data: BmsdCheckpoint, day: BmsdPastDay): BmsdCheckpoint {
   const completedMatches = Math.max(0, ...day.matches.filter(match => (match.status === "Completed" || match.resultRecorded)).map(match => match.number));
-  return { ...data, id: day.id, day: day.day, date: day.date, completedMatches,teams:day.standings?.teams??[],standingsAfter:day.standings?.after??0,standingsDay:day.day,standingsDate:day.date,verifiedOn:undefined, broadcasts: day.broadcasts, matches: day.matches, pastDays: [], sources: day.sources };
+  return { ...data, id: day.id, day: day.day, date: day.date, completedMatches,teams:day.standings?.teams??[],standingsAfter:day.standings?.after??0,standingsDay:day.day,standingsDate:day.date,verifiedOn:undefined,smashRule:{...data.smashRule,championTeamId:data.smashRule?.decidedAfterMatch!==undefined&&data.smashRule.decidedAfterMatch<=(day.standings?.after??0)?data.smashRule.championTeamId:undefined}, broadcasts: day.broadcasts, matches: day.matches, pastDays: [], sources: day.sources };
 }
 
 function overlay<T extends object>(base: T, patch: object): T {
