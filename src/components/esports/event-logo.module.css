@@ -1,0 +1,3 @@
+.logo { display:contents; }.dark { display:none!important; }
+:global([data-color-mode=dark]) .light,:global([data-poster-mode=dark]) .light { display:none!important; }
+:global([data-color-mode=dark]) .dark,:global([data-poster-mode=dark]) .dark { display:block!important; }

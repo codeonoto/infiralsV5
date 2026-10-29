@@ -3,7 +3,7 @@ import type { StudioDocument } from "./studio-model";
 import { projectStudioEvent } from "./studio-model";
 import type { StudioTeamSource } from "./studio-team-import";
 
-export type StudioStatistics={teams:{id:string;name:string;code:string;played:number;wins:number;eliminations:number;points:number;events:number}[];players:{id:string;name:string;team:string;played:number;eliminations:number;events:number}[]};
+export type StudioStatistics={teams:{id:string;name:string;code:string;countryCode?:string;played:number;wins:number;eliminations:number;points:number;events:number}[];players:{id:string;name:string;team:string;played:number;eliminations:number;events:number}[]};
 
 export function statisticsSource(event:CompletedEsportsEvent):StudioTeamSource {
   const a=event.archive!,teamStats:NonNullable<StudioTeamSource["statistics"]>["teams"]=[];
@@ -32,7 +32,7 @@ export function studioGlobalStatistics(documents:StudioDocument[],sources:Studio
   const teams=new Map<string,StudioStatistics["teams"][number]>(),players=new Map<string,StudioStatistics["players"][number]>();
   const teamEvents=new Set<string>(),playerEvents=new Set<string>();
   for(const source of events.values()){
-    for(const r of source.statistics?.teams??[]){const t=source.teams.find(t=>t.id===r.teamId);if(!t)continue;const id=t.entityId??t.id,row=teams.get(id)??{id,name:t.name,code:t.code,played:0,wins:0,eliminations:0,points:0,events:0};row.name=t.name;row.code=t.code;row.played+=r.played;row.wins+=r.wins;row.eliminations+=r.eliminations;row.points+=r.points;const key=source.id+":"+id;if(!teamEvents.has(key)){row.events++;teamEvents.add(key);}teams.set(id,row);}
+    for(const r of source.statistics?.teams??[]){const t=source.teams.find(t=>t.id===r.teamId);if(!t)continue;const id=t.entityId??t.id,row=teams.get(id)??{id,name:t.name,code:t.code,countryCode:t.countryCode,played:0,wins:0,eliminations:0,points:0,events:0};row.name=t.name;row.code=t.code;row.countryCode=t.countryCode??row.countryCode;row.played+=r.played;row.wins+=r.wins;row.eliminations+=r.eliminations;row.points+=r.points;const key=source.id+":"+id;if(!teamEvents.has(key)){row.events++;teamEvents.add(key);}teams.set(id,row);}
     for(const r of source.statistics?.players??[]){const t=source.teams.find(t=>t.id===r.teamId),p=t?.roster.find(p=>p.id===r.playerId);if(p?.isStaff)continue;const id=p?.entityId??r.playerId,row=players.get(id)??{id,name:r.name,team:t?.name??"",played:0,eliminations:0,events:0};row.name=r.name;row.played+=r.played;row.eliminations+=r.eliminations;const key=source.id+":"+id;if(!playerEvents.has(key)){row.events++;playerEvents.add(key);}players.set(id,row);}
   }
   return {teams:[...teams.values()].sort((a,b)=>b.points-a.points),players:[...players.values()].sort((a,b)=>b.eliminations-a.eliminations)};

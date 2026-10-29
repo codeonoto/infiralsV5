@@ -23,6 +23,7 @@ export const esportsLinks = [
 export interface FeedEvent {
   id: string;
   logoSrc?: string;
+  logoVariants?: { light: string; dark: string };
   logoBackground?: string;
   winner?: { name:string; photoSrc:string; photoPosition?:string };
   listingTags?: { kind:"game"|"series"|"tier"; label:string }[];
@@ -41,6 +42,7 @@ export interface FeedEvent {
 }
 
 export interface Standing {
+  countryCode?: string;
   team: string;
   code: string;
   played: number;
@@ -94,6 +96,7 @@ export interface ScheduledEsportsEvent {
   sources: { label: string; url: string }[];
   tier?: "A-Tier" | "S-Tier";
   logoSrc?: string;
+  logoVariants?: { light: string; dark: string };
   logoBackground?: string;
   teamCount?: number;
   organizers?: string[];
@@ -117,6 +120,7 @@ export interface CompletedEsportsEvent {
   lastImportedAt?: string;
   id: string;
   logoSrc?: string;
+  logoVariants?: { light: string; dark: string };
   logoBackground?: string;
   slug: string;
   game: GameId;
@@ -181,6 +185,7 @@ export interface EventRosterMember {
 }
 
 export interface EventArchiveTeam {
+  countryCode?: string;
   entityId?: string;
   id: string;
   name: string;

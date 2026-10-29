@@ -1,3 +1,4 @@
+import { normalizeTeamCountry } from "./team-nationality";
 import type { EventArchiveTeam,GameId } from "./types";
 import type { StudioDocument } from "./studio-model";
 export type StudioTeamSource={id:string;name:string;game:GameId;endsOn:string;teams:EventArchiveTeam[];statistics?:{teams:{teamId:string;played:number;wins:number;eliminations:number;points:number}[];players:{playerId:string;teamId:string;name:string;played:number;eliminations:number}[]}};
@@ -18,6 +19,7 @@ export function parseStudioTeamImport(text:string):EventArchiveTeam[]{
   if(!Array.isArray(rows)||!rows.length||rows.length>100)throw Error("Upload a JSON team list or a Studio event export with 1–100 teams.");
   return rows.map((t,i)=>{
     if(!t||typeof t.name!=="string"||!t.name.trim()||t.name.length>180||typeof t.code!=="string"||!t.code.trim()||t.code.length>12)throw Error("Each imported team needs a name and a short code of up to 12 characters.");
+    if(t.countryCode!==undefined&&!normalizeTeamCountry(t.countryCode))throw Error("Choose a valid nationality for each imported team.");
     const logo=typeof t.logoSrc==="string"?t.logoSrc:"";
     if(logo&&(!logo.startsWith("/")||logo.startsWith("//")||/[\\\u0000-\u001f]/.test(logo)))throw Error("Team logos must use a site asset path.");
     if(t.roster!==undefined&&(!Array.isArray(t.roster)||t.roster.length>30))throw Error("Each team can have up to 30 roster members.");
@@ -26,6 +28,6 @@ export function parseStudioTeamImport(text:string):EventArchiveTeam[]{
       return {id:typeof p.id==="string"&&p.id?p.id:crypto.randomUUID(),entityId:typeof p.entityId==="string"?p.entityId:undefined,name:p.name,role:typeof p.role==="string"?p.role:"Player",isIgl:p.isIgl===true,isStaff:p.isStaff===true};
     });
     if(roster.filter((p:{isIgl:boolean})=>p.isIgl).length>1)throw Error("A team can have only one IGL.");
-    return {id:typeof t.id==="string"&&t.id?t.id:crypto.randomUUID(),entityId:typeof t.entityId==="string"?t.entityId:undefined,name:t.name.trim(),code:t.code.trim(),logoSrc:logo,seed:i+1,seedLabel:"Registered",prizeInr:0,qualifications:[],roster};
+    return {id:typeof t.id==="string"&&t.id?t.id:crypto.randomUUID(),entityId:typeof t.entityId==="string"?t.entityId:undefined,name:t.name.trim(),code:t.code.trim(),countryCode:normalizeTeamCountry(t.countryCode),logoSrc:logo,seed:i+1,seedLabel:"Registered",prizeInr:0,qualifications:[],roster};
   });
 }

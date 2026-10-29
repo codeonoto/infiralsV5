@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import {EventLogo} from "./event-logo";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CrownIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
@@ -32,7 +33,7 @@ export function EsportsSearch({ data, onNavigate }: { game: GameId; data: Previe
     {open && <section className={s.searchResults} aria-label="Search results"><span className={s.searchCaption}>Events & games</span>{results.length ? <ul>{results.map((result, index) => <li key={`${result.href}-${result.label}`}><Link ref={index === 0 ? firstResult : undefined} href={result.href} data-result-kind={result.kind} onClick={() => { close(); onNavigate?.(); }}>
       <span className={s.searchResultIcon} data-image-kind={result.winnerPhotoSrc ? "photo" : "logo"} style={{background:!result.winnerPhotoSrc && result.logoTone === "light" ? "radial-gradient(ellipse at 15% 10%,color-mix(in srgb,var(--es-accent) 18%,transparent),transparent 80%),linear-gradient(145deg,#20262d,#101316)" : result.logoBackground}}><Image src={result.winnerPhotoSrc ?? result.logoSrc} alt={result.winnerName ? `${result.winnerName}, event winners` : ""} style={{objectPosition:result.winnerPhotoPosition}} width={64} height={44} unoptimized /></span>
       <span className={s.searchResultCopy}><strong>{result.label}</strong><small>{result.detail}</small></span>
-      {result.kind === "event" && <span className={s.searchEventLogo} data-logo-tone={result.logoTone} aria-hidden="true"><Image src={result.logoSrc} alt="" width={42} height={44} unoptimized /></span>}
+      {result.kind === "event" && <span className={s.searchEventLogo} data-logo-tone={result.logoTone} aria-hidden="true"><EventLogo src={result.logoSrc} variants={result.logoVariants} width={42} height={44}/></span>}
       {result.tags.length > 0 && <span className={s.searchResultTags}>{result.tags.map(tag => <span key={`${tag.kind}-${tag.label}`} data-tag={tag.kind} data-status={tag.kind === "status" ? tag.label : undefined}>{tag.kind === "status" && <i aria-hidden="true" />}{tag.kind === "tier" && <CrownIcon size={11} aria-hidden="true" />}{tag.label}</span>)}</span>}
     </Link></li>)}</ul> : <p role="status">No events or games found.</p>}</section>}
   </form>;

@@ -664,3 +664,7 @@
 .rankingRows { display:grid; gap:12px; }.rankingRows > article { display:flex; align-items:center; gap:16px; padding:18px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }.rankingRows article > strong { width:40px; flex:none; font:400 25px/1.2 var(--font-esports-default-display),sans-serif; }.rankingRows article > div { min-width:0; flex:1; }.studio .rankingRows h3 { margin:0 0 6px; font:400 23px/1.25 var(--font-esports-default-display),sans-serif; }.rankingRows p { margin:0; color:var(--es-muted); font-size:12px; }.rankingRows img { width:50px; height:65px; object-fit:contain; }
 .rankingPhotoPreview { display:block; max-width:200px; height:240px; object-fit:contain; margin:18px auto; }
 @media(max-width:760px){.rankingRows > article { flex-wrap:wrap; gap:12px; }.rankingRows article > div { flex-basis:calc(100% - 100px); }.rankingImportActions { gap:8px; }.rankingsEditor .panelHeader { align-items:flex-start; }.rankingsEditor .panelHeader .actions { flex-wrap:wrap; }}
+
+.stageCard:has(> .teamCardFlag) { position:relative; }.stageCard:has(> .teamCardFlag) > .entityHeader { padding-right:32px; }.teamCardFlag { position:absolute; right:14px; top:14px; line-height:1; }
+
+.previewTeams > div { position:relative; }.previewTeams > div > .miniTeam { padding-right:32px; }

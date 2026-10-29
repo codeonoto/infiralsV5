@@ -91,6 +91,9 @@
 .page .standingsHeading h2 { color:inherit; font:400 30px/1.2 var(--font-esports-default-display),sans-serif; }
 .standingsHeading input { width:240px; max-width:100%; padding:12px 14px; border:1px dashed currentColor; border-radius:0; background:transparent; color:inherit; font:400 14px/1.4 var(--font-esports-ui),sans-serif; caret-color:currentColor; }
 .standingsHeading input::placeholder { color:inherit; opacity:1; }
+.standingsHeading > span button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border:1px solid currentColor; background:transparent; color:inherit; font:500 14px/1.4 var(--font-esports-ui),sans-serif; cursor:pointer; }
+.standingsHeading > span button:disabled { opacity:.6; cursor:wait; }
+.standingsHeading > span button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .standingsGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:18px; padding:18px; }
 .standingsCard { display:flex; flex-direction:column; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
 .standingsScroll { flex:1; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--es-muted) var(--es-surface); }
@@ -281,7 +284,7 @@
 .finalTeams { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding:18px; }
 .finalTeams > button { display:flex; align-items:center; gap:12px; min-width:0; min-height:108px; padding:16px 12px; border:1px dashed var(--es-soft-line); border-radius:0; background:transparent; color:var(--es-ink); text-align:left; }
 .finalTeams > button:hover { background:var(--es-accent-soft); }
-.finalTeams > button > span:nth-child(2) { display:grid; flex:1; gap:5px; min-width:0; }
+.finalTeams > button > span:nth-child(3) { display:grid; flex:1; gap:5px; min-width:0; }
 .page .finalTeams strong { font:500 14px/1.4 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere; }
 .finalTeams :is(small,time) { color:var(--es-muted); font-size:11px; line-height:1.5; }
 .finalTeams > button > svg { flex:none; color:var(--es-accent-ink); }
@@ -446,3 +449,5 @@
 .page[data-detail="true"] .heading .checkpoint { flex:0 0 auto; max-width:220px; white-space:normal; text-align:right; }
 .page[data-detail="true"] .heading h1 { overflow-wrap:anywhere; }
 @media(max-width:900px){.page[data-detail="true"] .heading .checkpoint { align-items:flex-start; text-align:left; max-width:100%; }}
+
+.finalTeams > button { position:relative; padding-right:44px; }.finalTeams > button > .cardFlag { position:absolute; top:10px; right:10px; }.finalTeams > button > span:nth-child(3) { display:grid; flex:1; gap:5px; min-width:0; }

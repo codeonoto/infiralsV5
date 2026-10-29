@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { TeamNationalityFlag } from "./team-nationality-flag";
+import { showTeamFlags } from "@/lib/esports/team-nationality";
 import { useState } from "react";
 import { CaretDownIcon, CaretUpIcon, CaretUpDownIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import type { CompletedEsportsEvent, EventArchiveTeam } from "@/lib/esports/types";
@@ -23,7 +25,7 @@ export function PubgmStatistics({event,onTeamClick}:{event:CompletedEsportsEvent
   const labelFor=(key:Key,label:string)=>event.game==='ffmax'?(key==='wins'?'Booyah':key==='bonus'?'Head start':label):label;
   const roles=[...new Set(players.map(player=>player.role).filter(role=>role!=='Player'))];
   const numeric=(value:number|null,digits=0)=>value===null?'N/A':new Intl.NumberFormat('en-IN',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
-  const teamName=(id:string)=>{const team=a.teams.find(team=>team.id===id)!;return <button type="button" className={s.teamName} onClick={()=>onTeamClick(team)}><span className={s.logo} style={{background:team.logoBackground}}><Image src={team.logoSrc} alt="" width={36} height={36} unoptimized /></span><span>{team.name}</span></button>;};
+  const teamName=(id:string)=>{const team=a.teams.find(team=>team.id===id)!;return <button type="button" className={s.teamName} onClick={()=>onTeamClick(team)}><TeamNationalityFlag countryCode={team.countryCode} visible={showTeamFlags(a.teams)}/><span className={s.logo} style={{background:team.logoBackground}}><Image src={team.logoSrc} alt="" width={36} height={36} unoptimized /></span><span>{team.name}</span></button>;};
   // Only published Grand Finals totals are selectable here; day/map breakdowns belong to scorecards.
   const rows=(view==='players'?players:teams).filter(row=>(teamId==='all'||row.teamId===teamId)&&('role' in row?(role==='all'||row.role===role):true)&&`${row.name} ${a.teams.find(team=>team.id===row.teamId)?.name}`.toLowerCase().includes(query.toLowerCase()));
   const value=(row:typeof rows[number],key:Key):string|number|null=>key==='team'?a.teams.find(team=>team.id===row.teamId)!.name:key in row?(row as unknown as Record<string,string|number|null>)[key]:null;

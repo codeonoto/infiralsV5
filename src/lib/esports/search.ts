@@ -4,7 +4,7 @@ import { eventDetailSection } from "./live-status";
 import { esportsHref } from "./section-navigation";
 
 export type EsportsSearchTag = { kind:"status"|"game"|"series"|"tier"; label:string };
-export type EsportsSearchEntry = { kind:"game" | "event"; label:string; detail:string; keywords:string; href:string; logoSrc:string; logoBackground:string; logoTone?:"light"|"dark"; winnerPhotoSrc?:string; winnerPhotoPosition?:string; winnerName?:string; tags:EsportsSearchTag[] };
+export type EsportsSearchEntry = { kind:"game" | "event"; label:string; detail:string; keywords:string; href:string; logoSrc:string; logoBackground:string; logoTone?:"light"|"dark"; logoVariants?:{light:string;dark:string}; winnerPhotoSrc?:string; winnerPhotoPosition?:string; winnerName?:string; tags:EsportsSearchTag[] };
 function eventTags(game: GameId, status?: string, supplied: FeedEvent["listingTags"] = []): EsportsSearchTag[] {
   return [...(status ? [{kind:"status" as const,label:status}] : []),{kind:"game",label:esportsGames.find(item=>item.id===game)!.short},...supplied.filter(tag=>tag.kind!=="game")];
 }
@@ -22,7 +22,7 @@ export function esportsSearchEntries(data: PreviewData): EsportsSearchEntry[] {
   const eventIds = new Set<string>();
   for (const event of data.completedEvents ?? []) {
     eventIds.add(event.id);
-    const artwork = event.logoSrc ? {logoSrc:event.logoSrc,logoBackground:event.logoBackground??"#f5f0e6"} : eventLogos[event.slug] ?? gameLogo(event.game);
+    const artwork = event.logoSrc ? {logoSrc:event.logoSrc,logoVariants:event.logoVariants,logoBackground:event.logoBackground??"#f5f0e6"} : eventLogos[event.slug] ?? gameLogo(event.game);
     const championId = event.podium.find(place => place.rank === 1)?.teamId;
     const winner = event.checkpoint.teams.find(team => championId ? team.id === championId : team.rank === 1);
     const starts = new Date(`${event.startsOn}T00:00:00Z`), ends = new Date(`${event.endsOn}T00:00:00Z`);

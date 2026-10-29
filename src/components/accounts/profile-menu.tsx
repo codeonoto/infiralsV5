@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
-import { ArrowUpRightIcon, ShoppingCartIcon, SignOutIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, ShieldCheckIcon, ShoppingCartIcon, SignOutIcon } from "@phosphor-icons/react";
 import { useNavbarPanelTone } from "./use-navbar-panel-tone";
 import { createClient } from "@/lib/supabase/client";
 import styles from "@/components/account/profile-design/profile-social-rail.module.css";
@@ -34,6 +34,7 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, level = 0, d
   }}><Popover.Trigger ref={trigger} className={`${styles.ownerAvatar} profile-menu-avatar`} aria-label={`Open profile menu. INFIRALS level ${level}`} title={displayName}>{contents}</Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={{ ...theme, ...panelStyle }} data-appearance={appearance} data-navbar={navbar || undefined} className="desktop-dropdown profile-account-dropdown" align="end" sideOffset={22} collisionPadding={16} aria-label="Your profile">
     <p className="desktop-dropdown-heading">Your profile</p>
     <Popover.Close asChild>{onMyProfile ? <button type="button" className="desktop-dropdown-link" onClick={onMyProfile}><span>My Profile</span><ArrowUpRightIcon size={20} aria-hidden="true" /></button> : <Link href="/account/profile/edit" className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20} aria-hidden="true" /></Link>}</Popover.Close>
+    <Popover.Close asChild><Link href="/admin" className="desktop-dropdown-link"><span>Admin</span><ShieldCheckIcon size={20} aria-hidden="true" /></Link></Popover.Close>
     {navbar && <Popover.Close asChild><button type="button" className="desktop-dropdown-link" onClick={()=>notify.info("The INFIRALS Store is coming soon.")}><span>Cart</span><ShoppingCartIcon size={20} aria-hidden="true"/></button></Popover.Close>}
     <button type="button" className="desktop-dropdown-link" disabled={busy} onClick={async () => {
       if (onBeforeSignOut && !onBeforeSignOut()) return;
@@ -46,7 +47,7 @@ export function ProfileMenu({ displayName, avatar = "", xpFill = 0, level = 0, d
       finally { setBusy(false); }
     }}><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20} aria-hidden="true" /></button>
     {error && <p role="alert">{error}</p>}
-    {navbar && !appearance && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span><span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
+    {navbar && !appearance && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone" data-skin={skin} aria-hidden="true" inert><p className="desktop-dropdown-heading">Your profile</p><span className="desktop-dropdown-link"><span>My Profile</span><ArrowUpRightIcon size={20}/></span><span className="desktop-dropdown-link"><span>Admin</span><ShieldCheckIcon size={20}/></span><span className="desktop-dropdown-link"><span>Cart</span><ShoppingCartIcon size={20}/></span><span className="desktop-dropdown-link"><span>{busy ? "Signing out…" : "Sign out"}</span><SignOutIcon size={20}/></span>{error && <p>{error}</p>}</div>)}
   </Popover.Content></Popover.Portal></Popover.Root>;
 }
 

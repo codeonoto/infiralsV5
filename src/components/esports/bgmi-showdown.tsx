@@ -1,7 +1,10 @@
 "use client";
+import {StandingsDownload} from "./standings-download";
 
 import { formatEsportsDate,formatEsportsDateTime } from "@/lib/esports/date-time";
 import Image from "next/image";
+import { TeamNationalityFlag } from "./team-nationality-flag";
+import { showTeamFlags } from "@/lib/esports/team-nationality";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, BroadcastIcon, CalendarBlankIcon, CaretDownIcon, CrosshairIcon, FlagCheckeredIcon, MapPinIcon, ShieldCheckIcon, UsersThreeIcon, XIcon } from "@phosphor-icons/react";
 import type { BmsdCheckpoint, BmsdMatch, BmsdTeam, CompletedEsportsEvent, EventArchiveTeam, EsportsView } from "@/lib/esports/types";
@@ -73,14 +76,14 @@ export function BgmiShowdown({ data, view, completed = false, eventTab = "overvi
     </header>
     {completed ? <>
       <EsportsEventNavigation event={eventRecord} activeTab={eventTab} mode={eventStatus} />
-      {eventTab === "overview" && <>{eventStatus!=="upcoming"&&eventRecord?.archive?.organizers.length ? <p className={live.eventOrganizers}>Organized by <strong>{eventRecord.archive.organizers.join(", ")}</strong></p> : null}{eventStatus==="completed"&&eventRecord && <><EventPodium event={eventRecord} onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}{eventStatus!=="upcoming"&&<SplitStandings data={data} inspectTeam={inspectTeam} medals />}{eventStatus==="completed"&&eventRecord && <><hr className={live.sectionDivider} /><EventAwards event={eventRecord} /></>}{eventRecord?.championRush&&<><hr className={live.sectionDivider} /><ChampionRush event={eventRecord} /></>}{eventStatus!=="upcoming"&&data.smashRule.enabled!==false&&<><hr className={live.sectionDivider} /><SmashRule data={data} /></>}{eventRecord && <>{eventStatus!=="upcoming"&&<hr className={live.sectionDivider} />}{eventStatus==="upcoming"?<UpcomingEventOverview event={eventRecord}/>:<EventArchiveOverview event={eventRecord} />}</>}</>}
+      {eventTab === "overview" && <>{eventStatus!=="upcoming"&&eventRecord?.archive?.organizers.length ? <p className={live.eventOrganizers}>Organized by <strong>{eventRecord.archive.organizers.join(", ")}</strong></p> : null}{eventStatus==="completed"&&eventRecord && <><EventPodium event={eventRecord} onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}{eventStatus!=="upcoming"&&<SplitStandings data={data} posterEvent={eventRecord} inspectTeam={inspectTeam} medals />}{eventStatus==="completed"&&eventRecord && <><hr className={live.sectionDivider} /><EventAwards event={eventRecord} /></>}{eventRecord?.championRush&&<><hr className={live.sectionDivider} /><ChampionRush event={eventRecord} /></>}{eventStatus!=="upcoming"&&data.smashRule.enabled!==false&&<><hr className={live.sectionDivider} /><SmashRule data={data} /></>}{eventRecord && <>{eventStatus!=="upcoming"&&<hr className={live.sectionDivider} />}{eventStatus==="upcoming"?<UpcomingEventOverview event={eventRecord}/>:<EventArchiveOverview event={eventRecord} />}</>}</>}
       {eventTab === "awards" && eventRecord && <EventAwards event={eventRecord} />}
       {eventTab === "matches" && <>{eventRecord?.archive && <><EventArchivePanel event={eventRecord} view="matches" onTeamClick={inspectTeam} /><hr className={live.sectionDivider} /></>}<div className={live.watchGrid}><LiveBroadcast data={data} title={`Day ${data.day} stream`} /><DaySchedule data={data} /></div><PreviousDays data={data} /></>}
       {eventTab === "teams" && (eventRecord?.archive ? <EventArchivePanel event={eventRecord} view="teams" onTeamClick={inspectTeam} /> : <FinalTeams data={data} inspectTeam={inspectTeam} />)}
       {(["format","prizes","statistics"] as const).map(tab=>eventTab === tab && eventRecord?.archive ? <EventArchivePanel key={tab} event={eventRecord} view={tab} onTeamClick={inspectTeam} /> : null)}
       {eventTab === "progression" && (eventRecord?.archive && (eventRecord.id!=="bmsd-2026"||eventRecord.archive?.stages.some(s=>s.teamIds)) ? <EventArchiveProgression event={eventRecord} onTeamClick={inspectTeam} /> : <Qualification data={data} inspectTeam={inspectTeam} />)}
       {eventTab === "news" && eventRecord && <EventNews entries={eventRecord.news ?? []} />}
-    </> : view === "rankings" ? <BgmiRankings data={data} inspectTeam={inspectTeam} /> : <BgmiLiveFeed data={data} inspectTeam={inspectTeam} />}
+    </> : view === "rankings" ? <BgmiRankings data={data} posterEvent={eventRecord} inspectTeam={inspectTeam} /> : <BgmiLiveFeed data={data} posterEvent={eventRecord} inspectTeam={inspectTeam} />}
 
     <hr className={live.sectionDivider} />
     <details className={live.sourceRecord}><summary><span><ShieldCheckIcon size={20} aria-hidden="true" />Sources & event record</span><CaretDownIcon size={18} aria-hidden="true" /></summary><div className={live.sourceBody}><dl><div><dt>Event record</dt><dd>{eventStatus==="upcoming"?"Upcoming event":eventRecord?.status?"Ongoing event":data.provider?"Official published standings":completed?"Completed event":"Historical checkpoint"} · {eventRecord?.datesLabel??formatDay(data.date)}</dd></div><div><dt>Standings</dt><dd>{eventStatus==="upcoming"?"Awaiting the first match":<>After Match {data.standingsAfter} · Day {data.standingsDay}</>}</dd></div><div><dt>Broadcast</dt><dd>{data.provider?data.provider.name:data.broadcasts.length?"Official recordings · No real-time provider connected":"Archived results · No real-time provider connected"}</dd></div></dl>{data.standingsAfter < data.completedMatches && <p>Scores after Match {data.completedMatches} are awaiting verification. The table retains the verified Match {data.standingsAfter} results.</p>}{data.provider&&<p>{data.provider.note} Checked {formatEsportsDateTime(new Date(data.provider.checkedAt))}.</p>}<ul>{(eventRecord?[{label:"Official game website",url:officialGameWebsite[eventRecord.game]}]:data.sources).map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer"><span>{source.label}</span><ArrowUpRightIcon size={16} aria-hidden="true" /></a></li>)}</ul></div></details>
@@ -105,14 +108,14 @@ export function BgmiShowdown({ data, view, completed = false, eventTab = "overvi
   </div>;
 }
 
-function BgmiLiveFeed({ data, inspectTeam }: { data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void }) {
+function BgmiLiveFeed({ data, inspectTeam, posterEvent }: { posterEvent?:CompletedEsportsEvent; data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void }) {
   return <>
     <div className={live.watchGrid} id="overview">
       <LiveBroadcast data={data} />
       <DaySchedule data={data} />
     </div>
     <hr className={live.sectionDivider} />
-    <SplitStandings data={data} inspectTeam={inspectTeam} />
+    <SplitStandings data={data} posterEvent={posterEvent} inspectTeam={inspectTeam} />
     {data.smashRule.enabled!==false&&<><hr className={live.sectionDivider} /><SmashRule data={data} /></>}
     <PreviousDays data={data} />
     {!data.provider&&<><hr className={live.sectionDivider} /><FinalTeams data={data} inspectTeam={inspectTeam} /><hr className={live.sectionDivider} /><Qualification data={data} inspectTeam={inspectTeam} /></>}
@@ -163,7 +166,7 @@ function PreviousDays({ data }: { data: BmsdCheckpoint }) {
   });
 }
 
-export function SplitStandings({ data, inspectTeam, medals: _medals = false, caption }: { data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void; medals?: boolean; caption?:string }) {
+export function SplitStandings({ data, inspectTeam, medals: _medals = false, caption, posterEvent }: { posterEvent?:CompletedEsportsEvent; data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void; medals?: boolean; caption?:string }) {
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
   const champion=data.smashRule.championTeamId;
@@ -179,7 +182,7 @@ export function SplitStandings({ data, inspectTeam, medals: _medals = false, cap
   const matchingCount = ordered.filter(team => `${team.team} ${team.code}`.toLowerCase().includes(normalizedQuery)).length;
 
   return <section className={live.standingsSection} id="standings" data-bgmi-standings="true" data-smash-decided={Boolean(champion)||undefined} aria-labelledby="live-standings-title">
-    <header className={live.standingsHeading}><h2 id="live-standings-title">Standings</h2><input type="search" aria-label="Search standings by team" placeholder="Search team" value={query} onChange={event => setQuery(event.target.value)} /></header>
+    <header className={live.standingsHeading}><h2 id="live-standings-title">Standings</h2><StandingsDownload data={data} event={posterEvent}/><input type="search" aria-label="Search standings by team" placeholder="Search team" value={query} onChange={event => setQuery(event.target.value)} /></header>
 
 
     <div className={live.standingsGrid}>
@@ -188,7 +191,7 @@ export function SplitStandings({ data, inspectTeam, medals: _medals = false, cap
         const range = group.length ? `${String(group[0].rank).padStart(2, "0")}–${String(group.at(-1)!.rank).padStart(2, "0")}` : "";
         return <section className={live.standingsCard} key={index} aria-label={range ? `Ranks ${range}` : "Standings group"} data-standing-group={index + 1}>
           <div className={live.standingsScroll} tabIndex={0} role="region" aria-label={`Standings${range ? ` ranks ${range}` : ""}, horizontally scrollable`}>
-            <table className={live.standingsTable}><caption className={s.srOnly}>{caption??<>{data.event} {data.stage}, ranks {range}, {data.verifiedOn ? "final standings" : "verified"} after Match {data.standingsAfter}, Day {data.standingsDay}, on {snapshotDate}.{data.verifiedOn && ` Source checked on ${formatEsportsDate(data.verifiedOn)}.`}</>}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col"><abbr title="Matches played">MP</abbr></th><th scope="col"><abbr title={data.winLabel??"Winner Winner Chicken Dinner"}>{data.winLabel??"WWCD"}</abbr></th><th scope="col"><abbr title="Finish points">Finish</abbr></th><th scope="col"><abbr title="Position points">Position</abbr></th>{hasBonus&&<th scope="col">Bonus</th>}<th scope="col">Total</th></tr></thead><tbody>{rows.map(team => <tr key={team.id} data-standing-id={team.id} data-rank={team.rank} data-smash-qualified={threshold!==undefined&&team.points>=threshold||undefined} data-smash-cutoff={threshold!==undefined&&team.points>=threshold&&(scoreOrdered.find(t=>t.rank===team.rank+1)?.points??-1)<threshold||undefined} className={medal.medalRow} data-champion={team.id===champion||undefined} data-medal={place(team)<=3 ? place(team) : undefined}><td>{String(place(team)).padStart(2, "0")}{team.id===champion&&<span className={live.smashWinner}>SMASH WINNER</span>}</td><th scope="row"><button type="button" title={team.team} onClick={() => inspectTeam(team)}><TeamCode team={team} /><span>{team.team}</span></button></th><td>{team.played}</td><td><span className={live.wwcdValue} role={team.wins > 0 ? "img" : undefined} aria-label={team.wins > 0 ? `${team.wins} ${data.winLabel==="Booyah"?"Booyahs":"chicken dinners"}` : undefined}>{team.wins > 0 ? <><WinMark data={data} /><span aria-hidden="true">× {team.wins}</span></> : 0}</span></td><td>{team.eliminations}</td><td>{team.placement}</td>{hasBonus&&<td>{team.bonusPoints??0}</td>}<td className={live.standingTotal}>{team.points}{threshold!==undefined&&team.points>=threshold&&(scoreOrdered.find(t=>t.rank===team.rank+1)?.points??-1)<threshold&&<span className={live.smashTarget}>SMASH POINT: {threshold}</span>}</td></tr>)}{!rows.length && <tr data-standing-empty="true"><td colSpan={hasBonus?8:7}><p className={live.standingsEmpty} role="status"><span>{normalizedQuery ? "No matching teams in this group." : "Standings are not available yet."}</span>{normalizedQuery && <button type="button" onClick={() => setQuery("")}>Clear search</button>}</p></td></tr>}</tbody></table>
+            <table className={live.standingsTable}><caption className={s.srOnly}>{caption??<>{data.event} {data.stage}, ranks {range}, {data.verifiedOn ? "final standings" : "verified"} after Match {data.standingsAfter}, Day {data.standingsDay}, on {snapshotDate}.{data.verifiedOn && ` Source checked on ${formatEsportsDate(data.verifiedOn)}.`}</>}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col"><abbr title="Matches played">MP</abbr></th><th scope="col"><abbr title={data.winLabel??"Winner Winner Chicken Dinner"}>{data.winLabel??"WWCD"}</abbr></th><th scope="col"><abbr title="Finish points">Finish</abbr></th><th scope="col"><abbr title="Position points">Position</abbr></th>{hasBonus&&<th scope="col">Bonus</th>}<th scope="col">Total</th></tr></thead><tbody>{rows.map(team => <tr key={team.id} data-standing-id={team.id} data-rank={team.rank} data-smash-qualified={threshold!==undefined&&team.points>=threshold||undefined} data-smash-cutoff={threshold!==undefined&&team.points>=threshold&&(scoreOrdered.find(t=>t.rank===team.rank+1)?.points??-1)<threshold||undefined} className={medal.medalRow} data-champion={team.id===champion||undefined} data-medal={place(team)<=3 ? place(team) : undefined}><td>{String(place(team)).padStart(2, "0")}{team.id===champion&&<span className={live.smashWinner}>SMASH WINNER</span>}</td><th scope="row"><button type="button" title={team.team} onClick={() => inspectTeam(team)}><TeamNationalityFlag countryCode={team.countryCode} visible={showTeamFlags(data.teams)}/><TeamCode team={team} /><span>{team.team}</span></button></th><td>{team.played}</td><td><span className={live.wwcdValue} role={team.wins > 0 ? "img" : undefined} aria-label={team.wins > 0 ? `${team.wins} ${data.winLabel==="Booyah"?"Booyahs":"chicken dinners"}` : undefined}>{team.wins > 0 ? <><WinMark data={data} /><span aria-hidden="true">× {team.wins}</span></> : 0}</span></td><td>{team.eliminations}</td><td>{team.placement}</td>{hasBonus&&<td>{team.bonusPoints??0}</td>}<td className={live.standingTotal}>{team.points}{threshold!==undefined&&team.points>=threshold&&(scoreOrdered.find(t=>t.rank===team.rank+1)?.points??-1)<threshold&&<span className={live.smashTarget}>SMASH POINT: {threshold}</span>}</td></tr>)}{!rows.length && <tr data-standing-empty="true"><td colSpan={hasBonus?8:7}><p className={live.standingsEmpty} role="status"><span>{normalizedQuery ? "No matching teams in this group." : "Standings are not available yet."}</span>{normalizedQuery && <button type="button" onClick={() => setQuery("")}>Clear search</button>}</p></td></tr>}</tbody></table>
 
           </div>
         </section>;
@@ -198,8 +201,8 @@ export function SplitStandings({ data, inspectTeam, medals: _medals = false, cap
   </section>;
 }
 
-function BgmiRankings({ data, inspectTeam }: { data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void }) {
-  return <SplitStandings data={data} inspectTeam={inspectTeam} />;
+function BgmiRankings({ data, inspectTeam, posterEvent }: { posterEvent?:CompletedEsportsEvent; data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void }) {
+  return <SplitStandings data={data} posterEvent={posterEvent} inspectTeam={inspectTeam} />;
 }
 function BracketTrack() {
   return <svg className={live.wireTrack} viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 H100" /></svg>;
@@ -237,7 +240,7 @@ function Qualification({ data, inspectTeam }: { data: BmsdCheckpoint; inspectTea
 function FinalTeams({ data, inspectTeam }: { data: BmsdCheckpoint; inspectTeam: (team: BmsdTeam) => void }) {
   return <section className={live.printSection} id="teams" aria-labelledby="final-teams-title"><header className={live.printHeader}><h2 id="final-teams-title">The final {data.teams.length}</h2><span>{data.stage}</span></header><div className={live.finalTeams}>{data.teams.map(team => {
     const stage = data.qualificationStages.find(item => item.finalistRoute === team.qualifiedThrough);
-    return <button type="button" key={team.id} onClick={() => inspectTeam(team)}><TeamCode team={team} /><span><strong>{team.team}</strong><small>{team.qualifiedThrough}</small>{stage && <time dateTime={stage.endsOn}>Qualified {formatDay(stage.endsOn)}</time>}</span><ArrowUpRightIcon size={18} aria-hidden="true" /></button>;
+    return <button type="button" key={team.id} onClick={() => inspectTeam(team)}><span className={live.cardFlag}><TeamNationalityFlag countryCode={team.countryCode} visible={showTeamFlags(data.teams)}/></span><TeamCode team={team} /><span><strong>{team.team}</strong><small>{team.qualifiedThrough}</small>{stage && <time dateTime={stage.endsOn}>Qualified {formatDay(stage.endsOn)}</time>}</span><ArrowUpRightIcon size={18} aria-hidden="true" /></button>;
   })}</div></section>;
 }
 

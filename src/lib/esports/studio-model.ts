@@ -1,3 +1,4 @@
+import { normalizeTeamCountry } from "./team-nationality";
 import {youtubeVideoId} from "./youtube";
 import { formatEsportsDate,esportsIsoDay } from "./date-time";
 import type { CompletedEsportsEvent, EventArchiveMatch, GameId, PubgmOfficialFeed, ScheduledEsportsEvent } from "./types";
@@ -49,6 +50,7 @@ export function validateStudioDocument(input:unknown,publishing=false):string[] 
   errors.push(...validateCustomEventTags(d.event.customTags));
   if(d.event.statusBadge&&(typeof d.event.statusBadge.label!=="string"||!d.event.statusBadge.label.trim()||d.event.statusBadge.label.length>40||!/^#[0-9a-fA-F]{6}$/.test(d.event.statusBadge.color)))errors.push("Choose a status badge label (up to 40 characters) and a valid color.");
   if(!Array.isArray(a.teams)||publishing&&d.status!=="upcoming"&&a.teams.length<2||a.teams.length>100||!Array.isArray(a.stages)||!a.stages.length||a.stages.length>30)return [...errors,"Add 2–100 teams and at least one stage."];
+  if(a.teams.some(t=>t.countryCode!==undefined&&normalizeTeamCountry(t.countryCode)!==t.countryCode))errors.push("Choose a valid team nationality.");
   const teams=new Set(a.teams.map(t=>t.id)),stages=new Set(a.stages.map(s=>s.id));
   errors.push(...a.stages.flatMap(stage=>stagePlanErrors(d,stage)),...stageGraphErrors(d));
   const playerIds=a.teams.flatMap(t=>t.roster.map(p=>p.id));
@@ -58,10 +60,11 @@ export function validateStudioDocument(input:unknown,publishing=false):string[] 
   if(a.stages.some(s=>!s.name?.trim()||!validDate(s.startsOn)||!validDate(s.endsOn)||s.endsOn<s.startsOn||s.matchCount!==null&&(!integer(s.matchCount,1000)||s.matchCount<1)))errors.push("Each stage needs a name, valid dates and a positive scheduled-match count when known.");
   if(a.teams.some(t=>!t.name?.trim()||!t.code?.trim()||!Array.isArray(t.roster)||t.roster.length>30))errors.push("Each registered team needs a name, code and roster list.");
   if(a.teams.some(t=>publishing&&t.roster.some(p=>!p.name?.trim()||!p.role?.trim())||t.roster.filter(p=>p.isIgl).length>1||t.roster.some(p=>p.isIgl&&p.isStaff)))errors.push("Enter roster member names and roles, with at most one confirmed player IGL per team.");
+  if(d.event.logoVariants && (typeof d.event.logoVariants!=="object" || Array.isArray(d.event.logoVariants) || !d.event.logoVariants.light || !d.event.logoVariants.dark))errors.push("Upload both light and dark event logos.");
   // Asset fields stay on reviewed site paths. Never publish javascript/data URLs.
   const safeAsset=(value:unknown)=>!value||typeof value==="string"&&value.startsWith("/")&&!value.startsWith("//")&&!/[\\\u0000-\u001f]/.test(value);
   if(d.artwork!==undefined&&(!d.artwork||typeof d.artwork!=="object"||Array.isArray(d.artwork)||Object.keys(d.artwork).length>400||Object.values(d.artwork).some(item=>!item||typeof item.source!=="string"||!safeAsset(item.source)||!item.views||typeof item.views!=="object"||Array.isArray(item.views)||Object.keys(item.views).length>2||Object.values(item.views).some(v=>!validStudioImageSettings(v)))))errors.push("Use valid saved image adjustments and a site image source.");
-  if([d.event.bannerSrc,d.event.cardBannerSrc,d.event.logoSrc,...a.teams.map(t=>t.logoSrc),...d.event.podium.map(p=>p.photoSrc),...d.event.awards.map(a=>a.photoSrc)].some(src=>!safeAsset(src)))errors.push("Use a site asset path for event, team and player images.");
+  if([d.event.bannerSrc,d.event.cardBannerSrc,d.event.logoSrc,d.event.logoVariants?.light,d.event.logoVariants?.dark,...a.teams.map(t=>t.logoSrc),...d.event.podium.map(p=>p.photoSrc),...d.event.awards.map(a=>a.photoSrc)].some(src=>!safeAsset(src)))errors.push("Use a site asset path for event, team and player images.");
   if(teams.size!==a.teams.length||stages.size!==a.stages.length||!stages.has(d.stageId))errors.push("Team and stage IDs must be unique. Select the current stage.");
   if(!Object.values(a.placementPoints).every(n=>integer(n,1000)))errors.push("Placement points must be whole non-negative numbers.");
   const hasBroadcastSource=d.event.checkpoint.broadcasts.some(b=>/^[-\w]{11}$/.test(b.videoId));
@@ -146,7 +149,7 @@ export function studioStandings(d:StudioDocument,stageId=d.stageId){
     const rows=matches.flatMap(m=>m.results.filter(r=>r.teamId===t.id&&r.rank!==null&&r.eliminations!==null));
     const base=baseline?.rows.find(r=>r.teamId===t.id);
     const placement=(base?.placement??0)+rows.reduce((n,r)=>n+(a.placementPoints[String(r.rank)]??0),0),eliminations=(base?.eliminations??0)+rows.reduce((n,r)=>n+(r.eliminations??0),0),bonus=(base?.bonus??0)+rows.reduce((n,r)=>n+r.bonus,0);
-    return {id:t.id,team:t.name,code:t.code,logoSrc:t.logoSrc,logoBackground:t.logoBackground,roster:t.roster,played:(base?.played??0)+rows.length,wins:(base?.wins??0)+rows.filter(r=>r.rank===1).length,placement,eliminations,bonusPoints:bonus,points:placement+eliminations+bonus,qualifiedThrough:"Direct qualifiers" as const,qualificationPath:t.qualifications,rank:0};
+    return {id:t.id,team:t.name,code:t.code,countryCode:t.countryCode,logoSrc:t.logoSrc,logoBackground:t.logoBackground,roster:t.roster,played:(base?.played??0)+rows.length,wins:(base?.wins??0)+rows.filter(r=>r.rank===1).length,placement,eliminations,bonusPoints:bonus,points:placement+eliminations+bonus,qualifiedThrough:"Direct qualifiers" as const,qualificationPath:t.qualifications,rank:0};
   }).sort((a,b)=>{
     if(a.points!==b.points)return b.points-a.points;
     for(const key of d.tieBreakers??["wins","eliminations"]){
@@ -195,5 +198,5 @@ export function studioFeed(d:StudioDocument,at:string,now=Date.now()):PubgmOffic
 
 export function studioScheduled(d:StudioDocument,at:string):ScheduledEsportsEvent {
   const e=d.event;
-  return {id:e.id,game:e.game,name:e.name,trailerUrl:e.trailerUrl,trailers:e.trailers,status:d.status==="upcoming"?"Upcoming":"Ongoing",statusBadge:e.statusBadge,customTags:e.customTags,dates:e.datesLabel??`${formatEsportsDate(e.startsOn)} – ${formatEsportsDate(e.endsOn)}`,venue:e.checkpoint.venue,prizePool:e.prizePool,prizeAmount:e.prizePoolInr,prizeCurrency:e.prizeCurrency,logoSrc:e.logoSrc,logoBackground:e.logoBackground,bannerSrc:e.cardBannerSrc??e.bannerSrc,bannerKind:e.bannerKind,bannerBackground:e.cardBannerBackground,teamCount:d.eventPlan?.teams??e.archive!.teams.length,organizers:e.organizers??e.archive!.organizers,sources:d.sourceUrl?[{label:d.status==="upcoming"?"Event source":"Results source",url:d.sourceUrl}]:[],lastImportedAt:at,overview:e.coverageNote};
+  return {id:e.id,game:e.game,name:e.name,trailerUrl:e.trailerUrl,trailers:e.trailers,status:d.status==="upcoming"?"Upcoming":"Ongoing",statusBadge:e.statusBadge,customTags:e.customTags,dates:e.datesLabel??`${formatEsportsDate(e.startsOn)} – ${formatEsportsDate(e.endsOn)}`,venue:e.checkpoint.venue,prizePool:e.prizePool,prizeAmount:e.prizePoolInr,prizeCurrency:e.prizeCurrency,logoSrc:e.logoSrc,logoVariants:e.logoVariants,logoBackground:e.logoBackground,bannerSrc:e.cardBannerSrc??e.bannerSrc,bannerKind:e.bannerKind,bannerBackground:e.cardBannerBackground,teamCount:d.eventPlan?.teams??e.archive!.teams.length,organizers:e.organizers??e.archive!.organizers,sources:d.sourceUrl?[{label:d.status==="upcoming"?"Event source":"Results source",url:d.sourceUrl}]:[],lastImportedAt:at,overview:e.coverageNote};
 }

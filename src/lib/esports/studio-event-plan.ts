@@ -3,7 +3,7 @@ import { validateCustomEventTags } from "./event-badge";
 import type { StudioDocument } from "./studio-model";
 
 export type StudioEventPlan={teams:number|null;finalists:number|null;stages:number|null;matches:number|null};
-export type StudioEventInput={trailerUrl?:string;customTags?:import("./event-badge").EventBadge[];name:string;game:"bgmi"|"pubgm";status:StudioDocument["status"];startsOn:string;endsOn:string;venue:string;teams:string;finalists:string;stages:string;matches:string;prize:string;teamPrize:string;awardPrize:string;currency:"INR"|"USD"|"CNY";series:string;tier:string;organizers:string;source:string;logo:string;banner:string};
+export type StudioEventInput={trailerUrl?:string;customTags?:import("./event-badge").EventBadge[];name:string;game:"bgmi"|"pubgm";status:StudioDocument["status"];startsOn:string;endsOn:string;venue:string;teams:string;finalists:string;stages:string;matches:string;prize:string;teamPrize:string;awardPrize:string;currency:"INR"|"USD"|"CNY";series:string;tier:string;organizers:string;source:string;logoVariants?:{light:string;dark:string};logo:string;banner:string};
 export function eventPlan(d:StudioDocument):StudioEventPlan{
   const a=d.event.archive!,final=a.stages.find(s=>/grand finals|finals/i.test(s.name)),finalists=final?.teamCount??d.matches.filter(m=>m.stageId===d.stageId).at(-1)?.expectedTeams??null;
   return d.eventPlan??{teams:a.teams.length||null,finalists,stages:a.stages.length||null,matches:d.matches.length||null};
@@ -36,7 +36,7 @@ export function applyStudioEventInput(d:StudioDocument,v:StudioEventInput):Studi
   copy.eventPlan={teams:Number(v.teams),finalists:Number(v.finalists),stages:Number(v.stages),matches:Number(v.matches)};
   copy.event.prizePoolInr=Number(v.prize);copy.event.teamPrizePoolInr=Number(v.teamPrize);copy.event.awardPrizePoolInr=Number(v.awardPrize);copy.event.prizeCurrency=v.currency;
   copy.event.prizePool=new Intl.NumberFormat(v.currency==="INR"?"en-IN":"en-US",{style:"currency",currency:v.currency,maximumFractionDigits:2}).format(Number(v.prize));
-  copy.event.organizers=organizers;copy.event.archive!.organizers=organizers;copy.event.logoSrc=v.logo||copy.event.logoSrc;copy.event.bannerSrc=v.banner||v.logo||copy.event.bannerSrc;copy.event.bannerKind=v.banner?"photo":"logo";copy.event.bannerAlt=v.name.trim();
+  copy.event.logoVariants=v.logoVariants;copy.event.organizers=organizers;copy.event.archive!.organizers=organizers;copy.event.logoSrc=v.logo||copy.event.logoSrc;copy.event.bannerSrc=v.banner||v.logo||copy.event.bannerSrc;copy.event.bannerKind=v.banner?"photo":"logo";copy.event.bannerAlt=v.name.trim();
   copy.event.listingTags=[{kind:"game",label:v.game==="bgmi"?"BATTLEGROUNDS MOBILE INDIA":"PUBG MOBILE"},{kind:"series",label:v.series.trim()},...(v.tier==="Unrated"?[]:[{kind:"tier" as const,label:v.tier}])];
   return copy;
 }

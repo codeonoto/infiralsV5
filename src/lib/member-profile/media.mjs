@@ -59,6 +59,10 @@ export class Media {
       try {
         await r.admit(subject,key,'upload_processing');
         if (signature(input) !== file.type) throw new ProfileError('FILE_UNSUPPORTED');
+        // Reclaim only expired, unattached assets before checking staging/storage
+        // capacity. Waiting for Save can strand an owner behind a full quota.
+        stage = 'cleanup';
+        await this.sweep(subject,key);
         stage = 'reservation';
         const reserved = await r.reserveUpload(subject,key,kind,file.type,file.size);
         assetId = reserved.assetId;

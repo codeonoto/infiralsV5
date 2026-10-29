@@ -177,3 +177,5 @@ button.teamName { cursor:pointer; }button.teamName:hover { color:var(--es-accent
 .routeGroup,.routeDestination,.qualifierCard,.finalsCard,.earlierStage {
   background-image:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 10%,transparent) 0%,color-mix(in srgb,var(--es-accent) 6%,transparent) 30%,color-mix(in srgb,var(--es-accent) 2%,transparent) 60%,transparent 90%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--es-accent) 3%,transparent),transparent 70%);
 }
+
+.teamCard { position:relative; }.teamCard > .teamName { padding-right:30px; }.cardFlag { position:absolute; top:14px; right:14px; line-height:1; }

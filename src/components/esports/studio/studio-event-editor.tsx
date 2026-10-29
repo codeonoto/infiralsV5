@@ -7,6 +7,7 @@ import { setStudioArtwork,studioImageBackgrounds } from "@/lib/esports/studio-ar
 import { EsportsSelect } from "../esports-select";
 import { StudioEventTags } from "./studio-event-tags";
 import { StudioDateField } from "./studio-date-field";
+import { StudioEventLogoFields } from "./studio-event-logo-fields";
 import { StudioImageField } from "./studio-image-field";
 import s from "./studio.module.css";
 import { StudioDialog } from "./studio-dialog";
@@ -60,7 +61,7 @@ function StudioEventFields({document:d,edit,active}:{document:StudioDocument;edi
     <section className={s.panel} hidden={active!=="Artwork"}>
       <header className={s.panelHeader}><h2>Artwork</h2></header>
       <div className={s.fields}>
-        <StudioImageField label="Event logo" eventId={d.event.id} value={d.event.logoSrc} background={d.event.logoBackground} artwork={d.artwork?.['event-logo']} onChange={(src,artwork)=>edit(v=>{v.event.logoSrc=src;v.event.logoBackground=studioImageBackgrounds[artwork?.views.logo.background??"none"];setStudioArtwork(v,'event-logo',artwork);})}/>
+        <StudioEventLogoFields document={d} edit={edit}/>
         <StudioImageField label="Event banner" kind="banner" eventId={d.event.id} value={d.event.bannerSrc} background={d.event.bannerBackground} artwork={d.artwork?.['event-banner']} onChange={(src,artwork,variants)=>edit(v=>{v.event.bannerSrc=src;v.event.cardBannerSrc=variants?.card??src;v.event.bannerKind=src?"photo":"logo";v.event.bannerPosition="center";v.event.bannerBackground=studioImageBackgrounds[artwork?.views.detail.background??"none"];v.event.cardBannerBackground=studioImageBackgrounds[artwork?.views.card.background??"none"];setStudioArtwork(v,'event-banner',artwork);})}/>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { formatEsportsDate } from "@/lib/esports/date-time";
 import Link from "next/link";
 import Image from "next/image";
+import {EventLogo} from "./event-logo";
 import { ArrowLeftIcon, ArrowUpRightIcon, BroadcastIcon, CalendarBlankIcon, CrosshairIcon, CrownIcon, FlagCheckeredIcon, MapPinIcon, TreeStructureIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import { TrophyImage as TrophyIcon } from "./trophy-image";
 import { individualAwardSummary } from "./completed-event-results";
@@ -46,7 +47,7 @@ export function CompletedEventList({ events, game, scheduledEvents = [], calenda
   const upcoming = scheduledEvents.filter(event=>event.game===game&&event.status==="Upcoming");
   const calendarSection=(status:"Ongoing"|"Upcoming")=><ScheduledEventList events={scheduledEvents} game={game} status={status} />;
   const past = <section className={s.archive} aria-labelledby="completed-events-title"><header className={s.heading}><h2 id="completed-events-title">Past events</h2><div className={s.archiveControls}><span>{records.length} {records.length === 1 ? "event" : "events"}</span>{records.some(event=>event.prizeCurrency && event.prizeCurrency!=="INR") && <PrizeCurrencyToggle />}</div></header>{records.length ? <div className={s.cards}>{records.map(event => <Link className={s.eventCard} key={event.id} href={esportsHref(event.game,`events/${event.slug}`)}>
-    <div className={s.banner} data-image-kind={event.bannerKind} style={{background:event.cardBannerBackground}}><Image src={event.cardBannerSrc||event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} width={1600} height={900} unoptimized /></div>
+    <div className={s.banner} data-image-kind={event.bannerKind} style={{background:event.cardBannerBackground}}><EventLogo variants={event.cardBannerSrc||event.bannerSrc?undefined:event.logoVariants} src={event.cardBannerSrc||event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} width={1600} height={900} unoptimized /></div>
     <EventTags event={event} />
     <div className={s.cardHeading}><div><h3>{event.name}</h3><p>{event.datesLabel??`${formatDate(event.startsOn)} – ${formatDate(event.endsOn)}`}</p></div><ArrowUpRightIcon size={22} aria-hidden="true" /></div>
     <ol className={s.podium} aria-label="Top three teams">{event.checkpoint.teams.slice(0,3).map((team,index) => <li key={team.id} data-winner={index === 0 || undefined}><span>{index === 0 ? <TrophyIcon size={18} aria-hidden="true" /> : `0${index+1}`}</span><span className={s.logo} style={{background:team.logoBackground}}><Image src={team.logoSrc} alt="" width={40} height={40} unoptimized /></span><span><small>{index === 0 ? "Winner" : index === 1 ? "Runner-up" : "Third place"}</small><strong>{team.team}</strong></span><b>{team.points}<small>pts</small></b></li>)}</ol>
@@ -66,7 +67,7 @@ export function CompletedEventBanner({ event, status }: { event: CompletedEsport
   ];
   return <div className={s.detailBanner}>
     <Link className={s.back} href={esportsHref(event.game,event.status?"ongoing":"events")}><ArrowLeftIcon size={17} aria-hidden="true" />{event.status?"Events":"Past events"}</Link>
-    <div className={s.detailArtwork} data-image-kind={event.bannerKind} data-composed={Boolean(event.cardBannerSrc)||undefined} style={{background:event.bannerSrc?event.bannerBackground:event.logoBackground}}><Image src={event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} style={{objectPosition:event.bannerPosition}} width={1600} height={900} unoptimized /></div>
+    <div className={s.detailArtwork} data-image-kind={event.bannerKind} data-composed={Boolean(event.cardBannerSrc)||undefined} style={{background:event.bannerSrc?event.bannerBackground:event.logoBackground}}><EventLogo variants={event.bannerSrc?undefined:event.logoVariants} src={event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} style={{objectPosition:event.bannerPosition}} width={1600} height={900} unoptimized /></div>
     <div className={s.eventMeta}>
       <div className={s.eventMetaGrid}>
         <div className={s.metaInformation}>
