@@ -1,0 +1,25 @@
+[Unit]
+Description=Verified encrypted INFIRALS off-site Google Drive backup
+Wants=network-online.target
+After=network-online.target docker.service
+ConditionPathExists=/etc/infirals/drive-backup/target.json
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 /usr/local/lib/infirals/oracle-drive-backup.py
+TimeoutStartSec=2h
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=512M
+TasksMax=64
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/infirals/drive-backup /var/lib/infirals-drive-backup /run/lock
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+

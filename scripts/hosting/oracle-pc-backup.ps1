@@ -7,13 +7,24 @@ $logRoot = Join-Path $opsRoot 'logs'
 New-Item -ItemType Directory -Path $logRoot -Force | Out-Null
 $logFile = Join-Path $logRoot 'last-run.log'
 try {
-  & $nodeBinary (Join-Path $PSScriptRoot 'oracle-backup-database.mjs') daily `
-    --root $opsRoot --data-root 'S:/CoreProjects/infiralsV5' `
-    --dependencies-root 'S:/CoreProjects/infiralsV5' --backup-root $backupRoot `
-    --python $pythonBinary *> $logFile
-  $resultCode = $LASTEXITCODE
+  $databaseOutput = & $nodeBinary (Join-Path $PSScriptRoot 'oracle-supabase-pull.mjs') (Join-Path $backupRoot 'supabase') 2>$null
+  if ($LASTEXITCODE -ne 0) { throw 'DATABASE_BACKUP_PULL_FAILED' }
+  $database = $databaseOutput | ConvertFrom-Json
+  if (-not $database.ok -or -not $database.ciphertextOnly) { throw 'DATABASE_BACKUP_PULL_INVALID' }
+  $verificationOutput = & $pythonBinary (Join-Path $PSScriptRoot 'oracle-supabase-backup.py') verify-snapshot-dpapi `
+    --archive $database.filename `
+    --dpapi-source (Join-Path $env:USERPROFILE '.ssh/infirals-oracle-migration-20261026') `
+    --dpapi (Join-Path $env:USERPROFILE '.ssh/infirals-oracle-migration-20261026.dpapi') 2>$null
+  if ($LASTEXITCODE -ne 0) { throw 'DATABASE_BACKUP_AUTHENTICATION_FAILED' }
+  $verification = $verificationOutput | ConvertFrom-Json
+  if (-not $verification.verified) { throw 'DATABASE_BACKUP_AUTHENTICATION_FAILED' }
+  $mediaOutput = & $pythonBinary (Join-Path $PSScriptRoot 'oracle-backup-pull.py') pull --folder $backupRoot --keep 14 2>$null
+  if ($LASTEXITCODE -ne 0) { throw 'MEDIA_BACKUP_PULL_FAILED' }
+  $media = $mediaOutput | ConvertFrom-Json
+  [IO.File]::WriteAllText($logFile, (@{ ok = $true; checkedAt = [DateTime]::UtcNow.ToString('o'); database = $database; authenticatedArchive = $verification; media = $media; restoreDrillSeparate = $true } | ConvertTo-Json -Depth 6))
+  $resultCode = 0
 } catch {
-  [IO.File]::WriteAllText($logFile, '{"ok":false,"code":"PC_BACKUP_LAUNCH_FAILED","rawDetailsWithheld":true}')
+  [IO.File]::WriteAllText($logFile, '{"ok":false,"code":"PC_BACKUP_FAILED","rawDetailsWithheld":true}')
   $resultCode = 1
 }
 exit $resultCode

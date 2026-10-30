@@ -1,0 +1,16 @@
+[Unit]
+Description=Sanitized read-only INFIRALS admin observations
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/infirals/oracle-admin-observer.py
+Group=infirals
+UMask=0027
+TimeoutStartSec=40
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/infirals-admin-observer
+

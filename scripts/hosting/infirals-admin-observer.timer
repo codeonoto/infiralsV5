@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh INFIRALS admin observations
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=15s
+AccuracySec=2s
+Unit=infirals-admin-observer.service
+
+[Install]
+WantedBy=timers.target

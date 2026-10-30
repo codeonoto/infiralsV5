@@ -12,7 +12,7 @@ let pg,EmbeddedPostgres;
 
 const defaultRoot=fileURLToPath(new URL('../../',import.meta.url));
 const project='uvyolagblkpfmagfxskg';
-const schemasAllowed=['public','auth','storage','member_profile','esports_studio','content_feedback'];
+const schemasAllowed=['public','auth','storage','member_profile','esports_studio','content_feedback','article_room','supabase_migrations'];
 const maxDump=256*1024*1024;
 const maxMetadata=4*1024*1024;
 const archiveName=/^backup-\d{4}-\d{2}-\d{2}T\d{6}Z\.infbackup$/;
@@ -175,7 +175,7 @@ async function backupDatabase(options) {
   dump=await processBytes(paths.pgDump,['--format=custom','--no-owner','--snapshot='+snapshot,...schemas.map(schema=>'--schema='+schema)],{root:paths.root,env:childEnv,max:maxDump});
   await db.query('rollback');
   if(dump.subarray(0,5).toString()!=='PGDMP')throw Error('DATABASE_DUMP_INVALID');
-  const metadata={version:1,createdAt:new Date().toISOString(),target:project,schemas,roles,extensions,checks,archiveBytes:dump.length,archiveSha256:createHash('sha256').update(dump).digest('hex'),scope:'Selected public/auth/storage/member_profile/esports_studio/content_feedback schemas when present, schema ACLs and role names. Not a complete managed-platform backup. Cron jobs, provider configuration, role passwords, external identity settings and physical media are separate.'};
+  const metadata={version:1,createdAt:new Date().toISOString(),target:project,schemas,roles,extensions,checks,archiveBytes:dump.length,archiveSha256:createHash('sha256').update(dump).digest('hex'),scope:'Selected public/auth/storage/member_profile/esports_studio/content_feedback/article_room/supabase_migrations schemas when present, schema ACLs and role names. Not a complete managed-platform backup. Cron jobs, provider configuration, role passwords, external identity settings and physical media are separate.'};
   validateMetadata(metadata);
   framed=framePayload(metadata,dump);
   const result=await processBytes(paths.python,[paths.script,'create','--public-key',paths.publicSource,'--output',filename,'--database-framed-stdin'],{root:paths.root,env:paths.pythonEnv,input:framed,max:32768});

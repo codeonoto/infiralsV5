@@ -1,0 +1,31 @@
+[Unit]
+Description=INFIRALS VPS service, resource and verified-backup monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+StateDirectory=infirals-ops-monitor
+StateDirectoryMode=0700
+LoadCredential=resend-api-key:/etc/infirals/ops-monitor/resend-api-key
+ExecStart=/usr/bin/python3 /usr/local/lib/infirals/oracle-ops-monitor.py
+TimeoutStartSec=120s
+Nice=15
+MemoryMax=128M
+CPUQuota=15%
+TasksMax=24
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/infirals-ops-monitor

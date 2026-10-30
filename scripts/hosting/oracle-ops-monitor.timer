@@ -1,0 +1,11 @@
+[Unit]
+Description=Check INFIRALS VPS health every five minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+AccuracySec=10s
+Unit=oracle-ops-monitor.service
+
+[Install]
+WantedBy=timers.target

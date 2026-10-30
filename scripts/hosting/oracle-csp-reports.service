@@ -1,0 +1,31 @@
+[Unit]
+Description=INFIRALS bounded CSP diagnostic receiver
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=infirals-csp-reports
+StateDirectoryMode=0700
+UMask=0077
+LimitCORE=0
+ExecStart=/usr/bin/python3 /usr/local/lib/infirals/oracle-csp-reports.py
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET
+CapabilityBoundingSet=
+MemoryMax=96M
+CPUQuota=10%
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

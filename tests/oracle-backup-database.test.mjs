@@ -98,8 +98,10 @@ test('feedback backup metadata roundtrips while prior archives remain supported'
  const {metadata,dump}=fixture();
  assert.doesNotThrow(()=>validateMetadata(metadata));
  metadata.schemas.push('content_feedback');
+ metadata.schemas.push('supabase_migrations');
  metadata.checks['content_feedback.votes']={rows:3,fingerprint:'b'.repeat(32)};
  metadata.checks['content_feedback.write_limits']={rows:2,fingerprint:'c'.repeat(32)};
+ metadata.checks['supabase_migrations.schema_migrations']={rows:4,fingerprint:'d'.repeat(32)};
  const recovered=unpackPayload(framePayload(metadata,dump));
  assert.deepEqual(recovered.metadata,metadata);
  assert.deepEqual(recovered.dump,dump);

@@ -1,11 +1,29 @@
 // Read-only hosted cadence/storage/recovery configuration review. Never mutation or object export.
 import fs from 'node:fs/promises';
 import pg from 'pg';
+import os from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 const target = 'uvyolagblkpfmagfxskg';
 const scheduled = process.argv[2] === '--scheduled';
 if (!(process.argv.length === 2 || process.argv.length === 3 && scheduled)) throw Error('Only optional --scheduled is supported.');
 let db;
 try {
+  let backend=null;
+  try {backend=JSON.parse(await fs.readFile('output/qa/p7-release/operations-backend.json','utf8'));}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  if(backend){
+    if(backend.backend!=='oracle')throw Error('OPERATIONS_BACKEND_INVALID');
+    const home=process.env.USERPROFILE||os.homedir();
+    const ssh=process.platform==='win32'?path.join(process.env.WINDIR||'C:/Windows','System32/OpenSSH/ssh.exe'):'ssh';
+    const response=spawnSync(ssh,['-i',path.join(home,'.ssh/infirals-oracle-20261025-secure'),'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=15','ubuntu@92.4.89.121','sudo -n /usr/local/bin/node /usr/local/lib/infirals/oracle-profile-monitor.mjs'],{encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:512*1024});
+    if(response.status!==0)throw Error('ORACLE_OPERATIONS_UNAVAILABLE');
+    const data=JSON.parse(response.stdout);
+    const result={date:new Date().toISOString(),status:'PASS_READONLY',scope:'Oracle aggregate operational snapshot; no member records or object bytes',target:'oracle',...data,regularHourlyObserved:data.runs.some(r=>r.status==='succeeded'),providerMeters:'Oracle host metrics are checked separately',physicalMediaRecovery:'Separate encrypted database/Storage and website-media snapshots; restore drill recorded in hosting migration report',changes:false};
+    await fs.writeFile(scheduled?'output/qa/p7-release/monitor-latest.json':'output/qa/p7-release/oracle-monitor-manual.json',JSON.stringify(result,null,2)+'\n');
+    console.log(JSON.stringify({status:result.status,target:'oracle',regularHourlyObserved:result.regularHourlyObserved,inventory:result.inventory,hold:result.hold}));
+    process.exit(0);
+  }
   const source = await fs.readFile('.env.local', 'utf8');
   const matches = [...source.matchAll(/^\s*PROFILE_RELEASE_DATABASE_URL\s*=\s*(.*)$/gm)];
   if (matches.length !== 1) throw Error('CONFIGURATION');
