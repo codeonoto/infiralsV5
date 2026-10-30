@@ -11,7 +11,7 @@ import { GuideContents } from "../dev/content-c1/guide-contents";
 import { ArticleIllustration } from "./article-illustration";
 import { formatContentDate, articleBylineDate } from "@/lib/content/format";
 import { TeamText } from "./team-text";
-import { articleSubheading } from "@/lib/content/headings";
+import { articleSubheading, contentsShortTitle } from "@/lib/content/headings";
 import { BmsdHeroVisual } from "./bmsd-hero";
 import bannerStyle from "./article-banner.module.css";
 import base from "../ui/page-design.module.css";
@@ -59,11 +59,19 @@ export function ContentArticle({ article, breadcrumbs, previewRoundups = false, 
   const teams = article.kind === "news";
   const entries = [...article.body.flatMap(block => {
     if (block.type !== "step" && block.type !== "heading") return [];
-    if (block.type === "heading" && block.level === 3) return [{ id: block.id, ...articleSubheading(article, block) }];
-    const title = article.kind === "news" && block.type === "heading" && block.level === 2
-      ? `${article.body.filter(item => item.type === "heading" && item.level === 2).indexOf(block) + 1}. ${block.title}`
-      : block.title;
-    return [{ id: block.id, title }];
+    if (block.type === "heading" && block.level === 3) {
+      const subheading = articleSubheading(article, block);
+      return [{ id: block.id, title: subheading.title, shortTitle: subheading.shortTitle, briefTitle: subheading.shortTitle ? undefined : contentsShortTitle(subheading.title, 3) }];
+    }
+    const sectionNumber = article.kind === "news" && block.type === "heading" && block.level === 2
+      ? article.body.filter(item => item.type === "heading" && item.level === 2).indexOf(block) + 1
+      : 0;
+    const short = contentsShortTitle(block.title, 2);
+    return [{
+      id: block.id,
+      title: sectionNumber ? `${sectionNumber}. ${block.title}` : block.title,
+      briefTitle: short ? (sectionNumber ? `${sectionNumber}. ${short}` : short) : undefined,
+    }];
   }), { id: "sources", title: "Sources & evidence" }];
   const crumbs = <nav className={article.kind === "guide" || presentation === "guide" ? g.breadcrumb : r.breadcrumb} aria-label="Breadcrumb">{breadcrumbs.map((b, i) => i === breadcrumbs.length - 1 ? <span key={b.href} aria-current="page"><TeamText text={b.label} enabled={teams} /></span> : <Link key={b.href} href={b.href}>{b.label} /</Link>)}</nav>;
   if (article.kind === "guide" || presentation === "guide") return <ContentFrame topic={article.topic} articleId={article.id}><div className={`${g.guide} ${guideFont.variable} ${c.articleTheme}`}>
