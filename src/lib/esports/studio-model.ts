@@ -152,6 +152,7 @@ export function studioStandings(d:StudioDocument,stageId=d.stageId){
     return {id:t.id,team:t.name,code:t.code,countryCode:t.countryCode,logoSrc:t.logoSrc,logoBackground:t.logoBackground,roster:t.roster,played:(base?.played??0)+rows.length,wins:(base?.wins??0)+rows.filter(r=>r.rank===1).length,placement,eliminations,bonusPoints:bonus,points:placement+eliminations+bonus,qualifiedThrough:"Direct qualifiers" as const,qualificationPath:t.qualifications,rank:0};
   }).sort((a,b)=>{
     if(a.points!==b.points)return b.points-a.points;
+    if(a.placement!==b.placement)return b.placement-a.placement;
     for(const key of d.tieBreakers??["wins","eliminations"]){
       if(key==="last-match-placement"){const last=(id:string)=>[...matches].reverse().flatMap(m=>m.results.filter(r=>r.teamId===id&&r.rank!==null))[0]?.rank??1000;const difference=last(a.id)!-last(b.id)!;if(difference)return difference;}
       else {const difference=b[key]-a[key];if(difference)return difference;}

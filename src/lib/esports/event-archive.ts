@@ -21,7 +21,7 @@ export function archiveStandings(archive: EventArchiveData, matches: EventArchiv
     score.total=score.total===null||row.total===null?null:score.total+row.total;
     score.lastRank=row.rank; if(score.placementSum!==null)score.placementSum+=row.rank; scores.set(row.teamId,score);
   }
-  return [...scores.values()].sort((a,b)=>(b.total??-1)-(a.total??-1)||b.wins-a.wins||b.position-a.position||b.finish-a.finish||a.lastRank-b.lastRank).map((row,index)=>({...row,rank:row.total===null?null:index+1,team:archive.teams.find(team=>team.id===row.teamId)!}));
+  return [...scores.values()].sort((a,b)=>(b.total??-1)-(a.total??-1)||b.position-a.position||b.wins-a.wins||b.finish-a.finish||a.lastRank-b.lastRank).map((row,index)=>({...row,rank:row.total===null?null:index+1,team:archive.teams.find(team=>team.id===row.teamId)!}));
 }
 export function archivePlayerStats(archive: EventArchiveData, matches: EventArchiveMatch[], filters: ArchiveFilters) {
   const ids=new Set(matches.map(match=>match.id));
