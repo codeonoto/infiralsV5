@@ -64,7 +64,7 @@ export function sameEditorArticle(a:EditorArticle,b:EditorArticle){
   return JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 }
 export function articleCompletion(article:EditorArticle,publishedArticle?:EditorArticle){
-  const sectionsReady=(rows:EditorSection[]):boolean=>rows.length>0&&rows.every(row=>!!row.title.trim()&&(!!row.text.trim()||!!row.image||!!row.codeBlocks?.some(block=>block.text.trim()))&&(!row.children.length||sectionsReady(row.children)));
+  const sectionsReady=(rows:EditorSection[]):boolean=>rows.length>0&&rows.every(row=>!!row.title.trim()&&(!!row.text.trim()||!!row.image?.src||!!row.codeBlocks?.some(block=>block.text.trim())||row.children.length>0)&&(!row.children.length||sectionsReady(row.children)));
   const details=!!article.title.trim()&&!!article.summary.trim()&&!!article.author&&!!article.topic&&Number.isFinite(Date.parse(article.publishedAt));
   const cover=!!article.banner?.src;
   const validSource=(source:EditorArticle["sources"][number])=>{try{const url=new URL(source.url);return !!source.title.trim()&&["https:","http:"].includes(url.protocol)&&!url.username&&!url.password;}catch{return false;}};

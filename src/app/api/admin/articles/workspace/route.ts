@@ -27,12 +27,12 @@ export async function POST(request:Request){
     while(true){const chunk=await reader.read();if(chunk.done)break;size+=chunk.value.byteLength;if(size>limit){await reader.cancel();return reply({error:"Article is too large. Use smaller images."},413);}body+=decoder.decode(chunk.value,{stream:true});}
     value=JSON.parse(body+decoder.decode());
   }catch{return reply({error:"Invalid save request."},400);}
-  const command=value as {action?:string;article?:import("@/lib/admin/article-editor-model").EditorArticle;path?:string};
+  const command=value as {action?:string;article?:import("@/lib/admin/article-editor-model").EditorArticle;path?:string;force?:boolean};
   if(command?.action==="publish"&&validPreviewArticle(command.article)){
     try{
       const saved=await readArticleWorkspace(),base=articleRoomRecords(),original=base.find(row=>row.id===command.article!.id),previous=saved.published?.find(row=>row.article.id===command.article!.id);
       if(original&&original.kind!==command.article!.kind)return reply({error:"Keep the type of an existing published article. Create a new article to use another type."},400);
-      const errors=articlePublishErrors(command.article);if(errors.length)return reply({error:errors[0]},400);
+      const errors=articlePublishErrors(command.article,command.force===true);if(errors.length)return reply({error:errors[0]},400);
       if(![...articleEditorCatalog().topics,...saved.topics].some(row=>row.id===command.article!.topic&&row.kind===command.article!.kind))return reply({error:"Save this topic before publishing the article."},400);
       const visible=new Set([...base.filter(row=>row.path).map(row=>row.id),...(saved.published??[]).map(row=>row.article.id)]);
       if(command.article.relatedIds.some(id=>id===command.article!.id||!visible.has(id)))return reply({error:"Related articles must already be published."},400);

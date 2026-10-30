@@ -62,6 +62,48 @@ test('publication rejects incomplete content, future dates, unsafe paths and sec
   assert.equal(validWorkspaceCommand({action:'publish',revision:0,article,path:'//evil.example/a'}),false);
   assert.ok(articlePublishErrors({...article,sections:[{...article.sections[0],image:{...article.banner,alt:''}}]}).length);
 });
+test('section completion accepts a heading with completed subsections but rejects empty content',()=>{
+  const article=complete(),section=article.sections[0];
+  const completion=sections=>articleCompletion({...article,sections}).sections;
+  assert.equal(completion([{...section,text:'',children:[{...section,id:'child'}]}]),true);
+  assert.equal(completion([{...section,text:'',children:[{...section,id:'child',text:''}]}]),false);
+  assert.equal(completion([{...section,title:''}]),false);
+  assert.equal(completion([]),false);
+  assert.equal(completion([{...section,text:'',codeBlocks:[{id:'code',text:'npm run dev',language:'sh',caption:''}]}]),true);
+});
+
+test('incomplete publication needs explicit force confirmation and persists a separate live snapshot',async()=>{
+  const directory=await mkdtemp(path.join(tmpdir(),'article-force-publish-'));
+  const article={...complete(),summary:'',author:'',banner:null,sections:[]};
+  const command={action:'publish',revision:0,article,path:'/news/games/force-publication'};
+  try{
+    assert.equal(validWorkspaceCommand(command),false);
+    assert.equal(validWorkspaceCommand({...command,force:false}),false);
+    assert.equal(validWorkspaceCommand({...command,force:'true'}),false);
+    assert.deepEqual(articlePublishErrors(article,true),[]);
+    await writeArticleWorkspace({...command,force:true},directory);
+    let saved=await readArticleWorkspace(directory);
+    assert.deepEqual(saved.published[0].article,article);
+    assert.equal(articleCompletion(saved.articles[0],saved.published[0].article).published,true);
+    await writeArticleWorkspace({action:'article',revision:1,article:{...article,summary:'Private edit'}},directory);
+    saved=await readArticleWorkspace(directory);
+    assert.equal(saved.published[0].article.summary,'');
+    await assert.rejects(writeArticleWorkspace({...command,revision:2,path:'/news/games/changed',force:true},directory),/PATH_CONFLICT/);
+    await assert.rejects(writeArticleWorkspace({...command,force:true},directory),/REVISION_CONFLICT/);
+  }finally{await rm(directory,{recursive:true,force:true});}
+});
+
+test('force publishing keeps safe links, valid dates, valid topics and payload protections',()=>{
+  const article=complete(),command={action:'publish',revision:0,article,path:'/news/games/force-test',force:true};
+  for(const edit of [{topic:'../bad'},{publishedAt:'2099-01-01T00:00'},{publishedAt:''},{coverageDate:'2026-02-30'},{sources:[{id:'s',title:'Bad',url:'javascript:alert(1)',publisher:''}]},{banner:{...article.banner,src:'javascript:alert(1)'}}]){
+    assert.equal(validWorkspaceCommand({...command,article:{...article,...edit}}),false);
+  }
+  assert.equal(validWorkspaceCommand({...command,path:'//evil.example/a'}),false);
+  assert.equal(validWorkspaceCommand({...command,article:{...article,relatedIds:[article.id]}}),false);
+  assert.equal(validWorkspaceCommand({...command,article:{...article,relatedIds:['other','other']}}),false);
+  assert.equal(validWorkspaceCommand({...command,article:{...article,banner:{...article.banner,alt:''}}}),true);
+});
+
 test('production refuses a transient or relative storage directory',()=>{
   const env={NODE_ENV:process.env.NODE_ENV,ARTICLE_WORKSPACE_DIRECTORY:process.env.ARTICLE_WORKSPACE_DIRECTORY};
   try{process.env.NODE_ENV='production';delete process.env.ARTICLE_WORKSPACE_DIRECTORY;assert.throws(workspaceDirectory,/WORKSPACE_NOT_CONFIGURED/);process.env.ARTICLE_WORKSPACE_DIRECTORY='relative';assert.throws(workspaceDirectory,/WORKSPACE_NOT_CONFIGURED/);process.env.ARTICLE_WORKSPACE_DIRECTORY=path.resolve('output/qa/persistent');assert.equal(workspaceDirectory(),process.env.ARTICLE_WORKSPACE_DIRECTORY);}

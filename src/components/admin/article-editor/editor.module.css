@@ -30,3 +30,4 @@
 .stepNumber[data-complete=true]{color:#087a54}.dialog[data-mode=dark] .stepNumber[data-complete=true]{color:#34d399}
 
 .dialog::selection,.dialog ::selection{background:var(--admin-accent);color:#fff}.dialog[data-mode=dark]::selection,.dialog[data-mode=dark] ::selection{background:var(--admin-accent-soft);color:var(--admin-ink)}
+.forcePublishOverlay{z-index:150}.forcePublishDialog{z-index:151;inset:0;width:min(480px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);padding:24px;gap:16px;border-radius:18px;overflow-y:auto;animation:none}.forcePublishDialog h2{font-size:20px;margin:0}.forcePublishDialog p{margin:0}.forcePublishDialog ul{margin:0;padding-left:20px;list-style:disc;color:var(--admin-muted)}.forcePublishDialog .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}

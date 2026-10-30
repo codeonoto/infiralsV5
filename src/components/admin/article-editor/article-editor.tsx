@@ -4,7 +4,7 @@
 
 import {useContext,useState,useRef,useEffect,useCallback,type CSSProperties} from "react";
 
-import {Dialog} from "radix-ui";
+import {AlertDialog,Dialog} from "radix-ui";
 
 import {XIcon,NotePencilIcon,PlusIcon,TrashIcon,ImageIcon,TextAlignLeftIcon,StackIcon,LinkIcon,CheckCircleIcon,ArrowRightIcon,ArrowLeftIcon,ArrowSquareOutIcon,PaletteIcon,CalendarBlankIcon} from "@phosphor-icons/react";
 
@@ -35,7 +35,7 @@ import s from "./editor.module.css";
 
 
 
-export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,onClose,onApply,onPublish}:{initial:EditorArticle;publishedArticle?:EditorArticle;catalog:EditorCatalog;topics:EditorTopic[];articles:RoomArticle[];onClose:()=>void;onApply:(article:EditorArticle)=>Promise<void>;onPublish:(article:EditorArticle)=>Promise<void>}){
+export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,onClose,onApply,onPublish}:{initial:EditorArticle;publishedArticle?:EditorArticle;catalog:EditorCatalog;topics:EditorTopic[];articles:RoomArticle[];onClose:()=>void;onApply:(article:EditorArticle)=>Promise<void>;onPublish:(article:EditorArticle,force?:boolean)=>Promise<void>}){
 
   const body=useRef<HTMLDivElement>(null);
 
@@ -47,6 +47,8 @@ export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,
 
   const dirty=!sameEditorArticle(draft,initial);
   const [saving,setSaving]=useState(false);
+  const [confirmPublish,setConfirmPublish]=useState(false);
+  const publishing=useRef(false);
   const [uploads,setUploads]=useState(0);
   const reportUpload=useCallback((busy:boolean)=>setUploads(count=>Math.max(0,count+(busy?1:-1))),[]);
   const [previewing,setPreviewing]=useState(false);
@@ -93,6 +95,17 @@ export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,
 
   const tabs=[{id:"details",label:"Article details",description:"Headline, author & topic",ready:completion.details},{id:"cover",label:"Cover & frames",description:"Banner and card placement",ready:completion.cover},{id:"sections",label:"Sections",description:"Article outline & content",ready:completion.sections},{id:"sources",label:"Review & links",description:"Sources and related articles",ready:completion.review},{id:"publish",label:"Publish",description:"Publish the current version",ready:completion.published}];
 
+  const incompleteSteps=tabs.slice(0,4).filter(item=>!item.ready);
+
+  async function publish(force=false){
+    if(publishing.current||saving||uploads||completion.published)return;
+    if(incompleteSteps.length&&!force){setConfirmPublish(true);return;}
+    publishing.current=true;setSaving(true);
+    try{await onPublish(draft,force);onClose();}
+    catch{setConfirmPublish(false);/* Keep the draft open; workspace reports the error. */}
+    finally{publishing.current=false;setSaving(false);}
+  }
+
   const step=tabs.findIndex(item=>item.id===tab);
 
   const related=articles.filter(row=>!!row.path&&row.id!==draft.id&&(!search||`${row.title} ${row.topic}`.toLowerCase().includes(search.toLowerCase())));
@@ -135,14 +148,21 @@ export function ArticleEditor({initial,publishedArticle,catalog,topics,articles,
 
         {tab==="sources"&&<><div className={s.workspaceHeading}><div><h2>Sources & related reading</h2></div></div><div className={s.detailsGrid}><AdminPanel title="Sources" icon={LinkIcon} action={<AdminButton variant="secondary" icon={PlusIcon} onClick={()=>patch({sources:[...draft.sources,{id:crypto.randomUUID(),title:"",url:"",publisher:""}]})}>Add source</AdminButton>}><div className={s.stack}>{!draft.sources.length&&<AdminEmpty title="Add your first source" detail="Link the original material that supports your article." icon={LinkIcon}/>}{draft.sources.map((source,index)=><div className={s.sourceCard} key={source.id}><header><strong>Source {index+1}</strong><AdminButton variant="ghost" icon={TrashIcon} aria-label={`Remove source ${index+1}`} onClick={()=>patch({sources:draft.sources.filter(item=>item.id!==source.id)})}/></header>{([['title','Source title'],['url','Source URL'],['publisher','Publisher']] as const).map(([key,label])=><AdminField key={key} label={label}><input type={key==="url"?"url":"text"} value={source[key]} onChange={event=>patch({sources:draft.sources.map(item=>item.id===source.id?{...item,[key]:event.target.value}:item)})} placeholder={key==="url"?"https://…":undefined}/></AdminField>)}</div>)}</div></AdminPanel><AdminPanel title="Related articles" icon={StackIcon} detail={<AdminBadge>{draft.relatedIds.length}/3 selected</AdminBadge>}><div className={s.stack}><AdminField label="Search related articles"><input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Find an article…"/></AdminField><div className={s.relatedChoices}>{related.map(row=><label key={row.id} className={s.relatedChoice}><input type="checkbox" checked={draft.relatedIds.includes(row.id)} disabled={!draft.relatedIds.includes(row.id)&&draft.relatedIds.length>=3} onChange={event=>patch({relatedIds:event.target.checked?[...draft.relatedIds,row.id]:draft.relatedIds.filter(id=>id!==row.id)})}/><CoverImage image={row.editor?.banner??null} frame="related"/><span><strong>{row.title||"Untitled article"}</strong><small>{row.kind} · {row.topic}</small></span></label>)}</div>{!related.length&&<p className={s.help}>No articles match this search.</p>}</div></AdminPanel></div></>}
 
-        {tab==="publish"&&<><div className={s.workspaceHeading}><h2>{completion.published?"Published":"Publish article"}</h2></div><AdminPanel title={completion.published?"This version is published":publishedArticle?"Unpublished changes":"Ready for publication"} icon={CheckCircleIcon}><p className={s.help}>{completion.published?"Your current article matches the published version.":publishedArticle?"Save draft keeps these changes private. Publish article updates the live article.":"Save draft keeps your article private. Publish article makes this version available to readers."}</p><div className={s.reviewChecks}>{tabs.slice(0,4).map(item=><span key={item.id} data-ready={item.ready}><CheckCircleIcon size={16} aria-hidden="true"/>{item.label}</span>)}</div>{!completion.review&&<p className={s.help}>Complete the article fields and check the links before publishing.</p>}</AdminPanel></>}
+        {tab==="publish"&&<><div className={s.workspaceHeading}><h2>{completion.published?"Published":"Publish article"}</h2></div><AdminPanel title={completion.published?"This version is published":publishedArticle?"Unpublished changes":"Ready for publication"} icon={CheckCircleIcon}><p className={s.help}>{completion.published?"Your current article matches the published version.":publishedArticle?"Save draft keeps these changes private. Publish article updates the live article.":"Save draft keeps your article private. Publish article makes this version available to readers."}</p><div className={s.reviewChecks}>{tabs.slice(0,4).map(item=><span key={item.id} data-ready={item.ready}><CheckCircleIcon size={16} aria-hidden="true"/>{item.label}</span>)}</div>{!completion.review&&<p className={s.help}>Some setup steps are incomplete. Publish article lets you review them and confirm force publish.</p>}</AdminPanel></>}
 
       </div>
 
     </div>
 
-    <footer className={s.dialogFooter}><span>Draft changes stay private until published<span>Step {step+1} of {tabs.length}</span><span className={s.pendingDot} data-dirty={dirty} aria-label={dirty?"Pending changes":"Editing"}/></span><div className={s.actions}>{step>0&&<AdminButton variant="ghost" icon={ArrowLeftIcon} onClick={()=>changeTab(tabs[step-1].id)}>Back</AdminButton>}<AdminButton variant={step===tabs.length-1?"primary":"secondary"} icon={CheckCircleIcon} disabled={saving||uploads>0} aria-busy={saving} onClick={async()=>{setSaving(true);try{await onApply(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{saving?"Saving…":"Save draft"}</AdminButton>{step===tabs.length-1&&<AdminButton disabled={saving||uploads>0||completion.published||!completion.review} onClick={async()=>{setSaving(true);try{await onPublish(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{completion.published?"Published":"Publish article"}</AdminButton>}{step<tabs.length-1&&<AdminButton icon={ArrowRightIcon} onClick={()=>changeTab(tabs[step+1].id)}>Continue</AdminButton>}</div></footer>
+    <footer className={s.dialogFooter}><span>Draft changes stay private until published<span>Step {step+1} of {tabs.length}</span><span className={s.pendingDot} data-dirty={dirty} aria-label={dirty?"Pending changes":"Editing"}/></span><div className={s.actions}>{step>0&&<AdminButton variant="ghost" icon={ArrowLeftIcon} onClick={()=>changeTab(tabs[step-1].id)}>Back</AdminButton>}<AdminButton variant={step===tabs.length-1?"primary":"secondary"} icon={CheckCircleIcon} disabled={saving||uploads>0} aria-busy={saving} onClick={async()=>{setSaving(true);try{await onApply(draft);onClose();}catch{/* Keep unsaved fields open. */}finally{setSaving(false);}}}>{saving?"Saving…":"Save draft"}</AdminButton>{step===tabs.length-1&&<AdminButton disabled={saving||uploads>0||completion.published} aria-busy={saving} onClick={()=>void publish()}>{completion.published?"Published":"Publish article"}</AdminButton>}{step<tabs.length-1&&<AdminButton icon={ArrowRightIcon} onClick={()=>changeTab(tabs[step+1].id)}>Continue</AdminButton>}</div></footer>
 
+    <AlertDialog.Root open={confirmPublish} onOpenChange={open=>{if(!saving)setConfirmPublish(open);}}><AlertDialog.Portal><AlertDialog.Overlay className={`${s.overlay} ${s.forcePublishOverlay}`}/><AlertDialog.Content className={`${adminSans.variable} ${adminMono.variable} ${s.dialog} ${s.forcePublishDialog}`} style={{...appearance.style,colorScheme:appearance.mode}} data-mode={appearance.mode} onEscapeKeyDown={event=>{if(saving)event.preventDefault();}}>
+      <AlertDialog.Title>Force publish this article?</AlertDialog.Title>
+      <AlertDialog.Description>These setup steps are incomplete. Force publish makes the current version live with those details missing.</AlertDialog.Description>
+      <ul>{incompleteSteps.map(item=><li key={item.id}>{item.label}</li>)}</ul>
+      <p className={s.help}>Valid publication dates, a saved topic and safe links are still required.</p>
+      <div className={s.actions}><AlertDialog.Cancel asChild><AdminButton variant="secondary" disabled={saving}>Keep editing</AdminButton></AlertDialog.Cancel><AdminButton disabled={saving||uploads>0} aria-busy={saving} onClick={()=>void publish(true)}>{saving?"Publishing…":"Force publish"}</AdminButton></div>
+    </AlertDialog.Content></AlertDialog.Portal></AlertDialog.Root>
   </Dialog.Content></Dialog.Portal></Dialog.Root></ArticleUploadContext.Provider></AdminAppearanceContext.Provider>;
 
 }
