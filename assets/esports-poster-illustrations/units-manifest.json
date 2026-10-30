@@ -1,0 +1,38 @@
+[
+  {
+    "name": "chicken",
+    "prompt": "Generate ONE isolated object: a complete roast chicken dinner on an oval serving platter. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "chicken-v1.png",
+    "runtime": "/assets/esports/posters/chicken-v1.webp"
+  },
+  {
+    "name": "helmet",
+    "prompt": "Generate ONE isolated object: a complete PUBG-style tactical combat helmet, three-quarter view. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "helmet-v1.png",
+    "runtime": "/assets/esports/posters/helmet-v1.webp"
+  },
+  {
+    "name": "assault-rifle",
+    "prompt": "Generate ONE isolated object: a complete tactical assault rifle, side view, stock barrel and magazine fully visible. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "assault-rifle-v1.png",
+    "runtime": "/assets/esports/posters/assault-rifle-v1.webp"
+  },
+  {
+    "name": "sniper",
+    "prompt": "Generate ONE isolated object: a complete long sniper rifle with scope, side view, entire stock and muzzle visible. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "sniper-v1.png",
+    "runtime": "/assets/esports/posters/sniper-v1.webp"
+  },
+  {
+    "name": "medkit",
+    "prompt": "Generate ONE isolated object: a complete soft medical supply bag with a simple medical plus mark, three-quarter view. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "medkit-v1.png",
+    "runtime": "/assets/esports/posters/medkit-v1.webp"
+  },
+  {
+    "name": "airdrop",
+    "prompt": "Generate ONE isolated object: a complete supply crate hanging beneath a fully open parachute, canopy ropes and crate entirely visible. Thin crisp deep crimson red contour line illustration matching the red background outline artwork of an esports standings poster. Transparent background and transparent interiors; ONLY red outline strokes, no solid fills, no black or white backdrop, no text or numbers, no shadows or gradients, no extra objects. Full object centered with generous 12 percent transparent padding on every side, absolutely no clipping. Detailed recognizable contours, consistent fine stroke weight. This is one independent reusable transparent illustration asset, not a poster or collage.",
+    "original": "airdrop-v1.png",
+    "runtime": "/assets/esports/posters/airdrop-v1.webp"
+  }
+]

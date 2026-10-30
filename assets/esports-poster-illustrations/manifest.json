@@ -1,0 +1,7 @@
+{
+  "reference": "Owner supplied PMGO Season 2 Day 2 Group B poster",
+  "original": "battle-outline-overlay-v1.png",
+  "runtime": "/assets/esports/posters/battle-outline-overlay-v1.webp",
+  "prompt": "Reconstruct only the background deep crimson thin outline illustrations from the supplied poster: chicken dinner upper left, tactical helmet left, rifle top, sniper bottom, parachute airdrop right, medkit lower left. Transparent alpha, spacious middle, no text, logos, flags, scores, table, dotted pattern or backdrop. Portrait 4:5. Preserve supplied red contour style.",
+  "method": "Built-in imagegen reconstruction from reference; not original editable source extraction"
+}

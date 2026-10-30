@@ -1,0 +1,1 @@
+import {readFileSync} from 'node:fs';import {oracleOperatorSql} from './oracle-team-data.mjs';console.log(oracleOperatorSql(readFileSync('supabase/migrations/20261029180000_esports_event_logo_variants.sql','utf8'))||'Logo variant constraint migration applied.');

@@ -1,0 +1,1689 @@
+{
+  "verifiedOn": "2026-10-29",
+  "meaning": "Country represented by the game-specific event team, not the parent organization headquarters or every player citizenship.",
+  "entries": [
+    {
+      "game": "bgmi",
+      "name": "IQOO SOUL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GENESIS ESPORTS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "IQOO ORANGUTAN",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "VICTOREUS SUMUS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GODLIKE ESPORTS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "K9 ESPORTS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "IQOO REVENANT XSPARK",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "WYLD FANGS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "VASISTA ESPORTS ",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "NEBULA ESPORTS ",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "LEARN FROM PAST",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "META NINZA",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "MYTH OFFICIAL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "IQOO RECKONING ESPORTS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "IQOO TEAM TAMILAS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "WELT ESPORTS",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO SouL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Gladiators Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO 8BIT",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "K9 Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Blitz Epigrotive Gaming",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Outrage",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Version1 x Blue Army",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Welt Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Meta Ninza",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Apex Gaming",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO Revenant XSpark",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Myth Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Wyld Fangs",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Nebula Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GodLike Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Genesis Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Orangutan",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Rapid Chaos Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Reckoning Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Tamilas",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team SouL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Revenant XSpark",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team 8BIT",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Elite Nova Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "7Gods Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Iris Myth",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Vasista Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Quantum Sparks",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Epigrotive Gaming",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Zero Ark Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "White Walkers",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Hyper-Catz",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Santa ESP",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Aura X Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Nongshim RedForce",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "Dplus KIA",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "DRX",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "FOCUS",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "GAME PT",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "Valor",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "REIGNITE",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "Versus",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "MAKING THE ROAD",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "KINOTROPE gaming",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "Divine Gaming",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Victores Sumus",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Gods Reign",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Autobotz Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Windgod Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Lastade Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "4TR Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Higg Boson Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "True Rippers",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team AX",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Mysterious4 Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Rising Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Versatile",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "MadKings",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GENxFM Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Esport Social",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Learn from past",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Troy Tamilan Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "DC x SCR Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "H4K Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team RedXross",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Ares Esport",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "T7 x Orion Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "NonX Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Godsent Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "HadX Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "ThunderGods x Tortuga Gaming",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Naqsh Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Jaguar Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Doxy",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "RiotNationZ",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Phoenix Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Likitha Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Godsent Legions",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Someones Dream",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Jaapi Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "7Aces x TRB Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Futurise Esports Empire Originals",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Team Flying Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Blink Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Oops Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO Team Tamilas",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO Orangutan",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GoSolo Rapid Chaos Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GoSolo Learn from Past",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Cultrex Esports x Zero Ark",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO Reckoning Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "RSPT Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GoSolo Higg Boson Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "WePay x Vijay Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "GoSolo Quantum Sparks",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "IRIS Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Carpediem",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "The Knightmobs",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Step by Step Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "Godsent Forever",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "4Ends Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "WePay x Rising Esports",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "ffmax",
+      "name": "LYON",
+      "countryCode": "MX",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "AG.AL International",
+      "countryCode": "TH",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "LOUD",
+      "countryCode": "BR",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Twisted Minds",
+      "countryCode": "TH",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Fluxo W7M",
+      "countryCode": "BR",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Falcons",
+      "countryCode": "TH",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Buriram United Esports",
+      "countryCode": "TH",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "MIBR.LOS",
+      "countryCode": "BR",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "RRQ Kazu",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "EVOS Divine",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "S8UL Esports",
+      "countryCode": "IN",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Apex Gaming",
+      "countryCode": "IN",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Vitality",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "GunDynasty",
+      "countryCode": "MX",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Secret",
+      "countryCode": "VN",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Aurora Gaming",
+      "countryCode": "MY",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "DRS GAMING",
+      "countryCode": "NP",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Titan Esports Club",
+      "countryCode": "BD",
+      "source": "https://liquipedia.net/freefire/Titan_Esports_Club"
+    },
+    {
+      "game": "ffmax",
+      "name": "Total Gaming eSports",
+      "countryCode": "IN",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Straw Hats Esports",
+      "countryCode": "BD",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Al Ahli Esports",
+      "countryCode": "SA",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "DP Dominators",
+      "countryCode": "PK",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "MÍA Corp",
+      "countryCode": "US",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "ParadoX Gaming",
+      "countryCode": "ZA",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-at-esports-world-cup-2026"
+    },
+    {
+      "game": "ffmax",
+      "name": "Bigetron by Vitality",
+      "countryCode": "ID",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "CLUTZA ESPORTS",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Gow",
+      "countryCode": "VN",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Horaa Esports",
+      "countryCode": "NP",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Orangutan x Elite",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "P Esports",
+      "countryCode": "VN",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Resurrection",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Revenant Xspark",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Infinity",
+      "countryCode": "BD",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Rage",
+      "countryCode": "BD",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Vamos",
+      "countryCode": "MY",
+      "source": "https://escharts.com/tournaments/free-fire/free-fire-max-asia-invitational-2026-fall"
+    },
+    {
+      "game": "ffmax",
+      "name": "Total Winner Esports",
+      "countryCode": "PK",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-max-asia-invitational-2026-summer"
+    },
+    {
+      "game": "ffmax",
+      "name": "Dewa United Horus",
+      "countryCode": "ID",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Expand",
+      "countryCode": "MY",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "AUTOBOTZ ESPORTS",
+      "countryCode": "IN",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Godlike Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Hind",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "NXT Esports",
+      "countryCode": "IN",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Extreme Ex",
+      "countryCode": "BD",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Akkee",
+      "countryCode": "TH",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Titanic",
+      "countryCode": "TH",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Pandora Stars",
+      "countryCode": "ID",
+      "source": "https://esports.ff.garena.co.id/tim/pandora-stars/ffns-2026-spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "GG Instinct",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team 2XD",
+      "countryCode": "BD",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Eastern Wolves Gangz",
+      "countryCode": "MY",
+      "source": "https://community.iqoo.com/in/thread/154364"
+    },
+    {
+      "game": "ffmax",
+      "name": "Hotshot Esports",
+      "countryCode": "PK",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-max-asia-invitational-2026-summer"
+    },
+    {
+      "game": "ffmax",
+      "name": "Maqna Esports Club",
+      "countryCode": "MY",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-max-asia-invitational-2026-summer"
+    },
+    {
+      "game": "ffmax",
+      "name": "Bangla Unity",
+      "countryCode": "BD",
+      "source": "https://www.esportsverse.live/tournaments/free-fire/free-fire-max-asia-invitational-2026-summer"
+    },
+    {
+      "game": "ffmax",
+      "name": "TSG Pros",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "NG Pros",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Desi Gamers",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "The W Squad",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Black Flag Army",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "4 ENDS",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Nebula Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "INSANE POWER",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Rackers Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "LR7 Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Fireeyes Gaming",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "RNX Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Reckoning Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Aerobotz Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "iQOO OGxTSG",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Gods Reign Pros",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Gyan Gaming",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Team Tamilas",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "Emz Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "WindGod x THW Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "META NINZA",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "ffmax",
+      "name": "K9 Esports",
+      "countryCode": "IN",
+      "source": "https://liquipedia.net/freefire/Free_Fire_MAX_India_Cup/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "All Gamers",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Weibo Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "ThunderTalk Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Tong Jia Bao Esports",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "KONE ESPORT",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "KuaiShou Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "LGD Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "JD Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Regans Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Six Two Eight",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Nova Esports",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Four Angry Men",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Tianba",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Rogue Warriors",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Vision Esports",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Crab Esports",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Action Culture Technology",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "The Chosen",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Hao Han Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Lt Gaming",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Titan Esports Club",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "Etk E-sports",
+      "countryCode": "CN",
+      "source": "https://liquipedia.net/pubgmobile/Peacekeeper_Elite_League/2026/Spring"
+    },
+    {
+      "game": "pubgm",
+      "name": "XForce Rejects",
+      "countryCode": "ZA",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "4K Esports",
+      "countryCode": "IQ",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "4thrives Esports",
+      "countryCode": "PK",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "AlUla Club Esports",
+      "countryCode": "SA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Aurora Gaming",
+      "countryCode": "MN",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Geekay Esports",
+      "countryCode": "SA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Hustler Crew",
+      "countryCode": "GB",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Ikurd Esports",
+      "countryCode": "IQ",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "RoW Esports",
+      "countryCode": "BR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "S2G Esports",
+      "countryCode": "TR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Sharper Esports",
+      "countryCode": "TH",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Team SouL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "pubgm",
+      "name": "Wolves Esports",
+      "countryCode": "US",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "ULF Esports",
+      "countryCode": "TR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "FURIA Esports",
+      "countryCode": "BR",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "eArena",
+      "countryCode": "TH",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "TT Project",
+      "countryCode": "KG",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "GOAT Team",
+      "countryCode": "UZ",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "BOOM Esports",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "Team Flash",
+      "countryCode": "VN",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Gaming Stars Esports",
+      "countryCode": "TR",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Horaa Esports",
+      "countryCode": "NP",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Bigetron by Vitality",
+      "countryCode": "ID",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "721 Esports",
+      "countryCode": "IQ",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "Team Pandum",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "Nigma Galaxy",
+      "countryCode": "AE",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "FUT Esports",
+      "countryCode": "TR",
+      "source": "https://liquipedia.net/pubgmobile/FUT_Esports"
+    },
+    {
+      "game": "pubgm",
+      "name": "Loops Esports",
+      "countryCode": "BR",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "The Vicious",
+      "countryCode": "RO",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "IDA Esports",
+      "countryCode": "TR",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "VOIN Esports",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "Boars Gaming",
+      "countryCode": "UA",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-global-open-2026-season-1"
+    },
+    {
+      "game": "pubgm",
+      "name": "Trained to Kill",
+      "countryCode": "NP",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "R8 Esports",
+      "countryCode": "SA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Alpha7 Esports",
+      "countryCode": "BR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "RRQ RYU",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "ETSH Esports",
+      "countryCode": "EG",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Royall Esports",
+      "countryCode": "RU",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Selibon Esports",
+      "countryCode": "TR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "18 Esports",
+      "countryCode": "ZA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "777 Esports",
+      "countryCode": "PK",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Loyalty First",
+      "countryCode": "PK",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Cryptics",
+      "countryCode": "MA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Team Next",
+      "countryCode": "UA",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "AK Gold Esports",
+      "countryCode": "ID",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Alter Ego Ares",
+      "countryCode": "ID",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Buf Esports",
+      "countryCode": "TR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "INFLUENCE RAGE",
+      "countryCode": "BR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Old Not",
+      "countryCode": "UZ",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Regnum Carya Esports",
+      "countryCode": "TR",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "TheMongolz",
+      "countryCode": "MN",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Vampire Esports",
+      "countryCode": "TH",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Wolves",
+      "countryCode": "US",
+      "source": "https://esportsamaze.com/pubgm/tournaments/pubg-mobile-global-open-2026-season-2/teams"
+    },
+    {
+      "game": "pubgm",
+      "name": "Nongshim Redforce",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "KRX",
+      "countryCode": "KR",
+      "source": "https://esports.pubgmobile.kr/ko/teamsplayers/teams/3"
+    },
+    {
+      "game": "pubgm",
+      "name": "Dplus",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Yangon Galacticos",
+      "countryCode": "MM",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Team Vitality",
+      "countryCode": "ID",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Godlike Esports",
+      "countryCode": "IN",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Orangutan",
+      "countryCode": "IN",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "AG.AL International",
+      "countryCode": "CN",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "DOPENESS",
+      "countryCode": "JP",
+      "source": "https://www.esportsverse.live/tournaments/pubg-mobile/pubg-mobile-world-cup-2026"
+    },
+    {
+      "game": "pubgm",
+      "name": "Kiwoom DRX",
+      "countryCode": "KR",
+      "source": "https://www.esportsverse.live/tournaments/bgmi/battlegrounds-mobile-india-international-cup-2026"
+    },
+    {
+      "game": "bgmi",
+      "name": "iQOO SOUL",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    },
+    {
+      "game": "bgmi",
+      "name": "MYTH Official",
+      "countryCode": "IN",
+      "source": "https://esports.battlegroundsmobileindia.com/rulebook.pdf"
+    }
+  ],
+  "unresolved": [
+    {
+      "game": "pubgm",
+      "name": "New team",
+      "events": [
+        "pmgo-2026-s2"
+      ]
+    }
+  ]
+}

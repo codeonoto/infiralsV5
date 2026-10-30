@@ -1,0 +1,52 @@
+{
+  "canvas": [
+    1080,
+    1350
+  ],
+  "placements": [
+    {
+      "asset": "chicken",
+      "width": 300,
+      "height": 230,
+      "left": 0,
+      "top": 5
+    },
+    {
+      "asset": "assault-rifle",
+      "width": 540,
+      "height": 250,
+      "left": 290,
+      "top": 0
+    },
+    {
+      "asset": "helmet",
+      "width": 270,
+      "height": 300,
+      "left": 0,
+      "top": 440
+    },
+    {
+      "asset": "airdrop",
+      "width": 250,
+      "height": 470,
+      "left": 830,
+      "top": 380
+    },
+    {
+      "asset": "medkit",
+      "width": 230,
+      "height": 260,
+      "left": 0,
+      "top": 900
+    },
+    {
+      "asset": "sniper",
+      "width": 610,
+      "height": 240,
+      "left": 330,
+      "top": 1110
+    }
+  ],
+  "blur": "0.8px",
+  "runtime": "/assets/esports/posters/battle-units-overlay-v1.webp"
+}
