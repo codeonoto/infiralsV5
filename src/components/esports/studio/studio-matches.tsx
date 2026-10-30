@@ -19,6 +19,19 @@ import live from "../bgmi-live-feed.module.css";
 import s from "./studio.module.css";
 import { StudioDialog } from "./studio-dialog";
 import { StudioMatchCsv } from "./studio-match-csv";
+import { StagePosterDownload } from "../stage-poster-download";
+import type { StagePosterData } from "../stage-poster";
+import { defaultEsportsAccent } from "@/lib/esports/accent-color";
+import { stagePosterGame, stagePosterOfficialUrl } from "@/lib/esports/stage-poster";
+
+/** Stage field poster data for the studio Stages list; null when the stage has no entrants yet. */
+function stagePosterFor(d:StudioDocument,stage:StudioStage):StagePosterData|null{
+  const a=d.event.archive!;
+  const ids=stage.teamIds??[...new Set(stage.groups.flatMap(group=>group.teamIds))];
+  const teams=ids.flatMap(id=>{const team=a.teams.find(item=>item.id===id);return team?[{id:team.id,name:team.name,code:team.code,logoSrc:team.logoSrc,logoBackground:team.logoBackground,countryCode:team.countryCode}]:[];});
+  if(!teams.length)return null;
+  return {game:stagePosterGame(d.event.game),event:d.event.name,stage:stage.name,startsOn:stage.startsOn,endsOn:stage.endsOn,dayCount:stage.days?.length||undefined,teams,groups:stage.groups,eventLogoSrc:d.event.logoSrc,eventLogoVariants:d.event.logoVariants,officialUrl:stagePosterOfficialUrl(d.event.game)};
+}
 
 export function StudioMatches({document:d,edit,container,onSelectMatch}:{document:StudioDocument;edit:(fn:(d:StudioDocument)=>void)=>void;container:HTMLElement|null;onSelectMatch:(id:string)=>void}){
   const [matchDialog,setMatchDialog]=useState<{match?:StudioMatch}|null>(null),[stageDialog,setStageDialog]=useState<{stage?:StudioStage}|null>(null),[deleting,setDeleting]=useState<StudioMatch|null>(null);
@@ -39,7 +52,7 @@ export function StudioMatches({document:d,edit,container,onSelectMatch}:{documen
       </article>;
     })}</div>
     {!matches.length&&<div className={s.empty}>No matches added to this stage.</div>}
-    <hr className={s.sectionDivider}/><section className={s.panel} aria-label="Stages"><header className={s.panelHeader}><h2>Stages</h2><StudioImportButton document={d} kinds={["stage","standings"]} container={container} edit={edit}/><button type="button" onClick={()=>setStageDialog({})}>Add stage</button></header><div className={s.stageCards}>{[...d.event.archive!.stages].sort((a,b)=>b.startsOn.localeCompare(a.startsOn)||b.endsOn.localeCompare(a.endsOn)).map(stage=><article className={s.stageCard} key={stage.id}><h3>{stage.name}</h3><p>{stage.teamIds?.length??stage.teamCount??"TBD"} teams · {stage.days?.length??"TBD"} days · {stage.matchCount??"TBD"} matches</p><StudioStageTeams stage={stage} teams={d.event.archive!.teams}/>{stage.smash&&<p>Smash: Day {stage.smash.day} · {stage.smash.threshold??"TBD"} points</p>}<footer><button type="button" onClick={()=>setStageDialog({stage})}>Edit stage</button><button type="button" onClick={()=>edit(v=>{v.stageId=stage.id;})}>View matches</button><button type="button" disabled={d.event.archive!.stages.length<2} onClick={()=>setDeletingStage(stage)}><TrashIcon size={16} aria-hidden="true"/>Delete stage</button></footer></article>)}</div></section>
+    <hr className={s.sectionDivider}/><section className={s.panel} aria-label="Stages"><header className={s.panelHeader}><h2>Stages</h2><StudioImportButton document={d} kinds={["stage","standings"]} container={container} edit={edit}/><button type="button" onClick={()=>setStageDialog({})}>Add stage</button></header><div className={s.stageCards}>{[...d.event.archive!.stages].sort((a,b)=>b.startsOn.localeCompare(a.startsOn)||b.endsOn.localeCompare(a.endsOn)).map(stage=>{const poster=stagePosterFor(d,stage);return <article className={s.stageCard} key={stage.id}><h3>{stage.name}</h3><p>{stage.teamIds?.length??stage.teamCount??"TBD"} teams · {stage.days?.length??"TBD"} days · {stage.matchCount??"TBD"} matches</p><StudioStageTeams stage={stage} teams={d.event.archive!.teams}/>{stage.smash&&<p>Smash: Day {stage.smash.day} · {stage.smash.threshold??"TBD"} points</p>}<footer><button type="button" onClick={()=>setStageDialog({stage})}>Edit stage</button><button type="button" onClick={()=>edit(v=>{v.stageId=stage.id;})}>View matches</button>{poster&&<StagePosterDownload data={poster} defaultAccent={defaultEsportsAccent}/>}<button type="button" disabled={d.event.archive!.stages.length<2} onClick={()=>setDeletingStage(stage)}><TrashIcon size={16} aria-hidden="true"/>Delete stage</button></footer></article>;})}</div></section>
     {matchDialog&&<StudioAddMatch document={d} existing={matchDialog.match} container={container} onClose={()=>setMatchDialog(null)} onAdd={(match,note)=>{edit(value=>{applyStudioMatch(value,match);value.note=note;});onSelectMatch(match.id);}}/>}
     {deletingStage&&<StudioDialog title={`Delete stage · ${deletingStage.name}?`} container={container} onClose={()=>setDeletingStage(null)} applyLabel="Delete stage" disabled={d.event.archive!.stages.length<2} onApply={()=>{edit(value=>deleteStudioStage(value,deletingStage.id));onSelectMatch("");setDeletingStage(null);}}><p>This removes the stage, its {d.matches.filter(match=>match.stageId===deletingStage.id).length} matches, {d.event.checkpoint.broadcasts.filter(broadcast=>broadcast.stageId===deletingStage.id).length} broadcasts and its qualification links from this draft. Registered teams and rosters stay in the event.</p><p>Save matches to keep the deletion. Cancel the section or use Undo to restore it before saving. Publish remains a separate step.</p></StudioDialog>}
     {stageDialog&&<StudioStageDialog document={d} stage={stageDialog.stage} container={container} onClose={()=>setStageDialog(null)} onApply={stage=>edit(value=>{applyStudioStage(value,stage);})}/>}

@@ -1,0 +1,50 @@
+.trigger { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:9px 13px; border:1px dashed var(--es-soft-line,#8b7f74); background:var(--es-surface-raised,#fff); color:var(--es-ink,#211a1b); font:500 12px/1.2 var(--font-esports-ui,var(--font-esports-default,sans-serif)); cursor:pointer; }
+.trigger:hover { border-color:var(--es-selected,#211a1b); background:var(--es-selected,#211a1b); color:var(--es-inverse,#fff); }
+.trigger:focus-visible,.dialog :focus-visible { outline:2px solid var(--es-accent,#2569b1); outline-offset:3px; }
+
+.dialog { box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(920px,94vw); max-height:92vh; padding:0; border:1px solid #2b2422; background:#f7f1e8; color:#211a1b; overflow:auto; }
+.dialog::backdrop { background:rgb(15 13 12 / .55); }
+
+.head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 22px; border-bottom:1px dashed #b5a18e; }
+.title { margin:0; font:400 22px/1.2 var(--font-esports-default-display),sans-serif; text-transform:uppercase; letter-spacing:0; }
+.close { display:grid; place-items:center; padding:6px; border:1px dashed #b5a18e; background:transparent; color:#211a1b; cursor:pointer; }
+.close:hover { background:#211a1b; border-color:#211a1b; color:#fff; }
+
+.body { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:28px; padding:20px 22px 24px; }
+.preview { display:grid; align-content:start; gap:12px; }
+.screen { max-width:280px; margin:0 auto; width:100%; border:1px solid #2b2422; }
+.screen > * { display:block; }
+.previewNote { margin:0; font:400 13px/1.5 var(--font-esports-default),sans-serif; color:#6b5f57; text-align:center; }
+
+.controls { display:grid; align-content:start; gap:20px; }
+.group + .group { border-top:1px dashed #b5a18e; padding-top:18px; }
+.legend { margin:0 0 10px; font:500 12px/1.3 var(--font-esports-default),sans-serif; text-transform:uppercase; letter-spacing:.08em; color:#6b5f57; }
+.modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.modes button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px; border:1px dashed #b5a18e; background:#fff; color:#211a1b; font:500 14px/1.2 var(--font-esports-default),sans-serif; cursor:pointer; }
+.modes button[aria-pressed=true] { background:#211a1b; border-color:#211a1b; color:#fff; }
+
+.colors { display:flex; flex-wrap:wrap; gap:8px; }
+.color { display:grid; place-items:center; box-sizing:border-box; width:46px; height:46px; padding:5px; border:1px dashed #b5a18e; background:#fff; cursor:pointer; }
+.color > span { width:100%; height:100%; }
+.color[aria-pressed=true] { border-color:#211a1b; outline:2px solid #211a1b; outline-offset:1px; }
+
+.custom { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:center; gap:10px; margin-top:10px; padding:7px; border:1px dashed #b5a18e; background:#fff; }
+.custom[data-selected] { border-color:#211a1b; }
+.custom > input[type=color] { width:46px; height:46px; padding:3px; border:1px dashed #b5a18e; background:#fff; cursor:pointer; }
+.custom > input[type=color]::-webkit-color-swatch-wrapper { padding:0; }
+.custom > input[type=color]::-webkit-color-swatch { border:0; }
+.hex { display:grid; gap:3px; min-width:0; }
+.hex > span { color:#6b5f57; font:500 10px/1.3 var(--font-esports-default),sans-serif; text-transform:uppercase; letter-spacing:.06em; }
+.hex input { width:100%; min-width:0; padding:3px 0; border:0; background:transparent; color:#211a1b; font:500 14px/1.5 var(--font-esports-default),sans-serif; }
+.hex input[aria-invalid=true] { text-decoration:underline wavy; text-underline-offset:4px; }
+.colorError { margin:8px 0 0; font:400 12px/1.5 var(--font-esports-default),sans-serif; color:#92100c; }
+
+.error { margin:0; padding:0 22px 16px; font:400 13px/1.5 var(--font-esports-default),sans-serif; color:#92100c; }
+.footer { position:sticky; bottom:0; display:flex; justify-content:flex-end; gap:10px; padding:14px 22px; border-top:1px dashed #b5a18e; background:#f7f1e8; }
+.footer button { padding:10px 16px; border:1px dashed #b5a18e; background:#fff; color:#211a1b; font:500 14px/1.2 var(--font-esports-default),sans-serif; cursor:pointer; }
+.footer button:hover { background:#eaddc9; }
+.footer .primary { display:inline-flex; align-items:center; gap:8px; border-color:#211a1b; background:#211a1b; color:#fff; }
+.footer .primary:hover { background:#3a3032; }
+.footer .primary:disabled { opacity:.6; cursor:progress; }
+
+@media(max-width:820px) { .body { grid-template-columns:1fr; gap:20px; }.screen { max-width:230px; } }
