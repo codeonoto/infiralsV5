@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "00-theme-catalog",
+    "title": "Theme catalog",
+    "file": "assets/admin-design/catalog/00-theme-catalog.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "01-component-catalog",
+    "title": "Component catalog",
+    "file": "assets/admin-design/catalog/01-component-catalog.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "02-dashboard",
+    "title": "Dashboard · Final reference",
+    "file": "assets/admin-design/catalog/02-dashboard.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "03-data-overview",
+    "title": "Data overview",
+    "file": "assets/admin-design/catalog/03-data-overview.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "04-deployments",
+    "title": "Deployments",
+    "file": "assets/admin-design/catalog/04-deployments.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "05-server-monitoring",
+    "title": "Server monitoring",
+    "file": "assets/admin-design/catalog/05-server-monitoring.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "06-website-analytics",
+    "title": "Website analytics",
+    "file": "assets/admin-design/catalog/06-website-analytics.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "07-alerts",
+    "title": "Alerts",
+    "file": "assets/admin-design/catalog/07-alerts.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "08-article-room",
+    "title": "Article Room",
+    "file": "assets/admin-design/catalog/08-article-room.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "09-esports-events",
+    "title": "Esport Studio",
+    "file": "assets/admin-design/catalog/09-esports-events.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "10-event-details",
+    "title": "Event details",
+    "file": "assets/admin-design/catalog/10-event-details.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "11-matches",
+    "title": "Matches",
+    "file": "assets/admin-design/catalog/11-matches.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "12-match-score-editor",
+    "title": "Match scores",
+    "file": "assets/admin-design/catalog/12-match-score-editor.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "13-teams-rosters",
+    "title": "Teams & rosters",
+    "file": "assets/admin-design/catalog/13-teams-rosters.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "14-points-table",
+    "title": "Points table",
+    "file": "assets/admin-design/catalog/14-points-table.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "15-broadcasts",
+    "title": "Broadcasts",
+    "file": "assets/admin-design/catalog/15-broadcasts.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "16-live-feed",
+    "title": "Live feed",
+    "file": "assets/admin-design/catalog/16-live-feed.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "17-awards",
+    "title": "Awards",
+    "file": "assets/admin-design/catalog/17-awards.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "18-statistics",
+    "title": "Statistics",
+    "file": "assets/admin-design/catalog/18-statistics.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "19-history",
+    "title": "History",
+    "file": "assets/admin-design/catalog/19-history.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "20-editor-access",
+    "title": "Editor access",
+    "file": "assets/admin-design/catalog/20-editor-access.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "21-rankings",
+    "title": "Rankings",
+    "file": "assets/admin-design/catalog/21-rankings.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "22-newsroom",
+    "title": "Newsroom",
+    "file": "assets/admin-design/catalog/22-newsroom.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "23-deleted-events",
+    "title": "Deleted events",
+    "file": "assets/admin-design/catalog/23-deleted-events.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "24-create-event-dialog",
+    "title": "Create event",
+    "file": "assets/admin-design/catalog/24-create-event-dialog.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "25-stage-editor-dialog",
+    "title": "Stage setup",
+    "file": "assets/admin-design/catalog/25-stage-editor-dialog.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "26-import-review-dialog",
+    "title": "Import & review",
+    "file": "assets/admin-design/catalog/26-import-review-dialog.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "27-media-dialog",
+    "title": "Media & image editor",
+    "file": "assets/admin-design/catalog/27-media-dialog.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "28-publish-review",
+    "title": "Publication review",
+    "file": "assets/admin-design/catalog/28-publish-review.html",
+    "kind": "studio"
+  },
+  {
+    "slug": "29-restricted-error-states",
+    "title": "Access & recovery states",
+    "file": "assets/admin-design/catalog/29-restricted-error-states.html",
+    "kind": "admin"
+  }
+]

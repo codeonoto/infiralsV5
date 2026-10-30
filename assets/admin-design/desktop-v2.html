@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>INFIRALS — Admin Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-low": "#f5f3f0",
+            "primary-container": "#1c1b1b",
+            "on-secondary-container": "#6a635e",
+            "surface-container-high": "#eae8e5",
+            "on-error": "#ffffff",
+            "surface-variant": "#e4e2df",
+            "on-surface-variant": "#444748",
+            "on-primary-fixed-variant": "#474646",
+            "outline-variant": "#c4c7c7",
+            "on-secondary-fixed": "#1f1b17",
+            "inverse-primary": "#c8c6c5",
+            "on-surface": "#1b1c1a",
+            "tertiary": "#000000",
+            "on-primary-container": "#858383",
+            "secondary-container": "#eae1da",
+            "background": "#fbf9f6",
+            "tertiary-fixed-dim": "#cac6be",
+            "on-background": "#1b1c1a",
+            "inverse-on-surface": "#f2f0ed",
+            "on-secondary-fixed-variant": "#4b4641",
+            "inverse-surface": "#30312f",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#cec5bf",
+            "surface-tint": "#5f5e5e",
+            "on-primary-fixed": "#1c1b1b",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#eae1da",
+            "surface-bright": "#fbf9f6",
+            "surface-dim": "#dbdad7",
+            "primary-fixed": "#e5e2e1",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#494741",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#87837d",
+            "surface-container-highest": "#e4e2df",
+            "primary-fixed-dim": "#c8c6c5",
+            "error-container": "#ffdad6",
+            "surface-container": "#efeeeb",
+            "outline": "#747878",
+            "surface": "#fbf9f6",
+            "secondary": "#645d58",
+            "on-tertiary-fixed": "#1d1c17",
+            "tertiary-fixed": "#e7e2da",
+            "tertiary-container": "#1d1c17",
+            "primary": "#000000"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-md": "0.875rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.25rem",
+            "margin-desktop": "2.25rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem",
+            "gutter-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    body {
+      background: linear-gradient(145deg, #FAF8F5 0%, #F5EFE8 50%, #ECE4D9 100%);
+      color: #1b1c1a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Soft neomorphic physical depth */
+    .tactile-tray {
+      background: rgba(246, 242, 236, 0.75);
+      border: 1px solid rgba(220, 214, 205, 0.6);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02), 0 8px 24px -4px rgba(70, 60, 50, 0.04);
+      backdrop-filter: blur(12px);
+    }
+    .tactile-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(222, 216, 208, 0.7);
+      box-shadow: 0 3px 12px -2px rgba(60, 50, 40, 0.04), 0 1px 3px rgba(60, 50, 40, 0.02);
+      transition: all 0.15s ease-out;
+    }
+    .tactile-card:hover {
+      box-shadow: 0 8px 20px -4px rgba(60, 50, 40, 0.07), 0 2px 4px rgba(60, 50, 40, 0.03);
+      transform: translateY(-1px);
+    }
+    .circular-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(220, 214, 205, 0.8);
+      box-shadow: 0 2px 6px rgba(40, 30, 20, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .circular-btn:hover {
+      background: #F8F6F2;
+      transform: translateY(-1px);
+    }
+    /* Subtle dot grid connectors */
+    .lane-connector {
+      background-image: radial-gradient(rgba(180, 172, 162, 0.6) 1px, transparent 0);
+      background-size: 8px 8px;
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface antialiased selection:bg-secondary-container">
+<!-- ================= TOP NAVIGATION BAR (Shared Components JSON: TopNavBar) ================= -->
+<header class="w-full fixed top-0 left-0 right-0 z-50 h-16 bg-surface/80 backdrop-blur-md border-b border-surface-variant/40 shadow-sm flex items-center justify-between px-6">
+<!-- Brand mark & Primary Tabs -->
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<!-- Tactile geometric mark -->
+<div class="w-8 h-8 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface">INFIRALS</span>
+</div>
+<!-- Navigation links cluster -->
+<nav class="hidden md:flex items-center gap-1.5 bg-surface-container-low/60 p-1 rounded-full border border-surface-variant/50">
+<!-- Overview (Active) -->
+<a class="bg-primary text-on-primary rounded-full px-4 py-1.5 font-label-md text-label-md shadow-sm transition-all duration-150 active:scale-95" href="#overview">
+          Overview
+        </a>
+<!-- Inactive items -->
+<a class="text-secondary hover:text-on-surface font-label-md text-label-md px-3.5 py-1.5 transition-colors" href="#data-overview">
+          Data overview
+        </a>
+<a class="text-secondary hover:text-on-surface font-label-md text-label-md px-3.5 py-1.5 transition-colors" href="#deployments">
+          Deployments
+        </a>
+<a class="text-secondary hover:text-on-surface font-label-md text-label-md px-3.5 py-1.5 transition-colors" href="#server-monitoring">
+          Server monitoring
+        </a>
+<a class="text-secondary hover:text-on-surface font-label-md text-label-md px-3.5 py-1.5 transition-colors" href="#website-analytics">
+          Website analytics
+        </a>
+<a class="text-secondary hover:text-on-surface font-label-md text-label-md px-3.5 py-1.5 transition-colors flex items-center gap-1.5" href="#alerts">
+          Alerts
+          <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+</a>
+</nav>
+<span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high text-secondary border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Design preview — sample layout</span></div>
+<!-- Right utility controls & Profile -->
+<div class="flex items-center gap-3">
+<!-- Search Trigger Pill -->
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-lowest/90 px-3.5 py-1.5 rounded-full border border-outline-variant/40 shadow-xs hover:border-outline/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-[18px]">search</span>
+<span class="text-body-sm font-body-sm text-secondary pr-4">Quick search…</span>
+<kbd class="text-[10px] text-on-secondary-container bg-surface-container px-1.5 py-0.5 rounded font-mono">⌘K</kbd>
+</div>
+<!-- Action buttons -->
+<button aria-label="Search" class="circular-btn" title="Search (mobile)">
+<span class="material-symbols-outlined text-secondary">search</span>
+</button>
+<button aria-label="Messages" class="circular-btn" title="Messages">
+<span class="material-symbols-outlined text-secondary">mail</span>
+</button>
+<button aria-label="Notifications" class="circular-btn relative" title="Notifications">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error border-2 border-surface-container-lowest"></span>
+</button>
+<!-- Account Profile Pill -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-surface-variant/60"><div class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/60 shadow-xs flex items-center justify-center text-secondary"><span class="material-symbols-outlined text-[20px]">person</span></div><div class="hidden xl:flex flex-col text-left"><span class="text-label-md font-label-md text-on-surface leading-tight">Your account</span></div></div>
+</div>
+</header>
+<!-- ================= LEFT VERTICAL UTILITY RAIL (Shared Components JSON: SideNavBar) ================= -->
+<aside class="fixed left-0 top-16 bottom-0 z-40 w-[72px] bg-surface-container-low/70 backdrop-blur-md border-r border-surface-variant/50 flex flex-col justify-between items-center py-5 shadow-sm">
+<!-- Top icon group (Tabs from JSON) -->
+<div class="flex flex-col items-center gap-3">
+<!-- Dashboard (Active) -->
+<a class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md transition-transform duration-150 hover:scale-105 active:scale-95" href="#dashboard" title="Dashboard">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</a>
+<!-- Deploy -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#deploy" title="Deploy">
+<span class="material-symbols-outlined text-[20px]">upload</span>
+</a>
+<!-- Starred -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#starred" title="Starred">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</a>
+<!-- Add action -->
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" title="Add workspace">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<!-- Nodes -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#nodes" title="Nodes">
+<span class="material-symbols-outlined text-[20px]">view_agenda</span>
+</a>
+<!-- Database -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#database" title="Database">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</a>
+<!-- Calendar -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#calendar" title="Calendar">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</a>
+</div>
+<!-- Bottom icon group (Footer Tabs from JSON) -->
+<div class="flex flex-col items-center gap-3">
+<!-- Theme Switcher -->
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" title="Theme">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<!-- Settings -->
+<a class="w-11 h-11 rounded-full bg-surface-container-lowest/80 text-secondary flex items-center justify-center border border-outline-variant/30 hover:bg-surface-container-high hover:text-on-surface transition-transform duration-150 hover:scale-105 active:scale-95" href="#settings" title="Settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</a>
+</div>
+</aside>
+<!-- ================= MAIN VIEWPORT STAGE ================= -->
+<main class="ml-[72px] pt-20 px-8 pb-16 max-w-[1440px] mx-auto">
+<!-- PAGE HEADER & PRIMARY CONTROLS (Inspired by reference) -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-7">
+<div class="flex items-center gap-4">
+<!-- Return / breadcrumb icon -->
+<button class="circular-btn w-9 h-9" title="Go back">
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface">Admin overview</h1>
+<p class="font-body-sm text-body-sm text-secondary">Global operations, studio runtimes, and cluster infrastructure</p>
+</div>
+</div>
+<!-- Segmented Pill Controls & Utility Caps -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Tactile Segmented Tray -->
+<div class="bg-surface-container/70 border border-outline-variant/40 p-1 rounded-full flex items-center gap-1 shadow-xs">
+<button class="bg-primary text-on-primary rounded-full px-4 py-1.5 font-label-md text-label-md shadow-sm transition-all">
+            Workspaces
+          </button>
+<button class="text-secondary hover:text-on-surface rounded-full px-3.5 py-1.5 font-label-md text-label-md transition-colors">
+            Active
+          </button>
+<button class="text-secondary hover:text-on-surface rounded-full px-3.5 py-1.5 font-label-md text-label-md transition-colors">
+            Archived
+          </button>
+<button class="text-secondary hover:text-on-surface rounded-full px-3.5 py-1.5 font-label-md text-label-md transition-colors">
+            Restricted
+          </button>
+</div>
+<!-- Utilities (Share/Export, Calendar range, Fullscreen) -->
+<div class="flex items-center gap-2">
+<button aria-label="Export" class="circular-btn" title="Export report">
+<span class="material-symbols-outlined text-secondary text-[18px]">upload</span>
+</button>
+<button aria-label="Select date range" class="circular-btn" title="Date range">
+<span class="material-symbols-outlined text-secondary text-[18px]">calendar_today</span>
+</button>
+<button aria-label="Expand view" class="circular-btn" title="Expand view">
+<span class="material-symbols-outlined text-secondary text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ================= PRINCIPAL PANEL: STUDIO ROOMS ================= -->
+<section class="tactile-tray rounded-3xl p-6 lg:p-7 mb-7"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-surface-variant/60"><div class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><h2 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Studio rooms</h2><span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary border border-outline-variant/30">2 Rooms</span></div><div class="flex items-center gap-2"><span class="font-label-sm text-label-sm text-secondary">Design preview layout</span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="tactile-card rounded-2xl p-5 flex flex-col justify-between gap-4"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[22px]">sports_esports</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Esports Studio</h3><p class="font-body-sm text-body-sm text-secondary mt-0.5">Studio workspace</p></div></div></div><div class="pt-3 border-t border-surface-variant/40 flex items-center justify-between"><button class="bg-primary text-on-primary rounded-full px-4 py-1.5 font-label-md text-label-md shadow-sm transition-all hover:bg-neutral-800">Open workspace</button><span class="font-label-sm text-label-sm text-secondary">Preview ready</span></div></div><div class="tactile-card rounded-2xl p-5 flex flex-col justify-between gap-4"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[22px]">edit_note</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Article Studio</h3><p class="font-body-sm text-body-sm text-secondary mt-0.5">Workspace not set up yet</p></div></div><span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary border border-outline-variant/40">Planned</span></div><div class="pt-3 border-t border-surface-variant/40 flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary">Awaiting configuration</span></div></div></div></section>
+<!-- ================= SUPPORTING PANELS (Bento Grid Layout) ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- PANEL 1: PUBLISHED CONTENT (4 cols) -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">description</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Published content</h3></div><span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full">Categories</span></div><div class="flex flex-col gap-2.5"><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[16px]">newspaper</span></div><div><h4 class="font-label-md text-label-md text-on-surface leading-tight">News</h4><span class="font-body-sm text-body-sm text-secondary">Category</span></div></div><span class="text-on-surface font-semibold text-body-lg">—</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[16px]">menu_book</span></div><div><h4 class="font-label-md text-label-md text-on-surface leading-tight">Guides</h4><span class="font-body-sm text-body-sm text-secondary">Category</span></div></div><span class="text-on-surface font-semibold text-body-lg">—</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[16px]">feed</span></div><div><h4 class="font-label-md text-label-md text-on-surface leading-tight">Blog</h4><span class="font-body-sm text-body-sm text-secondary">Category</span></div></div><span class="text-on-surface font-semibold text-body-lg">—</span></div></div></div><div class="mt-4 pt-3 border-t border-surface-variant/40 text-center"><span class="text-body-sm font-body-sm text-secondary">Content counts unavailable</span></div></div>
+<!-- PANEL 2: LATEST EVENT UPDATES & FEED (4 cols) -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">history</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Latest event updates</h3></div></div><div class="py-12 flex flex-col items-center justify-center text-center"><div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-3 text-secondary"><span class="material-symbols-outlined text-[24px]">event_busy</span></div><p class="font-body-sm text-body-sm text-secondary max-w-[220px]">No event data loaded in this design preview</p></div></div><div class="mt-4 pt-3 border-t border-surface-variant/40 flex items-center justify-between text-body-sm font-body-sm text-secondary"><span>Feed paused</span><span class="font-label-sm text-label-sm text-secondary">Preview</span></div></div>
+<!-- PANEL 3: CONNECTIONS (4 cols) -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">share</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Connections</h3></div><span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full">4 Listed</span></div><div class="flex flex-col gap-2.5"><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">database</span></div><div><h4 class="font-label-md text-label-md text-on-surface">Esports database</h4><span class="font-body-sm text-body-sm text-secondary">Supabase PostgreSQL</span></div></div><span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container-high text-secondary rounded-full border border-outline-variant/30">Not checked in preview</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">folder</span></div><div><h4 class="font-label-md text-label-md text-on-surface">Profile media</h4><span class="font-body-sm text-body-sm text-secondary">Oracle disk storage</span></div></div><span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container-high text-secondary rounded-full border border-outline-variant/30">Not checked in preview</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">speed</span></div><div><h4 class="font-label-md text-label-md text-on-surface">Server readings</h4><span class="font-body-sm text-body-sm text-secondary">Not loaded</span></div></div><span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container-high text-secondary rounded-full border border-outline-variant/30">Not checked in preview</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-3 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">analytics</span></div><div><h4 class="font-label-md text-label-md text-on-surface">Visitor analytics</h4><span class="font-body-sm text-body-sm text-secondary">No provider connected</span></div></div><span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container-high text-secondary rounded-full border border-outline-variant/30">Not checked in preview</span></div></div></div><div class="mt-4 pt-3 border-t border-surface-variant/40 text-center"><span class="text-body-sm font-body-sm text-secondary">Configuration disabled in preview</span></div></div>
+</section>
+<!-- ================= ROW 3: SERVER AT A GLANCE + YOUR ACCESS + ANALYTICS (EXPLICIT CONSTRAINTS) ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+<!-- SERVER AT A GLANCE (Critical constraint: em dash "—" and "No readings available") -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">monitor_heart</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Server at a glance</h3></div><span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-0.5 rounded-full border border-outline-variant/30">Unavailable</span></div><div class="grid grid-cols-1 gap-2.5 mb-4"><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5 flex items-center justify-between"><div><span class="font-body-sm text-body-sm text-secondary block">CPU load</span><span class="font-label-sm text-label-sm text-secondary">Unavailable</span></div><span class="text-2xl font-display font-bold text-on-surface tracking-tight">—</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5 flex items-center justify-between"><div><span class="font-body-sm text-body-sm text-secondary block">Memory in use</span><span class="font-label-sm text-label-sm text-secondary">Unavailable</span></div><span class="text-2xl font-display font-bold text-on-surface tracking-tight">—</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5 flex items-center justify-between"><div><span class="font-body-sm text-body-sm text-secondary block">Disk available</span><span class="font-label-sm text-label-sm text-secondary">Unavailable</span></div><span class="text-2xl font-display font-bold text-on-surface tracking-tight">—</span></div></div></div><div class="p-3 bg-surface-container-low/70 rounded-xl border border-outline-variant/40 flex items-center gap-2.5"><span class="material-symbols-outlined text-secondary text-[18px]">info</span><span class="font-body-sm text-body-sm text-secondary">Metrics unavailable in design preview.</span></div></div>
+<!-- YOUR ACCESS (Role permissions panel) -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">badge</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Your access</h3></div><span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary border border-outline-variant/30">Preview</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-5 mb-4 flex flex-col gap-3"><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-secondary">Access Type</span><span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Role-dependent access</span></div><div class="flex items-center justify-between border-t border-surface-variant/40 pt-2.5"><span class="font-body-sm text-body-sm text-secondary">Status</span><span class="font-label-md text-label-md text-secondary">Account data not loaded</span></div></div></div><div class="pt-3 border-t border-surface-variant/40 text-center"><span class="text-body-sm font-body-sm text-secondary">Access controls preview mode</span></div></div>
+<!-- ANALYTICS CARD (Critical constraint: Explicitly states "No provider connected" with connect button) -->
+<div class="lg:col-span-4 tactile-tray rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4 pb-3 border-b border-surface-variant/60"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface text-[20px]">analytics</span><h3 class="font-headline-sm text-headline-sm text-on-surface">Website analytics</h3></div><span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-0.5 rounded-full border border-outline-variant/30">Unassigned</span></div><div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-6 flex flex-col items-center justify-center text-center my-auto min-h-[160px]"><div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-3 text-secondary"><span class="material-symbols-outlined text-[24px]">link_off</span></div><h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">No provider connected</h4><p class="font-body-sm text-body-sm text-secondary max-w-[240px] mb-4">Connect an analytics provider to display website metrics.</p><button class="bg-primary text-on-primary hover:bg-neutral-800 px-5 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all duration-150 active:scale-95 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">add_link</span>Connect provider</button></div></div><div class="mt-4 pt-3 border-t border-surface-variant/40 flex items-center justify-between text-body-sm font-body-sm text-secondary"><span>Analytics disabled</span><span class="font-label-sm text-label-sm text-secondary">Preview</span></div></div>
+</section>
+<!-- FOOTER CITATION DOCK -->
+<footer class="mt-12 pt-6 border-t border-surface-variant/40 flex flex-col sm:flex-row items-center justify-between text-secondary text-body-sm font-body-sm gap-4"><div class="flex items-center gap-2"><span class="font-bold text-on-surface tracking-tight">INFIRALS</span><span>• Design preview layout</span></div><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" href="#docs">Documentation</a><a class="hover:text-on-surface transition-colors" href="#privacy">Privacy</a><span class="text-xs bg-surface-container px-2 py-0.5 rounded font-mono">Preview Mode</span></div></footer>
+</main>
+<script>
+    // Lightweight tactile micro-interactions
+    document.querySelectorAll('.circular-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.add('scale-95');
+        setTimeout(() => btn.classList.remove('scale-95'), 120);
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "items": [
+      {
+        "id": "17509312442484230281",
+        "height": "3138",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/12698120644435756998/files/17509312442484231715:download",
+          "mimeType": "text/html",
+          "name": "projects/12698120644435756998/files/17509312442484231715"
+        },
+        "name": "projects/12698120644435756998/screens/17509312442484230281",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/12698120644435756998/files/17509312442484228950:download",
+          "mimeType": "image/png",
+          "name": "projects/12698120644435756998/files/17509312442484228950"
+        },
+        "title": "LATEST — Manrope, left tabs, centered search",
+        "width": "2560"
+      }
+    ],
+    "returnedCount": 1,
+    "isTruncated": false
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "00-theme-catalog",
+    "title": "Theme catalog",
+    "screenId": "1200939961187134951"
+  },
+  {
+    "slug": "01-component-catalog",
+    "title": "Component catalog",
+    "screenId": "14251397725180199321"
+  },
+  {
+    "slug": "02-dashboard",
+    "title": "Dashboard · Final reference",
+    "screenId": "7272954997505927056"
+  },
+  {
+    "slug": "03-data-overview",
+    "title": "Data overview",
+    "screenId": "12399942154048630524"
+  },
+  {
+    "slug": "04-deployments",
+    "title": "Deployments",
+    "screenId": "9551656481255029014"
+  },
+  {
+    "slug": "05-server-monitoring",
+    "title": "Server monitoring",
+    "screenId": "8675071277974431679"
+  },
+  {
+    "slug": "06-website-analytics",
+    "title": "Website analytics",
+    "screenId": "9793602973267017151"
+  },
+  {
+    "slug": "07-alerts",
+    "title": "Alerts",
+    "screenId": "18210759686049097150"
+  }
+]

@@ -1,5 +1,11 @@
 # Repository Guidelines
 
+## Required animation, 3D and video skills (30 October 2026)
+
+For all animation and transition work, read and apply the relevant globally installed `gsap-*` skills from https://github.com/greensock/gsap-skills, starting with `gsap-core` and `gsap-react` for React. For all 3D work, read and apply the relevant `threejs-*` skills from https://github.com/cloudai-x/threejs-skills, starting with `threejs-fundamentals`. Skills live under `C:/Users/onoto/.codex/skills/<skill-name>/SKILL.md`.
+
+Use the installed `remotion-*` skills from https://github.com/remotion-dev/skills for website promotional videos, together with the GSAP and Three.js skills. Keep video animation and 3D state deterministic and driven by the Remotion frame for consistent seeking and rendering. These required defaults preserve existing design, accessibility, reduced-motion and performance requirements and do not authorize unrelated redesigns or video generation.
+
 ## Project Scope
 
 INFIRALS is a public brand and community website. The application uses the Next.js App Router with static public pages. The attached `info.md` provides the project brief; newer explicit user instructions take precedence. The intended stack is Next.js, TypeScript, Tailwind CSS, shadcn/ui, GSAP, and Three.js.

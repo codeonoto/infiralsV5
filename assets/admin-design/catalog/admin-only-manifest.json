@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "00-theme-catalog",
+    "title": "Theme catalog",
+    "file": "assets/admin-design/catalog/00-theme-catalog.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "01-component-catalog",
+    "title": "Component catalog",
+    "file": "assets/admin-design/catalog/01-component-catalog.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "02-dashboard",
+    "title": "Dashboard · Final reference",
+    "file": "assets/admin-design/catalog/02-dashboard.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "03-data-overview",
+    "title": "Data overview",
+    "file": "assets/admin-design/catalog/03-data-overview.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "04-deployments",
+    "title": "Deployments",
+    "file": "assets/admin-design/catalog/04-deployments.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "05-server-monitoring",
+    "title": "Server monitoring",
+    "file": "assets/admin-design/catalog/05-server-monitoring.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "06-website-analytics",
+    "title": "Website analytics",
+    "file": "assets/admin-design/catalog/06-website-analytics.html",
+    "kind": "admin"
+  },
+  {
+    "slug": "07-alerts",
+    "title": "Alerts",
+    "file": "assets/admin-design/catalog/07-alerts.html",
+    "kind": "admin"
+  }
+]

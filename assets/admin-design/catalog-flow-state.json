@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "data": {
+    "flow": "design",
+    "step": 1,
+    "totalSteps": 2,
+    "state": "NEEDS_MANIFEST",
+    "nextAction": "RUN_EXTRACT",
+    "facets": {
+      "auth": {
+        "status": "AUTHENTICATED",
+        "loop": "AUTHENTICATED",
+        "canvas": "AUTHENTICATED"
+      },
+      "repo": {
+        "status": "IN_GIT_REPO",
+        "originUrl": "https://github.com/codeonoto/infiralsV5.git",
+        "owner": "codeonoto",
+        "name": "infiralsV5"
+      },
+      "workspace": {
+        "status": "UNPROBED"
+      },
+      "capture": {
+        "status": "PORT_DETECTED",
+        "hasSnapshot": false,
+        "devServerUrl": "http://localhost:3001"
+      },
+      "design": {
+        "status": "MISSING_MANIFEST",
+        "hasDesignMd": true,
+        "hasManifest": false,
+        "designMdPath": "DESIGN.md"
+      },
+      "synthesis": {
+        "status": "UNPROBED",
+        "hasPriority": false,
+        "prototypesCount": 0,
+        "prototypes": []
+      }
+    },
+    "repo": {
+      "url": "https://github.com/codeonoto/infiralsV5.git",
+      "owner": "codeonoto",
+      "name": "infiralsV5"
+    },
+    "designMd": {
+      "valid": true,
+      "path": "DESIGN.md"
+    },
+    "environment": {
+      "baseUrl": "https://stitch.googleapis.com/v2alpha",
+      "target": "prod"
+    },
+    "services": {
+      "design": {
+        "authenticated": true,
+        "authMethod": "oauth",
+        "reachable": true,
+        "designMd": {
+          "valid": true,
+          "path": "DESIGN.md"
+        }
+      },
+      "loop": {
+        "authenticated": true,
+        "authMethod": "oauth",
+        "reachable": true,
+        "environment": {
+          "baseUrl": "https://stitch.googleapis.com/v2alpha",
+          "target": "prod"
+        },
+        "repo": {
+          "url": "https://github.com/codeonoto/infiralsV5.git",
+          "owner": "codeonoto",
+          "name": "infiralsV5"
+        }
+      }
+    },
+    "nextStep": {
+      "title": "No Stitch Design project linked",
+      "summary": "Link an existing Stitch Design project or create a new one.",
+      "commands": [
+        "stitch find projects",
+        "stitch config set project <project-id>"
+      ]
+    }
+  }
+}

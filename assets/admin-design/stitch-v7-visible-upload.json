@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "status": "uploaded",
+    "file": "assets/admin-design/admin-review-v7.html",
+    "project": "16934212121777983937",
+    "title": "LATEST Admin v7 — Left tabs, centered search, Manrope",
+    "screenIds": [
+      "17971645095095861507"
+    ],
+    "canvasUrl": "https://stitch.google.com/projects/16934212121777983937?node-id=17971645095095861507",
+    "warnings": [
+      "This HTML references 8 local asset(s) (/admin, /admin/esports, /admin?section=data and 5 more) that won't be uploaded, so they'll render broken on Canvas. Make it self-contained first: re-capture the page with 'stitch capture <url>', or run 'stitch capture <file> --origin http://localhost:<port>' to inline the assets from your dev server."
+    ]
+  }
+}

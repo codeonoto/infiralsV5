@@ -1,0 +1,146 @@
+{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "items": [
+      {
+        "id": "18210759686049097150",
+        "height": "2048",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/18210759686049097396:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/18210759686049097396"
+        },
+        "name": "projects/17364838231827874238/screens/18210759686049097150",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/18210759686049097273:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/18210759686049097273"
+        },
+        "title": "07-alerts · Alerts",
+        "width": "2560"
+      },
+      {
+        "id": "8675071277974431679",
+        "height": "2260",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/8675071277974430265:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/8675071277974430265"
+        },
+        "name": "projects/17364838231827874238/screens/8675071277974431679",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/8675071277974433020:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/8675071277974433020"
+        },
+        "title": "05-server-monitoring · Server monitoring",
+        "width": "2560"
+      },
+      {
+        "id": "9793602973267017151",
+        "height": "2296",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/9793602973267014921:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/9793602973267014921"
+        },
+        "name": "projects/17364838231827874238/screens/9793602973267017151",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/9793602973267016036:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/9793602973267016036"
+        },
+        "title": "06-website-analytics · Website analytics",
+        "width": "2560"
+      },
+      {
+        "id": "9551656481255029014",
+        "height": "2004",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/9551656481255030648:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/9551656481255030648"
+        },
+        "name": "projects/17364838231827874238/screens/9551656481255029014",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/9551656481255027783:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/9551656481255027783"
+        },
+        "title": "04-deployments · Deployments",
+        "width": "2560"
+      },
+      {
+        "id": "12399942154048630524",
+        "height": "2392",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/12399942154048627754:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/12399942154048627754"
+        },
+        "name": "projects/17364838231827874238/screens/12399942154048630524",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/12399942154048629139:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/12399942154048629139"
+        },
+        "title": "03-data-overview · Data overview",
+        "width": "2560"
+      },
+      {
+        "id": "1200939961187134951",
+        "height": "2138",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/1200939961187134189:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/1200939961187134189"
+        },
+        "name": "projects/17364838231827874238/screens/1200939961187134951",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/1200939961187134570:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/1200939961187134570"
+        },
+        "title": "00-theme-catalog · Theme catalog",
+        "width": "2560"
+      },
+      {
+        "id": "7272954997505927056",
+        "height": "3138",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/7272954997505926366:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/7272954997505926366"
+        },
+        "name": "projects/17364838231827874238/screens/7272954997505927056",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/7272954997505926711:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/7272954997505926711"
+        },
+        "title": "02-dashboard · Dashboard · Final reference",
+        "width": "2560"
+      },
+      {
+        "id": "14251397725180199321",
+        "height": "3084",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/14251397725180200839:download",
+          "mimeType": "text/html",
+          "name": "projects/17364838231827874238/files/14251397725180200839"
+        },
+        "name": "projects/17364838231827874238/screens/14251397725180199321",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/17364838231827874238/files/14251397725180202128:download",
+          "mimeType": "image/png",
+          "name": "projects/17364838231827874238/files/14251397725180202128"
+        },
+        "title": "01-component-catalog · Component catalog",
+        "width": "2560"
+      }
+    ],
+    "returnedCount": 8,
+    "isTruncated": false
+  }
+}

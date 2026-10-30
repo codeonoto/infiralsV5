@@ -1,0 +1,197 @@
+ M .env.example
+ M .gitignore
+ M AGENTS.md
+ M next-env.d.ts
+ M next.config.ts
+ M package-lock.json
+ M package.json
+ M scripts/hosting/oracle-backup-database.mjs
+ M scripts/hosting/oracle-nginx.conf
+ M scripts/hosting/oracle-pc-backup.ps1
+ M scripts/profile-p7-readonly-operations.mjs
+ M src/app/admin/layout.tsx
+ M src/app/admin/page.tsx
+ M src/app/blog/[slug]/page.tsx
+ M src/app/blog/page.tsx
+ M src/app/dev/content-c1/artwork/[asset]/route.ts
+ M src/app/guides/[topic]/[slug]/page.tsx
+ M src/app/guides/[topic]/page.tsx
+ M src/app/guides/page.tsx
+ M src/app/news/[desk]/[slug]/page.tsx
+ M src/app/news/[desk]/page.tsx
+ M src/app/news/page.tsx
+ M src/app/share/article/[articleId]/route.tsx
+ M src/app/sitemap.ts
+ M src/components/account/profile-design/profile-notification-bell.tsx
+ M src/components/account/profile-design/profile-toolbar.tsx
+ M src/components/accounts/profile-menu.tsx
+ M src/components/blog/blog-card.tsx
+ M src/components/blog/blog-catalog.tsx
+ M src/components/blog/blog-pages.tsx
+ M src/components/content/article-share.module.css
+ M src/components/content/article-share.tsx
+ M src/components/content/blocks.tsx
+ M src/components/content/catalog.tsx
+ M src/components/content/content.module.css
+ M src/components/content/pages.tsx
+ M src/components/content/related-article-rail.tsx
+ M src/components/desktop-navigation.css
+ M src/components/esports/bgmi-live-feed.module.css
+ M src/components/esports/bgmi-showdown.tsx
+ M src/components/esports/completed-event-list.tsx
+ M src/components/esports/esports-search.tsx
+ M src/components/esports/event-archive.module.css
+ M src/components/esports/event-archive.tsx
+ M src/components/esports/pubgm-statistics.tsx
+ M src/components/esports/scheduled-event-card.tsx
+ M src/components/esports/studio/studio-event-editor.tsx
+ M src/components/esports/studio/studio-match-editor.tsx
+ M src/components/esports/studio/studio-new-event.tsx
+ M src/components/esports/studio/studio-points-table.tsx
+ M src/components/esports/studio/studio-preview.tsx
+ M src/components/esports/studio/studio-statistics.tsx
+ M src/components/esports/studio/studio-teams.tsx
+ M src/components/esports/studio/studio.module.css
+ M src/components/site-footer.tsx
+ M src/components/site-insights.tsx
+ M src/content/blog.ts
+ M src/lib/content/discovery.ts
+ M src/lib/content/feedback-server.ts
+ M src/lib/content/format.ts
+ M src/lib/content/routes.tsx
+ M src/lib/content/types.ts
+ M src/lib/esports/admin-page-access.ts
+ M src/lib/esports/bgmi-feed.ts
+ M src/lib/esports/search.ts
+ M src/lib/esports/shell.ts
+ M src/lib/esports/studio-event-plan.ts
+ M src/lib/esports/studio-import.ts
+ M src/lib/esports/studio-model.ts
+ M src/lib/esports/studio-repository.mjs
+ M src/lib/esports/studio-statistics.ts
+ M src/lib/esports/studio-team-import.ts
+ M src/lib/esports/types.ts
+ M src/lib/member-profile/media.mjs
+ M src/lib/member-profile/server.ts
+ M src/proxy.ts
+ M tests/oracle-backup-database.test.mjs
+ M tests/studio-permissions.test.mjs
+ M tsconfig.json
+?? .agents/skills/stitch/
+?? .claude/
+?? assets/admin-design/
+?? assets/esports-poster-illustrations/
+?? docs/articles/
+?? docs/hosting/ADMIN-OBSERVATIONS.md
+?? docs/hosting/SUPABASE-ORACLE-20261027.md
+?? docs/xstudio/
+?? outputs/
+?? public/assets/esports/posters/
+?? public/assets/fonts/esports-poster/
+?? scripts/articles/
+?? scripts/dev-oracle.mjs
+?? scripts/dev.mjs
+?? scripts/esports/
+?? scripts/hosting/collect-admin-observation.mjs
+?? scripts/hosting/infirals-admin-observer.service
+?? scripts/hosting/infirals-admin-observer.timer
+?? scripts/hosting/infirals-request-headers.conf
+?? scripts/hosting/install-admin-observer.mjs
+?? scripts/hosting/oracle-admin-live-logs.py
+?? scripts/hosting/oracle-admin-observer.py
+?? scripts/hosting/oracle-article-stats.py
+?? scripts/hosting/oracle-article-storage-setup.py
+?? scripts/hosting/oracle-browser-security-headers.conf
+?? scripts/hosting/oracle-browser-security-http.conf
+?? scripts/hosting/oracle-csp-report-location.conf
+?? scripts/hosting/oracle-csp-reports.py
+?? scripts/hosting/oracle-csp-reports.service
+?? scripts/hosting/oracle-drive-backup.py
+?? scripts/hosting/oracle-drive-backup.service
+?? scripts/hosting/oracle-drive-backup.timer
+?? scripts/hosting/oracle-drive-initialize.py
+?? scripts/hosting/oracle-minecraft-backup-0200-ist.conf
+?? scripts/hosting/oracle-minecraft-recovery.py
+?? scripts/hosting/oracle-ops-alert-template.mjs
+?? scripts/hosting/oracle-ops-monitor.py
+?? scripts/hosting/oracle-ops-monitor.service
+?? scripts/hosting/oracle-ops-monitor.timer
+?? scripts/hosting/oracle-profile-monitor.mjs
+?? scripts/hosting/oracle-request-limits-http.conf
+?? scripts/hosting/oracle-request-limits-server.conf
+?? scripts/hosting/oracle-supabase-backup.py
+?? scripts/hosting/oracle-supabase-pull.mjs
+?? scripts/hosting/oracle-website-recovery.py
+?? src/app/admin/articles/
+?? src/app/api/admin/articles/
+?? src/app/api/admin/logs/
+?? src/app/api/admin/members/
+?? src/app/api/admin/operations/
+?? src/app/api/content/
+?? src/app/article-media/
+?? src/app/article-preview/
+?? src/app/dev/esports-poster/
+?? src/app/dev/page.tsx
+?? src/app/not-found.module.css
+?? src/app/not-found.tsx
+?? src/components/admin/
+?? src/components/content/article-banner.module.css
+?? src/components/content/author-details.module.css
+?? src/components/content/author-details.tsx
+?? src/components/content/image-credit.module.css
+?? src/components/content/image-credit.tsx
+?? src/components/content/published-article-page.tsx
+?? src/components/esports/event-logo.module.css
+?? src/components/esports/event-logo.tsx
+?? src/components/esports/poster-frame.tsx
+?? src/components/esports/standings-download.tsx
+?? src/components/esports/standings-poster.module.css
+?? src/components/esports/standings-poster.tsx
+?? src/components/esports/studio/studio-event-logo-fields.tsx
+?? src/components/esports/team-nationality-flag.module.css
+?? src/components/esports/team-nationality-flag.tsx
+?? src/components/not-found-dot-glow.tsx
+?? src/lib/admin/
+?? src/lib/content/author-profile-server.ts
+?? src/lib/content/author-profile.ts
+?? src/lib/content/feedback-database.mjs
+?? src/lib/content/published-metadata.ts
+?? src/lib/content/published-share.ts
+?? src/lib/content/published-workspace.ts
+?? src/lib/esports/poster-fonts.ts
+?? src/lib/esports/standings-poster.ts
+?? src/lib/esports/team-countries.ts
+?? src/lib/esports/team-nationality.ts
+?? src/lib/member-profile/local-production-api.ts
+?? supabase/migrations/20261029160000_article_room.sql
+?? supabase/migrations/20261029180000_esports_event_logo_variants.sql
+?? tests/admin-chart-series.test.mjs
+?? tests/admin-insights.test.mjs
+?? tests/admin-live-logs.test.mjs
+?? tests/admin-operations.test.mjs
+?? tests/admin-shell.test.mjs
+?? tests/article-analytics-model.test.mjs
+?? tests/article-database.test.mjs
+?? tests/article-editor-model.test.mjs
+?? tests/article-import.test.mjs
+?? tests/article-migration-seo.test.mjs
+?? tests/article-origin-routes.test.mjs
+?? tests/article-preview-store.test.mjs
+?? tests/article-publishing.test.mjs
+?? tests/article-schedule.test.mjs
+?? tests/article-workspace.test.mjs
+?? tests/author-profile.test.mjs
+?? tests/esports-day-standings.test.mjs
+?? tests/esports-nationality-backfill.test.mjs
+?? tests/esports-standings-poster.test.mjs
+?? tests/esports-team-nationality.test.mjs
+?? tests/feedback-database.test.mjs
+?? tests/oracle-admin-live-logs.test.py
+?? tests/oracle-admin-observer.test.py
+?? tests/oracle-article-stats.test.py
+?? tests/oracle-csp-reports.test.py
+?? tests/oracle-drive-backup.test.py
+?? tests/oracle-ops-monitor.test.py
+?? tests/oracle-supabase-backup.test.py
+?? tests/oracle-supabase-pull.test.mjs
+?? tests/profile-upload-cleanup.test.mjs

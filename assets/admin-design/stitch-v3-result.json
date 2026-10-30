@@ -1,0 +1,735 @@
+{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "id": "32251c5100e64a229e6a12f4b44c094f",
+    "sourceScreenId": "7088966324929132076",
+    "resultScreenId": "32251c5100e64a229e6a12f4b44c094f",
+    "updated": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Warm Tactile Admin",
+                    "styleGuidelines": "## Brand & Style\n\nThis design system blends soft, contemporary neomorphism with editorial minimalism. Tailored for enterprise command centers, executive overviews, and data-dense dashboards, it avoids harsh sterile technical aesthetics in favor of humanized warmth, tactile balance, and calm authority.\n\n### Key Tenets\n- **Warm Editorial Canvas:** Fluid, soft warm-cream and oat backdrop surfaces replace high-glare sterile whites.\n- **Physicality & Tactility:** Generously radiused floating panels, pill-shaped utility docks, recessed segment switchers, and subtle multi-layered ambient glows mimic sculpted porcelain or matte tactile fixtures.\n- **Micro-Contrast Restraint:** Dark, ink-charcoal active states anchored against neutral stone layers offer absolute clarity without harsh visual noise.\n- **Precision Utility:** Linear 1.5px stroke iconography, discrete badge indicators, and floating utility caps maintain strict operational efficiency.\n\n## Layout & Spacing\n\nThe canvas is structured around a floating container model positioned over a warm ambient surface gradient.\n\n### Shell & Flow Architecture\n- **Narrow Icon Rail:** A compact 72px left-side rail housing vertically stacked circular icon buttons (`w-11 h-11`), pinned to the viewport or floating with `space-md` inset.\n- **Header Dock:** Horizontal top bar floating cleanly with `h-16`, hosting brand mark, pill-shaped primary tab modules, universal search, and user profile badges.\n- **Main Viewport Stage:**\n  - Standard fluid multi-column pipeline grid (e.g. 4-column kanban or analytics split).\n  - Column gutters maintain a strict `1.25rem` to `1.5rem` spacing.\n  - Generous card-to-card inner margins (`space-md`) prevent dense operational data from feeling congested.\n- **Responsive Adaptations:**\n  - **Desktop (>= 1280px):** Permanent left rail, horizontal top breadcrumbs/tabs, full multi-column pipeline with side-by-side analytics widgets below.\n  - **Tablet (768px - 1279px):** Icon rail contracts or locks to sheet mode; kanban columns become horizontally scrollable swimlanes with snap alignment.\n  - **Mobile (< 768px):** Navigation transitions to bottom floating pill dock; pipeline stages toggle via segmented pill switchers.\n\n## Elevation & Depth\n\nVisual depth is expressed through soft neomorphic stratification—pairing layered surface shifts with warm, multi-stop ambient light rather than stark black dropshadows.\n\n### Layer Hierarchy\n- **Level 0 (Atmosphere Canvas):** Linear backdrop gradient `linear-gradient(135deg, #FAF8F5 0%, #F3EEE7 50%, #ECE6DD 100%)`.\n- **Level 1 (Recessed Well / Tray):** Used for filter groups and column backings. Subtle inset depth achieved with `background: rgba(240, 235, 227, 0.65)` and `box-shadow: inset 0 1px 2px rgba(0,0,0,0.03)`.\n- **Level 2 (Floating Floating Cards & Trays):** Pure white `#FFFFFF` cards resting with `box-shadow: 0 4px 20px -2px rgba(90, 80, 70, 0.05), 0 1px 3px rgba(90, 80, 70, 0.03)` wrapped in a whisper border `border: 1px solid rgba(214, 209, 202, 0.6)`.\n- **Level 3 (Raised Buttons & Chips):** Floating interactives and utility icons use `box-shadow: 0 2px 8px rgba(35, 25, 15, 0.06), 0 1px 2px rgba(35, 25, 15, 0.04)`.\n- **Level 4 (Ink Active States):** Solid dark pills (`#111111`) carry a distinct, sharp presence: `box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18)`.\n\n## Components\n\n### Buttons & Pills\n- **Primary Active Capsule:** Solid `#111111` fill, crisp white typography, fully rounded (`rounded-full`), padded `px-5 py-2.5`. Light hover transition with slight lift (`translate-y-[-1px]`).\n- **Secondary / Filter Pill:** Pure `#FFFFFF` or pale cream `#F3EDE6`, border `1px solid rgba(214, 209, 202, 0.7)`, text `#78716C`, transitioning to `#111111` on hover.\n- **Circular Utility Controls:** Circular buttons (`38px x 38px` to `44px x 44px`), pure white surface, light border, housing 1.5px stroke icons (Phosphor-style).\n\n### Segmented Pill Controls\n- Encased within a softly recessed tray (`background: rgba(235, 230, 222, 0.6)` with `p-1 rounded-full`).\n- Active item snaps into place as a high-contrast `#111111` pill with white text or a raised white card with soft shadow.\n\n### Pipeline & Data Cards\n- Pure white background (`#FFFFFF`) with `20px` border radius, subtle rim border (`rgba(220, 214, 205, 0.6)`), and diffused warm drop shadow.\n- Left-aligned avatar or metric thumbnail (`36px` circle), primary heading in `#191817` font-semibold, secondary supporting metric (e.g. wait time) in `#78716C`.\n- Action utilities (overflow menus, timestamps, completion checks) aligned cleanly on the right perimeter with gentle hover reveals.\n\n### Left Icon Navigation Rail\n- Minimalist, distraction-free column with a vertical stack of circular icon triggers.\n- Active item uses an inverted solid circle (`#111111` background, white icon) or a floating pill indicator dot.\n\n### Metrics & Data Visualizations\n- Segmented radial arcs and donut graphs styled with refined matte colors (Oasis Blue, Terracotta, Amber) set against warm white wells.\n- Inline summary legends using rounded indicator dots (`w-2.5 h-2.5`) followed by semi-bold percentage callouts.",
+                    "theme": {
+                      "bodyFont": "PLUS_JAKARTA_SANS",
+                      "bodyFontFamily": "Plus Jakarta Sans",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#111111",
+                      "designMd": "---\nname: Warm Tactile Admin\ncolors:\n  surface: '#fbf9f6'\n  surface-dim: '#dbdad7'\n  surface-bright: '#fbf9f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f5f3f0'\n  surface-container: '#efeeeb'\n  surface-container-high: '#eae8e5'\n  surface-container-highest: '#e4e2df'\n  on-surface: '#1b1c1a'\n  on-surface-variant: '#444748'\n  inverse-surface: '#30312f'\n  inverse-on-surface: '#f2f0ed'\n  outline: '#747878'\n  outline-variant: '#c4c7c7'\n  surface-tint: '#5f5e5e'\n  primary: '#000000'\n  on-primary: '#ffffff'\n  primary-container: '#1c1b1b'\n  on-primary-container: '#858383'\n  inverse-primary: '#c8c6c5'\n  secondary: '#645d58'\n  on-secondary: '#ffffff'\n  secondary-container: '#eae1da'\n  on-secondary-container: '#6a635e'\n  tertiary: '#000000'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#1d1c17'\n  on-tertiary-container: '#87837d'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#e5e2e1'\n  primary-fixed-dim: '#c8c6c5'\n  on-primary-fixed: '#1c1b1b'\n  on-primary-fixed-variant: '#474646'\n  secondary-fixed: '#eae1da'\n  secondary-fixed-dim: '#cec5bf'\n  on-secondary-fixed: '#1f1b17'\n  on-secondary-fixed-variant: '#4b4641'\n  tertiary-fixed: '#e7e2da'\n  tertiary-fixed-dim: '#cac6be'\n  on-tertiary-fixed: '#1d1c17'\n  on-tertiary-fixed-variant: '#494741'\n  background: '#fbf9f6'\n  on-background: '#1b1c1a'\n  surface-variant: '#e4e2df'\ntypography:\n  display:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n    letterSpacing: -0.03em\n  headline-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 28px\n    fontWeight: '700'\n    lineHeight: 36px\n    letterSpacing: -0.025em\n  headline-lg-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 22px\n    fontWeight: '700'\n    lineHeight: 28px\n    letterSpacing: -0.02em\n  headline-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n    letterSpacing: -0.015em\n  headline-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n    letterSpacing: -0.01em\n  body-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 22px\n    letterSpacing: -0.005em\n  body-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 18px\n    letterSpacing: 0em\n  body-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 16px\n    letterSpacing: 0em\n  label-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 13px\n    fontWeight: '600'\n    lineHeight: 18px\n    letterSpacing: 0.01em\n  label-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.015em\n  label-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 11px\n    fontWeight: '600'\n    lineHeight: 14px\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.5rem\n  DEFAULT: 1rem\n  md: 1.5rem\n  lg: 2rem\n  xl: 3rem\n  full: 9999px\nspacing:\n  gutter: 1.25rem\n  gutter-desktop: 1.5rem\n  margin: 1.25rem\n  margin-desktop: 2.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 0.875rem\n  space-lg: 1.5rem\n  space-xl: 2.25rem\n---\n\n## Brand & Style\n\nThis design system blends soft, contemporary neomorphism with editorial minimalism. Tailored for enterprise command centers, executive overviews, and data-dense dashboards, it avoids harsh sterile technical aesthetics in favor of humanized warmth, tactile balance, and calm authority.\n\n### Key Tenets\n- **Warm Editorial Canvas:** Fluid, soft warm-cream and oat backdrop surfaces replace high-glare sterile whites.\n- **Physicality & Tactility:** Generously radiused floating panels, pill-shaped utility docks, recessed segment switchers, and subtle multi-layered ambient glows mimic sculpted porcelain or matte tactile fixtures.\n- **Micro-Contrast Restraint:** Dark, ink-charcoal active states anchored against neutral stone layers offer absolute clarity without harsh visual noise.\n- **Precision Utility:** Linear 1.5px stroke iconography, discrete badge indicators, and floating utility caps maintain strict operational efficiency.\n\n## Colors\n\nThe color palette utilizes a natural stone gradient base layered with pristine matte-white cards, ink-charcoal anchors, and warm mineral accents.\n\n### Palette Architecture\n- **Primary (`#111111`):** Deep ink charcoal. Used for primary navigation active capsules, high-emphasis headings, key action triggers, and active segmented control pills.\n- **Secondary (`#78716C`):** Warm stone gray. Designates column metadata, timestamps, secondary navigation markers, and deactivated interactive controls.\n- **Tertiary (`#E7E2DA`):** Oat-cream divider and containment surface. Powers inset tracks, subtle borders (`rgba(231, 226, 218, 0.7)`), and inactive pill buttons.\n- **Neutral Canvas (`#FAF8F5` to `#EDE8E1`):** A soft, ambient canvas gradient transitioning from top-left light ivory to bottom-right warm mist stone.\n- **Surface Elevation Cards (`#FFFFFF`):** High-purity white floats atop the cream backdrop, bordered with translucent stone (`rgba(214, 209, 202, 0.45)`) to maintain dimensional separation.\n- **Feedback & Categorization Accents:** Subdued mineral tones for chart categorizations and status tags—Oasis Blue (`#4A8FD8`), Terracotta (`#DF6B56`), Amber Saffron (`#E4A63A`), and Sage Forest (`#4E9F76`).\n\n## Typography\n\nThe type system uses **Plus Jakarta Sans** throughout all tiers to balance modern geometry with soft, humane terminals.\n\n### Hierarchy & Treatment\n- **Titles & Overview Headers:** Rendered with heavy weight (`700`) and negative tracking (`-0.025em` to `-0.03em`) for a sculpted, grounded presence.\n- **Column & Segment Labels:** Set in medium-to-bold (`600`) weights with slight positive tracking to ensure fast cognitive scanning in pipeline columns and status badges.\n- **Numbers & Wait Times:** Paired alongside muted captions using proportional figures to maintain natural, rhythmic tabular reading.\n\n## Layout & Spacing\n\nThe canvas is structured around a floating container model positioned over a warm ambient surface gradient.\n\n### Shell & Flow Architecture\n- **Narrow Icon Rail:** A compact 72px left-side rail housing vertically stacked circular icon buttons (`w-11 h-11`), pinned to the viewport or floating with `space-md` inset.\n- **Header Dock:** Horizontal top bar floating cleanly with `h-16`, hosting brand mark, pill-shaped primary tab modules, universal search, and user profile badges.\n- **Main Viewport Stage:**\n  - Standard fluid multi-column pipeline grid (e.g. 4-column kanban or analytics split).\n  - Column gutters maintain a strict `1.25rem` to `1.5rem` spacing.\n  - Generous card-to-card inner margins (`space-md`) prevent dense operational data from feeling congested.\n- **Responsive Adaptations:**\n  - **Desktop (>= 1280px):** Permanent left rail, horizontal top breadcrumbs/tabs, full multi-column pipeline with side-by-side analytics widgets below.\n  - **Tablet (768px - 1279px):** Icon rail contracts or locks to sheet mode; kanban columns become horizontally scrollable swimlanes with snap alignment.\n  - **Mobile (< 768px):** Navigation transitions to bottom floating pill dock; pipeline stages toggle via segmented pill switchers.\n\n## Elevation & Depth\n\nVisual depth is expressed through soft neomorphic stratification—pairing layered surface shifts with warm, multi-stop ambient light rather than stark black dropshadows.\n\n### Layer Hierarchy\n- **Level 0 (Atmosphere Canvas):** Linear backdrop gradient `linear-gradient(135deg, #FAF8F5 0%, #F3EEE7 50%, #ECE6DD 100%)`.\n- **Level 1 (Recessed Well / Tray):** Used for filter groups and column backings. Subtle inset depth achieved with `background: rgba(240, 235, 227, 0.65)` and `box-shadow: inset 0 1px 2px rgba(0,0,0,0.03)`.\n- **Level 2 (Floating Floating Cards & Trays):** Pure white `#FFFFFF` cards resting with `box-shadow: 0 4px 20px -2px rgba(90, 80, 70, 0.05), 0 1px 3px rgba(90, 80, 70, 0.03)` wrapped in a whisper border `border: 1px solid rgba(214, 209, 202, 0.6)`.\n- **Level 3 (Raised Buttons & Chips):** Floating interactives and utility icons use `box-shadow: 0 2px 8px rgba(35, 25, 15, 0.06), 0 1px 2px rgba(35, 25, 15, 0.04)`.\n- **Level 4 (Ink Active States):** Solid dark pills (`#111111`) carry a distinct, sharp presence: `box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18)`.\n\n## Shapes\n\nThe design uses an ultra-radiused, soft-capsule philosophy. Rectilinear sharpness is avoided in favor of friendly, organic contours that evoke smooth physical pebbles.\n\n### Corner Radius System\n- **Pill (Full 9999px):** Universal for navigation tabs, action buttons, status badges, utility icon anchors, and search bars.\n- **Main Structural Panels & Containers:** `32px` (`2rem`) radius for major dashboard wrappers, kanban group boards, and bottom metric card decks.\n- **Inner Interactive Task Cards:** `20px` to `24px` radius for draggable cards, nested summaries, and chart enclosures.\n- **Micro Avatars & Utilities:** Perfect `1:1` circles (`rounded-full`) for profile avatars, small control buttons, and status dots.\n\n## Components\n\n### Buttons & Pills\n- **Primary Active Capsule:** Solid `#111111` fill, crisp white typography, fully rounded (`rounded-full`), padded `px-5 py-2.5`. Light hover transition with slight lift (`translate-y-[-1px]`).\n- **Secondary / Filter Pill:** Pure `#FFFFFF` or pale cream `#F3EDE6`, border `1px solid rgba(214, 209, 202, 0.7)`, text `#78716C`, transitioning to `#111111` on hover.\n- **Circular Utility Controls:** Circular buttons (`38px x 38px` to `44px x 44px`), pure white surface, light border, housing 1.5px stroke icons (Phosphor-style).\n\n### Segmented Pill Controls\n- Encased within a softly recessed tray (`background: rgba(235, 230, 222, 0.6)` with `p-1 rounded-full`).\n- Active item snaps into place as a high-contrast `#111111` pill with white text or a raised white card with soft shadow.\n\n### Pipeline & Data Cards\n- Pure white background (`#FFFFFF`) with `20px` border radius, subtle rim border (`rgba(220, 214, 205, 0.6)`), and diffused warm drop shadow.\n- Left-aligned avatar or metric thumbnail (`36px` circle), primary heading in `#191817` font-semibold, secondary supporting metric (e.g. wait time) in `#78716C`.\n- Action utilities (overflow menus, timestamps, completion checks) aligned cleanly on the right perimeter with gentle hover reveals.\n\n### Left Icon Navigation Rail\n- Minimalist, distraction-free column with a vertical stack of circular icon triggers.\n- Active item uses an inverted solid circle (`#111111` background, white icon) or a floating pill indicator dot.\n\n### Metrics & Data Visualizations\n- Segmented radial arcs and donut graphs styled with refined matte colors (Oasis Blue, Terracotta, Amber) set against warm white wells.\n- Inline summary legends using rounded indicator dots (`w-2.5 h-2.5`) followed by semi-bold percentage callouts.",
+                      "font": "PLUS_JAKARTA_SANS",
+                      "headlineFont": "PLUS_JAKARTA_SANS",
+                      "headlineFontFamily": "Plus Jakarta Sans",
+                      "labelFont": "PLUS_JAKARTA_SANS",
+                      "labelFontFamily": "Plus Jakarta Sans",
+                      "namedColors": {
+                        "background": "#fbf9f6",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#f2f0ed",
+                        "inverse_primary": "#c8c6c5",
+                        "inverse_surface": "#30312f",
+                        "on_background": "#1b1c1a",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#858383",
+                        "on_primary_fixed": "#1c1b1b",
+                        "on_primary_fixed_variant": "#474646",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#6a635e",
+                        "on_secondary_fixed": "#1f1b17",
+                        "on_secondary_fixed_variant": "#4b4641",
+                        "on_surface": "#1b1c1a",
+                        "on_surface_variant": "#444748",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#87837d",
+                        "on_tertiary_fixed": "#1d1c17",
+                        "on_tertiary_fixed_variant": "#494741",
+                        "outline": "#747878",
+                        "outline_variant": "#c4c7c7",
+                        "primary": "#000000",
+                        "primary_container": "#1c1b1b",
+                        "primary_fixed": "#e5e2e1",
+                        "primary_fixed_dim": "#c8c6c5",
+                        "secondary": "#645d58",
+                        "secondary_container": "#eae1da",
+                        "secondary_fixed": "#eae1da",
+                        "secondary_fixed_dim": "#cec5bf",
+                        "surface": "#fbf9f6",
+                        "surface_bright": "#fbf9f6",
+                        "surface_container": "#efeeeb",
+                        "surface_container_high": "#eae8e5",
+                        "surface_container_highest": "#e4e2df",
+                        "surface_container_low": "#f5f3f0",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#dbdad7",
+                        "surface_tint": "#5f5e5e",
+                        "surface_variant": "#e4e2df",
+                        "tertiary": "#000000",
+                        "tertiary_container": "#1d1c17",
+                        "tertiary_fixed": "#e7e2da",
+                        "tertiary_fixed_dim": "#cac6be"
+                      },
+                      "overrideNeutralColor": "#faf8f5",
+                      "overridePrimaryColor": "#111111",
+                      "overrideSecondaryColor": "#78716c",
+                      "overrideTertiaryColor": "#e7e2da",
+                      "roundness": "ROUND_FULL",
+                      "spacing": {
+                        "gutter": "1.25rem",
+                        "gutter-desktop": "1.5rem",
+                        "margin": "1.25rem",
+                        "margin-desktop": "2.25rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "0.875rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2.25rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "15px",
+                          "fontWeight": "400",
+                          "letterSpacing": "-0.005em",
+                          "lineHeight": "22px"
+                        },
+                        "body-md": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "13px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "18px"
+                        },
+                        "body-sm": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "12px",
+                          "fontWeight": "400",
+                          "letterSpacing": "0em",
+                          "lineHeight": "16px"
+                        },
+                        "display": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "36px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.03em",
+                          "lineHeight": "44px"
+                        },
+                        "headline-lg": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "28px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.025em",
+                          "lineHeight": "36px"
+                        },
+                        "headline-lg-mobile": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "22px",
+                          "fontWeight": "700",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "28px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "20px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.015em",
+                          "lineHeight": "28px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "16px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "24px"
+                        },
+                        "label-lg": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "13px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.01em",
+                          "lineHeight": "18px"
+                        },
+                        "label-md": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "12px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.015em",
+                          "lineHeight": "16px"
+                        },
+                        "label-sm": {
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": "11px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "14px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/d24d78a658c24d62b60e1b7932c80f48",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "HatterAgent",
+                "height": "2496",
+                "htmlCode": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29:download",
+                  "mimeType": "text/html",
+                  "name": "projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29"
+                },
+                "id": "32251c5100e64a229e6a12f4b44c094f",
+                "name": "projects/16934212121777983937/screens/32251c5100e64a229e6a12f4b44c094f",
+                "prompt": "Produce a perfected, refined desktop version of this INFIRALS admin dashboard that executes every polish detail requested:\n1. Typography: Use Google Font Poppins (weights 400, 500, 600, 700) exclusively for all text, headings, buttons, and badges. No Arial, no Plus Jakarta Sans.\n2. Original Assets & Header Utilities:\n   - Preserve the exact INFIRALS infinity-and-feather brand logo in the top bar.\n   - Top nav items: Active black pill 'Dashboard' linking to href=\"/admin\", 'Article Room' (planned in-page destination / alert), and 'Esport Studio' linking to href=\"/admin/esports\".\n   - Top right utilities: Notification bell, original black/gold INF Coin asset with '—' balance affordance, and user account avatar trigger with level/XP ring indicator. Strictly no mail icon, no search duplicate, no stock photo portrait.\n3. Left Navigation Rail (fixed 222px width):\n   - 'ADMINISTRATION' uppercase small tracking label.\n   - Menu items: 'Overview' (active black pill with icon), 'Data overview', 'Deployments', 'Server monitoring', 'Website analytics', 'Alerts'.\n   - Anchored at bottom: 'Back to website' with external link arrow icon, plus 'Admin access follows your assigned role.' microcopy.\n4. Main Content Area:\n   - Header with bold Poppins 'Dashboard' title and 'Manage your content, workspaces and website.' subtitle, with 'Find an admin section' search pill and circular refresh button.\n   - 4-card metric strip:\n     * 'Members' (— / Registered profiles)\n     * 'Published articles' (— / News, guides and blog)\n     * 'Esports events' (— / Studio event catalog)\n     * 'Media storage' (— / Profile files on Oracle)\n   - Two-column main layout with warm cream/white cards, refined borders and soft tactile shadows:\n     * Wide Left Column:\n       - 'Studio rooms' card containing:\n         * 'Esport Studio' with gamepad icon, 'Manage events, teams and results.', and 'Open workspace' pill button linking /admin/esports.\n         * 'Article Room' with article icon, 'Planned' badge, and 'The writing workspace is not set up yet. Workspace coming later.'\n       - Beneath Studio rooms, a 2-card row:\n         * 'Published content': News (—), Guides (—), Blog (—).\n         * 'Latest event updates': Calendar outline icon, 'No event data loaded in this preview.', and 'Open Esport Studio' link.\n     * Narrow Right Column:\n       - 'Server at a glance': CPU load (1-minute average, —), Memory in use (Used / total, —), Disk available (Free storage, —), Server monitoring link.\n       - 'Connections': Esports database (Supabase PostgreSQL), Profile media (Oracle disk storage), Visitor analytics (No provider connected). Neutral status dots.\n       - 'Your access': Your account avatar with role-dependent badge, 'Permissions follow your assigned role.'\n   - Footer: 'Design preview · Account and operational data not loaded' and 'INFIRALS / Admin'.\n5. Finish & Visual Polish:\n   - Enhance contrast, alignment, typography kerning and comfortable spacing across all cards.\n   - Ensure soft warm-white gradient background (#FAF8F5 to #F4EFEB) and tactile white cards with rounded-3xl / rounded-2xl geometry.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/89e412e84c57439587249808594309e2:download",
+                  "name": "projects/16934212121777983937/files/89e412e84c57439587249808594309e2"
+                },
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "bodyFontFamily": "Plus Jakarta Sans",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#111111",
+                  "font": "PLUS_JAKARTA_SANS",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "headlineFontFamily": "Plus Jakarta Sans",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "labelFontFamily": "Plus Jakarta Sans",
+                  "namedColors": {
+                    "background": "#fbf9f6",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f2f0ed",
+                    "inverse_primary": "#c8c6c5",
+                    "inverse_surface": "#30312f",
+                    "on_background": "#1b1c1a",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#858383",
+                    "on_primary_fixed": "#1c1b1b",
+                    "on_primary_fixed_variant": "#474646",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#6a635e",
+                    "on_secondary_fixed": "#1f1b17",
+                    "on_secondary_fixed_variant": "#4b4641",
+                    "on_surface": "#1b1c1a",
+                    "on_surface_variant": "#444748",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#87837d",
+                    "on_tertiary_fixed": "#1d1c17",
+                    "on_tertiary_fixed_variant": "#494741",
+                    "outline": "#747878",
+                    "outline_variant": "#c4c7c7",
+                    "primary": "#000000",
+                    "primary_container": "#1c1b1b",
+                    "primary_fixed": "#e5e2e1",
+                    "primary_fixed_dim": "#c8c6c5",
+                    "secondary": "#645d58",
+                    "secondary_container": "#eae1da",
+                    "secondary_fixed": "#eae1da",
+                    "secondary_fixed_dim": "#cec5bf",
+                    "surface": "#fbf9f6",
+                    "surface_bright": "#fbf9f6",
+                    "surface_container": "#efeeeb",
+                    "surface_container_high": "#eae8e5",
+                    "surface_container_highest": "#e4e2df",
+                    "surface_container_low": "#f5f3f0",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#dbdad7",
+                    "surface_tint": "#5f5e5e",
+                    "surface_variant": "#e4e2df",
+                    "tertiary": "#000000",
+                    "tertiary_container": "#1d1c17",
+                    "tertiary_fixed": "#e7e2da",
+                    "tertiary_fixed_dim": "#cac6be"
+                  },
+                  "overrideNeutralColor": "#faf8f5",
+                  "overridePrimaryColor": "#111111",
+                  "overrideSecondaryColor": "#78716c",
+                  "overrideTertiaryColor": "#e7e2da",
+                  "roundness": "ROUND_FULL",
+                  "spacing": {
+                    "gutter": "1.25rem",
+                    "gutter-desktop": "1.5rem",
+                    "margin": "1.25rem",
+                    "margin-desktop": "2.25rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "0.875rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2.25rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "15px",
+                      "fontWeight": "400",
+                      "letterSpacing": "-0.005em",
+                      "lineHeight": "22px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "13px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "18px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0em",
+                      "lineHeight": "16px"
+                    },
+                    "display": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.03em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.025em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "22px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "28px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "28px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "16px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "24px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "13px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "18px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.015em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                },
+                "title": "INFIRALS Admin Dashboard (Refined Poppins)",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "I have refined and polished the **INFIRALS Admin Dashboard** (SCREEN_43), ensuring strict adherence to your information architecture, authentic assets, and design specifications.\n\n### Key Refinements & Polish:\n\n1. **Typography & Styling:**\n   - Applied **Poppins (400, 500, 600, 700)** exclusively across all headings, labels, button copy, metrics, and microtext, replacing any standard fallback typefaces.\n   - Preserved the signature warm white-to-cream backdrop (`#FAF8F5` to `#F4EFEB`), generous rounded geometry (`rounded-3xl` cards and pills), tactile subtle borders, and delicate ambient drop shadows.\n\n2. **Top Header & Asset Fidelity:**\n   - **Branding:** Retained the original infinity-and-feather INFIRALS logo.\n   - **Navigation:** Top navigation features exclusively the active black pill **Dashboard** (`/admin`), **Article Room** (planned destination), and **Esport Studio** (`/admin/esports`).\n   - **Right Utilities:** Simplified strictly to the notification bell, the original black/gold **INF Coin** asset with an em dash (`—`) balance affordance, and the circular profile avatar trigger featuring the subtle Level/XP indicator ring. No duplicate search, mail icons, or synthetic stock portraits.\n\n3. **Left Navigation Rail (222px wide):**\n   - Clean `ADMINISTRATION` section with active black pill for **Overview**, followed by **Data overview**, **Deployments**, **Server monitoring**, **Website analytics**, and **Alerts**.\n   - Anchored bottom section with **Back to website** external link and microcopy stating *\"Admin access follows your assigned role.\"*\n\n4. **Dashboard Layout & Strict Operational Integrity:**\n   - **Metrics Bar:** 4 concise cards for **Members**, **Published articles**, **Esports events**, and **Media storage**, each cleanly showing em dashes (`—`) and respective sub-labels.\n   - **Studio Rooms:** Features **Esport Studio** with an **Open workspace** CTA (`/admin/esports`) and **Article Room** tagged with a **Planned** badge and setup notice.\n   - **Published Content & Event Updates:** Clean category breakdown (**News**, **Guides**, **Blog** with `—`) and the empty event preview state with an in-page link to the Esport Studio.\n   - **Right Column Modules:**\n     - **Server at a glance:** CPU, Memory, and Disk metrics displaying unavailable readings (`—`) with an anchor to Server monitoring.\n     - **Connections:** Supabase PostgreSQL, Oracle media, and Visitor analytics with neutral, unverified indicators.\n     - **Your access:** Role-dependent permissions badge with account details.\n   - **Footer:** Subtle, unobtrusive preview tag: *\"Design preview · Account and operational data not loaded\"* alongside *\"INFIRALS / Admin\"*."
+        },
+        {
+          "suggestion": "Generate the detailed Esport Studio (/admin/esports) workspace screen"
+        },
+        {
+          "suggestion": "Design the mobile companion screen for this refined layout"
+        },
+        {
+          "suggestion": "Create interactive hover & active states for the left navigation items"
+        }
+      ],
+      "projectId": "16934212121777983937",
+      "sessionId": "11880616270719289863",
+      "designSystem": {
+        "designSystem": {
+          "displayName": "Warm Tactile Admin",
+          "styleGuidelines": "## Brand & Style\n\nThis design system blends soft, contemporary neomorphism with editorial minimalism. Tailored for enterprise command centers, executive overviews, and data-dense dashboards, it avoids harsh sterile technical aesthetics in favor of humanized warmth, tactile balance, and calm authority.\n\n### Key Tenets\n- **Warm Editorial Canvas:** Fluid, soft warm-cream and oat backdrop surfaces replace high-glare sterile whites.\n- **Physicality & Tactility:** Generously radiused floating panels, pill-shaped utility docks, recessed segment switchers, and subtle multi-layered ambient glows mimic sculpted porcelain or matte tactile fixtures.\n- **Micro-Contrast Restraint:** Dark, ink-charcoal active states anchored against neutral stone layers offer absolute clarity without harsh visual noise.\n- **Precision Utility:** Linear 1.5px stroke iconography, discrete badge indicators, and floating utility caps maintain strict operational efficiency.\n\n## Layout & Spacing\n\nThe canvas is structured around a floating container model positioned over a warm ambient surface gradient.\n\n### Shell & Flow Architecture\n- **Narrow Icon Rail:** A compact 72px left-side rail housing vertically stacked circular icon buttons (`w-11 h-11`), pinned to the viewport or floating with `space-md` inset.\n- **Header Dock:** Horizontal top bar floating cleanly with `h-16`, hosting brand mark, pill-shaped primary tab modules, universal search, and user profile badges.\n- **Main Viewport Stage:**\n  - Standard fluid multi-column pipeline grid (e.g. 4-column kanban or analytics split).\n  - Column gutters maintain a strict `1.25rem` to `1.5rem` spacing.\n  - Generous card-to-card inner margins (`space-md`) prevent dense operational data from feeling congested.\n- **Responsive Adaptations:**\n  - **Desktop (>= 1280px):** Permanent left rail, horizontal top breadcrumbs/tabs, full multi-column pipeline with side-by-side analytics widgets below.\n  - **Tablet (768px - 1279px):** Icon rail contracts or locks to sheet mode; kanban columns become horizontally scrollable swimlanes with snap alignment.\n  - **Mobile (< 768px):** Navigation transitions to bottom floating pill dock; pipeline stages toggle via segmented pill switchers.\n\n## Elevation & Depth\n\nVisual depth is expressed through soft neomorphic stratification—pairing layered surface shifts with warm, multi-stop ambient light rather than stark black dropshadows.\n\n### Layer Hierarchy\n- **Level 0 (Atmosphere Canvas):** Linear backdrop gradient `linear-gradient(135deg, #FAF8F5 0%, #F3EEE7 50%, #ECE6DD 100%)`.\n- **Level 1 (Recessed Well / Tray):** Used for filter groups and column backings. Subtle inset depth achieved with `background: rgba(240, 235, 227, 0.65)` and `box-shadow: inset 0 1px 2px rgba(0,0,0,0.03)`.\n- **Level 2 (Floating Floating Cards & Trays):** Pure white `#FFFFFF` cards resting with `box-shadow: 0 4px 20px -2px rgba(90, 80, 70, 0.05), 0 1px 3px rgba(90, 80, 70, 0.03)` wrapped in a whisper border `border: 1px solid rgba(214, 209, 202, 0.6)`.\n- **Level 3 (Raised Buttons & Chips):** Floating interactives and utility icons use `box-shadow: 0 2px 8px rgba(35, 25, 15, 0.06), 0 1px 2px rgba(35, 25, 15, 0.04)`.\n- **Level 4 (Ink Active States):** Solid dark pills (`#111111`) carry a distinct, sharp presence: `box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18)`.\n\n## Components\n\n### Buttons & Pills\n- **Primary Active Capsule:** Solid `#111111` fill, crisp white typography, fully rounded (`rounded-full`), padded `px-5 py-2.5`. Light hover transition with slight lift (`translate-y-[-1px]`).\n- **Secondary / Filter Pill:** Pure `#FFFFFF` or pale cream `#F3EDE6`, border `1px solid rgba(214, 209, 202, 0.7)`, text `#78716C`, transitioning to `#111111` on hover.\n- **Circular Utility Controls:** Circular buttons (`38px x 38px` to `44px x 44px`), pure white surface, light border, housing 1.5px stroke icons (Phosphor-style).\n\n### Segmented Pill Controls\n- Encased within a softly recessed tray (`background: rgba(235, 230, 222, 0.6)` with `p-1 rounded-full`).\n- Active item snaps into place as a high-contrast `#111111` pill with white text or a raised white card with soft shadow.\n\n### Pipeline & Data Cards\n- Pure white background (`#FFFFFF`) with `20px` border radius, subtle rim border (`rgba(220, 214, 205, 0.6)`), and diffused warm drop shadow.\n- Left-aligned avatar or metric thumbnail (`36px` circle), primary heading in `#191817` font-semibold, secondary supporting metric (e.g. wait time) in `#78716C`.\n- Action utilities (overflow menus, timestamps, completion checks) aligned cleanly on the right perimeter with gentle hover reveals.\n\n### Left Icon Navigation Rail\n- Minimalist, distraction-free column with a vertical stack of circular icon triggers.\n- Active item uses an inverted solid circle (`#111111` background, white icon) or a floating pill indicator dot.\n\n### Metrics & Data Visualizations\n- Segmented radial arcs and donut graphs styled with refined matte colors (Oasis Blue, Terracotta, Amber) set against warm white wells.\n- Inline summary legends using rounded indicator dots (`w-2.5 h-2.5`) followed by semi-bold percentage callouts.",
+          "theme": {
+            "bodyFont": "PLUS_JAKARTA_SANS",
+            "bodyFontFamily": "Plus Jakarta Sans",
+            "colorMode": "LIGHT",
+            "colorVariant": "FIDELITY",
+            "customColor": "#111111",
+            "designMd": "---\nname: Warm Tactile Admin\ncolors:\n  surface: '#fbf9f6'\n  surface-dim: '#dbdad7'\n  surface-bright: '#fbf9f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f5f3f0'\n  surface-container: '#efeeeb'\n  surface-container-high: '#eae8e5'\n  surface-container-highest: '#e4e2df'\n  on-surface: '#1b1c1a'\n  on-surface-variant: '#444748'\n  inverse-surface: '#30312f'\n  inverse-on-surface: '#f2f0ed'\n  outline: '#747878'\n  outline-variant: '#c4c7c7'\n  surface-tint: '#5f5e5e'\n  primary: '#000000'\n  on-primary: '#ffffff'\n  primary-container: '#1c1b1b'\n  on-primary-container: '#858383'\n  inverse-primary: '#c8c6c5'\n  secondary: '#645d58'\n  on-secondary: '#ffffff'\n  secondary-container: '#eae1da'\n  on-secondary-container: '#6a635e'\n  tertiary: '#000000'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#1d1c17'\n  on-tertiary-container: '#87837d'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#e5e2e1'\n  primary-fixed-dim: '#c8c6c5'\n  on-primary-fixed: '#1c1b1b'\n  on-primary-fixed-variant: '#474646'\n  secondary-fixed: '#eae1da'\n  secondary-fixed-dim: '#cec5bf'\n  on-secondary-fixed: '#1f1b17'\n  on-secondary-fixed-variant: '#4b4641'\n  tertiary-fixed: '#e7e2da'\n  tertiary-fixed-dim: '#cac6be'\n  on-tertiary-fixed: '#1d1c17'\n  on-tertiary-fixed-variant: '#494741'\n  background: '#fbf9f6'\n  on-background: '#1b1c1a'\n  surface-variant: '#e4e2df'\ntypography:\n  display:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n    letterSpacing: -0.03em\n  headline-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 28px\n    fontWeight: '700'\n    lineHeight: 36px\n    letterSpacing: -0.025em\n  headline-lg-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 22px\n    fontWeight: '700'\n    lineHeight: 28px\n    letterSpacing: -0.02em\n  headline-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n    letterSpacing: -0.015em\n  headline-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n    letterSpacing: -0.01em\n  body-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 22px\n    letterSpacing: -0.005em\n  body-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 18px\n    letterSpacing: 0em\n  body-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 16px\n    letterSpacing: 0em\n  label-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 13px\n    fontWeight: '600'\n    lineHeight: 18px\n    letterSpacing: 0.01em\n  label-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.015em\n  label-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 11px\n    fontWeight: '600'\n    lineHeight: 14px\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.5rem\n  DEFAULT: 1rem\n  md: 1.5rem\n  lg: 2rem\n  xl: 3rem\n  full: 9999px\nspacing:\n  gutter: 1.25rem\n  gutter-desktop: 1.5rem\n  margin: 1.25rem\n  margin-desktop: 2.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 0.875rem\n  space-lg: 1.5rem\n  space-xl: 2.25rem\n---\n\n## Brand & Style\n\nThis design system blends soft, contemporary neomorphism with editorial minimalism. Tailored for enterprise command centers, executive overviews, and data-dense dashboards, it avoids harsh sterile technical aesthetics in favor of humanized warmth, tactile balance, and calm authority.\n\n### Key Tenets\n- **Warm Editorial Canvas:** Fluid, soft warm-cream and oat backdrop surfaces replace high-glare sterile whites.\n- **Physicality & Tactility:** Generously radiused floating panels, pill-shaped utility docks, recessed segment switchers, and subtle multi-layered ambient glows mimic sculpted porcelain or matte tactile fixtures.\n- **Micro-Contrast Restraint:** Dark, ink-charcoal active states anchored against neutral stone layers offer absolute clarity without harsh visual noise.\n- **Precision Utility:** Linear 1.5px stroke iconography, discrete badge indicators, and floating utility caps maintain strict operational efficiency.\n\n## Colors\n\nThe color palette utilizes a natural stone gradient base layered with pristine matte-white cards, ink-charcoal anchors, and warm mineral accents.\n\n### Palette Architecture\n- **Primary (`#111111`):** Deep ink charcoal. Used for primary navigation active capsules, high-emphasis headings, key action triggers, and active segmented control pills.\n- **Secondary (`#78716C`):** Warm stone gray. Designates column metadata, timestamps, secondary navigation markers, and deactivated interactive controls.\n- **Tertiary (`#E7E2DA`):** Oat-cream divider and containment surface. Powers inset tracks, subtle borders (`rgba(231, 226, 218, 0.7)`), and inactive pill buttons.\n- **Neutral Canvas (`#FAF8F5` to `#EDE8E1`):** A soft, ambient canvas gradient transitioning from top-left light ivory to bottom-right warm mist stone.\n- **Surface Elevation Cards (`#FFFFFF`):** High-purity white floats atop the cream backdrop, bordered with translucent stone (`rgba(214, 209, 202, 0.45)`) to maintain dimensional separation.\n- **Feedback & Categorization Accents:** Subdued mineral tones for chart categorizations and status tags—Oasis Blue (`#4A8FD8`), Terracotta (`#DF6B56`), Amber Saffron (`#E4A63A`), and Sage Forest (`#4E9F76`).\n\n## Typography\n\nThe type system uses **Plus Jakarta Sans** throughout all tiers to balance modern geometry with soft, humane terminals.\n\n### Hierarchy & Treatment\n- **Titles & Overview Headers:** Rendered with heavy weight (`700`) and negative tracking (`-0.025em` to `-0.03em`) for a sculpted, grounded presence.\n- **Column & Segment Labels:** Set in medium-to-bold (`600`) weights with slight positive tracking to ensure fast cognitive scanning in pipeline columns and status badges.\n- **Numbers & Wait Times:** Paired alongside muted captions using proportional figures to maintain natural, rhythmic tabular reading.\n\n## Layout & Spacing\n\nThe canvas is structured around a floating container model positioned over a warm ambient surface gradient.\n\n### Shell & Flow Architecture\n- **Narrow Icon Rail:** A compact 72px left-side rail housing vertically stacked circular icon buttons (`w-11 h-11`), pinned to the viewport or floating with `space-md` inset.\n- **Header Dock:** Horizontal top bar floating cleanly with `h-16`, hosting brand mark, pill-shaped primary tab modules, universal search, and user profile badges.\n- **Main Viewport Stage:**\n  - Standard fluid multi-column pipeline grid (e.g. 4-column kanban or analytics split).\n  - Column gutters maintain a strict `1.25rem` to `1.5rem` spacing.\n  - Generous card-to-card inner margins (`space-md`) prevent dense operational data from feeling congested.\n- **Responsive Adaptations:**\n  - **Desktop (>= 1280px):** Permanent left rail, horizontal top breadcrumbs/tabs, full multi-column pipeline with side-by-side analytics widgets below.\n  - **Tablet (768px - 1279px):** Icon rail contracts or locks to sheet mode; kanban columns become horizontally scrollable swimlanes with snap alignment.\n  - **Mobile (< 768px):** Navigation transitions to bottom floating pill dock; pipeline stages toggle via segmented pill switchers.\n\n## Elevation & Depth\n\nVisual depth is expressed through soft neomorphic stratification—pairing layered surface shifts with warm, multi-stop ambient light rather than stark black dropshadows.\n\n### Layer Hierarchy\n- **Level 0 (Atmosphere Canvas):** Linear backdrop gradient `linear-gradient(135deg, #FAF8F5 0%, #F3EEE7 50%, #ECE6DD 100%)`.\n- **Level 1 (Recessed Well / Tray):** Used for filter groups and column backings. Subtle inset depth achieved with `background: rgba(240, 235, 227, 0.65)` and `box-shadow: inset 0 1px 2px rgba(0,0,0,0.03)`.\n- **Level 2 (Floating Floating Cards & Trays):** Pure white `#FFFFFF` cards resting with `box-shadow: 0 4px 20px -2px rgba(90, 80, 70, 0.05), 0 1px 3px rgba(90, 80, 70, 0.03)` wrapped in a whisper border `border: 1px solid rgba(214, 209, 202, 0.6)`.\n- **Level 3 (Raised Buttons & Chips):** Floating interactives and utility icons use `box-shadow: 0 2px 8px rgba(35, 25, 15, 0.06), 0 1px 2px rgba(35, 25, 15, 0.04)`.\n- **Level 4 (Ink Active States):** Solid dark pills (`#111111`) carry a distinct, sharp presence: `box-shadow: 0 4px 12px rgba(17, 17, 17, 0.18)`.\n\n## Shapes\n\nThe design uses an ultra-radiused, soft-capsule philosophy. Rectilinear sharpness is avoided in favor of friendly, organic contours that evoke smooth physical pebbles.\n\n### Corner Radius System\n- **Pill (Full 9999px):** Universal for navigation tabs, action buttons, status badges, utility icon anchors, and search bars.\n- **Main Structural Panels & Containers:** `32px` (`2rem`) radius for major dashboard wrappers, kanban group boards, and bottom metric card decks.\n- **Inner Interactive Task Cards:** `20px` to `24px` radius for draggable cards, nested summaries, and chart enclosures.\n- **Micro Avatars & Utilities:** Perfect `1:1` circles (`rounded-full`) for profile avatars, small control buttons, and status dots.\n\n## Components\n\n### Buttons & Pills\n- **Primary Active Capsule:** Solid `#111111` fill, crisp white typography, fully rounded (`rounded-full`), padded `px-5 py-2.5`. Light hover transition with slight lift (`translate-y-[-1px]`).\n- **Secondary / Filter Pill:** Pure `#FFFFFF` or pale cream `#F3EDE6`, border `1px solid rgba(214, 209, 202, 0.7)`, text `#78716C`, transitioning to `#111111` on hover.\n- **Circular Utility Controls:** Circular buttons (`38px x 38px` to `44px x 44px`), pure white surface, light border, housing 1.5px stroke icons (Phosphor-style).\n\n### Segmented Pill Controls\n- Encased within a softly recessed tray (`background: rgba(235, 230, 222, 0.6)` with `p-1 rounded-full`).\n- Active item snaps into place as a high-contrast `#111111` pill with white text or a raised white card with soft shadow.\n\n### Pipeline & Data Cards\n- Pure white background (`#FFFFFF`) with `20px` border radius, subtle rim border (`rgba(220, 214, 205, 0.6)`), and diffused warm drop shadow.\n- Left-aligned avatar or metric thumbnail (`36px` circle), primary heading in `#191817` font-semibold, secondary supporting metric (e.g. wait time) in `#78716C`.\n- Action utilities (overflow menus, timestamps, completion checks) aligned cleanly on the right perimeter with gentle hover reveals.\n\n### Left Icon Navigation Rail\n- Minimalist, distraction-free column with a vertical stack of circular icon triggers.\n- Active item uses an inverted solid circle (`#111111` background, white icon) or a floating pill indicator dot.\n\n### Metrics & Data Visualizations\n- Segmented radial arcs and donut graphs styled with refined matte colors (Oasis Blue, Terracotta, Amber) set against warm white wells.\n- Inline summary legends using rounded indicator dots (`w-2.5 h-2.5`) followed by semi-bold percentage callouts.",
+            "font": "PLUS_JAKARTA_SANS",
+            "headlineFont": "PLUS_JAKARTA_SANS",
+            "headlineFontFamily": "Plus Jakarta Sans",
+            "labelFont": "PLUS_JAKARTA_SANS",
+            "labelFontFamily": "Plus Jakarta Sans",
+            "namedColors": {
+              "background": "#fbf9f6",
+              "error": "#ba1a1a",
+              "error_container": "#ffdad6",
+              "inverse_on_surface": "#f2f0ed",
+              "inverse_primary": "#c8c6c5",
+              "inverse_surface": "#30312f",
+              "on_background": "#1b1c1a",
+              "on_error": "#ffffff",
+              "on_error_container": "#93000a",
+              "on_primary": "#ffffff",
+              "on_primary_container": "#858383",
+              "on_primary_fixed": "#1c1b1b",
+              "on_primary_fixed_variant": "#474646",
+              "on_secondary": "#ffffff",
+              "on_secondary_container": "#6a635e",
+              "on_secondary_fixed": "#1f1b17",
+              "on_secondary_fixed_variant": "#4b4641",
+              "on_surface": "#1b1c1a",
+              "on_surface_variant": "#444748",
+              "on_tertiary": "#ffffff",
+              "on_tertiary_container": "#87837d",
+              "on_tertiary_fixed": "#1d1c17",
+              "on_tertiary_fixed_variant": "#494741",
+              "outline": "#747878",
+              "outline_variant": "#c4c7c7",
+              "primary": "#000000",
+              "primary_container": "#1c1b1b",
+              "primary_fixed": "#e5e2e1",
+              "primary_fixed_dim": "#c8c6c5",
+              "secondary": "#645d58",
+              "secondary_container": "#eae1da",
+              "secondary_fixed": "#eae1da",
+              "secondary_fixed_dim": "#cec5bf",
+              "surface": "#fbf9f6",
+              "surface_bright": "#fbf9f6",
+              "surface_container": "#efeeeb",
+              "surface_container_high": "#eae8e5",
+              "surface_container_highest": "#e4e2df",
+              "surface_container_low": "#f5f3f0",
+              "surface_container_lowest": "#ffffff",
+              "surface_dim": "#dbdad7",
+              "surface_tint": "#5f5e5e",
+              "surface_variant": "#e4e2df",
+              "tertiary": "#000000",
+              "tertiary_container": "#1d1c17",
+              "tertiary_fixed": "#e7e2da",
+              "tertiary_fixed_dim": "#cac6be"
+            },
+            "overrideNeutralColor": "#faf8f5",
+            "overridePrimaryColor": "#111111",
+            "overrideSecondaryColor": "#78716c",
+            "overrideTertiaryColor": "#e7e2da",
+            "roundness": "ROUND_FULL",
+            "spacing": {
+              "gutter": "1.25rem",
+              "gutter-desktop": "1.5rem",
+              "margin": "1.25rem",
+              "margin-desktop": "2.25rem",
+              "space-lg": "1.5rem",
+              "space-md": "0.875rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2.25rem",
+              "space-xs": "0.25rem"
+            },
+            "spacingScale": 2,
+            "typography": {
+              "body-lg": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "15px",
+                "fontWeight": "400",
+                "letterSpacing": "-0.005em",
+                "lineHeight": "22px"
+              },
+              "body-md": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "13px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "18px"
+              },
+              "body-sm": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "12px",
+                "fontWeight": "400",
+                "letterSpacing": "0em",
+                "lineHeight": "16px"
+              },
+              "display": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "36px",
+                "fontWeight": "700",
+                "letterSpacing": "-0.03em",
+                "lineHeight": "44px"
+              },
+              "headline-lg": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "28px",
+                "fontWeight": "700",
+                "letterSpacing": "-0.025em",
+                "lineHeight": "36px"
+              },
+              "headline-lg-mobile": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "22px",
+                "fontWeight": "700",
+                "letterSpacing": "-0.02em",
+                "lineHeight": "28px"
+              },
+              "headline-md": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "20px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.015em",
+                "lineHeight": "28px"
+              },
+              "headline-sm": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "16px",
+                "fontWeight": "600",
+                "letterSpacing": "-0.01em",
+                "lineHeight": "24px"
+              },
+              "label-lg": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "letterSpacing": "0.01em",
+                "lineHeight": "18px"
+              },
+              "label-md": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "12px",
+                "fontWeight": "600",
+                "letterSpacing": "0.015em",
+                "lineHeight": "16px"
+              },
+              "label-sm": {
+                "fontFamily": "Plus Jakarta Sans",
+                "fontSize": "11px",
+                "fontWeight": "600",
+                "letterSpacing": "0.02em",
+                "lineHeight": "14px"
+              }
+            }
+          }
+        },
+        "name": "assets/d24d78a658c24d62b60e1b7932c80f48",
+        "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "HatterAgent",
+      "height": "2496",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29:download",
+        "mimeType": "text/html",
+        "name": "projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29"
+      },
+      "id": "32251c5100e64a229e6a12f4b44c094f",
+      "name": "projects/16934212121777983937/screens/32251c5100e64a229e6a12f4b44c094f",
+      "prompt": "Produce a perfected, refined desktop version of this INFIRALS admin dashboard that executes every polish detail requested:\n1. Typography: Use Google Font Poppins (weights 400, 500, 600, 700) exclusively for all text, headings, buttons, and badges. No Arial, no Plus Jakarta Sans.\n2. Original Assets & Header Utilities:\n   - Preserve the exact INFIRALS infinity-and-feather brand logo in the top bar.\n   - Top nav items: Active black pill 'Dashboard' linking to href=\"/admin\", 'Article Room' (planned in-page destination / alert), and 'Esport Studio' linking to href=\"/admin/esports\".\n   - Top right utilities: Notification bell, original black/gold INF Coin asset with '—' balance affordance, and user account avatar trigger with level/XP ring indicator. Strictly no mail icon, no search duplicate, no stock photo portrait.\n3. Left Navigation Rail (fixed 222px width):\n   - 'ADMINISTRATION' uppercase small tracking label.\n   - Menu items: 'Overview' (active black pill with icon), 'Data overview', 'Deployments', 'Server monitoring', 'Website analytics', 'Alerts'.\n   - Anchored at bottom: 'Back to website' with external link arrow icon, plus 'Admin access follows your assigned role.' microcopy.\n4. Main Content Area:\n   - Header with bold Poppins 'Dashboard' title and 'Manage your content, workspaces and website.' subtitle, with 'Find an admin section' search pill and circular refresh button.\n   - 4-card metric strip:\n     * 'Members' (— / Registered profiles)\n     * 'Published articles' (— / News, guides and blog)\n     * 'Esports events' (— / Studio event catalog)\n     * 'Media storage' (— / Profile files on Oracle)\n   - Two-column main layout with warm cream/white cards, refined borders and soft tactile shadows:\n     * Wide Left Column:\n       - 'Studio rooms' card containing:\n         * 'Esport Studio' with gamepad icon, 'Manage events, teams and results.', and 'Open workspace' pill button linking /admin/esports.\n         * 'Article Room' with article icon, 'Planned' badge, and 'The writing workspace is not set up yet. Workspace coming later.'\n       - Beneath Studio rooms, a 2-card row:\n         * 'Published content': News (—), Guides (—), Blog (—).\n         * 'Latest event updates': Calendar outline icon, 'No event data loaded in this preview.', and 'Open Esport Studio' link.\n     * Narrow Right Column:\n       - 'Server at a glance': CPU load (1-minute average, —), Memory in use (Used / total, —), Disk available (Free storage, —), Server monitoring link.\n       - 'Connections': Esports database (Supabase PostgreSQL), Profile media (Oracle disk storage), Visitor analytics (No provider connected). Neutral status dots.\n       - 'Your access': Your account avatar with role-dependent badge, 'Permissions follow your assigned role.'\n   - Footer: 'Design preview · Account and operational data not loaded' and 'INFIRALS / Admin'.\n5. Finish & Visual Polish:\n   - Enhance contrast, alignment, typography kerning and comfortable spacing across all cards.\n   - Ensure soft warm-white gradient background (#FAF8F5 to #F4EFEB) and tactile white cards with rounded-3xl / rounded-2xl geometry.",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/89e412e84c57439587249808594309e2:download",
+        "name": "projects/16934212121777983937/files/89e412e84c57439587249808594309e2"
+      },
+      "theme": {
+        "bodyFont": "PLUS_JAKARTA_SANS",
+        "bodyFontFamily": "Plus Jakarta Sans",
+        "colorMode": "LIGHT",
+        "colorVariant": "FIDELITY",
+        "customColor": "#111111",
+        "font": "PLUS_JAKARTA_SANS",
+        "headlineFont": "PLUS_JAKARTA_SANS",
+        "headlineFontFamily": "Plus Jakarta Sans",
+        "labelFont": "PLUS_JAKARTA_SANS",
+        "labelFontFamily": "Plus Jakarta Sans",
+        "namedColors": {
+          "background": "#fbf9f6",
+          "error": "#ba1a1a",
+          "error_container": "#ffdad6",
+          "inverse_on_surface": "#f2f0ed",
+          "inverse_primary": "#c8c6c5",
+          "inverse_surface": "#30312f",
+          "on_background": "#1b1c1a",
+          "on_error": "#ffffff",
+          "on_error_container": "#93000a",
+          "on_primary": "#ffffff",
+          "on_primary_container": "#858383",
+          "on_primary_fixed": "#1c1b1b",
+          "on_primary_fixed_variant": "#474646",
+          "on_secondary": "#ffffff",
+          "on_secondary_container": "#6a635e",
+          "on_secondary_fixed": "#1f1b17",
+          "on_secondary_fixed_variant": "#4b4641",
+          "on_surface": "#1b1c1a",
+          "on_surface_variant": "#444748",
+          "on_tertiary": "#ffffff",
+          "on_tertiary_container": "#87837d",
+          "on_tertiary_fixed": "#1d1c17",
+          "on_tertiary_fixed_variant": "#494741",
+          "outline": "#747878",
+          "outline_variant": "#c4c7c7",
+          "primary": "#000000",
+          "primary_container": "#1c1b1b",
+          "primary_fixed": "#e5e2e1",
+          "primary_fixed_dim": "#c8c6c5",
+          "secondary": "#645d58",
+          "secondary_container": "#eae1da",
+          "secondary_fixed": "#eae1da",
+          "secondary_fixed_dim": "#cec5bf",
+          "surface": "#fbf9f6",
+          "surface_bright": "#fbf9f6",
+          "surface_container": "#efeeeb",
+          "surface_container_high": "#eae8e5",
+          "surface_container_highest": "#e4e2df",
+          "surface_container_low": "#f5f3f0",
+          "surface_container_lowest": "#ffffff",
+          "surface_dim": "#dbdad7",
+          "surface_tint": "#5f5e5e",
+          "surface_variant": "#e4e2df",
+          "tertiary": "#000000",
+          "tertiary_container": "#1d1c17",
+          "tertiary_fixed": "#e7e2da",
+          "tertiary_fixed_dim": "#cac6be"
+        },
+        "overrideNeutralColor": "#faf8f5",
+        "overridePrimaryColor": "#111111",
+        "overrideSecondaryColor": "#78716c",
+        "overrideTertiaryColor": "#e7e2da",
+        "roundness": "ROUND_FULL",
+        "spacing": {
+          "gutter": "1.25rem",
+          "gutter-desktop": "1.5rem",
+          "margin": "1.25rem",
+          "margin-desktop": "2.25rem",
+          "space-lg": "1.5rem",
+          "space-md": "0.875rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.25rem",
+          "space-xs": "0.25rem"
+        },
+        "spacingScale": 2,
+        "typography": {
+          "body-lg": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "-0.005em",
+            "lineHeight": "22px"
+          },
+          "body-md": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "18px"
+          },
+          "body-sm": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "letterSpacing": "0em",
+            "lineHeight": "16px"
+          },
+          "display": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "36px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.03em",
+            "lineHeight": "44px"
+          },
+          "headline-lg": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "28px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.025em",
+            "lineHeight": "36px"
+          },
+          "headline-lg-mobile": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "22px",
+            "fontWeight": "700",
+            "letterSpacing": "-0.02em",
+            "lineHeight": "28px"
+          },
+          "headline-md": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "20px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.015em",
+            "lineHeight": "28px"
+          },
+          "headline-sm": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "16px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.01em",
+            "lineHeight": "24px"
+          },
+          "label-lg": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "13px",
+            "fontWeight": "600",
+            "letterSpacing": "0.01em",
+            "lineHeight": "18px"
+          },
+          "label-md": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "letterSpacing": "0.015em",
+            "lineHeight": "16px"
+          },
+          "label-sm": {
+            "fontFamily": "Plus Jakarta Sans",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "0.02em",
+            "lineHeight": "14px"
+          }
+        }
+      },
+      "title": "INFIRALS Admin Dashboard (Refined Poppins)",
+      "width": "2560",
+      "imageUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/89e412e84c57439587249808594309e2:download",
+      "agentText": "I have refined and polished the **INFIRALS Admin Dashboard** (SCREEN_43), ensuring strict adherence to your information architecture, authentic assets, and design specifications.\n\n### Key Refinements & Polish:\n\n1. **Typography & Styling:**\n   - Applied **Poppins (400, 500, 600, 700)** exclusively across all headings, labels, button copy, metrics, and microtext, replacing any standard fallback typefaces.\n   - Preserved the signature warm white-to-cream backdrop (`#FAF8F5` to `#F4EFEB`), generous rounded geometry (`rounded-3xl` cards and pills), tactile subtle borders, and delicate ambient drop shadows.\n\n2. **Top Header & Asset Fidelity:**\n   - **Branding:** Retained the original infinity-and-feather INFIRALS logo.\n   - **Navigation:** Top navigation features exclusively the active black pill **Dashboard** (`/admin`), **Article Room** (planned destination), and **Esport Studio** (`/admin/esports`).\n   - **Right Utilities:** Simplified strictly to the notification bell, the original black/gold **INF Coin** asset with an em dash (`—`) balance affordance, and the circular profile avatar trigger featuring the subtle Level/XP indicator ring. No duplicate search, mail icons, or synthetic stock portraits.\n\n3. **Left Navigation Rail (222px wide):**\n   - Clean `ADMINISTRATION` section with active black pill for **Overview**, followed by **Data overview**, **Deployments**, **Server monitoring**, **Website analytics**, and **Alerts**.\n   - Anchored bottom section with **Back to website** external link and microcopy stating *\"Admin access follows your assigned role.\"*\n\n4. **Dashboard Layout & Strict Operational Integrity:**\n   - **Metrics Bar:** 4 concise cards for **Members**, **Published articles**, **Esports events**, and **Media storage**, each cleanly showing em dashes (`—`) and respective sub-labels.\n   - **Studio Rooms:** Features **Esport Studio** with an **Open workspace** CTA (`/admin/esports`) and **Article Room** tagged with a **Planned** badge and setup notice.\n   - **Published Content & Event Updates:** Clean category breakdown (**News**, **Guides**, **Blog** with `—`) and the empty event preview state with an in-page link to the Esport Studio.\n   - **Right Column Modules:**\n     - **Server at a glance:** CPU, Memory, and Disk metrics displaying unavailable readings (`—`) with an anchor to Server monitoring.\n     - **Connections:** Supabase PostgreSQL, Oracle media, and Visitor analytics with neutral, unverified indicators.\n     - **Your access:** Role-dependent permissions badge with account details.\n   - **Footer:** Subtle, unobtrusive preview tag: *\"Design preview · Account and operational data not loaded\"* alongside *\"INFIRALS / Admin\"*.",
+      "suggestions": [
+        "Generate the detailed Esport Studio (/admin/esports) workspace screen",
+        "Design the mobile companion screen for this refined layout",
+        "Create interactive hover & active states for the left navigation items"
+      ]
+    },
+    "imageUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/89e412e84c57439587249808594309e2:download",
+    "canvasUrl": "https://stitch.google.com/projects/16934212121777983937?node-id=32251c5100e64a229e6a12f4b44c094f"
+  }
+}

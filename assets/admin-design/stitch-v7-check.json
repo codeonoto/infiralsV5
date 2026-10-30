@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "data": {
+    "height": "3138",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/14060131942812404720:download",
+      "mimeType": "text/html",
+      "name": "projects/16934212121777983937/files/14060131942812404720"
+    },
+    "name": "projects/16934212121777983937/screens/14060131942812402782",
+    "screenshot": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/14060131942812403751:download",
+      "mimeType": "image/png",
+      "name": "projects/16934212121777983937/files/14060131942812403751"
+    },
+    "title": "Admin v7 — restored typography, left tabs and centered search",
+    "width": "2560",
+    "id": "14060131942812402782"
+  }
+}

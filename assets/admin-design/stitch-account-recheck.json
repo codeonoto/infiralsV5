@@ -1,0 +1,161 @@
+{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "items": [
+      {
+        "id": "abf7f6b380004e87aae8caf7565454fe",
+        "deviceType": "DESKTOP",
+        "height": "1024",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/abf7f6b380004e87aae8caf7565454fe:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/screens/abf7f6b380004e87aae8caf7565454fe/fileEntries/html"
+        },
+        "name": "projects/16934212121777983937/screens/abf7f6b380004e87aae8caf7565454fe",
+        "screenshot": {},
+        "title": "INFIRALS Admin Prototype",
+        "width": "1280"
+      },
+      {
+        "id": "5f1fc469bac3445aa59bfa19b9316f26",
+        "deviceType": "DESKTOP",
+        "height": "2986",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/8f2976eb6e4e4fa3800879a1e10d964f:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/8f2976eb6e4e4fa3800879a1e10d964f"
+        },
+        "name": "projects/16934212121777983937/screens/5f1fc469bac3445aa59bfa19b9316f26",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/4a3ae6e148794d2e83e339845199ddad:download",
+          "mimeType": "png",
+          "name": "projects/16934212121777983937/files/4a3ae6e148794d2e83e339845199ddad"
+        },
+        "title": "INFIRALS Admin Dashboard (Tactile Layered Folder Edition)",
+        "width": "2560"
+      },
+      {
+        "id": "bcdb91dd2c014ae7bc6a70af37a4d5ce",
+        "deviceType": "DESKTOP",
+        "height": "3454",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/1e497c3cf8c74a108b34bf45f64691fb:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/1e497c3cf8c74a108b34bf45f64691fb"
+        },
+        "name": "projects/16934212121777983937/screens/bcdb91dd2c014ae7bc6a70af37a4d5ce",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/79f0cadc346e4d6b96e2b46a0d44764e:download",
+          "mimeType": "png",
+          "name": "projects/16934212121777983937/files/79f0cadc346e4d6b96e2b46a0d44764e"
+        },
+        "title": "INFIRALS Admin Overview",
+        "width": "2560"
+      },
+      {
+        "id": "33518805e01d47cb84c4b076bac0bd0d",
+        "deviceType": "MOBILE",
+        "height": "4134",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/b4b137cf5fea4096a775bc043afcd7c4:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/b4b137cf5fea4096a775bc043afcd7c4"
+        },
+        "name": "projects/16934212121777983937/screens/33518805e01d47cb84c4b076bac0bd0d",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/23518473b6af41cb9c25db9eff0f1e4d:download",
+          "mimeType": "png",
+          "name": "projects/16934212121777983937/files/23518473b6af41cb9c25db9eff0f1e4d"
+        },
+        "title": "INFIRALS Mobile Admin Overview",
+        "width": "780"
+      },
+      {
+        "id": "32251c5100e64a229e6a12f4b44c094f",
+        "deviceType": "DESKTOP",
+        "height": "2496",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/3c2f0dfb8b4b4dc299b6159e93177b29"
+        },
+        "name": "projects/16934212121777983937/screens/32251c5100e64a229e6a12f4b44c094f",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/89e412e84c57439587249808594309e2:download",
+          "mimeType": "png",
+          "name": "projects/16934212121777983937/files/89e412e84c57439587249808594309e2"
+        },
+        "title": "INFIRALS Admin Dashboard (Refined Poppins)",
+        "width": "2560"
+      },
+      {
+        "id": "7383912742759114012",
+        "height": "900",
+        "htmlCode": {},
+        "name": "projects/16934212121777983937/screens/7383912742759114012",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/7383912742759114737:download",
+          "mimeType": "image/jpeg",
+          "name": "projects/16934212121777983937/files/7383912742759114737"
+        },
+        "title": "Owner supplied desktop style reference",
+        "width": "1200"
+      },
+      {
+        "id": "9096741980443980321",
+        "height": "2496",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/9096741980443982191:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/9096741980443982191"
+        },
+        "name": "projects/16934212121777983937/screens/9096741980443980321",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/9096741980443983304:download",
+          "mimeType": "image/png",
+          "name": "projects/16934212121777983937/files/9096741980443983304"
+        },
+        "title": "Admin v4 — Poppins, original logo and correct navigation",
+        "width": "2560"
+      },
+      {
+        "id": "7088966324929132076",
+        "height": "2274",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/7088966324929132962:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/7088966324929132962"
+        },
+        "name": "projects/16934212121777983937/screens/7088966324929132076",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/7088966324929132519:download",
+          "mimeType": "image/png",
+          "name": "projects/16934212121777983937/files/7088966324929132519"
+        },
+        "title": "Admin requirements v3 — original brand and Poppins",
+        "width": "2560"
+      },
+      {
+        "id": "ed6ac8fcc63e4d73b52d697da9c2526a",
+        "deviceType": "DESKTOP",
+        "height": "3104",
+        "htmlCode": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/465972bdf78f4b10afa2976987a320f8:download",
+          "mimeType": "text/html",
+          "name": "projects/16934212121777983937/files/465972bdf78f4b10afa2976987a320f8"
+        },
+        "name": "projects/16934212121777983937/screens/ed6ac8fcc63e4d73b52d697da9c2526a",
+        "screenshot": {
+          "downloadUrl": "https://stitch.googleapis.com/v1/projects/16934212121777983937/files/f28d3dccab8d4792b0154904406fcbb8:download",
+          "mimeType": "png",
+          "name": "projects/16934212121777983937/files/f28d3dccab8d4792b0154904406fcbb8"
+        },
+        "title": "INFIRALS Admin Overview (Design Preview)",
+        "width": "2592"
+      }
+    ],
+    "returnedCount": 9,
+    "isTruncated": false
+  }
+}

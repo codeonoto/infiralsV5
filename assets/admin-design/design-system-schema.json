@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "resource": {
+      "type": "string",
+      "const": "design-system"
+    },
+    "project": {
+      "description": "project ID (--project). The CLI fills it from your configured project when you omit it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "designSystem": {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required. Specifies the display name of the design system."
+            },
+            "theme": {
+              "type": "object",
+              "properties": {
+                "bodyFont": {
+                  "type": "string",
+                  "enum": [
+                    "BE_VIETNAM_PRO",
+                    "EPILOGUE",
+                    "INTER",
+                    "LEXEND",
+                    "MANROPE",
+                    "NEWSREADER",
+                    "NOTO_SERIF",
+                    "PLUS_JAKARTA_SANS",
+                    "PUBLIC_SANS",
+                    "SPACE_GROTESK",
+                    "SPLINE_SANS",
+                    "WORK_SANS",
+                    "DOMINE",
+                    "LIBRE_CASLON_TEXT",
+                    "EB_GARAMOND",
+                    "LITERATA",
+                    "SOURCE_SERIF_4",
+                    "SOURCE_SERIF_FOUR",
+                    "MONTSERRAT",
+                    "METROPHOBIC",
+                    "METROPOLIS",
+                    "SOURCE_SANS_3",
+                    "SOURCE_SANS_THREE",
+                    "NUNITO_SANS",
+                    "ARIMO",
+                    "HANKEN_GROTESK",
+                    "RUBIK",
+                    "GEIST",
+                    "DM_SANS",
+                    "IBM_PLEX_SANS",
+                    "SORA",
+                    "ANYBODY",
+                    "ANTON",
+                    "ARCHIVO_NARROW",
+                    "ATKINSON_HYPERLEGIBLE_NEXT",
+                    "BARLOW_CONDENSED",
+                    "BEBAS_NEUE",
+                    "BODONI_MODA",
+                    "BRICOLAGE_GROTESQUE",
+                    "CHIVO",
+                    "CLIMATE_CRISIS",
+                    "COMFORTAA",
+                    "COURIER_PRIME",
+                    "FIRA_SANS",
+                    "GOOGLE_SANS",
+                    "GOOGLE_SANS_CODE",
+                    "GOOGLE_SANS_FLEX",
+                    "GOOGLE_SANS_MONO",
+                    "GOOGLE_SANS_TEXT",
+                    "IBM_PLEX_SERIF",
+                    "JETBRAINS_MONO",
+                    "KARLA",
+                    "LIBRE_FRANKLIN",
+                    "MERRIWEATHER",
+                    "NOTO_SANS",
+                    "OPEN_SANS",
+                    "OSWALD",
+                    "OUTFIT",
+                    "PLAYFAIR_DISPLAY",
+                    "POIRET_ONE",
+                    "QUESTRIAL",
+                    "QUICKSAND",
+                    "RALEWAY",
+                    "ROBOTO_FLEX",
+                    "SPACE_MONO",
+                    "SYNE",
+                    "VOLLKORN"
+                  ],
+                  "description": "Required. Specifies the body font."
+                },
+                "colorMode": {
+                  "type": "string",
+                  "enum": [
+                    "LIGHT",
+                    "DARK"
+                  ],
+                  "description": "Required. Specifies the mode of appearance of the design."
+                },
+                "colorVariant": {
+                  "type": "string",
+                  "enum": [
+                    "MONOCHROME",
+                    "NEUTRAL",
+                    "TONAL_SPOT",
+                    "VIBRANT",
+                    "EXPRESSIVE",
+                    "FIDELITY",
+                    "CONTENT",
+                    "RAINBOW",
+                    "FRUIT_SALAD"
+                  ],
+                  "description": "Optional. Specifies the variant of the dynamic color system."
+                },
+                "customColor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Required. Specifies a custom theme primary color, or a seed color for the dynamic color system (hex format, e.g., \"#ff0000\")."
+                },
+                "designMd": {
+                  "type": "string",
+                  "description": "Optional. Specifies a markdown file that describes the design system."
+                },
+                "headlineFont": {
+                  "type": "string",
+                  "enum": [
+                    "BE_VIETNAM_PRO",
+                    "EPILOGUE",
+                    "INTER",
+                    "LEXEND",
+                    "MANROPE",
+                    "NEWSREADER",
+                    "NOTO_SERIF",
+                    "PLUS_JAKARTA_SANS",
+                    "PUBLIC_SANS",
+                    "SPACE_GROTESK",
+                    "SPLINE_SANS",
+                    "WORK_SANS",
+                    "DOMINE",
+                    "LIBRE_CASLON_TEXT",
+                    "EB_GARAMOND",
+                    "LITERATA",
+                    "SOURCE_SERIF_4",
+                    "SOURCE_SERIF_FOUR",
+                    "MONTSERRAT",
+                    "METROPHOBIC",
+                    "METROPOLIS",
+                    "SOURCE_SANS_3",
+                    "SOURCE_SANS_THREE",
+                    "NUNITO_SANS",
+                    "ARIMO",
+                    "HANKEN_GROTESK",
+                    "RUBIK",
+                    "GEIST",
+                    "DM_SANS",
+                    "IBM_PLEX_SANS",
+                    "SORA",
+                    "ANYBODY",
+                    "ANTON",
+                    "ARCHIVO_NARROW",
+                    "ATKINSON_HYPERLEGIBLE_NEXT",
+                    "BARLOW_CONDENSED",
+                    "BEBAS_NEUE",
+                    "BODONI_MODA",
+                    "BRICOLAGE_GROTESQUE",
+                    "CHIVO",
+                    "CLIMATE_CRISIS",
+                    "COMFORTAA",
+                    "COURIER_PRIME",
+                    "FIRA_SANS",
+                    "GOOGLE_SANS",
+                    "GOOGLE_SANS_CODE",
+                    "GOOGLE_SANS_FLEX",
+                    "GOOGLE_SANS_MONO",
+                    "GOOGLE_SANS_TEXT",
+                    "IBM_PLEX_SERIF",
+                    "JETBRAINS_MONO",
+                    "KARLA",
+                    "LIBRE_FRANKLIN",
+                    "MERRIWEATHER",
+                    "NOTO_SANS",
+                    "OPEN_SANS",
+                    "OSWALD",
+                    "OUTFIT",
+                    "PLAYFAIR_DISPLAY",
+                    "POIRET_ONE",
+                    "QUESTRIAL",
+                    "QUICKSAND",
+                    "RALEWAY",
+                    "ROBOTO_FLEX",
+                    "SPACE_MONO",
+                    "SYNE",
+                    "VOLLKORN"
+                  ],
+                  "description": "Required. Specifies the headline font."
+                },
+                "labelFont": {
+                  "type": "string",
+                  "enum": [
+                    "BE_VIETNAM_PRO",
+                    "EPILOGUE",
+                    "INTER",
+                    "LEXEND",
+                    "MANROPE",
+                    "NEWSREADER",
+                    "NOTO_SERIF",
+                    "PLUS_JAKARTA_SANS",
+                    "PUBLIC_SANS",
+                    "SPACE_GROTESK",
+                    "SPLINE_SANS",
+                    "WORK_SANS",
+                    "DOMINE",
+                    "LIBRE_CASLON_TEXT",
+                    "EB_GARAMOND",
+                    "LITERATA",
+                    "SOURCE_SERIF_4",
+                    "SOURCE_SERIF_FOUR",
+                    "MONTSERRAT",
+                    "METROPHOBIC",
+                    "METROPOLIS",
+                    "SOURCE_SANS_3",
+                    "SOURCE_SANS_THREE",
+                    "NUNITO_SANS",
+                    "ARIMO",
+                    "HANKEN_GROTESK",
+                    "RUBIK",
+                    "GEIST",
+                    "DM_SANS",
+                    "IBM_PLEX_SANS",
+                    "SORA",
+                    "ANYBODY",
+                    "ANTON",
+                    "ARCHIVO_NARROW",
+                    "ATKINSON_HYPERLEGIBLE_NEXT",
+                    "BARLOW_CONDENSED",
+                    "BEBAS_NEUE",
+                    "BODONI_MODA",
+                    "BRICOLAGE_GROTESQUE",
+                    "CHIVO",
+                    "CLIMATE_CRISIS",
+                    "COMFORTAA",
+                    "COURIER_PRIME",
+                    "FIRA_SANS",
+                    "GOOGLE_SANS",
+                    "GOOGLE_SANS_CODE",
+                    "GOOGLE_SANS_FLEX",
+                    "GOOGLE_SANS_MONO",
+                    "GOOGLE_SANS_TEXT",
+                    "IBM_PLEX_SERIF",
+                    "JETBRAINS_MONO",
+                    "KARLA",
+                    "LIBRE_FRANKLIN",
+                    "MERRIWEATHER",
+                    "NOTO_SANS",
+                    "OPEN_SANS",
+                    "OSWALD",
+                    "OUTFIT",
+                    "PLAYFAIR_DISPLAY",
+                    "POIRET_ONE",
+                    "QUESTRIAL",
+                    "QUICKSAND",
+                    "RALEWAY",
+                    "ROBOTO_FLEX",
+                    "SPACE_MONO",
+                    "SYNE",
+                    "VOLLKORN"
+                  ],
+                  "description": "Optional. Specifies the label font."
+                },
+                "overrideNeutralColor": {
+                  "type": "string",
+                  "description": "Optional. Overrides the neutral color for the dynamic color system (hex format, e.g., \"#ffffff\")."
+                },
+                "overridePrimaryColor": {
+                  "type": "string",
+                  "description": "Optional. Overrides the primary color for the dynamic color system (hex format, e.g., \"#ff0000\")."
+                },
+                "overrideSecondaryColor": {
+                  "type": "string",
+                  "description": "Optional. Overrides the secondary color for the dynamic color system (hex format, e.g., \"#00ff00\")."
+                },
+                "overrideTertiaryColor": {
+                  "type": "string",
+                  "description": "Optional. Overrides the tertiary color for the dynamic color system (hex format, e.g., \"#0000ff\")."
+                },
+                "roundness": {
+                  "type": "string",
+                  "enum": [
+                    "ROUND_TWO",
+                    "ROUND_FOUR",
+                    "ROUND_EIGHT",
+                    "ROUND_TWELVE",
+                    "ROUND_FULL"
+                  ],
+                  "description": "Required. Specifies the roundness of the design. Supported values are: \"ROUND_FOUR\", \"ROUND_EIGHT\", and \"ROUND_TWELVE\", and \"ROUND_FULL\"."
+                },
+                "spacing": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "Optional. Spacing units for the design system. Maps spacing names to their values."
+                },
+                "typography": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "fontFamily": {
+                        "type": "string",
+                        "description": "Optional. The CSS font-family value (e.g., \"Manrope\", \"Inter\")."
+                      },
+                      "fontSize": {
+                        "type": "string",
+                        "description": "Optional. The CSS font-size value (e.g., \"32px\", \"1rem\")."
+                      },
+                      "fontWeight": {
+                        "type": "string",
+                        "description": "Optional. The CSS font-weight value (e.g., \"400\", \"700\")."
+                      },
+                      "letterSpacing": {
+                        "type": "string",
+                        "description": "Optional. The CSS letter-spacing value (e.g., \"0px\", \"-0.02em\")."
+                      },
+                      "lineHeight": {
+                        "type": "string",
+                        "description": "Optional. The CSS line-height value (e.g., \"1.5\", \"40px\")."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "A typography style token in a design system, defining the visual properties for a single text level (e.g. \"display-lg\", \"body-md\")."
+                  },
+                  "description": "Optional. Typography scale for the design system. Maps level names (e.g. \"display-lg\", \"body-md\") to their Typography token."
+                }
+              },
+              "required": [
+                "bodyFont",
+                "colorMode",
+                "customColor",
+                "headlineFont",
+                "roundness"
+              ],
+              "additionalProperties": false,
+              "description": "Required. Specifies the theme of the design system."
+            }
+          },
+          "required": [
+            "displayName",
+            "theme"
+          ],
+          "additionalProperties": false,
+          "description": "Required. The design system to create."
+        }
+      },
+      "required": [
+        "designSystem"
+      ],
+      "additionalProperties": false
+    },
+    "dryRun": {
+      "description": "Validate and preview the request without sending it.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "resource",
+    "body"
+  ],
+  "additionalProperties": false,
+  "title": "create design-system payload schema",
+  "description": "Payload for 'stitch create design-system'. Sends Stitch MCP tool create_design_system."
+}
