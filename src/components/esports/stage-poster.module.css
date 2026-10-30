@@ -1,0 +1,55 @@
+/* Stage field poster: same paper, accent bar and footer as the points table poster. */
+.poster { display:flex; flex-direction:column; }
+
+.banner { margin-top:2px; }
+.banner strong { font:400 46px/1 var(--font-esports-default-display),sans-serif; letter-spacing:.01em; }
+.banner > span { font:400 18px/1.2 var(--font-esports-default),sans-serif; text-transform:uppercase; letter-spacing:.05em; }
+
+.meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.meta span { padding:7px 11px; border:1px dashed var(--es-soft-line); color:var(--es-muted); font:400 15px/1.2 var(--font-esports-default),sans-serif; text-transform:uppercase; letter-spacing:.04em; }
+
+.field { display:grid; gap:14px; margin-top:18px; flex:1; min-height:0; grid-auto-rows:minmax(0,1fr); align-content:stretch; }
+.field[data-field-size=small] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.field[data-field-size=medium] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.field[data-field-size=large] { grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.field[data-field-size=xlarge] { grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+
+.card { position:relative; display:flex; flex-direction:column; justify-content:center; gap:10px; min-width:0; padding:14px; border:1px dashed var(--es-soft-line); background-color:var(--es-surface-raised); background-image:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 10%,transparent) 0%,color-mix(in srgb,var(--es-accent) 6%,transparent) 30%,color-mix(in srgb,var(--es-accent) 2%,transparent) 60%,transparent 90%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--es-accent) 3%,transparent),transparent 70%); }
+.cardTop { display:flex; align-items:center; gap:10px; min-width:0; padding-right:26px; }
+.cardBottom { display:grid; gap:4px; min-width:0; }
+.cardLogo { box-sizing:border-box; display:flex; align-items:center; justify-content:center; flex:none; width:80px; height:80px; padding:6px; overflow:hidden; border:1px dashed var(--es-soft-line); background:var(--es-surface); color:var(--es-muted); font:400 22px/1 var(--font-esports-default-display),sans-serif; }
+.cardLogo img { display:block; width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain; }
+.cardCode { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--es-ink); font:400 36px/1 var(--font-esports-default-display),sans-serif; letter-spacing:.01em; }
+.cardFlag { position:absolute; top:10px; right:10px; display:flex; align-items:center; }
+.cardFlag img { display:block; width:24px; height:18px; }
+.cardTeamName { min-width:0; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere; color:var(--es-ink); font-size:19px; line-height:1.22; }
+.cardGroup { text-transform:uppercase; letter-spacing:.08em; color:var(--es-muted); font-size:13px; line-height:1.3; }
+
+.field[data-field-size=small] .card { padding:20px; gap:12px; }
+.field[data-field-size=small] .cardTop { gap:14px; padding-right:38px; }
+.field[data-field-size=small] .cardLogo { width:84px; height:84px; padding:8px; font-size:24px; }
+.field[data-field-size=small] .cardFlag { top:12px; right:12px; }
+.field[data-field-size=small] .cardFlag img { width:30px; height:22px; }
+.field[data-field-size=small] .cardCode { font-size:46px; }
+.field[data-field-size=small] .cardTeamName { font-size:24px; }
+.field[data-field-size=small] .cardGroup { font-size:14px; }
+
+.field[data-field-size=large] .card { padding:11px; gap:8px; }
+.field[data-field-size=large] .cardTop { gap:8px; padding-right:22px; }
+.field[data-field-size=large] .cardLogo { width:60px; height:60px; padding:5px; font-size:18px; }
+.field[data-field-size=large] .cardFlag { top:8px; right:8px; }
+.field[data-field-size=large] .cardFlag img { width:19px; height:14px; }
+.field[data-field-size=large] .cardCode { font-size:30px; }
+.field[data-field-size=large] .cardTeamName { font-size:16.5px; }
+.field[data-field-size=large] .cardGroup { font-size:12px; }
+
+.field[data-field-size=xlarge] .card { padding:8px; gap:6px; }
+.field[data-field-size=xlarge] .cardTop { gap:6px; padding-right:18px; }
+.field[data-field-size=xlarge] .cardLogo { width:40px; height:40px; padding:3px; font-size:14px; }
+.field[data-field-size=xlarge] .cardFlag { top:6px; right:6px; }
+.field[data-field-size=xlarge] .cardFlag img { width:16px; height:12px; }
+.field[data-field-size=xlarge] .cardCode { font-size:21px; }
+.field[data-field-size=xlarge] .cardTeamName { font-size:13.5px; }
+.field[data-field-size=xlarge] .cardGroup { font-size:10.5px; }
+
+.empty { margin:auto; color:var(--es-muted); font:400 26px/1.3 var(--font-esports-default-display),sans-serif; text-transform:uppercase; letter-spacing:.04em; }
