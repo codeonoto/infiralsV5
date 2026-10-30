@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import g from "./guide-article.module.css";
 
-type Entry = { id: string; title: string; shortTitle?: string };
+type Entry = { id: string; title: string; shortTitle?: string; briefTitle?: string };
 
 export function activeContentsIndex(tops: number[], anchor = 135) {
   let index = -1;
@@ -78,7 +78,7 @@ export function GuideContents({ entries, className = "" }: { entries: Entry[]; c
       <div className={g.contentsTrack} ref={track} data-progress="0.000">
         <span className={g.contentsRail} aria-hidden="true"><span className={g.contentsProgress} /></span>
         <span className={g.contentsMarker} data-active={!!active} aria-hidden="true" />
-        <ol>{entries.map(entry => <li key={entry.id}><a href={`#${entry.id}`} data-compact={entry.shortTitle ? "true" : undefined} title={entry.shortTitle ? entry.title : undefined} aria-label={entry.shortTitle ? entry.title : undefined} aria-current={active === entry.id ? "location" : undefined}>{entry.shortTitle ?? entry.title}</a></li>)}</ol>
+        <ol>{entries.map(entry => { const label = entry.shortTitle ?? entry.briefTitle; return <li key={entry.id}><a href={`#${entry.id}`} data-compact={entry.shortTitle ? "true" : undefined} data-brief={entry.briefTitle ? "true" : undefined} title={label ? entry.title : undefined} aria-label={label ? entry.title : undefined} aria-current={active === entry.id ? "location" : undefined}>{label ?? entry.title}</a></li>; })}</ol>
       </div>
     </nav>
   </details>;

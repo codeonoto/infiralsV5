@@ -29,7 +29,7 @@
 .next { background:#fffffff5; }
 @media(max-width:1279px) { .treeScene { width:200px; left:-130px; }.moonScene { width:190px; right:-110px; }.reading::before { background:linear-gradient(90deg,transparent,#fff 14%,#fff 86%,transparent); } }
 @media(max-width:1023px) { .treeScene { width:180px; left:-145px; top:180px; }.moonScene { width:160px; right:-125px; top:1200px; }.lowerScene { height:280px; }.reading::before { inset:0 18px 35px; background:#fff; }.toc,.next { background:#fff; } }
-.reading { display:grid; grid-template-columns:180px minmax(0,700px) 230px; gap:32px; align-items:start; max-width:1270px; margin:auto; padding:0 32px 110px; }
+.reading { display:grid; grid-template-columns:215px minmax(0,700px) 230px; gap:32px; align-items:start; max-width:1290px; margin:auto; padding:0 32px 110px; }
 .header { grid-column:2; grid-row:1; position:relative; margin-top:0; padding:40px 0 32px; }
 .breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:var(--guide-muted); font-size:12px; line-height:1.6; margin-bottom:22px; }
 .breadcrumb a { text-decoration:none; }.breadcrumb a:hover { text-decoration:underline; }
@@ -116,9 +116,11 @@
 .guide .body .control:disabled { background:#edf0ec; border-color:#dce3d9; color:#7b857e; cursor:not-allowed; }
 @media(max-width:600px) { .buttonGrid { grid-template-columns:1fr; gap:24px; } }
 @media(min-width:1600px) { .hero { height:470px; }.reading { max-width:1334px; column-gap:48px; } }
-@media(min-width:1024px) and (max-width:1279px) { .reading { grid-template-columns:170px minmax(0,700px); gap:28px; max-width:1020px; }.header,.body { grid-column:2; }.next { grid-column:2; grid-row:3; position:static; margin-top:0; max-height:none; overflow:visible; display:grid; grid-template-columns:1fr 1fr; gap:24px; }.railArt { display:none; } }
+@media(min-width:1024px) and (max-width:1279px) { .reading { grid-template-columns:195px minmax(0,700px); gap:28px; max-width:1040px; }.header,.body { grid-column:2; }.next { grid-column:2; grid-row:3; position:static; margin-top:0; max-height:none; overflow:visible; display:grid; grid-template-columns:1fr 1fr; gap:24px; }.railArt { display:none; } }
 @media(max-width:1023px) { .hero { height:300px; }.reading { display:flex; flex-direction:column; max-width:780px; gap:0; padding:0 28px 80px; }.header { padding-top:30px; }.toc { position:static; width:100%; max-height:none; padding:0; margin:0 0 28px; border-bottom:1px solid #dce4db; }.toc summary { padding:16px 0; }.toc summary::after { content:"+"; float:right; font-size:18px; }.toc[open] summary::after { content:"−"; }.contentsTrack { margin-bottom:22px; }.body { width:100%; }.next { position:static; max-height:none; overflow:visible; width:100%; border-top:1px solid #dce4db; padding-top:32px; margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:26px; }.railArt { display:none; } }
 @media(max-width:600px) { .hero { height:260px; }.hero img { object-position:50% 50%; }.reading { padding-inline:24px; padding-bottom:70px; }.header { padding:28px 0 20px; }.breadcrumb { font-size:11px; margin-bottom:16px; gap:6px; }.guide.guide h1 { font-size:34px; line-height:1.18; }.lead { font-size:18px; line-height:1.65; }.meta { gap:16px 24px; font-size:11px; }.guide .body { font-size:17px; line-height:1.75; }.guide.guide .body h2 { font-size:25px; line-height:1.28; }.guide .body section { margin:38px 0; }.guide .body [class*="disclosure"] { padding:16px; font-size:13px; }.overview { padding:24px 20px 0; }.overview p { font-size:16px; }.overview img { margin-top:10px; }.next { display:block; }.nextCard { margin-bottom:30px; }.guide.guide .nextCard h3 { font-size:23px; }.series strong { font-size:14px; }.series small,.series ul,.series>p { font-size:12px; } }
 @media(prefers-reduced-motion:reduce) { :global(:root:not([data-motion="on"])) .guide *, :global(:root:not([data-motion="on"])) .guide *::before,:global(:root:not([data-motion="on"])) .guide *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
 .toc a[data-compact="true"] { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+/* Auto-shortened labels may use a second line, then clip so the rail never runs long. */
+.toc a[data-brief="true"] { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
