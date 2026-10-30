@@ -8,7 +8,7 @@ import {articleCompletion} from "./article-editor-model";
 
 export type PublishedArticle={article:EditorArticle;path:string;updatedAt:string;native?:{editor:EditorArticle;content?:import("../content/types").PublicArticle;blog?:import("@/content/blog").BlogPost}};
 export type ArticleWorkspace={version:1;revision:number;articles:EditorArticle[];topics:EditorTopic[];authors?:EditorAuthor[];published?:PublishedArticle[]};
-export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
+export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
 const empty=():ArticleWorkspace=>({version:1,revision:0,articles:[],topics:[]});
 export const workspaceDirectory=()=>{
   const configured=process.env.ARTICLE_WORKSPACE_DIRECTORY;
@@ -17,13 +17,18 @@ export const workspaceDirectory=()=>{
   return path.join(process.cwd(),".local","article-room");
 };
 export function validPublishedPath(value:unknown):value is string{return typeof value==="string"&&/^\/(blog\/[a-z0-9][a-z0-9-]{0,199}|(news|guides)\/[a-z0-9][a-z0-9-]{0,99}\/[a-z0-9][a-z0-9-]{0,199})$/.test(value);}
-export function articlePublishErrors(article:EditorArticle){
+/** Force publishing skips editorial completeness, never URL, date or storage protections. */
+export function articlePublishErrors(article:EditorArticle,force=false){
   const ready=articleCompletion(article),errors=articlePreviewErrors(article);
-  if(!ready.details||!ready.cover||!ready.sections||!article.banner?.alt.trim())errors.push("Complete the title, summary, author, topic, cover alt text and every section before publishing.");
+  if(!force&&!ready.review)errors.push("Complete the article details, cover, sections and review before publishing, or confirm force publish.");
   if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(article.topic))errors.push("Choose a valid topic.");
+  if(new Set(article.relatedIds).size!==article.relatedIds.length||article.relatedIds.includes(article.id))errors.push("Choose distinct related articles other than this article.");
   if(Date.parse(article.publishedAt+"+05:30")>Date.now()+60000)errors.push("Choose a publication time that has already arrived.");
   if(article.kind==="news"&&(!/^\d{4}-\d{2}-\d{2}$/.test(article.coverageDate)||!Number.isFinite(Date.parse(article.coverageDate))||new Date(article.coverageDate).toISOString().slice(0,10)!==article.coverageDate))errors.push("Choose a valid coverage date.");
-  const sections=(rows:EditorArticle["sections"])=>{for(const row of rows){if(row.image&&!row.image.alt.trim())errors.push("Add alt text to every section image.");sections(row.children);}};sections(article.sections);
+  if(!force){
+    const sections=(rows:EditorArticle["sections"])=>{for(const row of rows){if(row.image&&!row.image.alt.trim())errors.push("Add alt text to every section image.");sections(row.children);}};
+    sections(article.sections);
+  }
   return errors;
 }
 export function validWorkspaceTopic(value:unknown):value is EditorTopic{
@@ -42,7 +47,7 @@ export function validWorkspaceCommand(value:unknown):value is WorkspaceCommand{
   if(!Number.isSafeInteger(row.revision)||row.revision<0)return false;
   if(row.action==="author")return validWorkspaceAuthor(row.author);
   if(row.action==="article")return validPreviewArticle(row.article);
-  if(row.action==="publish")return validPreviewArticle(row.article)&&validPublishedPath(row.path)&&row.path.startsWith(`/${row.article.kind==="guide"?"guides":row.article.kind}/`)&&articlePublishErrors(row.article).length===0;
+  if(row.action==="publish")return (row.force===undefined||typeof row.force==="boolean")&&validPreviewArticle(row.article)&&validPublishedPath(row.path)&&row.path.startsWith(`/${row.article.kind==="guide"?"guides":row.article.kind}/`)&&articlePublishErrors(row.article,row.force===true).length===0;
   if(row.action==="topic")return validWorkspaceTopic(row.topic);
   if(row.action==="discard")return typeof row.id==="string"&&row.id.startsWith("local:")&&row.id.length<=150;
   return row.action==="import"&&Array.isArray(row.articles)&&row.articles.length<=200&&row.articles.every(validPreviewArticle)&&Array.isArray(row.topics)&&row.topics.length<=300&&row.topics.every(validWorkspaceTopic);
