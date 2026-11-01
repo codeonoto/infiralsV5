@@ -16,7 +16,7 @@
 .hero img { object-fit:cover; object-position:50% 48%; }
 .articleWorld { position:relative; isolation:isolate; background:#fff; }
 /* The reading surface owns this edge, independent of artwork aspect ratio. */
-.articleWorld::before { content:""; position:absolute; z-index:-1; left:0; right:0; bottom:calc(100% - 1px); height:49px; background:#fff; pointer-events:none; mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 25 C160 5 220 60 400 32 S650 7 800 30 S1110 58 1230 26 S1370 10 1440 30 V60 H0Z' fill='black'/%3E%3C/svg%3E"); mask-size:100% 100%; }
+.articleWorld::before { content:""; position:absolute; z-index:-1; left:0; right:0; bottom:calc(100% - 1px); height:49px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 25 C160 5 220 60 400 32 S650 7 800 30 S1110 58 1230 26 S1370 10 1440 30 V60 H0Z' fill='%23fff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; pointer-events:none; }
 .themeBackdrop { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; user-select:none; }
 .treeScene { position:absolute; top:60px; left:clamp(-145px,-8vw,-50px); width:clamp(230px,23vw,390px); height:auto; }
 .moonScene { position:absolute; top:150px; right:clamp(-130px,-7vw,-40px); width:clamp(230px,23vw,370px); height:auto; }
