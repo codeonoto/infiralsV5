@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {findSavedAuthor} from "@/lib/content/author-profile";
 
@@ -11,9 +11,14 @@ import {authorLabel,seedAuthor} from "@/lib/admin/article-editor-model";
 import {notify} from "@/components/ui/site-toaster";
 
 type Command=WorkspaceCommand extends infer C?C extends WorkspaceCommand?Omit<C,"revision">:never:never;
+export type WorkspaceIssue={message:string;tab?:string;sectionId?:string};
 async function responseWorkspace(response:Response):Promise<ArticleWorkspace>{
   const body=await response.json();
-  if(!response.ok)throw Error(body.error||"The article could not be saved.");
+  if(!response.ok){
+    const error=Error(body.error||"The article could not be saved.") as Error&{issues?:WorkspaceIssue[]};
+    if(Array.isArray(body.errors))error.issues=body.errors.filter((issue:unknown):issue is WorkspaceIssue=>!!issue&&typeof issue==="object"&&typeof (issue as WorkspaceIssue).message==="string");
+    throw error;
+  }
   if(body.version!==1||!Number.isSafeInteger(body.revision)||!Array.isArray(body.articles)||!Array.isArray(body.topics))throw Error("Invalid saved workspace.");
   return body;
 }
@@ -39,13 +44,13 @@ export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[]
     }
     void load();return()=>controller.abort();
   },[]);
-  async function write(command:Command){
+  async function write(command:Command,silent=false){
     if(!ready||busy.current)throw Error("Wait for the current save to finish.");
     busy.current=true;setSaving(true);
     try{
       const saved=await responseWorkspace(await fetch("/api/admin/articles/workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...command,revision:revision.current})}));
-      revision.current=saved.revision;setWorkspace(saved);setError("");notify.success(command.action==="publish"?"Published.":"Saved.");
-    }catch(error){const message=error instanceof Error?error.message:"The article could not be saved.";setError(message);notify.error(message);throw error;}
+      revision.current=saved.revision;setWorkspace(saved);setError("");if(!silent)notify.success(command.action==="publish"?"Published.":command.action==="delete"?"Article deleted.":"Saved.");
+    }catch(error){const message=error instanceof Error?error.message:"The article could not be saved.";setError(message);if(!silent)notify.error(message);throw error;}
     finally{busy.current=false;setSaving(false);}
   }
   const seeded=Array.from(new Set(articles.map(row=>row.author).filter(name=>name!=="Unassigned"))).map(seedAuthor);
@@ -53,5 +58,6 @@ export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[]
   const authors=Array.from(new Map([...baseAuthors,...workspace.authors??[]].map(row=>[row.id,row])).values());
   const projected=projectArticleWorkspace(articles,catalog,workspace);
   const records=projected.records.map(row=>{const author=findSavedAuthor(row.author,workspace.authors??[]);return author?{...row,publishedEditor:row.publishedEditor?{...row.publishedEditor,author:authorLabel(findSavedAuthor(row.publishedEditor.author,workspace.authors??[])??seedAuthor(row.publishedEditor.author))}:undefined,author:authorLabel(author),editor:row.editor?{...row.editor,author:authorLabel(author)}:row.editor}:row;});
-  return {...projected,records,authors,ready,saving,error,saveAuthor:(author:EditorAuthor)=>write({action:"author",author}),saveArticle:(article:EditorArticle)=>write({action:"article",article}),publishArticle:(article:EditorArticle,force=false)=>write({action:"publish",article,path:"",force}),saveTopic:(topic:EditorTopic)=>write({action:"topic",topic}),discard:(id:string)=>write({action:"discard",id})};
+  return {...projected,records,authors,ready,saving,error,saveAuthor:(author:EditorAuthor)=>write({action:"author",author}),saveArticle:(article:EditorArticle,silent=false)=>write({action:"article",article},silent),publishArticle:(article:EditorArticle,force=false)=>write({action:"publish",article,path:"",force}),saveTopic:(topic:EditorTopic)=>write({action:"topic",topic}),deleteArticle:(id:string)=>write({action:"delete",id}),discard:(id:string)=>write({action:"discard",id})};
 }
+

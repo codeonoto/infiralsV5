@@ -9,7 +9,7 @@ import {articleCompletion} from '../src/lib/admin/article-editor-model.ts';
 import {projectArticleWorkspace} from '../src/lib/admin/article-workspace-projection.ts';
 import {writeArticleWorkspace,readArticleWorkspace,validWorkspaceCommand,articlePublishErrors,workspaceDirectory} from '../src/lib/admin/article-workspace.ts';
 
-const complete=()=>({...newEditorArticle('news'),title:'Test publication',summary:'A verified test summary.',author:'Test author',topic:'games',publishedAt:'2026-10-01T10:00',coverageDate:'2026-10-01',banner:{src:'/images/creator-studio.webp',alt:'A recording setup',caption:'',credit:''},sections:[{id:'first',title:'First section',text:'Article body.',image:null,placement:'above',children:[]}]});
+const complete=()=>({...newEditorArticle('news'),title:'Test publication',summary:'A verified test summary.',author:'Test author',topic:'games',publishedAt:'2026-10-01T10:00',coverageDate:'2026-10-01',banner:{src:'/images/creator-studio.webp',alt:'A recording setup',caption:'',credit:''},sections:[{id:'first',title:'First section',text:'Article body.',image:null,placement:'above',children:[]}],sources:[{id:'source-1',title:'Example source',url:'https://example.com/source',publisher:'Example'}],relatedIds:['N-GAME-MW4-LAUNCH-20261022']});
 
 test('five-step progress survives reopen, draft edits, unchanged saves and republishing',async()=>{
  const directory=await mkdtemp(path.join(tmpdir(),'article-progress-'));
@@ -29,8 +29,10 @@ test('five-step progress survives reopen, draft edits, unchanged saves and repub
  }finally{await rm(directory,{recursive:true,force:true});}
 });
 
-test('review validates added links without requiring a preview or optional related articles',()=>{
+test('review requires a source and a related article, and validates added links',()=>{
  const article=complete();assert.equal(articleCompletion(article).review,true);
+ assert.equal(articleCompletion({...article,sources:[]}).review,false);
+ assert.equal(articleCompletion({...article,relatedIds:[]}).review,false);
  for(const url of ['','javascript:alert(1)','https://user:pass@example.com'])assert.equal(articleCompletion({...article,sources:[{id:'s',title:'Source',url,publisher:''}]}).review,false);
  assert.equal(articleCompletion({...article,sources:[{id:'s',title:'Source',url:'https://example.com/source',publisher:''}]}).review,true);
  assert.equal(articleCompletion({...article,relatedIds:[article.id]}).review,false);
@@ -101,7 +103,9 @@ test('force publishing keeps safe links, valid dates, valid topics and payload p
   assert.equal(validWorkspaceCommand({...command,path:'//evil.example/a'}),false);
   assert.equal(validWorkspaceCommand({...command,article:{...article,relatedIds:[article.id]}}),false);
   assert.equal(validWorkspaceCommand({...command,article:{...article,relatedIds:['other','other']}}),false);
-  assert.equal(validWorkspaceCommand({...command,article:{...article,banner:{...article.banner,alt:''}}}),true);
+  assert.equal(validWorkspaceCommand({...command,article:{...article,banner:{...article.banner,alt:''}}}),false);
+  assert.ok(articlePublishErrors({...article,banner:{...article.banner,alt:''}},true).some(issue=>issue.tab==='cover'));
+  assert.deepEqual(articlePublishErrors({...article,banner:null},true),[]);
 });
 
 test('production refuses a transient or relative storage directory',()=>{

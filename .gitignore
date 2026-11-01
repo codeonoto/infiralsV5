@@ -16,3 +16,6 @@ __pycache__/
 *.pyc
 .local/
 outputs/
+
+/video/
+/assets/esports-promo/

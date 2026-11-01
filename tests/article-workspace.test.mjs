@@ -1,10 +1,10 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {newEditorArticle} from '../src/lib/admin/article-editor-model.ts';
-import {readArticleWorkspace,writeArticleWorkspace,validWorkspaceCommand} from '../src/lib/admin/article-workspace.ts';
+import {applyWorkspaceCommand,readArticleWorkspace,writeArticleWorkspace,validWorkspaceCommand} from '../src/lib/admin/article-workspace.ts';
 import {projectArticleWorkspace} from '../src/lib/admin/article-workspace-projection.ts';
 
 test('author edits and photo framing survive reload and retain previous bylines',async()=>{
@@ -69,3 +69,16 @@ test('saved edits retain published routing and topic color overrides without mut
   assert.equal(base[0].title,'Original');
   assert.equal(projectArticleWorkspace(base,[],{articles:[base[0].editor],topics:[]}).records[0].pendingChanges,false);
 });
+
+test('delete removes a saved draft or published article and rejects unknown ids',()=>{
+  const editor={...newEditorArticle('news'),id:'local:delete-me',title:'Delete me'};
+  const current={version:1,revision:0,articles:[editor],topics:[],published:[{article:editor,path:'/news/games/delete-me',updatedAt:new Date().toISOString()}]};
+  assert.equal(validWorkspaceCommand({action:'delete',revision:0,id:editor.id}),true);
+  assert.equal(validWorkspaceCommand({action:'delete',revision:0,id:''}),false);
+  const next=applyWorkspaceCommand(current,{action:'delete',revision:0,id:editor.id});
+  assert.equal(next.articles.length,0);
+  assert.equal(next.published?.length??0,0);
+  assert.equal(next.revision,1);
+  assert.throws(()=>applyWorkspaceCommand(current,{action:'delete',revision:0,id:'missing'}),/ARTICLE_NOT_FOUND/);
+});
+

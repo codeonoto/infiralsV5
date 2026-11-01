@@ -36,13 +36,14 @@ test('preview validation rejects unsafe media and unbounded fields',()=>{
 });
 test('progress follows five field and publication steps',()=>{
  const draft=newEditorArticle();assert.equal(articleCompletion(draft).percent,0);
- Object.assign(draft,{title:'Title',summary:'Summary',topic:'minecraft',author:'Existing author',banner:{src:'/a.webp',alt:'Cover',caption:'',credit:''}});
+ Object.assign(draft,{title:'Title',summary:'Summary',topic:'minecraft',author:'Existing author',banner:{src:'/a.webp',alt:'Cover',caption:'',credit:''},sources:[{id:'source-1',title:'Source',url:'https://example.com/source',publisher:''}],relatedIds:['N-GAME-MW4-LAUNCH-20261022']});
  Object.assign(draft.sections[0],{title:'Section',text:'Text'});
  assert.equal(articleCompletion(draft).percent,80);
  assert.equal(articleCompletion(draft,structuredClone(draft)).percent,100);
  draft.banner.alt='';
- assert.equal(articleCompletion(draft,true).cover,true);
- assert.equal(articleCompletion(draft,true).review,false);
+ assert.equal(articleCompletion(draft).cover,false);
+ assert.equal(articleCompletion(draft).review,false);
+ assert.ok(articleCompletion(draft).issues.some(issue=>issue.key==='bannerAlt'));
  draft.banner=null;assert.equal(articleCompletion(draft).cover,false);
 });
 

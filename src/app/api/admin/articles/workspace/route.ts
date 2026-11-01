@@ -1,4 +1,5 @@
 import {normalizeArticleUploads} from "@/lib/admin/article-media";
+import {copyArticleTeamLogos} from "@/lib/admin/article-logo-copy";
 import {studioOriginAllowed} from "@/lib/esports/studio-origin";
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
@@ -31,22 +32,25 @@ export async function POST(request:Request){
   if(command?.action==="publish"&&validPreviewArticle(command.article)){
     try{
       const saved=await readArticleWorkspace(),base=articleRoomRecords(),original=base.find(row=>row.id===command.article!.id),previous=saved.published?.find(row=>row.article.id===command.article!.id);
-      if(original&&original.kind!==command.article!.kind)return reply({error:"Keep the type of an existing published article. Create a new article to use another type."},400);
-      const errors=articlePublishErrors(command.article,command.force===true);if(errors.length)return reply({error:errors[0]},400);
-      if(![...articleEditorCatalog().topics,...saved.topics].some(row=>row.id===command.article!.topic&&row.kind===command.article!.kind))return reply({error:"Save this topic before publishing the article."},400);
+      if(original&&original.kind!==command.article!.kind)return reply({error:"Keep the type of an existing published article. Create a new article to use another type.",errors:[{message:"Keep the type of an existing published article.",tab:"details"}]},400);
+      const errors=articlePublishErrors(command.article,command.force===true);
+      if(errors.length)return reply({error:errors[0].message,errors},400);
+      if(![...articleEditorCatalog().topics,...saved.topics].some(row=>row.id===command.article!.topic&&row.kind===command.article!.kind))return reply({error:"Save this topic before publishing the article.",errors:[{message:"Save this topic before publishing the article.",tab:"details"}]},400);
       const visible=new Set([...base.filter(row=>row.path).map(row=>row.id),...(saved.published??[]).map(row=>row.article.id)]);
-      if(command.article.relatedIds.some(id=>id===command.article!.id||!visible.has(id)))return reply({error:"Related articles must already be published."},400);
+      if(command.article.relatedIds.some(id=>id===command.article!.id||!visible.has(id)))return reply({error:"Related articles must already be published.",errors:[{message:"Related articles must already be published.",tab:"related"}]},400);
       const slug=command.article.title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,120)||"article";
       const suffix=command.article.id.replace(/[^a-z0-9]/gi,"").slice(-12).toLowerCase();
       command.path=previous?.path??original?.path??(command.article.kind==="blog"?`/blog/${slug}-${suffix}`:`/${command.article.kind==="guide"?"guides":"news"}/${command.article.topic}/${slug}-${suffix}`);
     }catch{return reply({error:"The publication could not be prepared. Check persistent article storage."},503);}
   }
   if(!validWorkspaceCommand(value))return reply({error:"Check the article fields before saving."},400);
-  try{return reply(await writeArticleWorkspace(await normalizeArticleUploads(value),undefined,identity.actor));}catch(error){
+  try{return reply(await writeArticleWorkspace(await copyArticleTeamLogos(await normalizeArticleUploads(value)),undefined,identity.actor));}catch(error){
     if(error instanceof Error&&error.message==="AUTHOR_CONFLICT")return reply({error:"This name or gamertag belongs to another saved author."},409);
     if(error instanceof Error&&error.message==="REVISION_CONFLICT")return reply({error:"Another tab saved changes. Reload the Article Room before saving again."},409);
     if(error instanceof Error&&error.message==="WORKSPACE_FULL")return reply({error:"Article storage is full. Use smaller images or remove unused drafts."},413);
     if(error instanceof Error&&["PATH_CONFLICT","PUBLISHED_DISCARD"].includes(error.message))return reply({error:"Published article URLs are protected."},409);
+    if(error instanceof Error&&error.message==="ARTICLE_NOT_FOUND")return reply({error:"This article no longer exists. Refresh the room."},404);
     return reply({error:"The article could not be saved. Try again."},500);
   }
 }
+

@@ -7,6 +7,7 @@ const identityURL=moduleURL('export const identity={actor:"test-owner",role:"own
 const stubs={
   '@/lib/esports/admin-page-access':identityURL,
   '@/lib/admin/article-media':moduleURL('export const normalizeArticleUploads=()=>{throw Error("Unexpected write");};'),
+  '@/lib/admin/article-logo-copy':moduleURL('export const copyArticleTeamLogos=value=>Promise.resolve(value);'),
   '@/lib/admin/article-workspace':moduleURL('export const readArticleWorkspace=()=>({});export const writeArticleWorkspace=()=>{throw Error("Unexpected write");};export const validWorkspaceCommand=()=>false;export const articlePublishErrors=()=>[];'),
   '@/lib/admin/article-room':moduleURL('export const articleRoomRecords=()=>[];export const articleEditorCatalog=()=>({topics:[]});'),
   '@/lib/admin/article-preview-store':moduleURL('export const validPreviewArticle=()=>false;export const articlePreviewErrors=()=>[];export const saveArticlePreview=()=>{throw Error("Unexpected preview");};'),

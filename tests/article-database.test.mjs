@@ -20,7 +20,7 @@ test('article DB enforces editor roles, isolated drafts, immutable publication U
     await db.query(await fs.readFile('supabase/migrations/20261029160000_article_room.sql','utf8'));
     await db.query('insert into esports_studio.members values($1,$2),($3,$4),($5,$6)',[owner,'owner',editor,'article_editor',wrong,'game_editor']);
     repo=new ArticleRepository(url);
-    const article={...newEditorArticle('news'),topic:'games',author:'Test',title:'Public version',summary:'Summary',publishedAt:'2026-10-01T10:00',coverageDate:'2026-10-01',banner:{src:'/images/test.webp',alt:'Test image',caption:'',credit:''},sections:[{id:'section',title:'Section',text:'Body',image:null,placement:'above',children:[]}]};
+    const article={...newEditorArticle('news'),topic:'games',author:'Test',title:'Public version',summary:'Summary',publishedAt:'2026-10-01T10:00',coverageDate:'2026-10-01',banner:{src:'/images/test.webp',alt:'Test image',caption:'',credit:''},sections:[{id:'section',title:'Section',text:'Body',image:null,placement:'above',children:[]}],sources:[{id:'source-1',title:'Test source',url:'https://example.com/source',publisher:'Example'}],relatedIds:['N-GAME-MW4-LAUNCH-20261022']};
     await assert.rejects(repo.write(wrong,{action:'article',article,revision:0}),/FORBIDDEN/);
     await repo.write(editor,{action:'publish',article,path:'/news/games/db-test',revision:0});
     await repo.write(owner,{action:'article',article:{...article,title:'Private version'},revision:1});

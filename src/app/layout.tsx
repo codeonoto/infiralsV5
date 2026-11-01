@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     other: { "msvalidate.01": "993F8E01450D9EF809CEB77A5F482ACF" },
   },
   title: { default: "INFIRALS | Gaming Community, Creators & Esports in India", template: "%s | INFIRALS" },
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   // Next's file conventions also expose favicon.ico, icon.png and apple-icon.png.
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }, { url: "/assets/brand/infirals-icon.png", type: "image/png", sizes: "512x512" }],

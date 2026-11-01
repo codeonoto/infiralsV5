@@ -2,6 +2,8 @@ import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {studioOriginAllowed} from "@/lib/esports/studio-origin";
 import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
 import {saveArticlePreview,validPreviewArticle,articlePreviewErrors} from "@/lib/admin/article-preview-store";
+import {copyArticleTeamLogos} from "@/lib/admin/article-logo-copy";
+import type {EditorArticle} from "@/lib/admin/article-editor-model";
 
 export async function POST(request:Request){
   const identity=await requireAdminIdentity();
@@ -19,7 +21,8 @@ export async function POST(request:Request){
     if(!validPreviewArticle(article))return Response.json({error:"Check your article fields and images before previewing."},{status:400});
     const errors=articlePreviewErrors(article);
     if(errors.length)return Response.json({error:errors.join(" ")},{status:400});
-    const token=saveArticlePreview(identity.actor,article);
+    const normalized=await copyArticleTeamLogos(article);
+    const token=saveArticlePreview(identity.actor,normalized as EditorArticle);
     return Response.json({url:`/article-preview/${token}`},{headers:{"Cache-Control":"private, no-store"}});
   }catch{return Response.json({error:"The preview could not be prepared. Try again."},{status:400});}
 }

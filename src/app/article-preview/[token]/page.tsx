@@ -6,6 +6,8 @@ import {notFound} from "next/navigation";
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
 import {readArticlePreview} from "@/lib/admin/article-preview-store";
+import {relatedBlockIds} from "@/lib/admin/article-editor-model";
+import {relatedCardsFor} from "@/lib/content/published-workspace";
 import {PublicArticlePreview} from "@/components/admin/article-editor/public-preview";
 
 export const dynamic="force-dynamic";
@@ -17,7 +19,9 @@ export default async function Page({params}:{params:Promise<{token:string}>}){
   if(!article)notFound();
   if(articlePreviewErrors(article).length)return <main><h1>Preview needs an update</h1><p>Reopen the editor and check the publication date and source links.</p></main>;
   const saved=await readArticleWorkspace();
-  const topicLabel=saved?.topics.find(topic=>topic.kind===article.kind&&topic.id===article.topic)?.label;
+  const topicLabel=saved.topics?.find(topic=>topic.kind===article.kind&&topic.id===article.topic)?.label;
   const authors=await readPublicAuthors([article.author]);
-  return <PublicArticlePreview draft={{...article,author:authors.names[0]}} authorProfiles={authors.profiles} topicLabel={topicLabel}/>;
+  const relatedCards=relatedCardsFor(article.relatedIds,saved);
+  const relatedBlocks=relatedCardsFor(relatedBlockIds(article.sections),saved);
+  return <PublicArticlePreview draft={{...article,author:authors.names[0]}} authorProfiles={authors.profiles} topicLabel={topicLabel} relatedCards={relatedCards} relatedBlocks={relatedBlocks}/>;
 }

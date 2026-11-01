@@ -35,10 +35,13 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-profile-p4/types/**/*.ts",
-    ".next-profile-p4/dev/types/**/*.ts"
+    ".next-profile-p4/dev/types/**/*.ts",
+    ".next-profile-p6/types/**/*.ts",
+    ".next-profile-p6/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "output"
+    "output",
+    "outputs"
   ]
 }

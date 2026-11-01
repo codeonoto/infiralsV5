@@ -28,7 +28,7 @@ export class ArticleRepository{
     const ids=command.action==='import'?next.articles.map(a=>a.id):['article','publish'].includes(command.action)?[command.article.id]:[];
     for(const id of ids){const draft=next.articles.find(a=>a.id===id),published=next.published?.find(r=>r.article.id===id)??null;
       await db.query('insert into article_room.articles(id,draft,published) values($1,$2,$3) on conflict(id) do update set draft=excluded.draft,published=excluded.published',[id,JSON.stringify(draft),published?JSON.stringify(published):null]);}
-    if(command.action==='discard')await db.query('delete from article_room.articles where id=$1',[command.id]);
+    if(command.action==='discard'||command.action==='delete')await db.query('delete from article_room.articles where id=$1',[command.id]);
     await db.query('update article_room.settings set revision=$1,topics=$2,authors=$3 where id=1',[next.revision,JSON.stringify(next.topics),JSON.stringify(next.authors??[])]);
     await db.query('insert into article_room.audit(revision,actor,action,article_id) values($1,$2,$3,$4)',[next.revision,actor,command.action,command.article?.id??command.id??null]);
     return next;

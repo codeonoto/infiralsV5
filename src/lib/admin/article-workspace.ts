@@ -2,13 +2,15 @@ import {mkdir,readFile,writeFile,rename,unlink,stat,rmdir} from "node:fs/promise
 import path from "node:path";
 import {randomUUID} from "node:crypto";
 import type {EditorArticle,EditorTopic,EditorAuthor} from "./article-editor-model";
-import {authorLabel,authorIdentityKeys} from "./article-editor-model";
-import {validPreviewArticle,validImage,articlePreviewErrors} from "./article-preview-store";
+import {authorLabel,authorIdentityKeys,sectionImages} from "./article-editor-model";
+import {validPreviewArticle,validImage,articlePreviewErrors,} from "./article-preview-store";
 import {articleCompletion} from "./article-editor-model";
+import {validSource} from "./article-editor-model";
 
 export type PublishedArticle={article:EditorArticle;path:string;updatedAt:string;native?:{editor:EditorArticle;content?:import("../content/types").PublicArticle;blog?:import("@/content/blog").BlogPost}};
 export type ArticleWorkspace={version:1;revision:number;articles:EditorArticle[];topics:EditorTopic[];authors?:EditorAuthor[];published?:PublishedArticle[]};
-export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
+export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"delete";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
+export type PublishIssue={message:string;tab:"details"|"cover"|"sections"|"sources"|"related"|"publish";sectionId?:string};
 const empty=():ArticleWorkspace=>({version:1,revision:0,articles:[],topics:[]});
 export const workspaceDirectory=()=>{
   const configured=process.env.ARTICLE_WORKSPACE_DIRECTORY;
@@ -17,19 +19,28 @@ export const workspaceDirectory=()=>{
   return path.join(process.cwd(),".local","article-room");
 };
 export function validPublishedPath(value:unknown):value is string{return typeof value==="string"&&/^\/(blog\/[a-z0-9][a-z0-9-]{0,199}|(news|guides)\/[a-z0-9][a-z0-9-]{0,99}\/[a-z0-9][a-z0-9-]{0,199})$/.test(value);}
-/** Force publishing skips editorial completeness, never URL, date or storage protections. */
-export function articlePublishErrors(article:EditorArticle,force=false){
-  const ready=articleCompletion(article),errors=articlePreviewErrors(article);
-  if(!force&&!ready.review)errors.push("Complete the article details, cover, sections and review before publishing, or confirm force publish.");
-  if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(article.topic))errors.push("Choose a valid topic.");
-  if(new Set(article.relatedIds).size!==article.relatedIds.length||article.relatedIds.includes(article.id))errors.push("Choose distinct related articles other than this article.");
-  if(Date.parse(article.publishedAt+"+05:30")>Date.now()+60000)errors.push("Choose a publication time that has already arrived.");
-  if(article.kind==="news"&&(!/^\d{4}-\d{2}-\d{2}$/.test(article.coverageDate)||!Number.isFinite(Date.parse(article.coverageDate))||new Date(article.coverageDate).toISOString().slice(0,10)!==article.coverageDate))errors.push("Choose a valid coverage date.");
-  if(!force){
-    const sections=(rows:EditorArticle["sections"])=>{for(const row of rows){if(row.image&&!row.image.alt.trim())errors.push("Add alt text to every section image.");sections(row.children);}};
-    sections(article.sections);
-  }
-  return errors;
+/**
+ * Everything that must be fixed before publication, with the editor tab that owns it.
+ * Force publishing skips editorial completeness, but image alt text is always required
+ * (owner decision: accessibility and search value are not optional).
+ */
+export function articlePublishErrors(article:EditorArticle,force=false):PublishIssue[]{
+  const issues:PublishIssue[]=[];
+  const add=(message:string,tab:PublishIssue["tab"],sectionId?:string)=>{if(!issues.some(issue=>issue.message===message))issues.push({message,tab,sectionId});};
+  for(const message of articlePreviewErrors(article))add(message,"publish");
+  if(!/^[a-z0-9][a-z0-9-]{0,99}$/.test(article.topic))add("Choose a valid topic.","details");
+  if(new Set(article.relatedIds).size!==article.relatedIds.length||article.relatedIds.includes(article.id))add("Choose distinct related articles other than this article.","related");
+  if(Date.parse(article.publishedAt+"+05:30")>Date.now()+60000)add("Choose a publication time that has already arrived.","details");
+  if(article.kind==="news"&&(!/^\d{4}-\d{2}-\d{2}$/.test(article.coverageDate)||!Number.isFinite(Date.parse(article.coverageDate))||new Date(article.coverageDate).toISOString().slice(0,10)!==article.coverageDate))add("Choose a valid coverage date.","details");
+  if(!force)for(const issue of articleCompletion(article).issues)add(issue.label,issue.tab,issue.sectionId);
+  if(article.banner&&!article.banner.alt.trim())add("Add alt text for the cover image.","cover");
+  const walk=(rows:EditorArticle["sections"])=>{for(const row of rows){
+    if(sectionImages(row).some(image=>!image.alt.trim()))add(`Add alt text to every image in "${row.title.trim()||"a section"}".`,"sections",row.id);
+    walk(row.children);
+  }};
+  walk(article.sections);
+  article.sources.forEach((source,index)=>{if(!validSource(source))add(`Fix source ${index+1}: add a title and a complete http(s) URL.`,"sources");});
+  return issues;
 }
 export function validWorkspaceTopic(value:unknown):value is EditorTopic{
   if(!value||typeof value!=="object")return false;
@@ -50,6 +61,7 @@ export function validWorkspaceCommand(value:unknown):value is WorkspaceCommand{
   if(row.action==="publish")return (row.force===undefined||typeof row.force==="boolean")&&validPreviewArticle(row.article)&&validPublishedPath(row.path)&&row.path.startsWith(`/${row.article.kind==="guide"?"guides":row.article.kind}/`)&&articlePublishErrors(row.article,row.force===true).length===0;
   if(row.action==="topic")return validWorkspaceTopic(row.topic);
   if(row.action==="discard")return typeof row.id==="string"&&row.id.startsWith("local:")&&row.id.length<=150;
+  if(row.action==="delete")return typeof row.id==="string"&&row.id.length>0&&row.id.length<=150;
   return row.action==="import"&&Array.isArray(row.articles)&&row.articles.length<=200&&row.articles.every(validPreviewArticle)&&Array.isArray(row.topics)&&row.topics.length<=300&&row.topics.every(validWorkspaceTopic);
 }
 export async function readArticleWorkspace(directory?:string):Promise<ArticleWorkspace>{
@@ -106,6 +118,11 @@ export function applyWorkspaceCommand(current:ArticleWorkspace,command:Workspace
     }
     if(command.action==="topic")topics=[command.topic,...topics.filter(row=>row.id!==command.topic.id||row.kind!==command.topic.kind)];
     if(command.action==="discard")articles=articles.filter(row=>row.id!==command.id);
+    if(command.action==="delete"){
+      if(!articles.some(row=>row.id===command.id)&&!published.some(row=>row.article.id===command.id))throw Error("ARTICLE_NOT_FOUND");
+      articles=articles.filter(row=>row.id!==command.id);
+      published=published.filter(row=>row.article.id!==command.id);
+    }
     if(command.action==="import"){
       if(current.revision!==0)throw Error("REVISION_CONFLICT");
       articles=Array.from(new Map(command.articles.map(row=>[row.id,row])).values());
@@ -116,3 +133,4 @@ export function applyWorkspaceCommand(current:ArticleWorkspace,command:Workspace
     if(Buffer.byteLength(body)>50*1024*1024)throw Error("WORKSPACE_FULL");
   return next;
 }
+
