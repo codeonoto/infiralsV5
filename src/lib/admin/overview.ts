@@ -6,7 +6,8 @@ import os from "node:os";
 import {createClient} from "@supabase/supabase-js";
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {studioRepository} from "@/lib/esports/studio-server";
-import {managesAllGames} from "@/lib/esports/studio-permissions.mjs";
+import {notFound} from "next/navigation";
+import {managesAllGames,canOpenDashboard} from "@/lib/esports/studio-permissions.mjs";
 import {esportsInitialAccount} from "@/lib/esports/initial-session";
 import {publicContent} from "@/lib/content/registry";
 import {blogPosts} from "@/content/blog";
@@ -76,12 +77,13 @@ async function deployment(){
   return {sha,createdAt,environment:process.env.NODE_ENV==="production"?"Production" as const:"Local preview" as const};
 }
 
-export async function adminOverview():Promise<AdminOverview>{
+export async function adminOverview(articleRoom=false):Promise<AdminOverview>{
   const identity=await requireAdminIdentity(),privileged=managesAllGames(identity.role),repo=studioRepository();
+  if(!articleRoom&&!canOpenDashboard(identity.role))notFound();
   const [account,studio,members,media,server,release,operations]=await Promise.all([
-    esportsInitialAccount(),repo?.overview(identity.actor).catch(()=>null)??null,
+    esportsInitialAccount(),privileged?repo?.overview(identity.actor).catch(()=>null)??null:null,
     privileged?memberCount().catch(()=>null):null,privileged?mediaUsage().catch(()=>null):null,
-    privileged&&process.env.NODE_ENV==="production"?serverVitals().catch(()=>null):null,deployment().catch(()=>({sha:null,createdAt:null,environment:process.env.NODE_ENV==="production"?"Production" as const:"Local preview" as const})),privileged?adminOperations():null,
+    privileged&&process.env.NODE_ENV==="production"?serverVitals().catch(()=>null):null,privileged?deployment().catch(()=>({sha:null,createdAt:null,environment:process.env.NODE_ENV==="production"?"Production" as const:"Local preview" as const})):Promise.resolve({sha:null,createdAt:null,environment:"Local preview" as const}),privileged?adminOperations():null,
   ]);
   const news=publicContent.list("news").length,guides=publicContent.list("guide").length,blogs=blogPosts.length;
   return {checkedAt:new Date().toISOString(),role:identity.role,gameIds:identity.gameIds,privileged,

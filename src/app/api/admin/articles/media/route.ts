@@ -18,6 +18,6 @@ export async function GET(request:Request){
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))return reply({error:"Not allowed."},403);
   if(!requestOriginAllowed(request))return reply({error:"Request origin not allowed."},403);
-  try{return reply({items:await listMediaLibrary()});}
+  try{return reply({items:await listMediaLibrary(identity)});}
   catch{return reply({error:"The media library could not be loaded. Try again."},500);}
 }

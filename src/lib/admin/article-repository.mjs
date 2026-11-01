@@ -2,7 +2,9 @@ import pg from 'pg';
 import {createHash} from 'node:crypto';
 import {applyWorkspaceCommand} from './article-workspace.ts';
 import {canEditArticles} from '../esports/studio-permissions.mjs';
+import {authorizeArticleCommand,scopeArticleWorkspace} from './article-permissions.mjs';
 
+function storedAuthor(author){const fields={...author};delete fields.accountId;delete fields.username;return fields;}
 const pools=globalThis[Symbol.for('infirals.article-room.pools.v1')]??=new Map();
 export class ArticleRepository{
   constructor(connectionString,ca){
@@ -16,22 +18,31 @@ export class ArticleRepository{
   async snapshot(db,lock=false){
     const settings=(await db.query('select revision,topics,authors from article_room.settings where id=1'+(lock?' for update':''))).rows[0];
     if(!settings)throw Error('ARTICLE_DATABASE_NOT_INITIALIZED');
-    const rows=(await db.query('select draft,published from article_room.articles order by id')).rows;
-    return {version:1,...settings,articles:rows.map(r=>r.draft),published:rows.flatMap(r=>r.published?[r.published]:[])};
+    const rows=(await db.query('select id,draft,published,created_by from article_room.articles order by id')).rows;
+    const bindings=(await db.query('select author_id,user_id,username from article_room.author_accounts')).rows;
+    const authors=settings.authors.map(author=>{const binding=bindings.find(row=>row.author_id===author.id);const fields=storedAuthor(author);return binding?{...fields,accountId:binding.user_id,username:binding.username}:fields;});
+    return {version:1,...settings,authors,owners:Object.fromEntries(rows.filter(row=>row.created_by).map(row=>[row.id,row.created_by])),articles:rows.map(r=>r.draft),published:rows.flatMap(r=>r.published?[r.published]:[])};
   }
   async read(){return this.transaction(db=>this.snapshot(db),true);}
+  async readFor(actor){return this.transaction(async db=>{
+    const member=(await db.query('select role from esports_studio.members where user_id=$1',[actor])).rows[0];
+    return scopeArticleWorkspace({actor,role:member?.role},await this.snapshot(db));
+  },true);}
   async write(actor,command){return this.transaction(async db=>{
     const member=(await db.query('select role from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
     if(!canEditArticles(member?.role))throw Error('FORBIDDEN');
     await db.query("select set_config('article_room.actor',$1,true)",[actor]);
-    const current=await this.snapshot(db,true),next=applyWorkspaceCommand(current,command);
+    const current=await this.snapshot(db,true),identity={actor,role:member.role};
+    authorizeArticleCommand(identity,current,command);
+    const next=applyWorkspaceCommand(current,command);
     const ids=command.action==='import'?next.articles.map(a=>a.id):['article','publish'].includes(command.action)?[command.article.id]:[];
     for(const id of ids){const draft=next.articles.find(a=>a.id===id),published=next.published?.find(r=>r.article.id===id)??null;
-      await db.query('insert into article_room.articles(id,draft,published) values($1,$2,$3) on conflict(id) do update set draft=excluded.draft,published=excluded.published',[id,JSON.stringify(draft),published?JSON.stringify(published):null]);}
+      if(current.articles.some(article=>article.id===id))await db.query('update article_room.articles set draft=$2,published=$3 where id=$1',[id,JSON.stringify(draft),published?JSON.stringify(published):null]);
+      else await db.query('insert into article_room.articles(id,draft,published,created_by) values($1,$2,$3,$4)',[id,JSON.stringify(draft),published?JSON.stringify(published):null,actor]);}
     if(command.action==='discard'||command.action==='delete')await db.query('delete from article_room.articles where id=$1',[command.id]);
-    await db.query('update article_room.settings set revision=$1,topics=$2,authors=$3 where id=1',[next.revision,JSON.stringify(next.topics),JSON.stringify(next.authors??[])]);
+    await db.query('update article_room.settings set revision=$1,topics=$2,authors=$3 where id=1',[next.revision,JSON.stringify(next.topics),JSON.stringify((next.authors??[]).map(storedAuthor))]);
     await db.query('insert into article_room.audit(revision,actor,action,article_id) values($1,$2,$3,$4)',[next.revision,actor,command.action,command.article?.id??command.id??null]);
-    return next;
+    return scopeArticleWorkspace(identity,await this.snapshot(db));
   });}
   async close(){pools.delete(this.key);await this.pool.end();}
 }

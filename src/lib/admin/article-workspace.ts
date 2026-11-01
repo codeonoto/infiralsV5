@@ -8,7 +8,7 @@ import {articleCompletion} from "./article-editor-model";
 import {validSource} from "./article-editor-model";
 
 export type PublishedArticle={article:EditorArticle;path:string;updatedAt:string;native?:{editor:EditorArticle;content?:import("../content/types").PublicArticle;blog?:import("@/content/blog").BlogPost}};
-export type ArticleWorkspace={version:1;revision:number;articles:EditorArticle[];topics:EditorTopic[];authors?:EditorAuthor[];published?:PublishedArticle[]};
+export type ArticleWorkspace={version:1;revision:number;articles:EditorArticle[];topics:EditorTopic[];authors?:EditorAuthor[];published?:PublishedArticle[];owners?:Record<string,string>};
 export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"delete";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
 export type PublishIssue={message:string;tab:"details"|"cover"|"sections"|"sources"|"related"|"publish";sectionId?:string};
 const empty=():ArticleWorkspace=>({version:1,revision:0,articles:[],topics:[]});

@@ -5,6 +5,9 @@ import {saveArticlePreview,validPreviewArticle,articlePreviewErrors} from "@/lib
 import {copyArticleTeamLogos} from "@/lib/admin/article-logo-copy";
 import type {EditorArticle} from "@/lib/admin/article-editor-model";
 
+import {readArticleWorkspace} from '@/lib/admin/article-workspace';
+import {authorizeArticleCommand} from '@/lib/admin/article-permissions.mjs';
+
 export async function POST(request:Request){
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))return Response.json({error:"Not allowed."},{status:403});
@@ -19,6 +22,8 @@ export async function POST(request:Request){
     while(true){const chunk=await reader.read();if(chunk.done)break;size+=chunk.value.byteLength;if(size>limit){await reader.cancel();return Response.json({error:"Preview is too large. Use smaller images."},{status:413});}body+=decoder.decode(chunk.value,{stream:true});}
     body+=decoder.decode();const article:unknown=JSON.parse(body);
     if(!validPreviewArticle(article))return Response.json({error:"Check your article fields and images before previewing."},{status:400});
+    try{authorizeArticleCommand(identity,await readArticleWorkspace(),{action:'article',article});}
+    catch{return Response.json({error:"Preview your own article with your linked author."},{status:403});}
     const errors=articlePreviewErrors(article);
     if(errors.length)return Response.json({error:errors.join(" ")},{status:400});
     const normalized=await copyArticleTeamLogos(article);

@@ -1,4 +1,6 @@
 import {publicWorkspace} from "@/lib/content/published-workspace";
+import {readArticleWorkspaceFor} from "@/lib/admin/article-access";
+import {managesAllGames} from "@/lib/esports/studio-permissions.mjs";
 import {projectArticleWorkspace} from "@/lib/admin/article-workspace-projection";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
@@ -14,8 +16,9 @@ export const metadata:Metadata={title:"Article Room · INFIRALS",robots:{index:f
 export default async function ArticleRoomPage(){
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))notFound();
-  const articles=articleRoomRecords();
-  const saved=await publicWorkspace();
-  const [data,statistics]=await Promise.all([adminOverview(),articleStatistics(projectArticleWorkspace(articles,articleEditorCatalog().topics,saved).records)]);
-  return <ArticleRoom articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics}/>;
+  const [saved,publicSaved]=await Promise.all([readArticleWorkspaceFor(identity),publicWorkspace()]);
+  const articles=articleRoomRecords().filter(row=>managesAllGames(identity.role)||saved.owners?.[row.id]===identity.actor);
+  const relatedArticles=projectArticleWorkspace(articleRoomRecords().filter(row=>row.path),articleEditorCatalog().topics,{articles:(publicSaved.published??[]).map(row=>row.article),published:publicSaved.published,topics:publicSaved.topics}).records;
+  const [data,statistics]=await Promise.all([adminOverview(true),articleStatistics(projectArticleWorkspace(articles,articleEditorCatalog().topics,saved).records)]);
+  return <ArticleRoom articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics} actor={identity.actor} relatedArticles={relatedArticles}/>;
 }

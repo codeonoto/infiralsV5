@@ -67,8 +67,8 @@ test('migration and repository enforce protected owners and game boundaries in P
     repo=new StudioRepository(url);
     await repo.grant(owner,editor,'game_editor',['bgmi']);
     await repo.grant(owner,article,'article_editor');
-    assert.equal((await repo.adminMembers(article)).length,5);
-    assert.equal((await repo.adminMembers(editor)).length,5);
+    await assert.rejects(repo.adminMembers(article),{code:'FORBIDDEN'});
+    await assert.rejects(repo.adminMembers(editor),{code:'FORBIDDEN'});
     await assert.rejects(repo.adminMembers(randomUUID()),{code:'FORBIDDEN'});
     await assert.rejects(repo.grant(article,editor,'admin'),{code:'FORBIDDEN'});
     await assert.rejects(repo.grant(owner,secondOwner,'admin'),{code:'PROTECTED_OWNER'});
@@ -83,7 +83,7 @@ test('migration and repository enforce protected owners and game boundaries in P
     assert.deepEqual((await repo.read(editor)).records.map(row=>row.id),['bgmi-event']);
     assert.deepEqual((await repo.versions(editor)).versions.map(row=>row.id),['bgmi-event']);
     assert.equal((await repo.read(coowner)).records.length,2);
-    assert.equal((await repo.read(article)).records.length,0);
+    await assert.rejects(repo.read(article),{code:'FORBIDDEN'});
     const editorOverview=await repo.overview(editor);
     assert.equal(editorOverview.counts.total,1);
     assert.deepEqual(editorOverview.recent.map(row=>row.id),['bgmi-event']);

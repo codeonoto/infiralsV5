@@ -13,6 +13,16 @@ export function canEditArticles(role) {
   return managesAllGames(role) || role === 'article_editor';
 }
 
+export function canOpenDashboard(role) { return managesAllGames(role); }
+
+export function workspaceLinks(role) {
+  return [
+    ...(canOpenDashboard(role)?[{href:'/admin',label:'Dashboard',icon:'dashboard'}]:[]),
+    ...(canEditArticles(role)?[{href:'/admin/articles',label:'Article Room',icon:'article'}]:[]),
+    ...(canOpenEsports(role)?[{href:'/admin/esports',label:'Esport Room',icon:'esports'}]:[]),
+  ];
+}
+
 export function canManageGame(member, game) {
   return managesAllGames(member?.role) || member?.role === 'game_editor' && member.game_ids?.includes(game) === true;
 }

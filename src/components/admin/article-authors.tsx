@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Local author photo previews support data URLs. */
 "use client";
 
+import Link from "next/link";
 import {useContext,useRef,useState} from "react";
 import {Dialog} from "radix-ui";
 import {PlusIcon,PencilSimpleIcon,XIcon,UsersIcon} from "@phosphor-icons/react";
@@ -20,7 +21,7 @@ export function ArticleAuthors({authors,media,disabled,onSave}:{authors:EditorAu
   const opener=useRef<HTMLButtonElement|null>(null);
   function open(author:EditorAuthor,button:HTMLButtonElement){opener.current=button;setEditing(author);}
   return <AdminPanel title="Authors" icon={UsersIcon} action={<AdminButton icon={PlusIcon} disabled={disabled} onClick={event=>open({id:`author:${crypto.randomUUID()}`,sourceName:"",name:"",gamertag:"",title:"",bio:"",photo:null},event.currentTarget)}>Add author</AdminButton>}>
-    <div className={s.authors}>{authors.map(author=><button key={author.id} className={s.author} disabled={disabled} aria-label={`Edit author ${authorLabel(author)}`} onClick={event=>open(author,event.currentTarget)}><span className={s.avatar}>{author.photo?<img src={author.photo.src} alt="" style={framingStyle(author.photo,"card")}/>:author.name.slice(0,1)}</span><span><strong>{authorLabel(author)}</strong></span><PencilSimpleIcon size={17} aria-hidden="true"/></button>)}</div>
+    <div className={s.authors}>{authors.map(author=><div key={author.id} className={s.author}><span className={s.avatar}>{author.photo?<img src={author.photo.src} alt="" style={framingStyle(author.photo,"card")}/>:author.name.slice(0,1)}</span><span><strong>{author.username?<Link href={`/u/${encodeURIComponent(author.username)}`}>{authorLabel(author)}</Link>:authorLabel(author)}</strong>{author.username&&<small>@{author.username}</small>}</span><button type="button" className={s.editAuthor} disabled={disabled} aria-label={`Edit author ${authorLabel(author)}`} onClick={event=>open(author,event.currentTarget)}><PencilSimpleIcon size={17} aria-hidden="true"/></button></div>)}</div>
     {editing&&<AuthorDialog key={editing.id} initial={editing} authors={authors} media={media} onSave={onSave} onClose={()=>setEditing(null)} onReturnFocus={()=>opener.current?.focus()}/>}
   </AdminPanel>;
 }

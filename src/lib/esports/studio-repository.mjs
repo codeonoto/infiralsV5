@@ -42,7 +42,7 @@ export class StudioRepository {
   });}
   async adminMembers(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor);
-    if(![...studioRoles,'editor'].includes(member.role))throw new StudioError('FORBIDDEN');
+    if(!managesAllGames(member.role))throw new StudioError('FORBIDDEN');
     return (await db.query('select user_id as id,role,event_ids as "eventIds",game_ids as "gameIds" from esports_studio.members order by created_at')).rows;
   });}
   async overview(actor){return this.transaction(async db=>{
@@ -64,6 +64,7 @@ export class StudioRepository {
   });}
   async read(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor);
+    if(!canOpenEsports(member.role))throw new StudioError('FORBIDDEN');
     const eventIds=await this.visibleEventIds(db,member);
     const rows=(await db.query("select id,revision,draft,published,published_at as \"publishedAt\",updated_at as \"updatedAt\" from esports_studio.events where not exists(select 1 from esports_studio.event_trash t where t.id=esports_studio.events.id) and id=any($1::text[]) order by updated_at desc",[eventIds])).rows;
     for(const row of rows)row.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[row.id])).rows;
