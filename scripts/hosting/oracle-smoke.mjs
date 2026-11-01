@@ -14,8 +14,8 @@ for(const [route,status] of routes) {
   const streamedAuthRedirect=route==='/account/profile/edit'&&res.status===200&&res.body.includes('NEXT_REDIRECT')&&res.body.includes('/auth');
   if(res.status!==status&&!streamedAuthRedirect)throw Error(`${route}: expected ${status}, got ${res.status}`);
   if(route==='/privacy'&&!res.body.includes('Oracle Cloud hosts the website'))throw Error('New hosting disclosure missing');
-  if(route==='/'&&res.body.includes('/_vercel/insights/script.js'))throw Error('Vercel-only analytics script present');
   results.push({route,status:res.status});
 }
 writeFileSync('output/oracle-migration-20261026/oracle-smoke.json',JSON.stringify({checkedAt:new Date().toISOString(),tlsVerified:true,directOrigin:true,results},null,2));
 console.log(JSON.stringify({checks:results.length,tlsVerified:true,results}));
+

@@ -414,7 +414,7 @@ export const privacyDocument: LegalDocument = {
       "id": "providers",
       "title": "Service providers and external destinations",
       "paragraphs": [
-        "Oracle Cloud hosts the website and uploaded profile media. Supabase provides account authentication and database services. Earlier media copies remain in private Supabase storage during the migration, and the previous Vercel deployment remains available for rollback. Cloudflare provides the notification service, its subscriber database, security checks and scheduled account-deletion invocation. Resend delivers application emails. OpenAI may process normalised profile images for automated content screening.",
+        "Oracle Cloud hosts the website and uploaded profile media. Supabase provides account authentication and database services. Earlier media copies remain in private Supabase storage during the migration. Cloudflare provides the notification service, its subscriber database, security checks and scheduled account-deletion invocation. Resend delivers application emails. OpenAI may process normalised profile images for automated content screening.",
         "Service providers process information needed to deliver and secure their functions. Information may be processed in countries where a provider operates its infrastructure or support services. We do not represent every provider as storing all information in a single country.",
         "External identity, catalog and media services receive the information needed when you choose their features. Review their privacy notices and authorisation screens. INFIRALS does not control their independent processing, cookies or account policies."
       ],
@@ -430,10 +430,6 @@ export const privacyDocument: LegalDocument = {
         {
           "label": "Resend privacy policy",
           "href": "https://resend.com/legal/privacy-policy"
-        },
-        {
-          "label": "Vercel privacy policy",
-          "href": "https://vercel.com/legal/privacy-policy"
         },
         {
           "label": "Oracle services privacy policy",
@@ -461,8 +457,7 @@ export const privacyDocument: LegalDocument = {
       "id": "third-parties",
       "title": "Analytics, advertising and third-party content",
       "paragraphs": [
-        "Vercel Web Analytics and Speed Insights are disabled on the Oracle-hosted website. The cookie preference controls optional notification memory. We do not use advertising cookies or enable open and click tracking for notification emails.",
-        "Metrics can include the public page path, referral information, browser and device type, approximate country, and performance measurements. We remove query parameters and URL fragments from reported page URLs and exclude notification confirmation and unsubscribe pages. We do not send notification email addresses or confirmation tokens as custom analytics events.",
+        "This website does not load third-party analytics or performance trackers. The cookie preference controls optional notification memory. We do not use advertising cookies or enable open and click tracking for notification emails.",
         "External social links and third-party media operate under the destination provider's own privacy practices. Visiting a creator channel, joining Discord or activating external media may involve that provider's cookies or account settings. The INFIRALS preference dialog does not control cookies saved by a separate website."
       ]
     },

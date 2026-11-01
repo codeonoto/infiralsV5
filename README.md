@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <a href="https://infirals.in">
     <img src="public/brand/infirals-mark.svg" alt="INFIRALS" width="88" />
   </a>
@@ -10,10 +10,10 @@
 <p align="center">The official INFIRALS website and member platform, built with expressive design, connected profiles and a shared love of games.</p>
 
 <p align="center">
-  <a href="https://infirals.in"><strong>Explore the website ↗</strong></a>
-  &nbsp; · &nbsp;
+  <a href="https://infirals.in"><strong>Explore the website â†—</strong></a>
+  &nbsp; Â· &nbsp;
   <a href="#getting-started">Get started</a>
-  &nbsp; · &nbsp;
+  &nbsp; Â· &nbsp;
   <a href="docs/README.md">Documentation</a>
 </p>
 
@@ -38,7 +38,7 @@ The experience combines editorial layouts, interactive artwork and considered mo
 | The historical Realms archive | Game libraries, favorites and category charts | Provider-based ownership verification |
 | News and ecosystem updates | Character artwork, profile images and music | Community tools and account notifications |
 
-> **Product scope:** Store, xStudios and xSkills introduce planned offerings. Checkout, course delivery and separate applications are not provided by those marketing pages. Historical Minecraft servers are identified as closed or archived. Features marked “Coming soon” remain unavailable.
+> **Product scope:** Store, xStudios and xSkills introduce planned offerings. Checkout, course delivery and separate applications are not provided by those marketing pages. Historical Minecraft servers are identified as closed or archived. Features marked â€œComing soonâ€ remain unavailable.
 
 ## The member experience
 
@@ -54,12 +54,12 @@ The experience combines editorial layouts, interactive artwork and considered mo
 
 | Layer | Tools |
 | --- | --- |
-| Application | Next.js App Router · React · TypeScript |
-| Interface | Tailwind CSS · CSS Modules · Radix/shadcn primitives |
-| Motion and graphics | GSAP · Motion · Three.js |
-| Iconography | Phosphor interface icons · Font Awesome brand marks |
-| Identity and persistence | Supabase Auth · PostgreSQL · private Storage |
-| Hosting and operations | Vercel · Cloudflare Workers · transactional email services |
+| Application | Next.js App Router Â· React Â· TypeScript |
+| Interface | Tailwind CSS Â· CSS Modules Â· Radix/shadcn primitives |
+| Motion and graphics | GSAP Â· Motion Â· Three.js |
+| Iconography | Phosphor interface icons Â· Font Awesome brand marks |
+| Identity and persistence | Supabase Auth Â· PostgreSQL Â· private Storage |
+| Hosting and operations | Vercel Â· Cloudflare Workers Â· transactional email services |
 
 ## Getting started
 
@@ -110,10 +110,10 @@ Some tests provision disposable PostgreSQL instances. Broader service harnesses 
 
 ```text
 src/
-├── app/                 Routes, layouts and API handlers
-├── components/          Site sections, account screens and shared UI
-├── content/             Brand, legal and catalog content
-└── lib/                 Account, profile, provider and validation logic
+â”œâ”€â”€ app/                 Routes, layouts and API handlers
+â”œâ”€â”€ components/          Site sections, account screens and shared UI
+â”œâ”€â”€ content/             Brand, legal and catalog content
+â””â”€â”€ lib/                 Account, profile, provider and validation logic
 
 public/                  Served brand assets and optimized media
 assets/                  Source artwork and generation manifests
@@ -137,7 +137,7 @@ Read the published [Privacy Policy](https://infirals.in/privacy) and [Terms of S
 
 ## Deployment and operations
 
-The website deploys through the existing Vercel project. Production requires the canonical origin, server environment settings, a trusted database CA and approved provider callback URLs. Keep local test overrides disabled on hosting.
+The website is hosted on Oracle Cloud. Production requires the canonical origin, server environment settings, a trusted database CA and approved provider callback URLs. Keep local test overrides disabled on hosting.
 
 Website releases, database migrations and Worker activation are separate operations. Check the intended target and current release record before making changes.
 
@@ -158,6 +158,7 @@ The dedicated [account-deletion Worker](workers/account-deletion/README.md) chec
 ---
 
 <p align="center"><strong>INFIRALS</strong><br />Gaming, creators and community.</p>
-<p align="center"><a href="https://infirals.in">Website</a> · <a href="https://infirals.in/privacy">Privacy</a> · <a href="https://infirals.in/terms">Terms</a></p>
+<p align="center"><a href="https://infirals.in">Website</a> Â· <a href="https://infirals.in/privacy">Privacy</a> Â· <a href="https://infirals.in/terms">Terms</a></p>
 
 <sub>INFIRALS branding and supplied third-party media retain their respective rights. This repository does not grant permission to reuse third-party assets or imply affiliation with their owners.</sub>
+

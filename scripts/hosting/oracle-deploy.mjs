@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,lstatSync,realpathSync,copyFileSync,renameSync,symlinkSync,statfsSync,unlinkSync} from 'node:fs';
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -41,7 +41,7 @@ async function healthy(port,{tls=false,sha=null}={}) {
       for(const [route,status] of checks) {
         const response=await request(port,route,tls);
         if(response.status!==status||sha&&response.headers['x-infirals-release']!==sha)throw Error('HEALTH_RESPONSE_INVALID');
-        if(route==='/'&&(!response.text.includes('INFIRALS')||response.text.includes('/_vercel/insights/script.js')))throw Error('HEALTH_CONTENT_INVALID');
+        if(route==='/'&&!response.text.includes('INFIRALS'))throw Error('HEALTH_CONTENT_INVALID');
       }
       return;
     } catch(error) {if(attempt===19)throw error;await delay(1000);}
@@ -211,3 +211,4 @@ try {
   state.failedSha=sha;state.lastResult='failed';state.lastAttemptAt=new Date().toISOString();saveState();
   console.error('Deployment failed; inspect local build journal. Existing production retained or restored.');throw error;
 }
+

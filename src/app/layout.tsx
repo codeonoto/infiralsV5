@@ -8,7 +8,6 @@ import { footerArticleSections } from "@/lib/content/footer-articles";
 import { RouteTransition } from "@/components/route-transition";
 import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
 import { BrowserPreferences } from "@/components/privacy/browser-preferences";
-import { SiteInsights } from "@/components/site-insights";
 import { SiteToaster } from "@/components/ui/site-toaster";
 import "./globals.css";
 import "./home.css";
@@ -31,5 +30,6 @@ export const metadata: Metadata = {
 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contentNavigation = publicContent.navigation;
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteInsights/><SiteToaster /></BrowserPreferences></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></body></html>;
 }
+
