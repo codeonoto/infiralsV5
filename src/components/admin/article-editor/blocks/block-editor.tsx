@@ -15,6 +15,7 @@ import {StatsBlockEditor} from "./stats-block";
 import {TimelineBlockEditor} from "./timeline-block";
 import {CtaBlockEditor} from "./cta-block";
 import {TeamsBlockEditor} from "./teams-block";
+import {ResourcesBlockEditor} from "./resources-block";
 import {RelatedBlockEditor} from "./related-block";
 import {SourceBlockEditor} from "./source-block";
 import {FaqBlockEditor} from "./faq-block";
@@ -41,6 +42,7 @@ export function BlockEditor({block,onChange,media,articles,sources,articleId}:Bl
     case "timeline":return <TimelineBlockEditor block={block} onChange={onChange}/>;
     case "cta":return <CtaBlockEditor block={block} onChange={onChange}/>;
     case "teams":return <TeamsBlockEditor block={block} onChange={onChange}/>;
+    case "resources":return <ResourcesBlockEditor block={block} onChange={onChange} media={media}/>;
     case "related":return <RelatedBlockEditor block={block} onChange={onChange} articles={articles} articleId={articleId}/>;
     case "source":return <SourceBlockEditor block={block} onChange={onChange} sources={sources}/>;
     case "faq":return <FaqBlockEditor block={block} onChange={onChange}/>;

@@ -6,14 +6,19 @@ import {accountsEnabled} from "@/lib/accounts";
 import {createClient} from "@/lib/supabase/client";
 import {createNavbarAccountStore} from "./navbar-account-store.mjs";
 
-export type NavbarAccount={displayName:string;avatar:string;level:number;xpFill:number};
+export type NavbarWorkspaceLink={href:string;label:string;icon:string};
+export type NavbarAccount={displayName:string;avatar:string;level:number;xpFill:number;workspaceLinks?:NavbarWorkspaceLink[]};
 const store=createNavbarAccountStore(async():Promise<NavbarAccount|null>=>{
-  const response=await fetch("/account/navigation",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+  const signal=AbortSignal.timeout(10000);
+  const [response,workspaces]=await Promise.all([
+    fetch("/account/navigation",{cache:"no-store",signal}),
+    fetch("/account/workspaces",{cache:"no-store",signal}).then(response=>response.ok?response.json():{links:[]}).catch(()=>({links:[]})),
+  ]);
   const body=await response.json();
   if(response.status===401||response.status===404||(response.ok&&!body.signedIn))return null;
   if(!response.ok)throw new Error("Account temporarily unavailable");
-  return {displayName:body.displayName,avatar:body.avatar,level:body.level??0,xpFill:body.xpFill??0};
-},{equal:(a:NavbarAccount|null|undefined,b:NavbarAccount|null|undefined)=>a===b||Boolean(a&&b&&a.displayName===b.displayName&&a.avatar===b.avatar&&a.level===b.level&&a.xpFill===b.xpFill)});
+  return {displayName:body.displayName,avatar:body.avatar,level:body.level??0,xpFill:body.xpFill??0,workspaceLinks:Array.isArray(workspaces.links)?workspaces.links:[]};
+},{equal:(a:NavbarAccount|null|undefined,b:NavbarAccount|null|undefined)=>a===b||Boolean(a&&b&&a.displayName===b.displayName&&a.avatar===b.avatar&&a.level===b.level&&a.xpFill===b.xpFill&&JSON.stringify(a.workspaceLinks)===JSON.stringify(b.workspaceLinks))});
 let authUserId:string|null|undefined;
 const serverSnapshot=()=>undefined;
 export function useNavbarAccountGeneration(){return useSyncExternalStore(store.subscribe,store.getGeneration,()=>0);}

@@ -23,6 +23,7 @@ function sectionWords(section: EditorSection): number {
     else if (block.type === "timeline") words += wordsIn(block.items.map(item => `${item.title} ${item.text}`).join(" "));
     else if (block.type === "table") words += wordsIn([block.caption, ...block.columns, ...block.rows.flat()].join(" "));
     else if (block.type === "faq") words += wordsIn(block.items.map(item => `${item.question} ${item.answer}`).join(" "));
+    else if (block.type === "resources") words += wordsIn([block.title,...block.items.map(item=>`${item.name} ${item.description} ${item.label}`)].join(" "));
     else if (block.type === "related" || block.type === "teams" || block.type === "stats" || block.type === "cta") words += wordsIn(block.title ?? "");
     else if (block.type === "poll") words += wordsIn(`${block.question} ${block.options.map(option => option.label).join(" ")}`);
   }

@@ -31,7 +31,7 @@ function RevealHeading({ children }: { children: string }) {
   return <h2 className="home-display scroll-heading" aria-label={children}>{children.split(" ").map((word, index) => <span aria-hidden="true" key={index}>{word} </span>)}</h2>;
 }
 export default function HomePage() {
-  preload("/assets/landing/teddy-first-frame.webp", {as:"image", fetchPriority:"high"});
+  preload("/assets/landing/teddy-sequence/light/poster.webp", {as:"image", fetchPriority:"high"});
   return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeLoader /><HomeMotion>
     <section className="home-hero" data-nav-tone="canvas">
       <HeroGlow />

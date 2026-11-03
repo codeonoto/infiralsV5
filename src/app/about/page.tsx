@@ -4,8 +4,6 @@ import { pageMetadata } from "@/lib/metadata";
 
 import { CompanyMotion } from "@/components/company/company-motion";
 import { FuturePlatformCards } from "@/components/company/company-cards";
-import { BlogCard } from "@/components/blog/blog-card";
-import { blogPosts } from "@/content/blog";
 import { AboutNavigation } from "@/components/company/about-navigation";
 import { TeamCards, TeamCareers } from "@/components/company/team-cards";
 import { KeywordText } from "@/components/keyword-text";
@@ -48,6 +46,5 @@ export default function AboutPage() {
         </section>
       </div>
     </div><TeamCareers/></div>
-    <section id="latest-updates" className={styles.updates} data-nav-tone="white"><h2 data-company-reveal>LATEST<br/>UPDATES</h2><div className={styles.blogGrid}>{blogPosts.map(post => <BlogCard key={post.slug} post={post} headingLevel={3} showImage={false}/>)}</div></section>
   </CompanyMotion></main>;
 }

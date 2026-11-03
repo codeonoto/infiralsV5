@@ -7,6 +7,8 @@
   visibility: hidden;
   overflow: hidden;
 }
+html[data-site-theme="dark"] .site-route-transition { --transition-color:#141414; }
+html[data-site-theme="dark"] .site-transition-logo { background:#fff; }
 .site-route-transition[data-phase="leave"],
 .site-route-transition[data-phase="covered"],
 .site-route-transition[data-phase="enter"] {
@@ -72,3 +74,4 @@ html[data-motion="off"] .site-route-transition { display: none; }
 }
 .site-route-transition[data-esports="true"] .site-transition-tile { background-size:100vw 100vh; background-image:repeating-linear-gradient(120deg,color-mix(in srgb,var(--transition-accent) 35%,transparent) 0 3px,transparent 3px 14px); }
 .site-route-transition[data-esports="true"] .site-transition-logo { background:var(--transition-ink); }
+html[data-site-theme="dark"] .site-route-transition[data-esports] .site-transition-logo { background:#fff; }

@@ -624,3 +624,24 @@ for (const mode of ['download', 'native', 'cancel']) test(`story card sharing re
     if (mode === 'cancel') { assert.equal(shared, undefined); assert.equal(downloads.length, 0); assert.equal(notices.length, 0); }
   } finally { if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator); else delete globalThis.navigator; globalThis.document = originalDocument; globalThis.fetch = originalFetch; }
 });
+
+test('app and website blocks render team-style public cards with safe labelled links',()=>{
+ const {ArticleBlocks}=load('@/components/content/article-blocks');
+ const block={id:'resources-test',type:'resources',title:'Get the app',layout:'rows',items:[{id:'app-1',name:'Example app',description:'Desktop download',logo:{src:'/article-media/logo.webp',alt:'Example app logo',caption:'',credit:''},href:'https://example.com/download',label:'Download'}]};
+ const render=block=>renderToStaticMarkup(React.createElement(ArticleBlocks,{blocks:[block],context:{sources:[],related:[],kind:'guide'}}));
+ const html=render(block);
+ assert.match(html,/data-block="resources"/);
+ assert.match(html,/data-layout="rows"/);
+ assert.match(html,/class="teamCard resourceCard"/);
+ assert.match(html,/href="https:\/\/example.com\/download"/);
+ assert.match(html,/target="_blank"/);
+ assert.match(html,/rel="noopener noreferrer"/);
+ assert.match(html,/aria-label="Download: Example app"/);
+ assert.match(html,/src="\/article-media\/logo.webp"/);
+ assert.match(html,/Desktop download/);
+ const unsafe=structuredClone(block);unsafe.items[0].href='javascript:alert(1)';unsafe.items[0].logo=null;unsafe.items[0].description='<script>bad()</script>';
+ const safe=render(unsafe);
+ assert.doesNotMatch(safe,/href="javascript:|<script>/);
+ assert.match(safe,/class="teamInitials"/);
+ assert.match(safe,/&lt;script&gt;/);
+});

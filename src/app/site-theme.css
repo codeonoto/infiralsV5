@@ -1,0 +1,1117 @@
+/* Dark-only colour tokens; each component retains its exact light fallback. */
+html[data-site-theme="dark"] {
+  color-scheme:dark;
+  --site-surface-000:#141414;
+  --site-ink-000:#f1f0e9;
+  --site-ink-fff:#f1f0e9;
+  --site-ink-bcbcbc:#f1f0e9;
+  --site-surface-fff:#141414;
+  --site-line-e1e1e1:#343a3d;
+  --site-ink-979797:#b7c0c4;
+  --site-line-ccc:#535b60;
+  --site-ink-444:#b7c0c4;
+  --site-surface-f5f6f5:#141414;
+  --site-line-f3f3f3:#343a3d;
+  --site-line-fff:#343a3d;
+  --site-surface-ffffff80:#14141480;
+  --site-ink-1eaa62:#a1dbbd;
+  --site-line-c6c6c6:#535b60;
+  --site-ink-e1e1e1:#f1f0e9;
+  --site-surface-f3f3f3:#141414;
+  --site-ink-777:#b7c0c4;
+  --site-line-e5e5e5:#343a3d;
+  --site-line-ddd:#343a3d;
+  --site-line-cdd5cf:#343a3d;
+  --site-ink-255b56:#a3bab8;
+  --site-line-cbd8ce:#343a3d;
+  --site-surface-f3f6f3:#141414;
+  --site-surface-f3f7f1:#141414;
+  --site-ink-273d37:#f1f0e9;
+  --site-line-a6b6a8:#535b60;
+  --site-ink-53615b:#b7c0c4;
+  --site-surface-06100b73:#14141473;
+  --site-line-ffffff3d:#343a3d3d;
+  --site-surface-0b1411a3:#141414a3;
+  --site-surface-0b1411c9:#141414c9;
+  --site-surface-273d37:#141414;
+  --site-surface-f6f8f4:#141414;
+  --site-surface-d9e8d7:#141414;
+  --site-surface-0c1310:#141414;
+  --site-surface-06100be0:#141414e0;
+  --site-surface-06100b00:#14141400;
+  --site-ink-f4f8f5:#f1f0e9;
+  --site-surface-06100b5c:#1414145c;
+  --site-line-ffffff33:#343a3d33;
+  --site-surface-0b1411a6:#141414a6;
+  --site-ink-f5f9f6:#f1f0e9;
+  --site-line-ffffff42:#343a3d42;
+  --site-surface-0b14119e:#1414149e;
+  --site-surface-0b1411cf:#141414cf;
+  --site-surface-ffffff2b:#1414142b;
+  --site-surface-f4fbf7:#141414;
+  --site-surface-101010:#141414;
+  --site-ink-2b6183:#a6bdcb;
+  --site-ink-2f6b40:#a8c1af;
+  --site-ink-a3452c:#d8b1a6;
+  --site-ink-71509b:#c3b6d5;
+  --site-ink-8a6a1f:#cec0a1;
+  --site-surface-ffffff:#141414;
+  --site-surface-0b1411:#141414;
+  --site-surface-101a16:#141414;
+  --site-surface-12140f:#141414;
+  --site-surface-ffffff24:#14141424;
+  --site-line-ffffff30:#343a3d30;
+  --site-surface-ffffffd9:#141414d9;
+  --site-surface-0b1411d9:#141414d9;
+  --site-line-273d37:#899398;
+  --site-surface-a6b6a8:#141414;
+  --site-surface-cdd5cf:#141414;
+  --site-surface-151315:#141414;
+  --site-line-d5d9d5:#343a3d;
+  --site-ink-17221c:#f1f0e9;
+  --site-surface-fffffff0:#141414f0;
+  --site-surface-f7f8f2:#141414;
+  --site-surface-fbf4dc:#141414;
+  --site-ink-62655e:#b7c0c4;
+  --site-ink-993f2c:#d4aea6;
+  --site-ink-70605a:#b7c0c4;
+  --site-ink-8c3929:#cfaca5;
+  --site-surface-fcf3eb:#141414;
+  --site-surface-fffaf5:#141414;
+  --site-line-efe4db:#343a3d;
+  --site-surface-f4c9ae:#141414;
+  --site-ink-52382d:#b6aba7;
+  --site-surface-f7e1ce:#141414;
+  --site-surface-fcf0e5:#141414;
+  --site-surface-f8e7d6:#141414;
+  --site-ink-773422:#c6aaa2;
+  --site-ink-80512c:#cab6a6;
+  --site-surface-fffaf4:#141414;
+  --site-surface-f5ddb0:#141414;
+  --site-ink-a13e29:#d8aea5;
+  --site-ink-9d4935:#d6b3aa;
+  --site-ink-7d3525:#c8aaa3;
+  --site-ink-87402e:#cdafa7;
+  --site-surface-fbecd9:#141414;
+  --site-ink-845d49:#cbbbb3;
+  --site-ink-57392b:#b8aca6;
+  --site-surface-f5d5bd:#141414;
+  --site-ink-633b2c:#bdada6;
+  --site-surface-f7e2d0:#141414;
+  --site-ink-79594a:#c7b9b3;
+  --site-surface-ffffffb3:#141414b3;
+  --site-line-20252b1a:#8993981a;
+  --site-ink-282205:#a5a296;
+  --site-surface-edf3f2:#141414;
+  --site-surface-e1eceb:#141414;
+  --site-surface-ffe16b:#141414;
+  --site-ink-3b2e00:#ada794;
+  --site-ink-171717:#f1f0e9;
+  --site-line-ffffffb3:#343a3db3;
+  --site-surface-fffdf4:#141414;
+  --site-ink-312a0e:#a8a69a;
+  --site-surface-fffced:#141414;
+  --site-line-263d34:#899398;
+  --site-surface-b7e7c9:#141414;
+  --site-ink-285642:#a5b8b0;
+  --site-ink-a72b40:#daa6af;
+  --site-ink-924305:#d1b096;
+  --site-ink-193f3c:#9eaead;
+  --site-ink-315f85:#a8bccc;
+  --site-ink-234866:#a3b2bf;
+  --site-surface-d4e4ef:#141414;
+  --site-surface-f1f6fa:#141414;
+  --site-ink-273b4b:#a4adb3;
+  --site-ink-526574:#b6bec5;
+  --site-surface-f1d1c6:#141414;
+  --site-surface-fff8f3:#141414;
+  --site-ink-4a342e:#b3aaa7;
+  --site-ink-776019:#c6bc9e;
+  --site-ink-59450e:#b9b19a;
+  --site-surface-f7e7a3:#141414;
+  --site-surface-fffaf0:#141414;
+  --site-ink-433e29:#f1f0e9;
+  --site-ink-71684a:#c3c0b3;
+  --site-ink-72518d:#c4b6cf;
+  --site-ink-563b6b:#b8adc1;
+  --site-surface-e8dbf2:#141414;
+  --site-surface-fbf7fd:#141414;
+  --site-ink-44384e:#b7c0c4;
+  --site-ink-706177:#b7c0c4;
+  --site-ink-956322:#d2bda2;
+  --site-ink-704713:#c3b29c;
+  --site-surface-f6dfb7:#141414;
+  --site-surface-fffaf2:#141414;
+  --site-ink-4e3e2c:#b5aea6;
+  --site-ink-76654f:#c5beb5;
+  --site-ink-922333:#d1a3a9;
+  --site-ink-701725:#c39ea3;
+  --site-surface-f2d9dc:#141414;
+  --site-surface-fff7f6:#141414;
+  --site-ink-44292e:#b0a5a7;
+  --site-ink-71565c:#c3b8bb;
+  --site-ink-786000:#c6bc94;
+  --site-ink-594700:#b9b294;
+  --site-surface-fff09c:#141414;
+  --site-ink-6a5b2f:#c0baa8;
+  --site-ink-365960:#abb9bc;
+  --site-ink-27434a:#a4b0b3;
+  --site-surface-dce8e8:#141414;
+  --site-surface-f6f9f8:#141414;
+  --site-line-a2b8b9:#535b60;
+  --site-ink-243b3f:#a3adae;
+  --site-ink-52676b:#b7c0c4;
+  --site-ink-8d354e:#cfaab5;
+  --site-ink-6a2539:#c0a3ac;
+  --site-surface-f2dce5:#141414;
+  --site-surface-fff8fb:#141414;
+  --site-ink-412c36:#f1f0e9;
+  --site-ink-735c67:#b7c0c4;
+  --site-surface-dedede:#141414;
+  --site-ink-2b1b19:#f1f0e9;
+  --site-ink-110947:#9b98b2;
+  --site-ink-312529:#f1f0e9;
+  --site-ink-c6c6c6:#f1f0e9;
+  --site-line-d8d8d8:#343a3d;
+  --site-surface-d1ffca:#141414;
+  --site-ink-1c7442:#a0c5b0;
+  --site-ink-666:#b7c0c4;
+  --site-surface-e5e5e5:#141414;
+  --site-ink-333:#f1f0e9;
+  --site-ink-555:#b7c0c4;
+  --site-surface-f5f5f5:#141414;
+  --site-ink-dedade:#f1f0e9;
+  --site-surface-dcdcdc:#141414;
+  --site-line-ffffff60:#343a3d60;
+  --site-surface-161b17:#141414;
+  --site-ink-bbc4b9:#f1f0e9;
+  --site-line-d5d5d5:#343a3d;
+  --site-line-555:#899398;
+  --site-ink-fff100:#fff994;
+  --site-surface-111:#141414;
+  --site-ink-e65f3a:#f5bcac;
+  --site-ink-525c66:#b7c0c4;
+  --site-ink-6a7582:#b7c0c4;
+  --site-ink-888:#b7c0c4;
+  --site-line-dedede:#343a3d;
+  --site-ink-111:#f1f0e9;
+  --site-line-d7d7d7:#343a3d;
+  --site-ink-308c68:#a8cfc0;
+  --site-ink-8c7745:#cfc6b1;
+  --site-ink-777096:#c6c3d3;
+  --site-ink-56655f:#b7c0c4;
+  --site-line-cfdcc6:#343a3d;
+  --site-line-c6d8c2:#343a3d;
+  --site-ink-486c4f:#b2c1b5;
+  --site-surface-dcebd5:#141414;
+  --site-surface-fff9e5:#141414;
+  --site-ink-736030:#c4bca8;
+  --site-ink-648d77:#becfc6;
+  --site-ink-9a4331:#d5b0a8;
+  --site-surface-f7e3d5:#141414;
+  --site-surface-f9eade:#141414;
+  --site-surface-ffffff26:#14141426;
+  --site-surface-f3dfc6:#141414;
+  --site-ink-865b3d:#ccbaae;
+  --site-surface-fffdf8:#141414;
+  --site-surface-faebd7:#141414;
+  --site-ink-80634e:#cabdb5;
+  --site-surface-f1d9c8:#141414;
+  --site-ink-835340:#cbb7af;
+  --site-surface-f9e2bb:#141414;
+  --site-ink-8b4d31:#ceb4a8;
+  --site-ink-b0764a:#dec5b3;
+  --site-surface-f2d9c8:#141414;
+  --site-ink-8a5033:#ceb6a9;
+  --site-surface-fcf1dd:#141414;
+  --site-ink-bd8a58:#e3ceb9;
+  --site-line-dfd9c5:#343a3d;
+  --site-surface-fffdf7:#141414;
+  --site-surface-eee9d8:#141414;
+  --site-ink-76684c:#c5c0b4;
+  --site-line-e6e0d1:#343a3d;
+  --site-ink-1d1d1f:#f1f0e9;
+  --site-ink-545459:#b7c0c4;
+  --site-ink-dcefdc:#f1f0e9;
+  --site-ink-f7dfe5:#f1f0e9;
+  --site-ink-275b83:#a4bacb;
+  --site-line-e3e8ed:#343a3d;
+  --site-surface-edf3fa:#141414;
+  --site-line-cad6e3:#343a3d;
+  --site-line-28323c24:#89939824;
+  --site-line-dbe1e6:#343a3d;
+  --site-line-28323c26:#89939826;
+  --site-line-e5e5e7:#343a3d;
+  --site-line-e8e8ed:#343a3d;
+  --site-surface-e4e0f6:#141414;
+  --site-surface-ffffff7d:#1414147d;
+  --site-line-ffffffbf:#343a3dbf;
+  --site-ink-3b4b5b:#adb3ba;
+  --site-surface-f5f5f7:#141414;
+  --site-ink-0058b0:#94b9de;
+  --site-surface-f4f7fa:#141414;
+  --site-surface-f3f6fa:#141414;
+  --site-surface-dce4ed:#141414;
+  --site-surface-f1f5fa:#141414;
+  --site-ink-253a35:#f1f0e9;
+  --site-surface-b7dde0:#141414;
+  --site-surface-e1e8cd:#141414;
+  --site-surface-f7d9bc:#141414;
+  --site-surface-c5e0dc:#141414;
+  --site-surface-fffdf8f5:#141414f5;
+  --site-surface-fffffff5:#141414f5;
+  --site-line-dce3db:#343a3d;
+  --site-surface-f1f6f0:#141414;
+  --site-surface-d6e2dc:#141414;
+  --site-surface-84968d:#141414;
+  --site-surface-eaf2e6:#141414;
+  --site-ink-789785:#c6d3cc;
+  --site-ink-f0f4ee:#f1f0e9;
+  --site-surface-f0f4ee:#141414;
+  --site-ink-edf4e9:#f1f0e9;
+  --site-ink-355548:#aab8b2;
+  --site-ink-141414:#f1f0e9;
+  --site-surface-edf4e9:#141414;
+  --site-line-c5d7c4:#343a3d;
+  --site-ink-5e6e5b:#b7c0c4;
+  --site-surface-e9f2ed:#141414;
+  --site-surface-e1eddf:#141414;
+  --site-surface-f4f7f1:#141414;
+  --site-surface-e9f1eb:#141414;
+  --site-surface-eef4ef:#141414;
+  --site-ink-bdcdbc:#f1f0e9;
+  --site-line-cfddd1:#343a3d;
+  --site-ink-53674d:#b7c0c4;
+  --site-line-dce4db:#343a3d;
+  --site-surface-f2f6ef:#141414;
+  --site-surface-dcead8:#141414;
+  --site-ink-142f2d:#9ca8a7;
+  --site-surface-edf0ec:#141414;
+  --site-line-dce3d9:#343a3d;
+  --site-ink-7b857e:#b7c0c4;
+  --site-surface-fcf5e2:#141414;
+  --site-ink-4d6960:#b4c0bc;
+  --site-surface-e4eee3:#141414;
+  --site-ink-59695f:#b7c0c4;
+  --site-line-d6d3da:#343a3d;
+  --site-line-e6e4e6:#343a3d;
+  --site-ink-536453:#b7c0c4;
+  --site-ink-d8e8d5:#f1f0e9;
+  --site-line-bcd2b9:#535b60;
+  --site-line-344d3a18:#89939818;
+  --site-ink-625f6c:#b7c0c4;
+  --site-ink-d9e8d7:#f1f0e9;
+  --site-ink-3b674a:#adbfb3;
+  --site-line-d8d9cf:#343a3d;
+  --site-line-4a493b09:#89939809;
+  --site-ink-e2dcef:#f1f0e9;
+  --site-ink-63517b:#bdb6c8;
+  --site-ink-3f647b:#aebec8;
+  --site-ink-eed6dc:#f1f0e9;
+  --site-ink-80505b:#cab6ba;
+  --site-line-ffffffcc:#343a3dcc;
+  --site-surface-263d34:#141414;
+  --site-surface-14281f:#141414;
+  --site-surface-ffffff7a:#1414147a;
+  --site-surface-e8f0e3:#141414;
+  --site-ink-597d59:#b9c8b9;
+  --site-ink-edf3e9:#f1f0e9;
+  --site-ink-6a6857:#b7c0c4;
+  --site-surface-fffdf6:#141414;
+  --site-ink-687569:#b7c0c4;
+  --site-line-e6e2d6:#343a3d;
+  --site-line-acbcad:#535b60;
+  --site-surface-edf3e9:#141414;
+  --site-line-9caf9f:#535b60;
+  --site-line-abbca5:#535b60;
+  --site-line-c7cbbd:#535b60;
+  --site-ink-7e887b:#b7c0c4;
+  --site-surface-f0eddf:#141414;
+  --site-surface-f1f6ed:#141414;
+  --site-line-bdceba:#535b60;
+  --site-line-273d371a:#8993981a;
+  --site-line-d9e3d4:#343a3d;
+  --site-surface-f7faf4:#141414;
+  --site-surface-e5eedf:#141414;
+  --site-surface-edf2e8:#141414;
+  --site-surface-d7e2d2:#141414;
+  --site-ink-5b6a59:#b7c0c4;
+  --site-line-d2dec9:#343a3d;
+  --site-surface-edf3e7:#141414;
+  --site-ink-486454:#b2beb7;
+  --site-surface-e3ecdc:#141414;
+  --site-ink-496746:#b3bfb1;
+  --site-line-d4e0cd:#343a3d;
+  --site-surface-e8efe0:#141414;
+  --site-surface-f0f5eb:#141414;
+  --site-line-e1e8dc:#343a3d;
+  --site-surface-f5eac5:#141414;
+  --site-surface-fcf7e9:#141414;
+  --site-ink-8b7340:#cec4af;
+  --site-line-c7d9bf:#535b60;
+  --site-surface-e6efdc:#141414;
+  --site-line-e9e3d3:#343a3d;
+  --site-ink-75633d:#c5bdae;
+  --site-ink-3e352f:#f1f0e9;
+  --site-ink-fcf1e7:#f1f0e9;
+  --site-surface-fcf6ec:#141414;
+  --site-ink-675b51:#b7c0c4;
+  --site-line-e3ded5:#343a3d;
+  --site-ink-73665a:#b7c0c4;
+  --site-line-d9cfbf:#535b60;
+  --site-surface-fdfbf6:#141414;
+  --site-line-e6ddce:#343a3d;
+  --site-surface-f5efdf:#141414;
+  --site-ink-9a7758:#d5c6b9;
+  --site-surface-f5dfce:#141414;
+  --site-surface-fff9f1:#141414;
+  --site-ink-75402f:#c5afa8;
+  --site-line-eee1d6:#343a3d;
+  --site-surface-fae7d8:#141414;
+  --site-surface-fdf0e5:#141414;
+  --site-ink-382d29:#f1f0e9;
+  --site-surface-f8e8df:#141414;
+  --site-ink-fffdf1:#f1f0e9;
+  --site-surface-fff4e8:#141414;
+  --site-ink-85331f:#cca9a1;
+  --site-surface-f0cfbc:#141414;
+  --site-surface-e8bda5:#141414;
+  --site-surface-fffaf1:#141414;
+  --site-ink-582c21:#b9a6a2;
+  --site-line-fff4e8:#343a3d;
+  --site-surface-f8e5d4:#141414;
+  --site-surface-e6a28b:#141414;
+  --site-ink-8d4c38:#cfb4ab;
+  --site-ink-795545:#c7b8b1;
+  --site-ink-56382d:#b8aba7;
+  --site-surface-fff0dedb:#141414db;
+  --site-ink-92412c:#d1afa6;
+  --site-surface-f9e8df:#141414;
+  --site-ink-923621:#d1aba2;
+  --site-surface-fcf0e9:#141414;
+  --site-surface-e9d6cd:#141414;
+  --site-ink-8b5141:#ceb6af;
+  --site-ink-553c32:#b8ada9;
+  --site-ink-613829:#bdaba5;
+  --site-surface-fff4ed:#141414;
+  --site-ink-795444:#c7b7b0;
+  --site-line-f0e1d9:#343a3d;
+  --site-surface-f5dccc:#141414;
+  --site-surface-faeee6:#141414;
+  --site-ink-7e594b:#c9b9b3;
+  --site-surface-fcf4ef:#141414;
+  --site-ink-934020:#d2afa1;
+  --site-surface-f7e4d9:#141414;
+  --site-surface-f7ddd0:#141414;
+  --site-ink-963621:#d3aba2;
+  --site-surface-f0d3c3:#141414;
+  --site-ink-692615:#c0a49d;
+  --site-surface-f2ece8:#141414;
+  --site-line-e8dcd5:#343a3d;
+  --site-ink-8c7a70:#cfc7c3;
+  --site-ink-bd7d62:#e3c8bd;
+  --site-ink-fbf1eb:#f1f0e9;
+  --site-ink-3c2d27:#f1f0e9;
+  --site-ink-f8e8df:#f1f0e9;
+  --site-ink-8e3924:#d0aca3;
+  --site-ink-f2f0e9:#f1f0e9;
+  --site-ink-a6a6a3:#b7c0c4;
+  --site-line-ffffff1c:#343a3d1c;
+  --site-ink-b3b1ab:#f1f0e9;
+  --site-ink-c3c1bb:#f1f0e9;
+  --site-ink-a7a49d:#b7c0c4;
+  --site-ink-d9d6cd:#f1f0e9;
+  --site-ink-eee:#f1f0e9;
+  --site-line-ffffff26:#343a3d26;
+  --site-surface-181818:#141414;
+  --site-surface-292929:#141414;
+  --site-line-ffffff20:#343a3d20;
+  --site-line-ffffff40:#343a3d40;
+  --site-line-6e675a:#535b60;
+  --site-surface-e9e2ce:#141414;
+  --site-ink-afaca6:#f1f0e9;
+  --site-surface-ffffff36:#14141436;
+  --site-ink-79613d:#c7bdae;
+  --site-ink-655a44:#bebab0;
+  --site-surface-d0c9b6:#141414;
+  --site-ink-1b1b17:#f1f0e9;
+  --site-surface-171714:#141414;
+  --site-ink-d0c9b6:#f1f0e9;
+  --site-surface-1b1b1b:#141414;
+  --site-line-ffffff25:#343a3d25;
+  --site-ink-ddd:#f1f0e9;
+  --site-ink-80a98a:#cadbce;
+  --site-surface-a5d3b8:#141414;
+  --site-ink-5d5b56:#b7c0c4;
+  --site-ink-4b4945:#b7c0c4;
+  --site-line-c7c3bc:#535b60;
+  --site-ink-bdbdbd:#f1f0e9;
+  --site-line-c9c9c9:#535b60;
+  --site-line-888:#535b60;
+  --site-surface-f0f0f0:#141414;
+  --site-ink-999:#b7c0c4;
+  --site-surface-e4e4e4:#141414;
+  --site-line-333:#899398;
+  --site-ink-aaa:#f1f0e9;
+  --site-line-444:#899398;
+  --site-ink-a8a8a8:#f1f0e9;
+  --site-surface-171717:#141414;
+  --site-line-c7c7c7:#535b60;
+  --site-surface-333:#141414;
+  --site-ink-bbb:#f1f0e9;
+  --site-surface-f3f0e9:#141414;
+  --site-ink-8e8b86:#b7c0c4;
+  --site-surface-f3f0e900:#14141400;
+  --site-surface-fff9:#14141499;
+  --site-line-111:#899398;
+  --site-line-b8b4ad:#535b60;
+  --site-ink-60645f:#b7c0c4;
+  --site-line-e6e8e3:#343a3d;
+  --site-ink-171a17:#f1f0e9;
+  --site-line-26382c0c:#8993980c;
+  --site-surface-e6f4d4:#141414;
+  --site-surface-fff4a8:#141414;
+  --site-surface-b4d4a4:#141414;
+  --site-surface-d4e6af:#141414;
+  --site-ink-173525:#9eaaa3;
+  --site-line-ffffff66:#343a3d66;
+  --site-surface-ffffff3b:#1414143b;
+  --site-ink-365640:#abb8af;
+  --site-surface-ffffff30:#14141430;
+  --site-ink-696d66:#b7c0c4;
+  --site-ink-242924:#f1f0e9;
+  --site-surface-f5f6f3:#141414;
+  --site-ink-73796f:#b7c0c4;
+  --site-ink-72786e:#b7c0c4;
+  --site-ink-687364:#b7c0c4;
+  --site-ink-982e1b:#d4a79f;
+  --site-ink-235b39:#a3baac;
+  --site-ink-942e1b:#d2a79f;
+  --site-surface-fff0e9:#141414;
+  --site-surface-eaf5ec:#141414;
+  --site-line-cde5d3:#343a3d;
+  --site-ink-505d4e:#b7c0c4;
+  --site-ink-74796f:#b7c0c4;
+  --site-line-e1e5dc:#343a3d;
+  --site-ink-252b24:#f1f0e9;
+  --site-line-aebea7:#535b60;
+  --site-surface-171a17:#141414;
+  --site-line-d9ded666:#343a3d66;
+  --site-surface-ffffffb8:#141414b8;
+  --site-surface-eef2eaa8:#141414a8;
+  --site-line-22332108:#89939808;
+  --site-line-22332110:#89939810;
+  --site-surface-a7afa3:#141414;
+  --site-line-73796e:#535b60;
+  --site-ink-6f776c:#b7c0c4;
+  --site-ink-efeee8:#f1f0e9;
+  --site-ink-f7f6f1:#f1f0e9;
+  --site-ink-55584f:#b7c0c4;
+  --site-ink-d7d6ce:#f1f0e9;
+  --site-ink-686b62:#b7c0c4;
+  --site-ink-e1e0d8:#f1f0e9;
+  --site-ink-c62828:#e7a5a5;
+  --site-surface-797c7266:#14141466;
+  --site-surface-efeee8:#141414;
+  --site-line-0002:#89939822;
+  --site-surface-ffffff50:#14141450;
+  --site-line-d7d6ce:#343a3d;
+  --site-ink-a9baa9:#f1f0e9;
+  --site-surface-f8f7f3:#141414;
+  --site-ink-64645d:#b7c0c4;
+  --site-ink-51514b:#b7c0c4;
+  --site-surface-30302c:#141414;
+  --site-surface-eeede6:#141414;
+  --site-surface-16181370:#14141470;
+  --site-line-fff9:#343a3d99;
+  --site-line-0003:#89939833;
+  --site-surface-f3f0e9cc:#141414cc;
+  --site-line-0000000d:#8993980d;
+  --site-surface-88888812:#14141412;
+  --site-ink-e5e5e5:#f1f0e9;
+  --site-surface-242424:#141414;
+  --site-surface-303030:#141414;
+  --site-surface-777:#141414;
+  --site-line-000:#899398;
+  --site-surface-0009:#14141499;
+  --site-surface-c6c6c6:#141414;
+  --site-surface-f77af1:#141414;
+  --site-surface-00000013:#14141413;
+  --site-line-00000035:#89939835;
+  --site-line-00000020:#89939820;
+  --site-surface-00000025:#14141425;
+  --site-line-979797:#535b60;
+  --site-surface-f3f3ea:#141414;
+  --site-line-f3f3ea:#343a3d;
+  --site-ink-6e6e6a:#b7c0c4;
+  --site-surface-ffffff40:#14141440;
+  --site-surface-ffffff08:#14141408;
+  --site-surface-d7e8f512:#14141412;
+  --site-line-ffffff80:#343a3d80;
+  --site-line-0c0c0c:#899398;
+  --site-line-353535:#899398;
+  --site-surface-d1ffca55:#14141455;
+  --site-surface-ff80ed25:#14141425;
+  --site-ink-171a1d:#f1f0e9;
+  --site-surface-ffffffa6:#141414a6;
+  --site-surface-f5f8fa70:#14141470;
+  --site-surface-d7e8f538:#14141438;
+  --site-surface-d1ffca66:#14141466;
+  --site-surface-f77af133:#14141433;
+  --site-surface-ffd4fa66:#14141466;
+  --site-line-ffffffa6:#343a3da6;
+  --site-line-ffffffd9:#343a3dd9;
+  --site-surface-30343b:#141414;
+  --site-surface-141619:#141414;
+  --site-line-ffffff50:#343a3d50;
+  --site-ink-65717b:#b7c0c4;
+  --site-line-ffffffc9:#343a3dc9;
+  --site-line-65717b:#535b60;
+  --site-surface-f77af126:#14141426;
+  --site-surface-ffd4fa55:#14141455;
+  --site-line-c6c6c650:#535b6050;
+  --site-surface-ffffff70:#14141470;
+  --site-surface-d1ffca80:#14141480;
+  --site-surface-eef5f566:#14141466;
+  --site-surface-f77af12e:#1414142e;
+  --site-surface-f77af140:#14141440;
+  --site-ink-e3c500:#f3e794;
+  --site-ink-55c785:#b8e7cc;
+  --site-surface-ffffff55:#14141455;
+  --site-ink-f3f3f3:#f1f0e9;
+  --site-ink-242424:#f1f0e9;
+  --site-ink-1b1b1b:#f1f0e9;
+}
+
+/* Controls keep identical geometry in the header's decorative tone layers. */
+.site-theme-control { display:inline-flex; align-items:center; gap:2px; padding:3px; border:1px solid currentColor; border-radius:999px; color:inherit; flex-shrink:0; }
+.site-theme-control.site-theme-toggle { padding:0; border:0; background:transparent; }
+.site-theme-control.site-theme-toggle button { width:48px; height:48px; border-radius:50%; }
+.site-theme-control :is(button,span) { display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; }
+.site-theme-control :is(button[aria-pressed=true],span[data-active=true]) { background:#fff100; color:#171b1e; }
+.site-theme-control button:hover { background:color-mix(in srgb,currentColor 12%,transparent); }
+.site-theme-control button[aria-pressed=true]:hover { background:#e9dc00; }
+.site-theme-control button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+html[data-site-theme=dark] body { background:#141414; color:#f1f0e9; }
+html[data-site-theme=dark] ::selection { background:#fff100; color:#111619; }
+html[data-site-theme=dark] :is(input,textarea,select) { caret-color:#fff100; }
+html[data-site-theme=dark] .reference-header.site-header { background:#141414; color:#f1f0e9; }
+
+html[data-site-theme=dark] .reference-header .reference-nav { background:#141414; color:#f1f0e9; }
+html[data-site-theme=dark] .reference-header .reference-register { background:#fff100; color:#111619; }
+/* The baked video background remains a light stage; the media itself is unchanged. */
+html[data-site-theme=dark] .home-hero { color:#111; color-scheme:light; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] { background:#e5e5e5; color:#111; color-scheme:light; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] > .header-inner .reference-nav { background:#fff; color:#111; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] .reference-register { background:#111; color:#fff; }
+html[data-site-theme=dark] .reference-mobile-menu { background:#141414; color:#f1f0e9; }
+html[data-site-theme=dark] .reference-mobile-menu a { color:inherit; }
+@media(max-width:1050px) { .reference-header > .header-inner > .reference-nav-actions > .site-theme-control { display:none; } }
+@media(pointer:coarse) { .site-theme-control :is(button,span) { width:44px; height:44px; } }
+
+
+html[data-site-theme=dark] .reference-mobile-menu .mobile-menu-register { color:#111619; }
+
+html[data-site-theme=dark] { --content-on-accent:#101719; --site-panel-b8edcf:#141414; --site-panel-ffffff:#141414; --site-panel-f3f3f3:#141414; --site-panel-242424:#141414; --site-panel-1b1b1b:#141414; --site-panel-2b1b19:#141414; --site-panel-110947:#141414; --site-panel-312529:#141414; --site-panel-d5e5fa:#141414; --site-panel-dcefdc:#141414; --site-panel-faf2c9:#141414; --site-panel-f7dfe5:#141414; --site-panel-edf4e9:#141414; --site-panel-f8d9ca:#141414; --site-panel-f7e9ad:#141414; --site-panel-d8e8d5:#141414; --site-panel-d9e8d7:#141414; --site-panel-f1e3b3:#141414; --site-panel-e2dcef:#141414; --site-panel-f3d7c3:#141414; --site-panel-d4e4ef:#141414; --site-panel-eed6dc:#141414; --site-panel-edf3e9:#141414; --site-panel-fcf1e7:#141414; --site-panel-f8e8df:#141414; }
+html[data-site-theme=dark] .skip-link { background:#fff100; color:#111619; }
+html[data-site-theme=dark] .accounts-page { color-scheme:dark; }
+html[data-site-theme=dark] .accounts-page::before { opacity:.13; }
+html[data-site-theme=dark] .reference-header.site-header .reference-register { background:#fff100!important; color:#111619!important; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] .reference-register { background:#141414!important; color:#fff!important; }
+
+html[data-site-theme=dark]{--site-extra-surface-ffffff:#141414;--site-extra-ink-777777:#e4e9ec;--site-extra-ink-000000:#e4e9ec;--site-extra-surface-f3f3f3:#141414;--site-extra-surface-d1ffca:#141414;--site-extra-ink-444444:#e4e9ec;--site-extra-surface-e5e5e5:#141414;--site-extra-surface-d7d7d7:#141414;--site-extra-ink-555555:#e4e9ec;--site-extra-surface-000000:#141414;--site-extra-ink-00229e:#e4e9ec;--site-extra-ink-111111:#e4e9ec;--site-extra-surface-efeee8:#141414;--site-extra-ink-00000033:#e4e9ec33;--site-extra-surface-111111:#141414;--site-extra-surface-b8edcf:#141414;--site-extra-surface-11111188:#14141488;--site-extra-surface-bcbcb5:#141414;--site-extra-ink-9e2c16:#e4e9ec;--site-extra-ink-60816a:#e4e9ec;--site-extra-ink-333333:#e4e9ec;--site-extra-ink-666666:#e4e9ec;--site-extra-surface-f0f0ed:#141414;--site-extra-surface-e1e0d8:#141414;}
+html[data-site-theme=dark] [data-creators=true] { --nav-control-bg:#141414; --nav-control-fg:#f1f0e9; }
+html[data-site-theme=dark] .reference-header[data-creators=true] > .header-inner .reference-nav { background:#141414; color:#f1f0e9; }
+
+@media(min-width:1051px) and (max-width:1366px) { .reference-header .site-theme-control :is(button,span) { width:28px; height:36px; } .reference-header .reference-nav { width:47vw; padding-inline:8px; } }
+
+html[data-site-theme=dark] { --site-on-bright:#111619; }
+
+/* Dark auth retains the split layout and illustration with clear form surfaces. */
+html[data-site-theme=dark] .accounts-auth-shell {
+  --auth-paper:#141414; --auth-field:#141414; --auth-ink:#f1f0e9;
+  --auth-muted:#b7c0c4; --auth-rule:#485359; --auth-focus:#fff100;
+  --auth-active:#343e44; --auth-mint:#244235;
+  --auth-glass:#141414f5; --auth-glass-edge:#485359;
+}
+html[data-site-theme=dark] .accounts-page:has(.accounts-auth-shell)::before { background:radial-gradient(ellipse at 20% 30%,#fff10012,transparent 65%),radial-gradient(ellipse at 80% 75%,#55c78518,transparent 65%); }
+html[data-site-theme=dark] .accounts-page:has(.accounts-auth-shell)::after { background:radial-gradient(ellipse at 80% 25%,#fff10012,transparent 65%),radial-gradient(ellipse at 20% 80%,#55c78518,transparent 65%); }
+html[data-site-theme=dark] .accounts-reference-form .accounts-submit { background:#fff100; color:#111619; }
+html[data-site-theme=dark] .accounts-reference-form .accounts-submit:hover { background:#e9dc00; }
+html[data-site-theme=dark] .accounts-auth-shell :is(button,a,input):focus-visible { outline:2px solid #fff100; outline-offset:3px; filter:none; }
+html[data-site-theme=dark] .accounts-reference-form .accounts-input:focus-within { border-color:#fff100; }
+
+/* Scroll masks keep both colour layers aligned with the real header. */
+html[data-site-theme=dark] .reference-header { --nav-control-bg:#141414; --nav-control-fg:#e7ebed; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] { --nav-control-bg:#fff; --nav-control-fg:#252a2d; }
+html[data-site-theme=dark] .header-tone-layer[data-skin] { background:#141414; color:#f1f0e9; --nav-control-bg:#141414; --nav-control-fg:#e7ebed; }
+html[data-site-theme=dark] .header-tone-layer[data-skin] .reference-nav { background:#141414; color:#e7ebed; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] .header-tone-layer .reference-register { background:#fff100!important; color:#111619!important; }
+html[data-site-theme=dark] .hover-stack-card,
+html[data-site-theme=dark] .hover-stack-card :is(h3,p,a,span) { color:#171b1e; }
+html[data-site-theme=dark] .hover-stack-card { --site-ink-000:#171b1e; --site-ink-fff:#171b1e; }
+html[data-site-theme=dark] .hover-stack-footer a > span { color:#fff; background:#171b1e; }
+
+@media(max-width:1300px) {
+  .reference-header > .header-inner > .reference-nav-actions > .site-theme-control,
+  .reference-header .header-tone-layer .site-theme-control { display:none; }
+}
+@media(min-width:1051px) and (max-width:1300px) {
+  .reference-header .header-inner { display:flex; justify-content:space-between; }
+  .reference-header .reference-nav { display:none!important; }
+  .reference-header .reference-menu-button { display:grid; place-items:center; }
+}
+html[data-site-theme=dark] body .desktop-dropdown:not([data-appearance]):not([data-public-navbar-menu]) { background:#141414!important; color:#f1f0e9!important; }
+html[data-site-theme=dark] body .desktop-dropdown:not([data-appearance]):not([data-public-navbar-menu])::before { background:#141414!important; }
+html[data-site-theme=dark] .desktop-dropdown:not([data-appearance]):not([data-public-navbar-menu]) .desktop-dropdown-tone { display:none!important; }
+
+/* Theme controls share the navigation and wallet surface tokens. */
+.reference-header .site-theme-control { background:var(--nav-control-bg); color:var(--nav-control-fg); border:0; border-radius:48px; padding:4px; }
+.reference-header .site-theme-control :is(button,span) { color:inherit; }
+.reference-header .site-theme-control :is(button[aria-pressed=true],span[data-active=true]) { background:color-mix(in srgb,var(--nav-control-fg) 14%,var(--nav-control-bg)); color:var(--nav-control-fg); }
+html[data-site-theme=dark] .dayos-home .home-hero { background:#141414; color:#f1f0e9; color-scheme:dark; }
+html[data-site-theme=dark] .dayos-home .home-hero :is(h1,p,.hero-platform-link,.hero-platforms-label) { color:#f1f0e9; }
+html[data-site-theme=dark] .dayos-home .home-hero::before,
+html[data-site-theme=dark] .dayos-home .home-hero::after { background:none; }
+html[data-site-theme=dark] .dayos-home .teddy-sequence-media { mask-image:none; -webkit-mask-image:none; }
+/* Keep the ambient stage dark and grade the poster and decoded frames identically. */
+html[data-site-theme=dark] .hero-glow-yellow { background:radial-gradient(ellipse at 30% 90%,#1d1c1780,#17171430 42%,transparent 80%); }
+html[data-site-theme=dark] .hero-glow-green { background:radial-gradient(ellipse at 62% 95%,#17201970,#14181530 44%,transparent 82%); }
+html[data-site-theme=dark] .dayos-home .teddy-sequence-media :is(.teddy-poster,.teddy-sequence) { filter:brightness(.96) saturate(.98); }
+.hero-platform-mark .hero-realms-logo-dark { display:none; }
+html[data-site-theme=dark] .hero-platform-mark .hero-realms-logo-light { display:none; }
+html[data-site-theme=dark] .hero-platform-mark .hero-realms-logo-dark { display:block; }
+/* A saved theme may be applied before React hydrates. Never expose the other theme's canvas. */
+html[data-site-theme=dark] .teddy-sequence[data-theme=light],
+html[data-site-theme=light] .teddy-sequence[data-theme=dark] { visibility:hidden; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] { background:#141414; color:#f1f0e9; color-scheme:dark; --nav-control-bg:#141414; --nav-control-fg:#e7ebed; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] > .header-inner .reference-nav { background:#141414; color:#e7ebed; }
+html[data-site-theme=dark] .reference-header[data-hero-rest=true] .header-hero-glass { background:linear-gradient(#141414f5,#14141499,transparent); }
+html[data-site-theme=dark] #site-footer { background-color:#000; }
+/* Homepage surface hierarchy mirrors the separation of its light canvas and white cards. */
+html[data-site-theme=dark] .dayos-home {
+  --home-dark-base:#141414;
+  --home-dark-deep:#000000;
+  --home-dark-section:#1c1c1c;
+  --home-dark-realms:#0b0b0b;
+  --home-dark-card:#141414;
+  --home-dark-control:#303030;
+  --site-surface-000:var(--home-dark-deep);
+  --site-surface-e5e5e5:var(--home-dark-base);
+  --site-surface-fff:var(--home-dark-card);
+  --site-surface-ffffff:var(--home-dark-card);
+  --site-surface-f3f3f3:#242424;
+  --site-surface-f5f6f5:#242424;
+  --site-surface-242424:var(--home-dark-control);
+  --site-surface-303030:#383838;
+  --site-panel-ffffff:var(--home-dark-card);
+  --site-panel-f3f3f3:var(--home-dark-control);
+  --site-surface-ffffff80:#ffffff0d;
+  --site-surface-ffffffb3:#ffffff12;
+  --site-surface-ffffffd9:#ffffff1a;
+  --site-line-f3f3f3:#343434;
+  --site-line-e5e5e5:#383838;
+  --site-line-c6c6c6:#484848;
+  --site-ink-000:#f1f0e9;
+  --site-ink-444:#c4c4bf;
+  --site-ink-777:#a4a49f;
+  /* Preserve the light design's coloured accents; only neutral surfaces become charcoal. */
+  --site-surface-d1ffca:#d1ffca;
+  --site-surface-f77af1:#f77af1;
+  --site-surface-d1ffca55:#d1ffca55;
+  --site-surface-d1ffca66:#d1ffca66;
+  --site-surface-d1ffca80:#d1ffca80;
+  --site-surface-ff80ed25:#ff80ed25;
+  --site-surface-f77af133:#f77af133;
+  --site-surface-f77af126:#f77af126;
+  --site-surface-f77af12e:#f77af12e;
+  --site-surface-f77af140:#f77af140;
+  --site-surface-ffd4fa66:#ffd4fa66;
+  --site-surface-ffd4fa55:#ffd4fa55;
+  --site-surface-d7e8f538:#d7e8f538;
+  --site-surface-eef5f566:#eef5f518;
+  background:var(--home-dark-base);
+}
+html[data-site-theme=dark] .dayos-home .home-black::before,
+html[data-site-theme=dark] .dayos-home .white-chapter-stage { background-color:var(--home-dark-deep); }
+html[data-site-theme=dark] .dayos-home :is(.home-black,.home-white) { background-color:transparent; }
+html[data-site-theme=dark] .dayos-home .home-white::before { background-color:var(--home-dark-section); }
+html[data-site-theme=dark] .dayos-home .home-realms { background-color:var(--home-dark-realms); }
+html[data-site-theme=dark] .dayos-home .home-carousel-card { background-color:#242424; }
+html[data-site-theme=dark] .dayos-home .showcase .home-carousel-card:nth-child(3) .carousel-copy { --site-ink-000:#171b1e; --site-ink-444:#444444; color:#171b1e; }
+html[data-site-theme=dark] .dayos-home .closing-arrow:hover { color:#171b1e; }
+
+/* Distinct surfaces on the #141414 chapters, without changing the light palette. */
+html[data-site-theme=dark] .dayos-home .home-carousel-controls { color:#fff; }
+html[data-site-theme=dark] .dayos-home .carousel-dots button span { background:#ffffff80; }
+html[data-site-theme=dark] .dayos-home .carousel-dots button[aria-current] span { background:#ffffff40; }
+html[data-site-theme=dark] .dayos-home .carousel-dots i { background:#fff; }
+html[data-site-theme=dark] .dayos-home :is(.creator-wall,.creator-entry) {
+  --site-surface-ffffffa6:#303030;
+  --site-surface-f5f8fa70:#262626;
+  --site-surface-ffffffb3:#343434;
+  --site-surface-ffffff70:#181818;
+  --site-line-fff:#ffffff24;
+  --site-line-ffffff80:#ffffff12;
+  --site-line-ffffffd9:#ffffff24;
+  --site-surface-d1ffca55:#84ba8c12;
+  --site-surface-d1ffca66:#84ba8c1a;
+  --site-surface-d1ffca80:#84ba8c24;
+  --site-surface-ff80ed25:#c47cb812;
+  --site-surface-f77af133:#c47cb81f;
+  --site-surface-f77af126:#c47cb814;
+  --site-surface-f77af12e:#c47cb818;
+  --site-surface-f77af140:#c47cb824;
+  --site-surface-ffd4fa66:#c47cb81a;
+  --site-surface-ffd4fa55:#c47cb814;
+}
+html[data-site-theme=dark] .dayos-home .realm-folder {
+  --site-surface-f3f3ea:#343434;
+  --site-line-f3f3ea:#484848;
+  --site-surface-fff:#404040;
+  --site-line-0002:#ffffff24;
+  --site-ink-6e6e6a:#c1c1ba;
+}
+html[data-site-theme=dark] .dayos-home .folder-bezel { background:#242424; box-shadow:inset 0 0 0 1px #ffffff24; }
+html[data-site-theme=dark] .dayos-home .folder-tags > span { background:#242424; }
+/* Editorial channel cards: solid surfaces, a restrained ambient tint and flowing content. */
+html[data-site-theme=dark] .dayos-home .creator-wall::before { display:none; }
+html[data-site-theme=dark] .dayos-home .creator-slot {
+  display:flex; flex-direction:column; height:auto; min-height:480px; padding:0 24px 24px;
+  border-radius:24px; background:#101010; border:1px solid #ffffff20;
+  box-shadow:none; color:#f1f0e9;
+}
+html[data-site-theme=dark] .dayos-home .creator-entry:is(:hover,:focus-within) .creator-slot { background:#191919; color:#f1f0e9; box-shadow:none; }
+html[data-site-theme=dark] .dayos-home .creator-entry:is(:hover,:focus-within) .creator-pink { background:#191919; }
+html[data-site-theme=dark] .dayos-home .creator-banner { position:relative; inset:auto; flex:none; height:132px; margin:10px -14px 0; border-radius:16px; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-profile { top:100px; left:24px; right:auto; width:80px; height:80px; border:5px solid #101010; outline:1px solid #ffffff24; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-identity { position:relative; inset:auto; margin-top:54px; padding:0; text-align:left; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-identity h3 { font:600 25px/1.15 Arial,Helvetica,sans-serif; letter-spacing:-.03em; }
+html[data-site-theme=dark] .dayos-home .creator-tags { margin-top:14px; gap:6px; }
+html[data-site-theme=dark] .dayos-home .creator-tags > span { padding:5px 7px; font-size:9px; background:#ffffff06; border-color:#ffffff18; }
+html[data-site-theme=dark] .dayos-home .creator-subscribers { top:157px; right:24px; width:auto; align-items:flex-end; gap:3px; }
+html[data-site-theme=dark] .dayos-home .creator-subscribers strong { font:600 23px/1 Arial,Helvetica,sans-serif; letter-spacing:-.03em; }
+html[data-site-theme=dark] .dayos-home .creator-subscribers span { color:#b8bdb7; }
+html[data-site-theme=dark] .dayos-home .creator-message { position:static; display:block; margin:20px 0 22px; padding-top:17px; border-color:#ffffff18; font:14px/1.55 Arial,Helvetica,sans-serif; color:#c4c8c1; overflow:visible; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-socials { position:static; margin-top:auto; padding:0; border:0; border-radius:0; background:none; gap:8px; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-social-box { width:40px; height:40px; border-radius:12px; border-color:#ffffff20; background:#ffffff08; box-shadow:none; }
+html[data-site-theme=dark] .dayos-home .creator-slot .creator-social-box:hover { background:#ffffff18; }
+html[data-site-theme=dark] .dayos-home .creator-social-status { display:none; }
+
+/* Match the light layout; colour alone distinguishes the dark surfaces. */
+html[data-site-theme=dark] .dayos-home .realm-folder { --site-surface-f3f3ea:#1b1b1b; --site-line-f3f3ea:#303030; --site-surface-fff:#252525; --site-ink-6e6e6a:#bfbfba; }
+html[data-site-theme=dark] .dayos-home .realm-folder:nth-child(even) { --site-surface-f3f3ea:#202020; }
+html[data-site-theme=dark] .dayos-home .folder-bezel { background:#101010; box-shadow:inset 0 0 0 1px #ffffff18; }
+html[data-site-theme=dark] .dayos-home .realm-folder:nth-child(even) .folder-bezel { background:#121212; }
+html[data-site-theme=dark] .dayos-home .folder-panel { border-radius:0 0 6cqw 6cqw; overflow:hidden; }
+html[data-site-theme=dark] .dayos-home .folder-tags > span { background:#00000018; }
+html[data-site-theme=dark] .dayos-home .folder-footer > a { color:#f1f0e9; }
+html[data-site-theme=dark] .dayos-home .home-closing { background:#101010; }
+html[data-site-theme=dark] .dayos-home .home-closing > article { background:#101010; color:#f1f0e9; }
+html[data-site-theme=dark] .dayos-home .home-closing > a { background:#1c1c1c; color:#f1f0e9; }
+html[data-site-theme=dark] .dayos-home .home-closing > *:first-child { border-color:#ffffff20; }
+html[data-site-theme=dark] .dayos-home .home-closing .closing-arrow,
+html[data-site-theme=dark] .dayos-home .home-closing button.closing-arrow::after { border-color:#ffffff50; }
+/* Yellow fill retains black text and arrows for contrast. */
+html[data-site-theme=dark] .dayos-home .home-closing > *::before { background:#b8a900; }
+html[data-site-theme=dark] .dayos-home .liquid-closing .closing-fill-copy,
+html[data-site-theme=dark] .dayos-home .liquid-closing .closing-fill-copy :is(h2,p),
+html[data-site-theme=dark] .dayos-home .liquid-closing > :is(:hover,:focus-within) .closing-arrow { color:#000; }
+html[data-site-theme=dark] .dayos-home .home-closing > :is(:hover,:focus-within) .closing-arrow,
+html[data-site-theme=dark] .dayos-home .home-closing > :is(:hover,:focus-within) button.closing-arrow::after { border-color:#000; }
+
+/* Editorial routes retain black chapters and distinguish paper, cards and controls. */
+html[data-site-theme=dark][data-public-palette=editorial] {
+  --site-surface-000:#000000;
+  --site-surface-fff:#141414;
+  --site-surface-f5f6f5:#222222;
+  --site-surface-ffffff80:#ffffff17;
+  --site-surface-f3f3f3:#222222;
+  --site-surface-f3f6f3:#222222;
+  --site-surface-f3f7f1:#222222;
+  --site-surface-06100b73:#06100b73;
+  --site-surface-0b1411a3:#0b1411a3;
+  --site-surface-0b1411c9:#0b1411c9;
+  --site-surface-273d37:#273d37;
+  --site-surface-f6f8f4:#222222;
+  --site-surface-d9e8d7:#1c1c1c;
+  --site-surface-0c1310:#0c1310;
+  --site-surface-06100be0:#06100be0;
+  --site-surface-06100b00:#06100b00;
+  --site-surface-06100b5c:#06100b5c;
+  --site-surface-0b1411a6:#0b1411a6;
+  --site-surface-0b14119e:#0b14119e;
+  --site-surface-0b1411cf:#0b1411cf;
+  --site-surface-ffffff2b:#ffffff08;
+  --site-surface-f4fbf7:#222222;
+  --site-surface-101010:#101010;
+  --site-surface-ffffff:#141414;
+  --site-surface-0b1411:#0b1411;
+  --site-surface-101a16:#101a16;
+  --site-surface-12140f:#12140f;
+  --site-surface-ffffff24:#ffffff08;
+  --site-surface-ffffffd9:#141414d9;
+  --site-surface-0b1411d9:#0b1411d9;
+  --site-surface-a6b6a8:#505050;
+  --site-surface-cdd5cf:#383838;
+  --site-surface-151315:#151315;
+  --site-surface-fffffff0:#141414f0;
+  --site-surface-f7f8f2:#222222;
+  --site-surface-fbf4dc:#211f1b;
+  --site-surface-fcf3eb:#222222;
+  --site-surface-fffaf5:#222222;
+  --site-surface-f4c9ae:#28201b;
+  --site-surface-f7e1ce:#221e1b;
+  --site-surface-fcf0e5:#1f1d1b;
+  --site-surface-f8e7d6:#211e1b;
+  --site-surface-fffaf4:#222222;
+  --site-surface-f5ddb0:#27231b;
+  --site-surface-fbecd9:#211e1b;
+  --site-surface-f5d5bd:#251f1b;
+  --site-surface-f7e2d0:#221e1b;
+  --site-surface-ffffffb3:#ffffff20;
+  --site-surface-edf3f2:#222222;
+  --site-surface-e1eceb:#1c1c1c;
+  --site-surface-ffe16b:#36301b;
+  --site-surface-fffdf4:#141414;
+  --site-surface-fffced:#1e1e1b;
+  --site-surface-b7e7c9:#1b241e;
+  --site-surface-d4e4ef:#1b1e20;
+  --site-surface-f1f6fa:#222222;
+  --site-surface-f1d1c6:#231d1b;
+  --site-surface-fff8f3:#222222;
+  --site-surface-f7e7a3:#2a271b;
+  --site-surface-fffaf0:#222222;
+  --site-surface-e8dbf2:#1d1b1f;
+  --site-surface-fbf7fd:#141414;
+  --site-surface-f6dfb7:#26221b;
+  --site-surface-fffaf2:#222222;
+  --site-surface-f2d9dc:#201b1c;
+  --site-surface-fff7f6:#222222;
+  --site-surface-fff09c:#2d2a1b;
+  --site-surface-dce8e8:#1c1c1c;
+  --site-surface-f6f9f8:#222222;
+  --site-surface-f2dce5:#1f1b1d;
+  --site-surface-fff8fb:#141414;
+  --site-surface-dedede:#1c1c1c;
+  --site-surface-d1ffca:#1c251b;
+  --site-surface-e5e5e5:#1c1c1c;
+  --site-surface-f5f5f5:#222222;
+  --site-surface-dcdcdc:#1c1c1c;
+  --site-surface-161b17:#161b17;
+  --site-surface-111:#111111;
+  --site-surface-dcebd5:#1c1f1b;
+  --site-surface-fff9e5:#201f1b;
+  --site-surface-f7e3d5:#211e1b;
+  --site-surface-f9eade:#201d1b;
+  --site-surface-ffffff26:#ffffff08;
+  --site-surface-f3dfc6:#23201b;
+  --site-surface-fffdf8:#141414;
+  --site-surface-faebd7:#211f1b;
+  --site-surface-f1d9c8:#221e1b;
+  --site-surface-f9e2bb:#26221b;
+  --site-surface-f2d9c8:#231e1b;
+  --site-surface-fcf1dd:#211f1b;
+  --site-surface-fffdf7:#141414;
+  --site-surface-eee9d8:#1f1e1b;
+  --site-surface-edf3fa:#222222;
+  --site-surface-e4e0f6:#1c1b1f;
+  --site-surface-ffffff7d:#ffffff17;
+  --site-surface-f5f5f7:#222222;
+  --site-surface-f4f7fa:#222222;
+  --site-surface-f3f6fa:#222222;
+  --site-surface-dce4ed:#1c1c1c;
+  --site-surface-f1f5fa:#222222;
+  --site-surface-b7dde0:#1b2222;
+  --site-surface-e1e8cd:#1f201b;
+  --site-surface-f7d9bc:#26201b;
+  --site-surface-c5e0dc:#1b201f;
+  --site-surface-fffdf8f5:#141414f5;
+  --site-surface-fffffff5:#141414f5;
+  --site-surface-f1f6f0:#222222;
+  --site-surface-d6e2dc:#1c1c1c;
+  --site-surface-84968d:#1b1e1d;
+  --site-surface-eaf2e6:#1c1c1c;
+  --site-surface-f0f4ee:#222222;
+  --site-surface-edf4e9:#1c1c1c;
+  --site-surface-e9f2ed:#1c1c1c;
+  --site-surface-e1eddf:#1c1c1c;
+  --site-surface-f4f7f1:#222222;
+  --site-surface-e9f1eb:#1c1c1c;
+  --site-surface-eef4ef:#222222;
+  --site-surface-f2f6ef:#222222;
+  --site-surface-dcead8:#1c1e1b;
+  --site-surface-edf0ec:#1c1c1c;
+  --site-surface-fcf5e2:#201e1b;
+  --site-surface-e4eee3:#1c1c1c;
+  --site-surface-263d34:#263d34;
+  --site-surface-14281f:#14281f;
+  --site-surface-ffffff7a:#ffffff16;
+  --site-surface-e8f0e3:#1c1c1c;
+  --site-surface-fffdf6:#141414;
+  --site-surface-edf3e9:#1c1c1c;
+  --site-surface-f0eddf:#1c1c1c;
+  --site-surface-f1f6ed:#222222;
+  --site-surface-f7faf4:#222222;
+  --site-surface-e5eedf:#1c1c1c;
+  --site-surface-edf2e8:#1c1c1c;
+  --site-surface-d7e2d2:#1c1c1c;
+  --site-surface-edf3e7:#1c1c1c;
+  --site-surface-e3ecdc:#1c1c1c;
+  --site-surface-e8efe0:#1c1c1c;
+  --site-surface-f0f5eb:#222222;
+  --site-surface-f5eac5:#24221b;
+  --site-surface-fcf7e9:#1e1e1b;
+  --site-surface-e6efdc:#1d1e1b;
+  --site-surface-fcf6ec:#222222;
+  --site-surface-fdfbf6:#222222;
+  --site-surface-f5efdf:#1f1e1b;
+  --site-surface-f5dfce:#221e1b;
+  --site-surface-fff9f1:#222222;
+  --site-surface-fae7d8:#211e1b;
+  --site-surface-fdf0e5:#1f1d1b;
+  --site-surface-f8e8df:#201d1b;
+  --site-surface-fff4e8:#1f1d1b;
+  --site-surface-f0cfbc:#241e1b;
+  --site-surface-e8bda5:#271f1b;
+  --site-surface-fffaf1:#222222;
+  --site-surface-f8e5d4:#211e1b;
+  --site-surface-e6a28b:#2b1f1b;
+  --site-surface-fff0dedb:#141414db;
+  --site-surface-f9e8df:#201d1b;
+  --site-surface-fcf0e9:#1e1c1b;
+  --site-surface-e9d6cd:#201d1b;
+  --site-surface-fff4ed:#1e1c1b;
+  --site-surface-f5dccc:#221e1b;
+  --site-surface-faeee6:#1f1c1b;
+  --site-surface-fcf4ef:#222222;
+  --site-surface-f7e4d9:#201d1b;
+  --site-surface-f7ddd0:#221d1b;
+  --site-surface-f0d3c3:#231e1b;
+  --site-surface-f2ece8:#1c1c1c;
+  --site-surface-181818:#181818;
+  --site-surface-292929:#292929;
+  --site-surface-e9e2ce:#201f1b;
+  --site-surface-ffffff36:#ffffff0a;
+  --site-surface-d0c9b6:#201e1b;
+  --site-surface-171714:#171714;
+  --site-surface-1b1b1b:#1b1b1b;
+  --site-surface-a5d3b8:#1b231e;
+  --site-surface-f0f0f0:#222222;
+  --site-surface-e4e4e4:#1c1c1c;
+  --site-surface-171717:#171717;
+  --site-surface-333:#333333;
+  --site-surface-f3f0e9:#222222;
+  --site-surface-f3f0e900:#ffffff08;
+  --site-surface-fff9:#ffffff1c;
+  --site-surface-e6f4d4:#1e211b;
+  --site-surface-fff4a8:#2b291b;
+  --site-surface-b4d4a4:#1e241b;
+  --site-surface-d4e6af:#22251b;
+  --site-surface-ffffff3b:#ffffff0b;
+  --site-surface-ffffff30:#ffffff09;
+  --site-surface-f5f6f3:#222222;
+  --site-surface-fff0e9:#1f1c1b;
+  --site-surface-eaf5ec:#222222;
+  --site-surface-171a17:#171a17;
+  --site-surface-ffffffb8:#ffffff21;
+  --site-surface-eef2eaa8:#ffffff1e;
+  --site-surface-a7afa3:#505050;
+  --site-surface-797c7266:#505050;
+  --site-surface-efeee8:#1c1c1c;
+  --site-surface-ffffff50:#ffffff0e;
+  --site-surface-f8f7f3:#222222;
+  --site-surface-30302c:#30302c;
+  --site-surface-eeede6:#1c1c1c;
+  --site-surface-16181370:#16181370;
+  --site-surface-f3f0e9cc:#141414cc;
+  --site-surface-88888812:#505050;
+  --site-surface-242424:#242424;
+  --site-surface-303030:#303030;
+  --site-surface-777:#505050;
+  --site-surface-0009:#00000099;
+  --site-surface-c6c6c6:#383838;
+  --site-surface-f77af1:#321b30;
+  --site-surface-00000013:#00000013;
+  --site-surface-00000025:#00000025;
+  --site-surface-f3f3ea:#222222;
+  --site-surface-ffffff40:#ffffff0c;
+  --site-surface-ffffff08:#ffffff08;
+  --site-surface-d7e8f512:#1b1e2012;
+  --site-surface-d1ffca55:#1c251b55;
+  --site-surface-ff80ed25:#321b2f25;
+  --site-surface-ffffffa6:#ffffff1e;
+  --site-surface-f5f8fa70:#ffffff14;
+  --site-surface-d7e8f538:#1b1e2038;
+  --site-surface-d1ffca66:#1c251b66;
+  --site-surface-f77af133:#321b3033;
+  --site-surface-ffd4fa66:#231b2266;
+  --site-surface-30343b:#30343b;
+  --site-surface-141619:#141619;
+  --site-surface-f77af126:#321b3026;
+  --site-surface-ffd4fa55:#231b2255;
+  --site-surface-ffffff70:#ffffff14;
+  --site-surface-d1ffca80:#1c251b80;
+  --site-surface-eef5f566:#ffffff12;
+  --site-surface-f77af12e:#321b302e;
+  --site-surface-f77af140:#321b3040;
+  --site-surface-ffffff55:#ffffff0f;
+  --site-panel-b8edcf:#1b251f;
+  --site-panel-ffffff:#141414;
+  --site-panel-f3f3f3:#222222;
+  --site-panel-242424:#242424;
+  --site-panel-1b1b1b:#1b1b1b;
+  --site-panel-2b1b19:#2b1b19;
+  --site-panel-110947:#110947;
+  --site-panel-312529:#312529;
+  --site-panel-d5e5fa:#1b1e22;
+  --site-panel-dcefdc:#1b1e1b;
+  --site-panel-faf2c9:#24221b;
+  --site-panel-f7dfe5:#1f1b1c;
+  --site-panel-edf4e9:#1c1c1c;
+  --site-panel-f8d9ca:#231e1b;
+  --site-panel-f7e9ad:#28261b;
+  --site-panel-d8e8d5:#1c1e1b;
+  --site-panel-d9e8d7:#1c1c1c;
+  --site-panel-f1e3b3:#26241b;
+  --site-panel-e2dcef:#1c1b1e;
+  --site-panel-f3d7c3:#241f1b;
+  --site-panel-d4e4ef:#1b1e20;
+  --site-panel-eed6dc:#1f1b1c;
+  --site-panel-edf3e9:#1c1c1c;
+  --site-panel-fcf1e7:#1f1d1b;
+  --site-panel-f8e8df:#201d1b;
+  --site-extra-surface-ffffff:#141414;
+  --site-extra-surface-f3f3f3:#222222;
+  --site-extra-surface-d1ffca:#1c251b;
+  --site-extra-surface-e5e5e5:#1c1c1c;
+  --site-extra-surface-d7d7d7:#383838;
+  --site-extra-surface-000000:#000000;
+  --site-extra-surface-efeee8:#1c1c1c;
+  --site-extra-surface-111111:#111111;
+  --site-extra-surface-b8edcf:#1b251f;
+  --site-extra-surface-11111188:#11111188;
+  --site-extra-surface-bcbcb5:#383838;
+  --site-extra-surface-f0f0ed:#222222;
+  --site-extra-surface-e1e0d8:#1c1c1c;
+}
+html[data-site-theme=dark] { --creators-hero-bg:#182d8c; }
+html[data-site-theme=dark] .hero-platform-link + .hero-platform-link::before { background:linear-gradient(transparent,#ffffff40 20%,#ffffff40 80%,transparent); }
+html[data-site-theme=dark] .hero-platforms-label { border-color:#ffffff35; }
+html[data-site-theme=dark] .store-email button:is(:hover,:focus-visible),
+html[data-site-theme=dark] .store-socials a:is(:hover,:focus-visible) { color:#111; }
+html[data-site-theme=dark] :is(.cookie-notice,.privacy-dialog) { border-color:#454540; }
+html[data-site-theme=dark] .privacy-choice { border-color:#454540; }
+html[data-site-theme=dark] .privacy-primary { background:#000; color:#f1f0e9; border:1px solid #55554e; }
+html[data-site-theme=dark] .privacy-secondary { background:#254234; color:#e2f5e7; }
+html[data-site-theme=dark] :is(.privacy-primary,.privacy-secondary):hover { background:#365743; color:#fff; }
+html[data-site-theme=dark][data-public-palette=editorial] {
+  --site-line-fff:#ffffff2e; --site-line-f3f3f3:#383838; --site-line-e5e5e5:#404040;
+  --site-line-ddd:#454545; --site-line-ccc:#505050; --site-line-111:#555550;
+  --site-line-ffffff3d:#ffffff3d; --site-line-ffffff33:#ffffff33; --site-line-ffffff30:#ffffff30;
+}
+html[data-site-theme=dark] .store-email { background:#292929; border-color:#5b5b55; }
+html[data-site-theme=dark] .store-email input::placeholder { color:#b7b7af; }
+html[data-site-theme=dark] .store-invite .store-headline-strip { position:relative; isolation:isolate; background:transparent; }
+html[data-site-theme=dark] .store-invite .store-headline-strip::before { content:""; position:absolute; z-index:-1; inset:-3px -5px; border-radius:12px; background:#080808dd; filter:blur(7px); }
+html[data-site-theme=dark] .store-invite::before { background:radial-gradient(ellipse,#222222ed 35%,#22222288 52%,transparent 75%); }

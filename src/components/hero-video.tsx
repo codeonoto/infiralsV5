@@ -1,108 +1,133 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { gsap } from "gsap";
 import { useMotionPreference } from "@/lib/motion-preference";
+import { TeddyFrames, TEDDY_LAST_FRAME } from "@/lib/teddy-frames";
+import { useSiteTheme } from "./site-theme";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (update: () => void) => {
+  const query = matchMedia(reducedMotionQuery);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+};
+const readsReducedMotion = () => matchMedia(reducedMotionQuery).matches;
 
 export function HeroVideo() {
-  const video = useRef<HTMLVideoElement>(null);
-  const poster = useRef<HTMLImageElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
-
-  const [requested, setRequested] = useState(false);
-  const [posterReady, setPosterReady] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoDecoded, setVideoDecoded] = useState(false);
+  const steer = useRef<(delta: number) => void>(() => {});
+  const [decodedTheme, setDecodedTheme] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
-  const requestVideo = useCallback(() => setRequested(true), []);
-  const targetFraction = useRef(0);
-  const seeking = useRef(false);
-  const frame = useRef(0);
-  const previousX = useRef<number | null>(null);
-  const enabled = useMotionPreference();
+  const [attempt, setAttempt] = useState(0);
+  const motionEnabled = useMotionPreference();
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, readsReducedMotion, () => false);
+  const enabled = motionEnabled;
+  const { mode } = useSiteTheme();
+  const progress = useRef(0);
+  const interacted = useRef(false);
+  const decoded = decodedTheme === mode;
 
   useEffect(() => {
-    // A cached image can finish before React attaches its load listener.
-    if (poster.current?.complete && poster.current.naturalWidth > 0) setPosterReady(true);
-  }, []);
-
-  // Coalesce pointer events and approach the latest target one decoded frame at a time.
-  const executeSeek = useCallback(() => {
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      const element = video.current;
-      if (!element || document.hidden || !Number.isFinite(element.duration) || element.duration <= 0 || seeking.current) return;
-      const end = Math.max(0, element.duration - 0.04);
-      const target = Math.max(0, Math.min(end, targetFraction.current * element.duration));
-      const distance = target - element.currentTime;
-      if (Math.abs(distance) > 0.012) {
-        seeking.current = true;
-        element.currentTime = Math.abs(distance) < .04 ? target : element.currentTime + distance * .4;
-      }
-    });
-  }, []);
-
-  const handleSeeked = useCallback(() => {
-    seeking.current = false;
-    executeSeek();
-  }, [executeSeek]);
-
-  useEffect(() => {
-    const element = video.current;
-    element?.pause();
-    previousX.current = null;
+    const element = canvas.current;
     const hero = wrapper.current?.closest<HTMLElement>(".home-hero");
-    if (!hero || !enabled) return;
-    const move = (event: PointerEvent) => {
-      if ((event.target instanceof Element && event.target.closest("button, input, a"))) {
-        previousX.current = null;
-        return;
-      }
-      requestVideo();
-      const previous = previousX.current;
-      previousX.current = event.clientX;
-      if (previous === null) return;
-      const offset = (event.clientX - previous) / (hero.clientWidth * 0.85);
-      targetFraction.current = Math.max(0, Math.min(1, targetFraction.current + offset));
-      executeSeek();
+    const drawing = element?.getContext("2d");
+    if (!element || !hero || !drawing || !enabled) return;
+    let disposed = false;
+    let previousX: number | null = null;
+    let target = progress.current;
+    let started = false;
+    let visible = true;
+    let painted = -1;
+    const playhead = { frame: target };
+    const frames = new TeddyFrames(matchMedia("(max-width:600px)").matches, mode);
+    const paintReady = () => {
+      if (disposed || document.hidden || !visible) return;
+      const ready = frames.nearest(Math.round(playhead.frame));
+      if (!ready || ready.index === painted) return;
+      drawing.clearRect(0, 0, element.width, element.height);
+      drawing.drawImage(ready.image, 0, 0, element.width, element.height);
+      painted = ready.index;
+      element.dataset.frame = String(ready.index);
+      setDecodedTheme(mode);
     };
-    const reset = () => { previousX.current = null; };
+    const paint = () => {
+      if (disposed || document.hidden || !visible) return;
+      paintReady();
+      void frames.load(Math.round(playhead.frame)).then(() => {
+        if (!disposed) { setFailed(false); paintReady(); }
+      }).catch(() => { if (!disposed) setFailed(true); });
+    };
+    let follow: ReturnType<typeof gsap.quickTo>;
+    const context = gsap.context(() => {
+      follow = gsap.quickTo(playhead, "frame", { duration: .22, ease: "power2.out", onUpdate: paint });
+    }, wrapper);
+    const start = () => {
+      if (started) return;
+      started = true;
+      interacted.current = true;
+      frames.preload();
+      paint();
+    };
+    // Direct user input remains available with reduced motion; skip the eased chase.
+    const seek = (next: number) => {
+      if (reducedMotion) { gsap.set(playhead, { frame: next }); paint(); }
+      else follow(next);
+    };
+    steer.current = delta => {
+      start();
+      target = gsap.utils.clamp(0, TEDDY_LAST_FRAME, target + delta * TEDDY_LAST_FRAME);
+      progress.current = target;
+      seek(target);
+    };
+    const move = (event: PointerEvent) => {
+      if (document.hidden || !visible || (event.target instanceof Element && event.target.closest("button,input,a"))) { previousX = null; return; }
+      if (event.pointerType === "touch" && !event.buttons) return;
+      start();
+      const previous = previousX;
+      previousX = event.clientX;
+      if (previous !== null) steer.current((event.clientX - previous) / (hero.clientWidth * .85));
+    };
+    const reset = () => { previousX = null; };
+    const visibility = () => { reset(); if (document.hidden) follow.tween.pause(); else if (started) { seek(target); paintReady(); } };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (!visible) { follow.tween.pause(); reset(); }
+      else if (started) { seek(target); paintReady(); }
+    });
+    observer.observe(hero);
     hero.addEventListener("pointermove", move, { passive: true });
     hero.addEventListener("pointerleave", reset);
     hero.addEventListener("pointerup", reset);
     hero.addEventListener("pointercancel", reset);
+    document.addEventListener("visibilitychange", visibility);
+    if (interacted.current) start();
     return () => {
-      cancelAnimationFrame(frame.current);
-      frame.current = 0;
+      disposed = true;
+      steer.current = () => {};
+      follow.tween.kill();
+      context.revert();
+      frames.dispose();
+      observer.disconnect();
       hero.removeEventListener("pointermove", move);
       hero.removeEventListener("pointerleave", reset);
       hero.removeEventListener("pointerup", reset);
       hero.removeEventListener("pointercancel", reset);
+      document.removeEventListener("visibilitychange", visibility);
     };
-  }, [enabled, executeSeek, requestVideo]);
+  }, [enabled, attempt, mode, reducedMotion]);
 
-  return <div ref={wrapper} className="home-hero-media" tabIndex={0} role="group" aria-label="Interactive teddy. Use left and right arrow keys to rotate." onFocus={requestVideo} onPointerDown={requestVideo} onKeyDown={event => {
+  return <div ref={wrapper} className="home-hero-media teddy-sequence-media" tabIndex={0} role="group" aria-label="Interactive teddy. Use left and right arrow keys to rotate." onFocus={() => steer.current(0)} onPointerDown={() => steer.current(0)} onKeyDown={event => {
+    if (event.target !== event.currentTarget) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    requestVideo();
-    targetFraction.current = Math.max(0,Math.min(1,targetFraction.current + (event.key === "ArrowRight" ? .06 : -.06)));
-    executeSeek();
+    steer.current(event.key === "ArrowRight" ? .06 : -.06);
   }}>
-    {/* Keep the critical first frame paint independent of video initialization. */}
-    {/* eslint-disable-next-line @next/next/no-img-element -- Native image shares the exact preloaded first-frame URL. */}
-    <img ref={poster} className="teddy-poster" src="/assets/landing/teddy-first-frame.webp" width={1280} height={720} alt="" fetchPriority="high" loading="eager" decoding="async" style={{ visibility: videoDecoded ? "hidden" : "visible" }} onLoad={() => setPosterReady(true)} onError={() => { setPosterReady(true); setFailed(true); }} />
-    <video ref={video} style={{ position: "absolute", inset: 0, opacity: videoDecoded ? 1 : 0 }} muted playsInline preload={requested ? "auto" : "none"} src={requested ? "/assets/landing/animated-teddy-scrub-v2.mp4" : undefined} onLoadedData={() => {
-      setVideoDecoded(true);
-      const element = video.current;
-      if (element) { seeking.current = false; element.pause(); executeSeek(); }
-    }} onCanPlayThrough={() => setVideoReady(true)} onProgress={() => {
-      const element = video.current;
-      if (element && Number.isFinite(element.duration) && element.buffered.length && element.buffered.start(0) < .1 && element.buffered.end(element.buffered.length - 1) >= element.duration - .05) setVideoReady(true);
-    }} onError={() => { setVideoReady(false); setFailed(true); }} onSeeked={handleSeeked} aria-label="Teddy animation controlled by horizontal movement">
-
-    </video>
-    {failed ? <button type="button" className="teddy-load-error" onClick={() => { setFailed(false); setVideoReady(false); requestVideo(); video.current?.load(); }}>Retry teddy animation</button> : (!posterReady || (requested && !videoReady)) && <span className="teddy-loading-status" role="status">Loading teddy…</span>}
-
+    {/* CSS selects the correct supplied video poster before hydration as well. */}
+    <picture className="teddy-light-poster" style={{ visibility: decoded && enabled ? "hidden" : "visible" }}><source media="(max-width:600px)" srcSet="/assets/landing/teddy-sequence/light/000-small.webp"/><img className="teddy-poster" src="/assets/landing/teddy-sequence/light/poster.webp" width={960} height={541} alt="" fetchPriority="high" loading="eager" decoding="async" /></picture>
+    <picture className="teddy-dark-poster" style={{ visibility: decoded && enabled ? "hidden" : "visible" }}><source media="(max-width:600px)" srcSet="/assets/landing/teddy-sequence/dark-flow/000-small.webp"/><img className="teddy-poster" src="/assets/landing/teddy-sequence/dark-flow/poster.webp" width={960} height={540} alt="" loading="eager" decoding="async" /></picture>
+    <canvas ref={canvas} className="teddy-sequence" data-theme={mode} width={960} height={541} aria-hidden="true" style={{ opacity: decoded && enabled ? 1 : 0 }} />
+    {failed && <button type="button" className="teddy-load-error" onClick={() => { setFailed(false); setDecodedTheme(null); setAttempt(value => value + 1); }}>Retry teddy animation</button>}
   </div>;
 }

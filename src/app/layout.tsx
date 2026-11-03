@@ -11,6 +11,9 @@ import { BrowserPreferences } from "@/components/privacy/browser-preferences";
 import { SiteToaster } from "@/components/ui/site-toaster";
 import "./globals.css";
 import "./home.css";
+import "./site-theme.css";
+import { SiteThemeProvider } from "@/components/site-theme";
+import { siteThemeBootstrap } from "@/lib/site-theme";
 const sans = Archivo_Narrow({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const display = IBM_Plex_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", weight: ["400", "700"], display: "swap" });
 const mono = IBM_Plex_Mono({ preload: false, subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "600", "700"], display: "swap" });
@@ -30,6 +33,6 @@ export const metadata: Metadata = {
 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contentNavigation = publicContent.navigation;
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: siteThemeBootstrap }} /><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><SiteThemeProvider><BrowserPreferences><RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></SiteThemeProvider></body></html>;
 }
 

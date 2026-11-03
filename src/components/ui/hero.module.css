@@ -1,5 +1,5 @@
 .hero {
-  background: #0038ff;
+  background: var(--creators-hero-bg,#0038ff);
   color: #fff;
   isolation: isolate;
   position: relative;
