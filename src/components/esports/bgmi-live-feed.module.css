@@ -457,3 +457,7 @@
 .liveRecentGrid>section:first-child>section:only-child{height:100%;box-sizing:border-box}
 .recentLogo{display:grid;place-items:center;width:80px;height:76px;padding:8px;box-sizing:border-box}.recentLogo img{width:100%;height:60px;object-fit:contain}.recentInformation{display:grid;gap:8px}.recentInformation strong{color:var(--es-ink);font:400 24px/1.15 var(--font-esports-default-display)}.recentInformation>span,.recentInformation small{font:400 12px/1.5 var(--font-esports-ui),Arial,sans-serif;color:var(--es-muted)}.recentFooter{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;font:600 13px/1.4 var(--font-esports-ui),Arial,sans-serif;color:var(--es-accent-ink);text-decoration:none}.recentFooter:hover{text-decoration:underline}.recentEvents a:focus-visible{outline:2px solid var(--es-accent-ink);outline-offset:-4px}
 @media(max-width:600px){.recentEvents li a{padding:18px 16px;gap:12px;grid-template-columns:60px minmax(0,1fr) 20px}.recentLogo{width:60px;height:64px}.recentInformation strong{font-size:21px}}
+
+
+
+.recentInformation .recentWinner{justify-self:start;max-width:100%;box-sizing:border-box;padding:5px 9px;border:1px dashed var(--es-soft-line);background:var(--es-bg);color:var(--es-ink)}.recentInformation .recentWinner[data-smash-winner]{border:1px solid #d0aa50;background:linear-gradient(110deg,#d7ad3d14,transparent 85%);color:var(--es-ink)}

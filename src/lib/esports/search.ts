@@ -1,6 +1,7 @@
 import {formatEsportsDate} from "./date-time";
 import {esportsGames,type FeedEvent,type GameId,type PreviewData} from "./types";
 import {eventLogoArtwork,gameLogoArtwork} from "./event-logo";
+import {eventPodiumRows} from "./event-podium";
 import {eventDetailSection} from "./live-status";
 import {esportsHref} from "./section-navigation";
 
@@ -20,7 +21,7 @@ export function esportsSearchEntries(data:PreviewData):EsportsSearchEntry[]{
   for(const event of data.completedEvents??[]){
     if(!claim(event.game,event.id))continue;
     const championId=event.podium.find(place=>place.rank===1)?.teamId;
-    const winner=event.checkpoint.teams.find(team=>championId?team.id===championId:team.rank===1);
+    const winner=eventPodiumRows(event).find(row=>row.champion)?.team??event.checkpoint.teams.find(team=>championId?team.id===championId:team.rank===1);
     entries.push({kind:"event",label:event.name,detail:`${formatEsportsDate(event.startsOn)} – ${formatEsportsDate(event.endsOn)}`,keywords:`${gameKeywords(event.game)} ${event.slug} ${event.listingTags?.map(tag=>tag.label).join(" ")??""}`,href:esportsHref(event.game,`events/${event.slug}`),...eventLogoArtwork(event),winnerPhotoSrc:winner&&event.bannerKind!=="logo"?event.bannerSrc:undefined,winnerPhotoPosition:event.searchImagePosition??(event.slug==="bmsd-2026"?"70% 30%":"center 30%"),winnerName:winner?.team,tags:eventTags(event.game,"Completed",event.listingTags)});
   }
   // Prefer event detail records to fixture previews when both describe an event.

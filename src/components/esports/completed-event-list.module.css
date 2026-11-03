@@ -135,3 +135,7 @@
 .eventStatus[data-tag="live"] { --tag-bg:#fff0ef; --tag-ink:#a71919; }
 :global([data-color-mode="dark"]) .eventStatus[data-tag="live"] { --tag-bg:#422326; --tag-ink:#ffb4b4; }
 .tags > span.eventStatus { background:var(--tag-bg); color:var(--tag-ink); }
+
+.podium li[data-smash-winner]{border:2px solid #d0aa50;background:linear-gradient(110deg,#d7ad3d14,transparent 85%)}.podium li[data-smash-winner] small:first-child{color:#d0aa50}.podium li[data-smash-winner]+li{border-top:0}
+
+.podium li[data-smash-winner]{position:relative}
