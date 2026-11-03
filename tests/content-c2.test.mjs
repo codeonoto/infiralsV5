@@ -653,3 +653,34 @@ test('public author byline places a cropped circle beside By and name without pu
  assert.match(html,/data-author-photo="true"/);assert.match(html,/width="30" height="30"/);assert.match(html,/object-position:25% 75%/);assert.match(html,/<dt>By<\/dt><dd>/);assert.match(html,/href="\/u\/author"/);assert.doesNotMatch(html,/private-account-id/);
  const plain=renderToStaticMarkup(React.createElement(AuthorByline,{names:['Author'],profiles:[]}));assert.doesNotMatch(plain,/<img/);assert.match(plain,/data-author-photo="false"/);
 });
+
+
+test('all article formats share separate metadata cards and preserve their date labels',()=>{
+  const {ArticleMetadata}=load('@/components/content/article-meta');
+  for(const kind of ['news','blog','guide']){
+    const html=renderToStaticMarkup(React.createElement(ArticleMetadata,{kind,publishedAt:'2026-10-26T12:00:00+05:30',coverageDate:'2026-10-25',updatedAt:'2026-11-04T12:00:00+05:30',names:['Vinayak (Goldbead)'],readingMinutes:8}));
+    assert.equal((html.match(/class="metaCard\b/g)??[]).length,4);
+    assert.match(html,kind==='news'?/Coverage date/:/Published/);
+    assert.match(html,/Vinayak \(Goldbead\)/);assert.match(html,/8 min/);
+    assert.match(html,/data-updated="true"/);
+    assert.match(html,kind==='news'?/datetime="2026-10-25"/i:/datetime="2026-10-26"/i);
+  }
+});
+
+test('editor-authored blogs keep headings and block roots on the shared reading surface',()=>{
+  const previewLoad=harness({
+    '@/components/blog/blog-pages':{BlogArticle:({sectionsSlot})=>React.createElement('article',null,sectionsSlot)},
+    '@/components/content/pages':{ContentArticle:()=>null},
+    '@/lib/admin/article-room':{articleRoomRecords:()=>[]},
+    '@/lib/content/routes':{articleRenderOptions:()=>({})},
+    '@/components/content/article-actions':{ArticleActions:()=>null},
+    '@/components/content/article-share':{ArticleShare:()=>null},
+    '@/components/content/article-blocks':{ArticleSectionContent:()=>React.createElement(React.Fragment,null,React.createElement('p',null,'Paragraph'),React.createElement('figure',{'data-block':'image'}),React.createElement('aside',{'data-block':'callout'}))},
+  });
+  const {PublicArticlePreview}=previewLoad('@/components/admin/article-editor/public-preview');
+  const {newEditorArticle}=load('@/lib/admin/article-editor-model');
+  const draft={...newEditorArticle('blog'),title:'Layout fixture',publishedAt:'2026-10-26T12:00',sections:[{id:'main',title:'Main heading',text:'',image:null,placement:'above',children:[{id:'child',title:'Child heading',text:'',image:null,placement:'above',children:[]}]}]};
+  const html=renderToStaticMarkup(React.createElement(PublicArticlePreview,{draft,publishedPath:'/blog/layout-fixture',relatedCards:[]}));
+  assert.match(html,/<article><h2[^>]*>Main heading<\/h2><p>Paragraph<\/p><figure data-block="image"><\/figure><aside data-block="callout"><\/aside><h3/);
+  assert.doesNotMatch(html,/<article><section/);
+});

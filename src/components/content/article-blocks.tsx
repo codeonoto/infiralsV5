@@ -1,4 +1,4 @@
-﻿/* eslint-disable @next/next/no-img-element -- Article media includes data URLs, /article-media uploads and local assets whose dimensions are not route-static. */
+/* eslint-disable @next/next/no-img-element -- Article media includes data URLs, /article-media uploads and local assets whose dimensions are not route-static. */
 "use client";
 
 // Public block renderer for Article Room sections. It is a client module so the
@@ -820,7 +820,7 @@ function ResourcesContent({ block }: { block: ResourcesBlockType }) {
       const href = safeHref(item.href);
       const logo = safeImageSource(item.logo?.src || "");
       const card = <>
-        <span className={s.teamLogo}>{logo ? <img src={logo} alt={item.logo?.alt || name} width={56} height={56} style={item.logo ? resourceLogoStyle(item.logo) : undefined} loading="lazy" decoding="async" /> : <span className={s.teamInitials} aria-hidden="true">{initials(name)}</span>}</span>
+        <span className={`${s.teamLogo} ${s.resourceLogo}`}>{logo ? <img src={logo} alt={item.logo?.alt || name} width={56} height={56} style={item.logo ? resourceLogoStyle(item.logo) : undefined} loading="lazy" decoding="async" /> : <span className={s.teamInitials} aria-hidden="true">{initials(name)}</span>}</span>
         <span className={s.teamBody}><strong className={s.teamName}>{name}</strong>{item.description.trim() ? <span className={s.resourceDescription}>{item.description}</span> : null}</span>
         {href ? <span className={s.resourceAction}>{item.label.trim() || "Visit website"}<ArrowUpRightIcon size={16} aria-hidden="true" /></span> : null}
       </>;

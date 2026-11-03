@@ -1,4 +1,5 @@
-import {AuthorByline} from "./author-byline";
+import {ArticleMetadata} from "./article-meta";
+import {formatContentDate} from "@/lib/content/format";
 import { ArticleText } from "./article-text";
 import { RelatedArticleRail } from "./related-article-rail";
 import { ArticleActions } from "./article-actions";
@@ -10,7 +11,7 @@ import { ContentCatalog } from "./catalog";
 import { ArticleReferences, ContentBlocks, ContentImage, type ContentSlots } from "./blocks";
 import { GuideContents } from "../dev/content-c1/guide-contents";
 import { ArticleIllustration } from "./article-illustration";
-import { formatContentDate, articleBylineDate } from "@/lib/content/format";
+
 import { publicReadingMinutes } from "@/lib/content/reading-time";
 import { TeamText } from "./team-text";
 import { articleSubheading, contentsShortTitle } from "@/lib/content/headings";
@@ -47,17 +48,8 @@ export function ContentIndex({ kind, cards, topic, newsAvailable = false, linkPr
   return <ContentFrame><div className={`${h.home} ${homeFont.variable} ${c.indexTheme}`}><header className={h.hero}><div className={h.heroInner}><div className={h.heroCopy}><span className={h.eyebrow}><BookOpenIcon size={17} aria-hidden="true" />The INFIRALS guide collection</span><p className={h.heroKicker}>For your first server, video or tournament.</p><h1>Find a guide<br />for your<br /><span>next project.</span></h1><div className={h.actions}><a className={h.primary} href="#guide-library">Browse guides <span><ArrowDownIcon size={18} aria-hidden="true" /></span></a></div></div><div className={h.heroCards} aria-hidden="true"><div className={h.orbit} />{Array.from(new Set(cards.map(card => card.topic))).map(topic => { const card = cards.find(c => c.topic === topic)!; return <div className={`${h.floatingCard} ${c.floatingTopic} ${theme.theme}`} data-topic={topic} data-card={topic} key={topic}><div>{labelFor(topic,cards)}</div><strong>{card.title}</strong><span className={h.floatingTag}>Guides</span><span className={h.floatingFooter}>Read the collection</span></div>; })}</div></div></header><ContentCatalog cards={cards} kind="guide" />{newsAvailable && <section className={h.ending}><h2>Looking for<br />gaming news?</h2><Link className={h.outline} href={`${linkPrefix}/news`}>Browse News <ArrowUpRightIcon size={18} aria-hidden="true" /></Link></section>}</div></ContentFrame>;
 }
 
-function ArticleMeta({ article, readingMinutes, updatedAt }: { article: PublicArticle; readingMinutes?: number; updatedAt?: string | null }) {
-  const date=articleBylineDate(article);
-  const minutes = readingMinutes ?? publicReadingMinutes(article.body);
-  const updated = updatedAt ?? article.updatedAt;
-  const showUpdated = !!updated && Number.isFinite(Date.parse(updated)) && Date.parse(updated) > Date.parse(article.publishedAt) + 60000;
-  return <dl className={`${g.meta} ${c.byline} ${c.metaCards}`}>
-    <AuthorByline className={c.metaCard} names={article.contributors.map(person=>person.name)} profiles={article.authorProfiles}/>
-    {date.value&&<div className={c.metaCard}><dt>{date.label}</dt><dd><time dateTime={date.value}>{date.text}</time></dd></div>}
-    <div className={c.metaCard}><dt>Read time</dt><dd>{minutes} min</dd></div>
-    {showUpdated&&<div className={c.metaCard} data-updated="true"><dt>Last updated</dt><dd><time dateTime={updated!}>{formatContentDate(updated!)}</time></dd></div>}
-  </dl>;
+function ArticleMeta({article,readingMinutes,updatedAt}:{article:PublicArticle;readingMinutes?:number;updatedAt?:string|null}){
+  return <ArticleMetadata kind={article.kind} publishedAt={article.publishedAt} coverageDate={article.coverageDate} showPublishedTime={article.showPublishedTime} names={article.contributors.map(person=>person.name)} profiles={article.authorProfiles} readingMinutes={readingMinutes??publicReadingMinutes(article.body)} updatedAt={updatedAt??article.updatedAt}/>;
 }
 function RoundupPreviews() {
   return <aside className={c.roundupPreviews} aria-label="Roundup previews">{[

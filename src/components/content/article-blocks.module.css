@@ -2569,7 +2569,9 @@ a.teamCard:hover .teamArrow {
 .resourceDescription { display:block; margin-top:5px; color:var(--content-muted,#53615b); font:400 13px/1.5 Arial,Helvetica,sans-serif; overflow-wrap:anywhere; }
 .resourceAction { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:0 0 auto; max-width:100%; padding:9px 12px; border-radius:999px; background:color-mix(in srgb,var(--content-accent,#255b56) 9%,var(--site-surface-fff,#fff)); color:var(--content-accent,#255b56); font:700 12px/1.4 Arial,Helvetica,sans-serif; overflow-wrap:anywhere; }
 .resourceAction svg { flex:none; }
-.resourceCard.resourceCard { flex-wrap:wrap; }
-.resourceCard .teamBody { flex:1 1 140px; }
+.resourceCard.resourceCard.resourceCard { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:14px; }
+.resourceLogo.resourceLogo { padding:0; }
+.resourceLogo.resourceLogo img { width:100%; height:100%; max-width:none; margin:0; border-radius:0; object-fit:contain; }
+.resourceCard .teamBody { min-width:0; }
 a.resourceCard:hover .resourceAction { background:color-mix(in srgb,var(--content-accent,#255b56) 17%,var(--site-surface-fff,#fff)); }
-@media(max-width:600px) { .resourceCard .resourceAction { margin-left:auto; } }
+@media(max-width:480px) { .resourceCard.resourceCard.resourceCard { grid-template-columns:56px minmax(0,1fr); } .resourceCard .resourceAction { grid-column:2; justify-self:start; } }
