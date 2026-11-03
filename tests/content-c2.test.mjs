@@ -645,3 +645,11 @@ test('app and website blocks render team-style public cards with safe labelled l
  assert.match(safe,/class="teamInitials"/);
  assert.match(safe,/&lt;script&gt;/);
 });
+
+test('public author byline places a cropped circle beside By and name without public linked IDs',()=>{
+ const {AuthorByline}=load('@/components/content/author-byline');
+ const profile={name:'Author',gamertag:'Player',username:'author',accountId:'private-account-id',photo:{src:'/article-media/author.webp',alt:'Author',frames:{card:{x:25,y:75,zoom:1.5}}}};
+ const html=renderToStaticMarkup(React.createElement(AuthorByline,{names:['Author (Player)'],profiles:[profile],className:'metaCard'}));
+ assert.match(html,/data-author-photo="true"/);assert.match(html,/width="30" height="30"/);assert.match(html,/object-position:25% 75%/);assert.match(html,/<dt>By<\/dt><dd>/);assert.match(html,/href="\/u\/author"/);assert.doesNotMatch(html,/private-account-id/);
+ const plain=renderToStaticMarkup(React.createElement(AuthorByline,{names:['Author'],profiles:[]}));assert.doesNotMatch(plain,/<img/);assert.match(plain,/data-author-photo="false"/);
+});

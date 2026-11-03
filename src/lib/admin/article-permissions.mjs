@@ -14,7 +14,16 @@ export function scopeArticleWorkspace(identity,workspace){
 export function authorizeArticleCommand(identity,workspace,command){
   if(!canEditArticles(identity.role))throw Error('FORBIDDEN');
   if(managesAllGames(identity.role))return;
-  // Contributors cannot publish, delete/discard, import a workspace, or manage authors/topics.
+  if(command.action==='author'){
+    const own=articleAuthor(identity,workspace),next=command.author;
+    if(!own||!next||next.id!==own.id)throw Error('FORBIDDEN');
+    const editable=new Set(['name','gamertag','photo']);
+    for(const key of new Set([...Object.keys(own),...Object.keys(next)])){
+      if(!editable.has(key)&&JSON.stringify(own[key])!==JSON.stringify(next[key]))throw Error('FORBIDDEN');
+    }
+    return;
+  }
+  // Publishing, deletion, imports, topics and account bindings remain privileged.
   if(command.action!=='article')throw Error('FORBIDDEN');
   const author=articleAuthor(identity,workspace);
   if(!author||command.article.author!==articleAuthorLabel(author))throw Error('AUTHOR_FORBIDDEN');

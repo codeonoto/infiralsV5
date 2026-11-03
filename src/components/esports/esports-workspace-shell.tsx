@@ -4,7 +4,7 @@ import { navigateWithTransition } from "@/components/route-transition";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import baseline from "@/components/ui/page-design.module.css";
-import { esportsGames, type EsportsView, type GameId, type PreviewData } from "@/lib/esports/types";
+import { type EsportsView, type GameId, type PreviewData } from "@/lib/esports/types";
 import { esportsRoute, gameFromEsportsPath, gameSelectionHref, isComponentsSection, legacyEsportsHref, pageViewSelectionHref } from "@/lib/esports/section-navigation";
 import { esportsThemeVariables } from "@/lib/esports/accent-color";
 import { esportsDefault, esportsDefaultDisplay } from "./hub-fonts";
@@ -58,9 +58,7 @@ export function EsportsWorkspaceShell({children,data,initialGame="bgmi",fallback
     const routeGame=gameFromEsportsPath(pathname);
     if(routeGame){try{localStorage.setItem(gamePreferenceKey,routeGame);}catch{/* Optional preference. */}}
     else if(pathname==="/esports"){
-      let saved:string|null=null;
-      try{saved=localStorage.getItem(gamePreferenceKey);}catch{/* Optional preference. */}
-      const preferred=esportsGames.find(item=>item.id===saved)?.id??initialGame;
+      const preferred="bgmi";
       router.replace(legacyEsportsHref(pathname,{...Object.fromEntries(new URLSearchParams(window.location.search)),canvas:"data"},preferred),{scroll:false});
     }
   },[pathname,router,initialGame]);

@@ -53,7 +53,7 @@ export function sortTeamStatistics<Row extends TeamRow>(rows: Row[], sort: Stati
 export function rankPlayerStatistics(rows: PlayerRow[], key: PlayerStatisticsKey) {
   const textual=key==="name"||key==="team";
   const ordered=sortPlayerStatistics(rows,{key,direction:key==="rank"||key==="zero"?"asc":"desc"});
-  const ranks=new Map(ordered.filter(row=>key!=="contribution"||row.contribution!==null).map((row,index)=>[row.id,index+1]));
+  const ranks=new Map(ordered.filter(row=>key==="team"||row[key]!==null).map((row,index)=>[row.id,index+1]));
   return rows.map(row=>({...row,statisticsRank:textual?row.rank:ranks.get(row.id)??null,medalRank:!textual&&(ranks.get(row.id)??Infinity)<=3?ranks.get(row.id):undefined}));
 }
 

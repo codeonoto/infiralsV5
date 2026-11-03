@@ -1,4 +1,4 @@
-import {AuthorNames} from "./author-names";
+import {AuthorByline} from "./author-byline";
 import { ArticleText } from "./article-text";
 import { RelatedArticleRail } from "./related-article-rail";
 import { ArticleActions } from "./article-actions";
@@ -53,7 +53,7 @@ function ArticleMeta({ article, readingMinutes, updatedAt }: { article: PublicAr
   const updated = updatedAt ?? article.updatedAt;
   const showUpdated = !!updated && Number.isFinite(Date.parse(updated)) && Date.parse(updated) > Date.parse(article.publishedAt) + 60000;
   return <dl className={`${g.meta} ${c.byline} ${c.metaCards}`}>
-    <div className={c.metaCard}><dt>By</dt><dd>{<AuthorNames names={article.contributors.map(person=>person.name)} profiles={article.authorProfiles}/>}</dd></div>
+    <AuthorByline className={c.metaCard} names={article.contributors.map(person=>person.name)} profiles={article.authorProfiles}/>
     {date.value&&<div className={c.metaCard}><dt>{date.label}</dt><dd><time dateTime={date.value}>{date.text}</time></dd></div>}
     <div className={c.metaCard}><dt>Read time</dt><dd>{minutes} min</dd></div>
     {showUpdated&&<div className={c.metaCard} data-updated="true"><dt>Last updated</dt><dd><time dateTime={updated!}>{formatContentDate(updated!)}</time></dd></div>}

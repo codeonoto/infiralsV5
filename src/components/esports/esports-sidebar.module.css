@@ -75,11 +75,11 @@
 .topSearch .searchField input:focus,.topSearch .searchField input:focus-visible { border:0!important; outline:0!important; box-shadow:none!important; }
 .searchField input::-webkit-search-cancel-button { display:none; }
 .clearSearch { position:absolute; right:3px; top:4px; display:grid; place-items:center; width:30px; height:32px; padding:0; border:0; background:transparent; color:var(--es-muted); cursor:pointer; }
-.searchResults { position:absolute; z-index:2; top:calc(100% + 9px); left:0; width:100%; max-width:100%; box-sizing:border-box; padding:8px; border:1px dashed var(--es-soft-line); border-radius:0; background:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 6%,transparent),transparent 80%),var(--es-bg); box-shadow:0 10px 24px #00000014; }
+.searchResults { position:absolute; z-index:2; top:calc(100% + 9px); right:0; width:min(480px,calc(100vw - 40px)); max-width:none; box-sizing:border-box; padding:8px; border:1px dashed var(--es-soft-line); border-radius:0; background:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,var(--es-accent) 6%,transparent),transparent 80%),var(--es-bg); box-shadow:0 10px 24px #00000014; }
 .searchCaption { display:block; padding:5px 8px 12px; margin-bottom:3px; border-bottom:1px dashed var(--es-soft-line); color:var(--es-muted); font:500 10px/1.5 var(--font-esports-ui); }
 .searchResults ul { display:grid; gap:8px; list-style:none; margin:0; padding:8px 0 0; max-height:45dvh; overflow:auto; }
 .topSearch .searchResults a { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; gap:10px; min-height:76px; padding:12px; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-bg); color:var(--es-ink); text-decoration:none; }
-.topSearch .searchResults a[data-result-kind="event"] { grid-template-columns:64px minmax(0,1fr) 42px; }
+.topSearch .searchResults a[data-result-kind="event"][data-has-winner-photo] { grid-template-columns:64px minmax(0,1fr) 42px; }
 .topSearch .searchResults a:focus-visible { outline-offset:-3px; }
 .searchResults a:hover,.searchResults a:focus-visible { background:var(--es-accent-soft); }
 .searchResultIcon { display:grid; place-items:center; box-sizing:border-box; width:64px; height:44px; padding:4px; overflow:hidden; border:1px dashed var(--es-soft-line); background:var(--es-accent-soft); color:var(--es-accent-ink); }

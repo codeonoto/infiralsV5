@@ -1,9 +1,7 @@
-/* eslint-disable @next/next/no-img-element -- Uploaded article logos use the shared media pipeline. */
 "use client";
 
 import {PlusIcon,TrashIcon} from "@phosphor-icons/react";
-import {blockLimits,newBlockId,teamLayouts,imageFraming,setImageFraming,resourceLogoStyle,type EditorImage,type EditorResourceItem,type TeamLayout} from "@/lib/admin/article-editor-model";
-import {FramingControls} from "../framing-controls";
+import {blockLimits,newBlockId,teamLayouts,type EditorImage,type EditorResourceItem,type TeamLayout} from "@/lib/admin/article-editor-model";
 import {AdminButton,AdminField} from "../../admin-ui";
 import {AdminSelect} from "../../admin-controls";
 import {ImageField} from "../image-field";
@@ -26,8 +24,7 @@ export function ResourcesBlockEditor({block,onChange,media}:{block:ResourcesBloc
       </div>
       <AdminField label={`Card ${index+1} URL`}><input inputMode="url" value={item.href} maxLength={3000} placeholder="https://…" onChange={event=>patch(item.id,{href:event.target.value})}/></AdminField>
       <AdminField label={`Card ${index+1} description (optional)`}><textarea value={item.description} rows={2} maxLength={blockLimits.resourceDescription} onChange={event=>patch(item.id,{description:event.target.value})}/></AdminField>
-      <ImageField label={`Card ${index+1} logo`} value={item.logo} onChange={logo=>patch(item.id,{logo})} media={media}/>
-      {item.logo&&<><div className={b.resourceLogoPreview}><img src={item.logo.src} alt={item.logo.alt} style={resourceLogoStyle(item.logo)}/></div><FramingControls label={`card ${index+1} logo`} value={imageFraming(item.logo,"card")} disabled={false} onChange={frame=>patch(item.id,{logo:setImageFraming(item.logo!,"card",frame)})}/><AdminButton variant="ghost" onClick={()=>patch(item.id,{logo:setImageFraming(item.logo!,"card",{x:50,y:50,zoom:1})})}>Reset logo</AdminButton></>}
+      <ImageField label={`Card ${index+1} logo`} value={item.logo} onChange={logo=>patch(item.id,{logo})} media={media} placement="logo" placementLabel={item.name||"App or website"}/>
       <AdminButton variant="ghost" icon={TrashIcon} onClick={()=>onChange({...block,items:block.items.filter(row=>row.id!==item.id)})}>Remove link card {index+1}</AdminButton>
     </fieldset>)}
     <p className={b.hint}>Add the destination URL and the action readers should take. Logos are optional; cards without a logo show the name’s initials.</p>

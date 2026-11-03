@@ -20,6 +20,7 @@ test('database enforces own drafts, fixed authors, publication separation and di
     await db.query('create role anon;create role authenticated;create role esports_studio_adapter;create table public.account_profiles(user_id uuid,username text);create schema auth;create table auth.users(id uuid primary key);create schema esports_studio;create table esports_studio.members(user_id uuid primary key,role text);grant usage on schema esports_studio to esports_studio_adapter;grant select,update on esports_studio.members to esports_studio_adapter;create schema storage;create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);');
     await db.query(await fs.readFile('supabase/migrations/20261029160000_article_room.sql','utf8'));
     await db.query(await fs.readFile('supabase/migrations/20261101155629_article_contributor_access.sql','utf8'));
+    await db.query(await fs.readFile('supabase/migrations/20261103130000_article_author_self_edit.sql','utf8'));
     await db.query('insert into auth.users values($1),($2),($3),($4)',[owner,editor,other,wrong]);
     await db.query('insert into esports_studio.members values($1,$2),($3,$4),($5,$6),($7,$8)',[owner,'owner',editor,'article_editor',other,'article_editor',wrong,'game_editor']);
     repo=new ArticleRepository(url);let revision=0;
@@ -64,6 +65,18 @@ test('database enforces own drafts, fixed authors, publication separation and di
     revision++;
     assert.equal((await repo.read()).owners[legacyId],editor);
     assert.equal((await repo.read()).owners[article.id],editor);
+    const ownAuthor=(await repo.readFor(editor)).authors[0];
+    const updatedAuthor={...ownAuthor,name:'Updated Piyush',gamertag:'NewDarky',photo:{src:'/article-media/author.webp',alt:'Author photo',caption:'',credit:''}};
+    await write(editor,{action:'author',author:updatedAuthor});
+    const renamed=(await repo.readFor(editor)).authors[0];
+    assert.equal(renamed.accountId,editor);assert.equal(renamed.username,'darkyyy');assert.equal(renamed.name,'Updated Piyush');assert.ok(renamed.aliases.includes('Piyush Raj (Darky)'));
+    await write(editor,{action:'article',article:{...article,author:'Updated Piyush (NewDarky)'}});
+    await assert.rejects(write(editor,{action:'author',author:{...renamed,accountId:other}}),/FORBIDDEN/);
+    const currentAuthors=(await repo.read()).authors.map(({accountId,username,...row})=>row);
+    for(const mutate of [rows=>{rows.find(row=>row.id===renamed.id).sourceName='Foreign';},rows=>{rows.find(row=>row.id!==renamed.id).name='Hijacked';},rows=>{rows.find(row=>row.id===renamed.id).aliases.push('Rupesh');},rows=>{rows.pop();}]){
+      const changed=structuredClone(currentAuthors);mutate(changed);
+      await assert.rejects(direct(editor,'update article_room.settings set authors=$1 where id=1',[JSON.stringify(changed)]),/FORBIDDEN/);
+    }
     await db.query('delete from esports_studio.members where user_id=$1',[editor]);
     await assert.rejects(repo.readFor(editor),/FORBIDDEN/);await assert.rejects(write(editor,{action:'article',article}),/FORBIDDEN/);
     await db.query('delete from auth.users where id=$1',[other]);

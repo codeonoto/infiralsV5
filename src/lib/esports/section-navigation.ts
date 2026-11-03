@@ -22,7 +22,7 @@ export function esportsHref(game: GameId, section = "", query: EsportsQuery = {}
 export function esportsRoute(segments: string[] = []): { view: EsportsView; eventSlug?: string; ongoing?:boolean } | undefined {
   if(!segments.length)return {view:"live"};
   if(segments.length === 1) {
-    const view=segments[0] === "events" ? "past" : segments[0] === "ongoing" ? "ongoing" : segments[0] === "rankings" ? "rankings" : segments[0] === "news" ? "news" : undefined;
+    const view=segments[0] === "events" ? "past" : segments[0] === "ongoing" ? "ongoing" : segments[0] === "rankings" ? "rankings" : segments[0] === "lineups" ? "lineups" : segments[0] === "news" ? "news" : undefined;
     return view ? {view} : undefined;
   }
   if(segments.length === 2 && segments[0] === "events")return segments[1] === "preview" ? {view:"event"} : {view:"event",eventSlug:segments[1]};
@@ -62,7 +62,7 @@ export function gameSelectionHref(href: string, game: GameId): string {
   const current=gameFromEsportsPath(url.pathname);
   const section=current ? url.pathname.split("/").slice(3).join("/") : url.pathname.replace(/^\/esports\/?/, "");
   const components=isComponentsSection(href);
-  const destination=!components && ["events","past-events","ongoing","rankings","news"].includes(section) ? (section === "past-events" ? "events" : section) : "";
+  const destination=!components && ["events","past-events","ongoing","rankings","lineups","news"].includes(section) ? (section === "past-events" ? "events" : section) : "";
   const query=Object.fromEntries(url.searchParams);
   for(const key of ["section","fixture","tab"])delete query[key];
   if(components)query.canvas="data";

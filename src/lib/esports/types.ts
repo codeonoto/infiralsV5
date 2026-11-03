@@ -1,6 +1,6 @@
 export type GameId = "bgmi" | "pubgm" | "ffmax" | "codm" | "valorant" | "cs2" | "pubg";
 export type FeedStatus = "Live" | "Upcoming" | "Completed";
-export type EsportsView = "live" | "ongoing" | "past" | "rankings" | "news" | "event" | "match";
+export type EsportsView = "live" | "ongoing" | "past" | "rankings" | "lineups" | "news" | "event" | "match";
 
 export const esportsGames: { id: GameId; label: string; short: string; format: "br" | "tactical"; logo: string }[] = [
   { id: "bgmi", label: "BGMI", short: "BGMI", format: "br", logo: "bgmi.webp" },
@@ -17,6 +17,7 @@ export const esportsLinks = [
   { label: "Ongoing", href: "/esports/ongoing", view: "ongoing" },
   { label: "Past Events", href: "/esports/past-events", view: "past" },
   { label: "Rankings", href: "/esports/rankings", view: "rankings" },
+  { label: "Lineups", href: "/esports/lineups", view: "lineups" },
   { label: "News Feed", href: "/esports/news", view: "news" },
 ] as const;
 
@@ -233,7 +234,7 @@ export interface EventArchiveData {
   scoringNotes?: string[];
   finalsRoutes?: { stageId: string; title: string; places: number; teamIds: string[]; description: string }[];
   /** Published stage totals, kept separate from per-match scorecards. */
-  playerTotals?: { stageId: string; complete: boolean; rows: { id: string; name: string; teamId: string; rank: number; played: number; finish: number; damage: number|null; knocks: number | null; assists: number|null }[] };
+  playerTotals?: { stageId: string; complete: boolean; rows: { id: string; name: string; teamId: string; rank: number; played: number; finish: number; max?: number|null; zero?: number|null; fivePlus?: number|null; damage: number|null; knocks: number | null; assists: number|null }[] };
 }
 
 export interface EventArchiveStage {

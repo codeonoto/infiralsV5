@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {useState,useDeferredValue,useRef} from "react";
 
@@ -143,7 +143,7 @@ export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={aut
 
       
 
-      {section==="creator"&&!restricted&&<><ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/><ArticleAuthors authors={workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor}/></>}
+      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted}/></>}
 
       {section==="overview"?<>
 

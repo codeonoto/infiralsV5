@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {...pageMetadata(`${event.name} · Completed event`,"Event results, standings, match recordings and qualification paths.",esportsHref(game,`events/${event.slug}`)),robots:{index:false,follow:false}};
   }
   const label=esportsGames.find(item=>item.id===game)!.label;
-  const title=({live:"Live Feed",ongoing:"Ongoing Events",past:"Past Events",rankings:"Rankings",news:"News Feed",event:"Event Record",match:"Match Preview"} as const)[section.view];
+  const title=({live:"Live Feed",ongoing:"Ongoing Events",past:"Past Events",rankings:"Rankings",news:"News Feed",lineups:"Lineups",event:"Event Record",match:"Match Preview"} as const)[section.view];
   return {...pageMetadata(`${label} ${title}`,`INFIRALS ${label} esports ${title.toLowerCase()}.`,esportsHref(game,route.segments?.join("/"))),robots:{index:false,follow:!["event","match"].includes(section.view)}};
 }
 

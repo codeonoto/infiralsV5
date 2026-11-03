@@ -7,7 +7,7 @@ import { sameStudioValue,sameStudioDraft } from "@/lib/esports/studio-equality";
 
 export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initialId?:string){
   const initial=[...access.records.map(r=>r.draft),...seeds.filter(d=>!access.records.some(r=>r.id===d.event.id))];
-  const first=initial.find(d=>d.event.id===initialId)??initial.find(d=>d.event.game==="pubgm")??initial[0];
+  const first=initial.find(d=>d.event.id===initialId)??initial.find(d=>d.event.game==="bgmi")??initial[0];
   const [records,setRecords]=useState(access.records),recordsRef=useRef(records);
   const [draft,setDraft]=useState(first),draftRef=useRef(first);
   const [dirty,setDirty]=useState(false),[busy,setBusy]=useState<string|null>(null),busyRef=useRef(false);
