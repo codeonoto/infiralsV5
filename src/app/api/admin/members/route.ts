@@ -13,6 +13,6 @@ export async function GET(request:Request){
       if(access.role!=="owner")return Response.json({error:"Only owners can find accounts to add."},{status:403,headers});
       if(!candidate.trim()||candidate.length>254)return Response.json({error:"Enter an email or username."},{status:400,headers});
     }
-    return Response.json({members:await adminMembers(actor,candidate),canEdit:access.role==="owner",actor},{headers});
+    return Response.json({members:await adminMembers(actor,candidate,new URL(request.url).searchParams.get("includeAssigned")==="true"),canEdit:access.role==="owner",actor},{headers});
   }catch{return Response.json({error:"The access directory could not be loaded. Try again."},{status:503,headers});}
 }

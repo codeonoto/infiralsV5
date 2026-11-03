@@ -173,7 +173,7 @@ export function altFromImageName(name:string,fallback="Article image"){
 export type EditorSection={id:string;title:string;blocks?:EditorBlock[];text:string;image:EditorImage|null;imageWidth?:number;codeBlocks?:EditorCodeBlock[];placement:"left"|"right"|"above"|"below";children:EditorSection[]};
 export type EditorSource={id:string;title:string;url:string;publisher:string};
 export type EditorArticle={id:string;title:string;summary:string;kind:ArticleKind;topic:string;author:string;publishedAt:string;showPublishedTime?:boolean;coverageDate:string;coverageFollowsPublish?:boolean;banner:EditorImage|null;sections:EditorSection[];sources:EditorSource[];relatedIds:string[];accent:string;customAccent:boolean;readingMinutes?:number;updatedAt?:string;updatedAtAuto?:boolean};
-export type EditorAuthor={id:string;sourceName:string;aliases?:string[];name:string;gamertag:string;title:string;bio:string;photo:EditorImage|null;accountId?:string;username?:string};
+export type EditorAuthor={id:string;sourceName:string;aliases?:string[];name:string;gamertag:string;title:string;bio:string;photo:EditorImage|null;accountId?:string;username?:string;accountRole?:string};
 export const authorLabel=(author:EditorAuthor)=>author.gamertag?`${author.name} (${author.gamertag})`:author.name;
 export function authorIdentityKeys(author:EditorAuthor){return Array.from(new Set([author.sourceName,authorLabel(author),...(author.aliases??[])].filter(Boolean).map(name=>name.trim().toLowerCase())));}
 export function seedAuthor(label:string):EditorAuthor{const match=label.match(/^(.*?)\s*\(([^)]+)\)$/);return {id:`existing:${label}`,sourceName:label,name:match?.[1]??label,gamertag:match?.[2]??"",title:"",bio:"",photo:null};}

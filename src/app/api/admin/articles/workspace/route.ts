@@ -52,6 +52,9 @@ export async function POST(request:Request){
   if(!validWorkspaceCommand(value))return reply({error:"Check the article fields before saving."},400);
   try{return reply(await writeArticleWorkspace(await copyArticleTeamLogos(await normalizeArticleUploads(value)),undefined,identity.actor));}catch(error){
     if(error instanceof Error&&['FORBIDDEN','AUTHOR_FORBIDDEN'].includes(error.message))return reply({error:"This account cannot make that change."},403);
+    if(error instanceof Error&&["ACCOUNT_ALREADY_LINKED","AUTHOR_ALREADY_LINKED"].includes(error.message))return reply({error:"This account or author is already linked. Edit the existing linked author instead."},409);
+    if(error instanceof Error&&error.message==="ACCOUNT_NOT_CONFIRMED")return reply({error:"Choose an existing account with a verified email."},400);
+    if(error instanceof Error&&["ROLE_CONFLICT","PROTECTED_OWNER"].includes(error.message))return reply({error:"This account has another workspace role. Manage that role in Access & roles."},409);
     if(error instanceof Error&&error.message==="AUTHOR_CONFLICT")return reply({error:"This name or gamertag belongs to another saved author."},409);
     if(error instanceof Error&&error.message==="REVISION_CONFLICT")return reply({error:"Another tab saved changes. Reload the Article Room before saving again."},409);
     if(error instanceof Error&&error.message==="WORKSPACE_FULL")return reply({error:"Article storage is full. Use smaller images or remove unused drafts."},413);

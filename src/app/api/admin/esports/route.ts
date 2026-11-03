@@ -100,6 +100,10 @@ function failure(e:unknown){
     if(e.code==="SELF_ACCESS")return reply({error:"You cannot change your own studio access."},400);
     return reply({error:"You do not have access to this action or event."},403);
   }
+  if(e instanceof Error&&e.message==="AUTHOR_CONFLICT")return reply({error:"An author with this account name already exists. Link the account to that author in Creator Room."},409);
+  if(e instanceof Error&&e.message==="WORKSPACE_FULL")return reply({error:"The author list is full. Review existing authors in Creator Room."},409);
+  if(e instanceof Error&&e.message==="ROLE_CONFLICT")return reply({error:"Remove the existing workspace role before assigning Article Contributor access."},409);
+  if(e instanceof Error&&e.message==="ACCOUNT_NOT_CONFIRMED")return reply({error:"This account needs a verified email before it can receive Article Room access."},400);
   return reply({error:"The studio could not save this update. Your edits are still open."},503);
 }
 async function boundedBody(request:Request){

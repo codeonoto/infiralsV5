@@ -9,7 +9,7 @@ import {validSource} from "./article-editor-model";
 
 export type PublishedArticle={article:EditorArticle;path:string;updatedAt:string;native?:{editor:EditorArticle;content?:import("../content/types").PublicArticle;blog?:import("@/content/blog").BlogPost}};
 export type ArticleWorkspace={version:1;revision:number;articles:EditorArticle[];topics:EditorTopic[];authors?:EditorAuthor[];published?:PublishedArticle[];owners?:Record<string,string>};
-export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"delete";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
+export type WorkspaceCommand={revision:number}&({action:"author";author:EditorAuthor;accountLink?:{userId:string;access:"keep"|"grant"|"revoke"}}|{action:"article";article:EditorArticle}|{action:"publish";article:EditorArticle;path:string;force?:boolean}|{action:"topic";topic:EditorTopic}|{action:"discard";id:string}|{action:"delete";id:string}|{action:"import";articles:EditorArticle[];topics:EditorTopic[]});
 export type PublishIssue={message:string;tab:"details"|"cover"|"sections"|"sources"|"related"|"publish";sectionId?:string};
 const empty=():ArticleWorkspace=>({version:1,revision:0,articles:[],topics:[]});
 export const workspaceDirectory=()=>{
@@ -56,7 +56,7 @@ export function validWorkspaceCommand(value:unknown):value is WorkspaceCommand{
   if(!value||typeof value!=="object")return false;
   const row=value as WorkspaceCommand;
   if(!Number.isSafeInteger(row.revision)||row.revision<0)return false;
-  if(row.action==="author")return validWorkspaceAuthor(row.author);
+  if(row.action==="author")return validWorkspaceAuthor(row.author)&&(row.accountLink===undefined||(!!row.accountLink&&typeof row.accountLink==="object"&&typeof row.accountLink.userId==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(row.accountLink.userId)&&["keep","grant","revoke"].includes(row.accountLink.access)));
   if(row.action==="article")return validPreviewArticle(row.article);
   if(row.action==="publish")return (row.force===undefined||typeof row.force==="boolean")&&validPreviewArticle(row.article)&&validPublishedPath(row.path)&&row.path.startsWith(`/${row.article.kind==="guide"?"guides":row.article.kind}/`)&&articlePublishErrors(row.article,row.force===true).length===0;
   if(row.action==="topic")return validWorkspaceTopic(row.topic);
@@ -79,6 +79,7 @@ const queueKey=Symbol.for("infirals.article-workspace.write-queue");
 const state=globalThis as typeof globalThis&{[queueKey]?:Promise<unknown>};
 export function writeArticleWorkspace(command:WorkspaceCommand,directory?:string,actor?:string):Promise<ArticleWorkspace>{
   if(!directory&&process.env.ARTICLE_DATABASE_URL){if(!actor)return Promise.reject(Error("FORBIDDEN"));return import("./article-repository.mjs").then(({articleRepository})=>articleRepository().write(actor,command));}
+  if(command.action==="author"&&command.accountLink)return Promise.reject(Error("ARTICLE_DATABASE_NOT_CONFIGURED"));
   directory??=workspaceDirectory();
   const diskDirectory=directory;
   const operation=(state[queueKey]??Promise.resolve()).catch(()=>{}).then(async()=>{

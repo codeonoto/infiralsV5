@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import net from 'node:net';
+import {randomUUID} from 'node:crypto';
+import EmbeddedPostgres from 'embedded-postgres';
+import pg from 'pg';
+import {ArticleRepository} from '../src/lib/admin/article-repository.mjs';
+import {StudioRepository} from '../src/lib/esports/studio-repository.mjs';
+import {seedAuthor} from '../src/lib/admin/article-editor-model.ts';
+import {authorizeArticleCommand} from '../src/lib/admin/article-permissions.mjs';
+
+test('only owners link verified accounts; author and role saves are atomic and role grants create usable authors',async()=>{
+  await fs.mkdir(path.resolve('output/qa'),{recursive:true});
+  const folder=await fs.mkdtemp(path.resolve('output/qa/author-access-db-'));
+  const listener=net.createServer();await new Promise(resolve=>listener.listen(0,'127.0.0.1',resolve));const port=listener.address().port;await new Promise(resolve=>listener.close(resolve));
+  const password=randomUUID(),runtime=new EmbeddedPostgres({databaseDir:folder,user:'postgres',password,port,persistent:false,initdbFlags:['--encoding=UTF8'],postgresFlags:['-c','listen_addresses=127.0.0.1'],onLog:()=>{},onError:()=>{}});
+  const url=`postgresql://postgres:${password}@127.0.0.1:${port}/postgres`,db=new pg.Client({connectionString:url});
+  const [owner,coowner,editor,newcomer,second,unverified]=Array.from({length:6},()=>randomUUID());let started=false,articles,studio;
+  try{
+    await runtime.initialise();await runtime.start();started=true;await db.connect();
+    await db.query(`create role anon;create role authenticated;create role esports_studio_adapter;
+      create schema auth;create table auth.users(id uuid primary key,email_confirmed_at timestamptz);
+      create table public.account_profiles(user_id uuid primary key,username text);
+      create schema esports_studio;create table esports_studio.members(user_id uuid primary key,role text,event_ids text[] default '{}',game_ids text[] default '{}');
+      create table esports_studio.owner_accounts(user_id uuid primary key);
+      grant usage on schema esports_studio to esports_studio_adapter;grant select,insert,update,delete on esports_studio.members to esports_studio_adapter;grant select on esports_studio.owner_accounts to esports_studio_adapter;
+      create schema storage;create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);`);
+    for(const file of ['20261029160000_article_room.sql','20261101155629_article_contributor_access.sql','20261103130000_article_author_self_edit.sql','20261103160000_article_author_account_controls.sql'])await db.query(await fs.readFile('supabase/migrations/'+file,'utf8'));
+    for(const [id,username] of [[owner,'owner'],[coowner,'coowner'],[editor,'editor'],[newcomer,'vinayak'],[second,'second'],[unverified,'unverified']]){
+      await db.query('insert into auth.users values($1,$2)',[id,id===unverified?null:new Date()]);await db.query('insert into public.account_profiles values($1,$2)',[id,username]);
+    }
+    await db.query("insert into esports_studio.members(user_id,role) values($1,'owner'),($2,'coowner'),($3,'article_editor')",[owner,coowner,editor]);
+    await db.query('insert into esports_studio.owner_accounts values($1)',[owner]);
+    articles=new ArticleRepository(url);studio=new StudioRepository(url);
+    const author=seedAuthor('Vinayak');
+    const save=async(actor,row,accountLink,revision)=>(await articles.write(actor,{action:'author',author:row,revision:revision??(await articles.read()).revision,...(accountLink?{accountLink}:{})}));
+    const linked=await save(owner,author,{userId:newcomer,access:'grant'});
+    assert.equal(linked.authors[0].username,'vinayak');assert.equal(linked.authors[0].accountRole,'article_editor');
+    assert.equal((await articles.readFor(newcomer)).authors[0].name,'Vinayak');
+    const own=(await articles.readFor(newcomer)).authors[0];
+    await save(newcomer,{...own,name:'Vinayak Updated',gamertag:'Goldbead',photo:{src:'/article-media/photo.webp',alt:'Vinayak',caption:'',credit:''}});
+    const updated=(await articles.readFor(newcomer)).authors[0];assert.equal(updated.accountId,newcomer);assert.equal(updated.gamertag,'Goldbead');
+    await assert.rejects(save(newcomer,updated,{userId:newcomer,access:'grant'}),/FORBIDDEN/);
+    await assert.rejects(save(coowner,seedAuthor('Forbidden'),{userId:second,access:'grant'}),/FORBIDDEN/);
+    assert.throws(()=>authorizeArticleCommand({actor:coowner,role:'coowner'},{},{action:'author',accountLink:{userId:second,access:'grant'}}),/FORBIDDEN/);
+    const before=await articles.read();
+    await assert.rejects(save(owner,seedAuthor('Another author'),{userId:newcomer,access:'grant'}),/ACCOUNT_ALREADY_LINKED/);
+    assert.deepEqual(await articles.read(),before);
+    await assert.rejects(save(owner,updated,{userId:second,access:'grant'}),/AUTHOR_ALREADY_LINKED/);
+    await assert.rejects(save(owner,seedAuthor('Unverified'),{userId:unverified,access:'grant'}),/ACCOUNT_NOT_CONFIRMED/);
+    await assert.rejects(save(owner,seedAuthor('Downgrade'),{userId:coowner,access:'grant'}),/ROLE_CONFLICT/);
+    await assert.rejects(save(owner,seedAuthor('Owner change'),{userId:owner,access:'grant'}),/PROTECTED_OWNER/);
+    assert.deepEqual(await articles.read(),before);
+    await assert.rejects(save(owner,updated,{userId:newcomer,access:'revoke'},0),/REVISION_CONFLICT/);
+    assert.equal((await articles.readFor(newcomer)).authors[0].accountRole,'article_editor');
+    await save(owner,updated,{userId:newcomer,access:'revoke'});
+    await assert.rejects(articles.readFor(newcomer),/FORBIDDEN/);
+    assert.equal((await articles.read()).authors.find(row=>row.accountId===newcomer).accountRole,'member');
+    await studio.grant(owner,newcomer,'article_editor');
+    assert.equal((await articles.readFor(newcomer)).authors[0].id,author.id);
+    await studio.grant(owner,second,'article_editor');
+    assert.equal((await articles.readFor(second)).authors[0].username,'second');
+    assert.equal((await articles.readFor(second)).authors[0].name,'second');
+    await db.query('begin;set local role anon');await assert.rejects(db.query("select article_room.link_author_account($1,$2,null,'grant')",[owner,unverified]),/permission denied/);await db.query('rollback');
+    await db.query('begin;set local role esports_studio_adapter');await assert.rejects(db.query("select article_room.link_author_account($1,$2,null,'grant')",[newcomer,unverified]),/FORBIDDEN/);await db.query('rollback');
+    assert.equal((await db.query('select role from esports_studio.members where user_id=$1',[coowner])).rows[0].role,'coowner');
+  }finally{await articles?.close();await studio?.close();await db.end().catch(()=>{});if(started)await runtime.stop();await fs.rm(folder,{recursive:true,force:true});}
+});

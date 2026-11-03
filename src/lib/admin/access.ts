@@ -5,7 +5,7 @@ import {defaultProfileAvatar} from "@/lib/profile-avatar.mjs";
 
 export type AdminMember={id:string;name:string;username:string;email:string|null;avatar:string;role:string;gameIds:string[];eventIds:string[];joinedAt:string};
 
-export async function adminMembers(actor:string,candidate?:string):Promise<AdminMember[]>{
+export async function adminMembers(actor:string,candidate?:string,includeAssigned=false):Promise<AdminMember[]>{
   const repo=studioRepository();if(!repo)throw Error("Access registry unavailable");
   // Repository checks access before any service-key identity lookup.
   const staff=await repo.adminMembers(actor);
@@ -13,7 +13,7 @@ export async function adminMembers(actor:string,candidate?:string):Promise<Admin
   if(candidate!==undefined){
     if((await repo.authorization(actor)).role!=="owner")throw Error("Owner access required");
     candidateId=await studioResolveAccount(candidate);
-    if(!candidateId||staff.some((row:{id:string})=>row.id===candidateId))return [];
+    if(!candidateId||!includeAssigned&&staff.some((row:{id:string})=>row.id===candidateId))return [];
   }else if(!staff.length)return [];
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.SUPABASE_SECRET_KEY)throw Error("Identity directory unavailable");
   const admin=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.timeout(10000)})}});

@@ -4,7 +4,7 @@ import {applyWorkspaceCommand} from './article-workspace.ts';
 import {canEditArticles} from '../esports/studio-permissions.mjs';
 import {authorizeArticleCommand,scopeArticleWorkspace} from './article-permissions.mjs';
 
-function storedAuthor(author){const fields={...author};delete fields.accountId;delete fields.username;return fields;}
+function storedAuthor(author){const fields={...author};delete fields.accountId;delete fields.username;delete fields.accountRole;return fields;}
 const pools=globalThis[Symbol.for('infirals.article-room.pools.v1')]??=new Map();
 export class ArticleRepository{
   constructor(connectionString,ca){
@@ -19,8 +19,8 @@ export class ArticleRepository{
     const settings=(await db.query('select revision,topics,authors from article_room.settings where id=1'+(lock?' for update':''))).rows[0];
     if(!settings)throw Error('ARTICLE_DATABASE_NOT_INITIALIZED');
     const rows=(await db.query('select id,draft,published,created_by from article_room.articles order by id')).rows;
-    const bindings=(await db.query('select author_id,user_id,username from article_room.author_accounts')).rows;
-    const authors=settings.authors.map(author=>{const binding=bindings.find(row=>row.author_id===author.id);const fields=storedAuthor(author);return binding?{...fields,accountId:binding.user_id,username:binding.username}:fields;});
+    const bindings=(await db.query('select b.author_id,b.user_id,b.username,m.role from article_room.author_accounts b left join esports_studio.members m on m.user_id=b.user_id')).rows;
+    const authors=settings.authors.map(author=>{const binding=bindings.find(row=>row.author_id===author.id);const fields=storedAuthor(author);return binding?{...fields,accountId:binding.user_id,username:binding.username,accountRole:binding.role??'member'}:fields;});
     return {version:1,...settings,authors,owners:Object.fromEntries(rows.filter(row=>row.created_by).map(row=>[row.id,row.created_by])),articles:rows.map(r=>r.draft),published:rows.flatMap(r=>r.published?[r.published]:[])};
   }
   async read(){return this.transaction(db=>this.snapshot(db),true);}
@@ -29,8 +29,14 @@ export class ArticleRepository{
     return scopeArticleWorkspace({actor,role:member?.role},await this.snapshot(db));
   },true);}
   async write(actor,command){return this.transaction(async db=>{
+    if(command.accountLink)await db.query("select pg_advisory_xact_lock(hashtext('esports-studio-members'))");
     const member=(await db.query('select role from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
     if(!canEditArticles(member?.role))throw Error('FORBIDDEN');
+    if(command.accountLink){
+      if(member.role!=='owner'||command.action!=='author')throw Error('FORBIDDEN');
+      // Lock the target before settings, matching contributor saves and revocation.
+      await db.query('select user_id from esports_studio.members where user_id=$1 for update',[command.accountLink.userId]);
+    }
     await db.query("select set_config('article_room.actor',$1,true)",[actor]);
     const current=await this.snapshot(db,true),identity={actor,role:member.role};
     authorizeArticleCommand(identity,current,command);
@@ -41,6 +47,10 @@ export class ArticleRepository{
       else await db.query('insert into article_room.articles(id,draft,published,created_by) values($1,$2,$3,$4)',[id,JSON.stringify(draft),published?JSON.stringify(published):null,actor]);}
     if(command.action==='discard'||command.action==='delete')await db.query('delete from article_room.articles where id=$1',[command.id]);
     await db.query('update article_room.settings set revision=$1,topics=$2,authors=$3 where id=1',[next.revision,JSON.stringify(next.topics),JSON.stringify((next.authors??[]).map(storedAuthor))]);
+    if(command.accountLink){
+      if(command.action!=='author'||member.role!=='owner')throw Error('FORBIDDEN');
+      await db.query('select article_room.link_author_account($1,$2,$3,$4)',[actor,command.accountLink.userId,command.author.id,command.accountLink.access]);
+    }
     await db.query('insert into article_room.audit(revision,actor,action,article_id) values($1,$2,$3,$4)',[next.revision,actor,command.action,command.article?.id??command.id??null]);
     return scopeArticleWorkspace(identity,await this.snapshot(db));
   });}

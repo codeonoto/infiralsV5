@@ -68,11 +68,11 @@ function ArticleCard({article,author,onEdit,onDelete,compact=false,statistics,hi
   </AdminSurface>;
 }
 
-export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics}:{articles:RoomArticle[];data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[]}){
+export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview"}:{initialSection?:"overview"|"creator";articles:RoomArticle[];data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[]}){
 
   const appearance=useAdminAppearance(true);
 
-  const [section,setSection]=useState<RoomSection>("overview"),[sort,setSort]=useState("latest");
+  const [section,setSection]=useState<RoomSection>(initialSection),[sort,setSort]=useState("latest");
 
   const [query,setQuery]=useState(""),[kind,setKind]=useState("all"),[status,setStatus]=useState("all"),[editing,setEditing]=useState<EditorArticle|null>(null),[view,setView]=useState<"grid"|"list">("grid");
 
@@ -143,7 +143,7 @@ export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={aut
 
       
 
-      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted}/></>}
+      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted} canManageAccess={data.role==="owner"}/></>}
 
       {section==="overview"?<>
 

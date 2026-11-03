@@ -13,12 +13,13 @@ import {articleStatistics} from "@/lib/admin/article-statistics";
 
 export const metadata:Metadata={title:"Article Room · INFIRALS",robots:{index:false,follow:false}};
 
-export default async function ArticleRoomPage(){
+export default async function ArticleRoomPage({searchParams}:{searchParams:Promise<{section?:string}>}){
+  const {section}=await searchParams;
   const identity=await requireAdminIdentity();
   if(!canEditArticles(identity.role))notFound();
   const [saved,publicSaved]=await Promise.all([readArticleWorkspaceFor(identity),publicWorkspace()]);
   const articles=articleRoomRecords().filter(row=>managesAllGames(identity.role)||saved.owners?.[row.id]===identity.actor);
   const relatedArticles=projectArticleWorkspace(articleRoomRecords().filter(row=>row.path),articleEditorCatalog().topics,{articles:(publicSaved.published??[]).map(row=>row.article),published:publicSaved.published,topics:publicSaved.topics}).records;
   const [data,statistics]=await Promise.all([adminOverview(true),articleStatistics(projectArticleWorkspace(articles,articleEditorCatalog().topics,saved).records)]);
-  return <ArticleRoom articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics} actor={identity.actor} relatedArticles={relatedArticles}/>;
+  return <ArticleRoom initialSection={section==="creator"?"creator":"overview"} articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics} actor={identity.actor} relatedArticles={relatedArticles}/>;
 }

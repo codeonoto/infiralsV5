@@ -13,6 +13,7 @@ export function scopeArticleWorkspace(identity,workspace){
 }
 export function authorizeArticleCommand(identity,workspace,command){
   if(!canEditArticles(identity.role))throw Error('FORBIDDEN');
+  if(command.accountLink!==undefined&&identity.role!=='owner')throw Error('FORBIDDEN');
   if(managesAllGames(identity.role))return;
   if(command.action==='author'){
     const own=articleAuthor(identity,workspace),next=command.author;
