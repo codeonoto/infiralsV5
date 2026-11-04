@@ -1,13 +1,17 @@
 import "server-only";
 import {createClient} from "@/lib/supabase/server";
 
-/** Fast cookie session check for small public interactions such as poll votes. */
-export async function hasAccountSession() {
+/** Identity comes from Auth, never from a caller-selected voter cookie. */
+export async function accountSessionUserId(): Promise<string | null> {
   try {
     const client = await createClient();
     const {data: {user}, error} = await client.auth.getUser();
-    return !error && Boolean(user);
+    return !error && user ? user.id : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export async function hasAccountSession() {
+  return Boolean(await accountSessionUserId());
 }

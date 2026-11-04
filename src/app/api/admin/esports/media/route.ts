@@ -1,3 +1,4 @@
+import {readRequestBytes,RequestBodyError} from "@/lib/security/request-body.mjs";
 import {managesAllGames,canManageGame} from "@/lib/esports/studio-permissions.mjs";
 import { storeEsportsImage } from "@/lib/esports/media-storage";
 import { grantUploadedMedia } from "@/lib/esports/media-upload-access";
@@ -20,7 +21,8 @@ export async function POST(request:Request){
     const access=await repo.authorization(actor,shared?undefined:event);
     if(shared&&!managesAllGames(access.role)&&!canManageGame({role:access.role,game_ids:access.gameIds},game))return reply({error:"Event access required."},403);
     if(Number(request.headers.get("content-length")??0)>9*1024*1024)return reply({error:"Choose an image under 8 MB."},413);
-    const form=await request.formData(),file=form.get("image");
+    const bytes=await readRequestBytes(request,9*1024*1024);
+    const form=await new Request(request.url,{method:"POST",headers:{"Content-Type":request.headers.get("content-type")??""},body:bytes}).formData(),file=form.get("image");
     if(!(file instanceof File)||file.size>8*1024*1024)return reply({error:"Choose an image under 8 MB."},400);
     const input=Buffer.from(await file.arrayBuffer()),image=sharp(input,{limitInputPixels:40000000});
     const meta=await image.metadata();if(!["png","jpeg","webp"].includes(meta.format??"")||meta.pages&&meta.pages>1)return reply({error:"Choose a still PNG, JPG or WebP image."},400);
@@ -37,5 +39,5 @@ export async function POST(request:Request){
     }
     const src=await store(original);
     return reply({src,source:src,bytes:original.length,format:"webp"});
-  }catch(e){if(e instanceof StudioError)return reply({error:"Event access required."},403);return reply({error:"The image could not be uploaded. Check the file and try again."},400);}
+  }catch(e){if(e instanceof RequestBodyError)return reply({error:"Choose an image under 8 MB."},e.status);if(e instanceof StudioError)return reply({error:"Event access required."},403);return reply({error:"The image could not be uploaded. Check the file and try again."},400);}
 }

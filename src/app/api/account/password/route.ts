@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import { createClient as createAuthClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { profileRequest } from "@/lib/member-profile/server";
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
     if (!origin || process.env.MEMBER_PROFILE_AUTH_URL !== process.env.NEXT_PUBLIC_SUPABASE_URL) return reply({ error: "Password settings are unavailable." }, 503);
     if (request.headers.get("origin") !== origin || ["cross-site", "same-site"].includes(request.headers.get("sec-fetch-site") ?? "")) return reply({ error: "This request is not allowed." }, 403);
     if (Number(request.headers.get("content-length") ?? 0) > 8192) return reply({ error: "Invalid request." }, 400);
-    const raw = await request.text();
+    const raw = await readRequestText(request,8192);
     if (raw.length > 8192) return reply({ error: "Invalid request." }, 400);
     let body;
     try { body = JSON.parse(raw); } catch { return reply({ error: "Invalid request." }, 400); }
@@ -50,5 +51,5 @@ export async function POST(request: Request) {
     } finally {
       if (verified.data.session) await verifier.auth.signOut({ scope: "local" }).catch(() => {});
     }
-  } catch { return reply({ error: "Password settings are temporarily unavailable. Request a new code and try again." }, 503); }
+  } catch (error) { if(error instanceof RequestBodyError)return reply({error:"Invalid request."},error.status); return reply({ error: "Password settings are temporarily unavailable. Request a new code and try again." }, 503); }
 }

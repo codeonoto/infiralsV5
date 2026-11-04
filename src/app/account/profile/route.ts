@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import { NextResponse, type NextRequest } from "next/server";
 import { accountsEnabled } from "@/lib/accounts";
 import { createClient } from "@/lib/supabase/server";
@@ -16,10 +17,10 @@ export async function POST(request: NextRequest) {
   if (error || !user) return reply({ error: "Sign in to finish your account." }, 401);
   let body;
   try {
-    const raw = await request.text();
+    const raw = await readRequestText(request,4096);
     if (raw.length > 4096) return reply({ error: "Request is too large." }, 413);
     body = JSON.parse(raw);
-  } catch { return reply({ error: "Invalid request." }, 400); }
+  } catch (error) { return reply({ error: "Invalid request." }, error instanceof RequestBodyError ? error.status : 400); }
   const username = typeof body?.username === "string" ? normalizeUsername(body.username) : "";
   if (!validUsername(username) || body?.termsAccepted !== true || typeof body?.marketingOptIn !== "boolean") return reply({ error: "Choose a valid username and accept the Terms of Service." }, 400);
   if (typeof body?.dob !== "string" || !validBirthdate(body.dob)) return reply({ error: "Enter a valid date of birth that is not in the future." }, 400);

@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import {cookies} from "next/headers";
 import {createClient} from "@/lib/supabase/server";
 import {profileRequest} from "@/lib/member-profile/server";
@@ -22,7 +23,7 @@ async function handle(request:Request) {
   if (error || !user) return reply({error:"Sign in again before managing Discord."},401);
   if (request.method==="GET") return reply({providers:[...new Set((user.identities ?? []).map(i=>i.provider).filter(provider=>provider!=="email").concat(owner.emailPasswordEnabled ? ["email"] : []))],email:user.email_confirmed_at ? user.email : null,providerEmails:signInEmails(user,owner.emailPasswordEnabled === true),canUnlink:canUnlinkDiscord(user),discord:owner.discord ?? null});
   if (Number(request.headers.get("content-length") ?? 0)>1024) return reply({error:"Invalid request."},400);
-  const raw=await request.text();if (raw.length>1024) return reply({error:"Invalid request."},400);
+  const raw=await readRequestText(request,1024);if (raw.length>1024) return reply({error:"Invalid request."},400);
   const body=JSON.parse(raw);
   if (!body || Object.keys(body).some(key=>!["action","provider"].includes(key)) || !["link","unlink"].includes(body.action) || !["discord","google"].includes(body.provider ?? "discord")) return reply({error:"Invalid request."},400);
   const provider: "discord"|"google"=body.provider ?? "discord";
@@ -46,7 +47,7 @@ async function handle(request:Request) {
   if (![new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).origin,provider==="discord"?"https://discord.com":"https://accounts.google.com"].includes(destination.origin)) return reply({error:"Account linking could not start safely."},503);
   store.set("infirals_discord_link",createDiscordLinkState(user.id,process.env.SUPABASE_SECRET_KEY,Date.now(),result.data.flowId ?? null,provider),{httpOnly:true,sameSite:"lax",secure:new URL(origin).protocol==="https:",path:"/",maxAge:600});
   return reply({url:result.data.url});
- } catch {return reply({error:"Account linking is temporarily unavailable."},503);}
+ } catch (error) {if(error instanceof RequestBodyError)return reply({error:"Invalid request."},error.status);return reply({error:"Account linking is temporarily unavailable."},503);}
 }
 
 

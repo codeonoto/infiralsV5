@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import { NextRequest } from "next/server";
 
 const actions = new Set(["config", "status", "subscribe", "confirm", "unsubscribe", "session"]);
@@ -13,7 +14,7 @@ async function proxy(request: NextRequest, context: { params: Promise<{ action: 
   target.search = request.nextUrl.search;
   try {
     if (Number(request.headers.get("content-length") || 0) > 4096) return Response.json({ error: "Request too large" }, { status: 413 });
-    const body = request.method === "GET" ? undefined : await request.text();
+    const body = request.method === "GET" ? undefined : await readRequestText(request,4096);
     if (body && body.length > 4096) return Response.json({ error: "Request too large" }, { status: 413 });
     const headers = new Headers();
     for (const name of ["cookie", "origin", "content-type"]) {
@@ -28,7 +29,8 @@ async function proxy(request: NextRequest, context: { params: Promise<{ action: 
     if (cookie) outgoing.set("Set-Cookie", cookie);
     if (forget) return Response.json({ status: "none" }, { headers: { "Cache-Control": "no-store", "Set-Cookie": "infirals_notify=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" } });
     return new Response(await response.text(), { status: response.status, headers: outgoing });
-  } catch {
+  } catch (error) {
+    if(error instanceof RequestBodyError)return Response.json({error:"Request too large"},{status:error.status,headers:{"Cache-Control":"private, no-store"}});
     if (forget) return Response.json({ status: "none" }, { headers: { "Cache-Control": "no-store", "Set-Cookie": "infirals_notify=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" } });
     return Response.json({ error: "Notifications are temporarily unavailable. Please try again later." }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }

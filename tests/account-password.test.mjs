@@ -1,3 +1,4 @@
+import * as requestBody from "../src/lib/security/request-body.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -17,10 +18,16 @@ function fixture(options={}) {
   signOut:async()=>{calls.push(['signout']);return {error:null};},
  }};
  const exports={};
- new Function('require','exports',compiled)(name=>name.includes('password-email')?{passwordEmailRedirect}:name==='@supabase/supabase-js'?{createClient:()=>verifier}:name.includes('supabase/server')?{createClient:async()=>({auth:{getUser:async()=>({data:{user:options.loggedOut?null:user},error:null})}})}:{profileRequest:async()=>options.denied?Response.json({error:'denied'},{status:403}):Response.json({emailPasswordEnabled:options.hasPassword ?? false})},exports);
+ new Function('require','exports',compiled)(name=>name.includes('security/request-body')?requestBody:name.includes('password-email')?{passwordEmailRedirect}:name==='@supabase/supabase-js'?{createClient:()=>verifier}:name.includes('supabase/server')?{createClient:async()=>({auth:{getUser:async()=>({data:{user:options.loggedOut?null:user},error:null})}})}:{profileRequest:async()=>options.denied?Response.json({error:'denied'},{status:403}):Response.json({emailPasswordEnabled:options.hasPassword ?? false})},exports);
  return {calls,post:(body,origin='http://localhost:3001')=>exports.POST(new Request('http://localhost:3001/api/account/password',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)}))};
 }
 const save={mode:'add',action:'save',code:'123456',password:'new-long-password'};
+
+test('oversized bodies without Content-Length are stopped before authentication or OTP work',async()=>{
+ const f=fixture();
+ assert.equal((await f.post({...save,password:'x'.repeat(9000)})).status,413);
+ assert.equal(f.calls.length,0);
+});
 test('password updates require valid OTP belonging to authenticated owner',async()=>{
  for(const options of [{invalid:true},{other:true},{loggedOut:true},{denied:true}]) {
   const f=fixture(options);
