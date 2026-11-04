@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contentNavigation = publicContent.navigation;
-  const publisherId = adsenseConfiguration().publisherId;
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: siteThemeBootstrap }} /><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><SiteThemeProvider><BrowserPreferences>{publisherId && <GoogleAdvertisingConsent publisherId={publisherId} />}<RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></SiteThemeProvider></body></html>;
+  const { publisherId, servingEnabled } = adsenseConfiguration();
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: siteThemeBootstrap }} /><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><SiteThemeProvider><BrowserPreferences>{publisherId && <GoogleAdvertisingConsent publisherId={publisherId} servingEnabled={servingEnabled} />}<RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></SiteThemeProvider></body></html>;
 }
 

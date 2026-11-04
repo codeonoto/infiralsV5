@@ -1,5 +1,27 @@
 # INFIRALS monetization setup
 
+## Verified rollout — 4 November 2026
+
+- Live release: `e1a8435c1140de858a6b501570ed5bc7e9d674b9`; green slot.
+  Rollback: `a7591f915e45f92fd4c90032c3433d06a6d5cced`.
+- Full server lint, TypeScript, storage checks and production build passed.
+  Focused local consent and deployment tests passed; the GNU tar integration
+  fixture was skipped on Windows and deployment extraction passed on Linux.
+- Public `/privacy` and `/ads.txt` returned HTTP 200 on the new release.
+  The privacy disclosure, standard AdSense consent tag and updated publisher
+  file were verified. Auto ads remains OFF; manual placements remain OFF.
+- Google confirmed the corrected message as Published on 4 November 2026.
+  Screenshot: `output/consent-evidence/google-message-published.png`.
+- In the current browser, the AdSense tag and managed script loaded, but the
+  regional Google CMP did not initialize, including with Google's forced
+  preview parameters. The UI displayed its unavailable fallback. This does not
+  establish whether region, Google rollout/review status or another provider
+  condition prevented initialization. Live accept/reject/revocation remains
+  unverified; `ADSENSE_CONSENT_READY` stays off until that verification succeeds.
+- Minecraft stopped during the authorized build and resumed automatically.
+  Supervisor PID `4062299` was active afterward, with Java TCP `25565` and
+  Bedrock UDP `19132` listening and no pending resume marker. No swap was added.
+
 Deployment policy updated at the owner's request on 4 November 2026: Minecraft
 may stop temporarily during website builds and resumes on completion or failure.
 The additional 3 GiB build cap, one-CPU restriction, 2048 MiB Node heap, one-worker
@@ -14,8 +36,11 @@ is `https://infirals.in/privacy`. All supported European regions have the direct
 reject button. Advertising consent mode and RTB partner-consent checks are on;
 analytics consent mode remains off. Auto ads was independently verified OFF.
 
-The standard AdSense tag loads Google's published CMP on public route entries.
-Manual ad units remain separately gated OFF while the site is under review.
+Google's account-generated messaging tag loads on public route entries, with
+the official `googlefcPresent` frame. The tag was obtained from this account's
+Privacy & messaging Tagging screen. No ad blocking recovery message or error
+protection nag is published or installed. The AdSense ad-serving tag now loads
+only when the separate serving gates are enabled; they remain OFF during review.
 The privacy page and Cookie settings expose Google's revocation flow where its
 European message applies, using the official callback queue and TCF applicability
 signal. A blocked/unavailable CMP shows a readable status instead of a fake
@@ -31,7 +56,7 @@ Before activating, update the current "advertising disabled" disclosures too.
 Live preview after deployment: `/privacy?fc=alwaysshow&fctype=gdpr`. This is
 Google's official message preview, not a location test or proof of site approval.
 
-Manual ad serving is dormant by default. The standard tag loads for consent
+Manual ad serving is dormant by default. The messaging tag loads for consent
 management; no account approval or revenue is implied by this code.
 
 The existing owner account's public publisher ID is configured as the default:
@@ -79,4 +104,5 @@ disclosures still need setup. Do not publish invented rates or traffic metrics.
 Sources: [Preferred Sources](https://developers.google.com/search/docs/appearance/preferred-sources),
 [AdSense code](https://support.google.com/adsense/answer/9274019),
 [ads.txt](https://support.google.com/adsense/answer/12171612),
-[consent requirements](https://support.google.com/adsense/answer/13554116).
+[consent requirements](https://support.google.com/adsense/answer/13554116),
+[Privacy & messaging API](https://developers.google.com/funding-choices/fc-api-docs).
