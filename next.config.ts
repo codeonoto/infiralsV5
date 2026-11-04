@@ -21,7 +21,7 @@ const config: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // Preserve complete 15 MiB character multipart bodies through session proxy.
   // The P3 handler independently enforces the smaller file/body limits.
-  experimental: { proxyClientMaxBodySize: "16mb", cssChunking: process.env.INFIRALS_BUILD_WEBPACK === "yes" ? true : "graph" },
+  experimental: { ...(process.env.INFIRALS_BUILD_WEBPACK === "yes" ? { cpus: 1, webpackMemoryOptimizations: true } : {}), proxyClientMaxBodySize: "16mb", cssChunking: process.env.INFIRALS_BUILD_WEBPACK === "yes" ? true : "graph" },
   async redirects() {
     return [
       { source: "/studio", destination: "/xstudios", permanent: true },

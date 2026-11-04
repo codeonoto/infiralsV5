@@ -14,12 +14,14 @@ import "./home.css";
 import "./site-theme.css";
 import { SiteThemeProvider } from "@/components/site-theme";
 import { siteThemeBootstrap } from "@/lib/site-theme";
+import { adsenseConfiguration } from "@/lib/monetization";
 const sans = Archivo_Narrow({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const display = IBM_Plex_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", weight: ["400", "700"], display: "swap" });
 const mono = IBM_Plex_Mono({ preload: false, subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "600", "700"], display: "swap" });
 export const metadata: Metadata = {
   ...homeMetadata,
   metadataBase: new URL(siteUrl),
+  other: adsenseConfiguration().publisherId ? { "google-adsense-account": adsenseConfiguration().publisherId! } : {},
   verification: {
     other: { "msvalidate.01": "993F8E01450D9EF809CEB77A5F482ACF" },
   },
