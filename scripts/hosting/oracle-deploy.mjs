@@ -174,7 +174,7 @@ try {
         '--property=ProtectSystem=strict','--property=ProtectHome=yes','--property=PrivateTmp=yes','--property=UMask=0077',
         '--property=ReadWritePaths='+buildDir+' /srv/infirals-build/home',
         '--property=InaccessiblePaths=/srv/infirals /etc/infirals/production.json /etc/infirals/git /etc/credstore.encrypted',
-        '--property=MemoryHigh=2500M','--property=MemoryMax=3G','--property=OOMScoreAdjust=900',
+        '--property=MemoryHigh=2900M','--property=MemoryMax=3G','--property=OOMScoreAdjust=900',
         '--property=CPUQuota=100%','--property=CPUWeight=10','--property=IOWeight=10','--property=TasksMax=512',
         '/usr/local/bin/node','/usr/local/lib/infirals/oracle-deploy-build.mjs',buildDir,sha],{stdio:'inherit'});
       validateTree(buildDir+'/.next/standalone',buildDir);validateTree(buildDir+'/public',buildDir);validateTree(buildDir+'/.next/static',buildDir);
