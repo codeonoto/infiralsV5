@@ -72,7 +72,7 @@ export function publicBuildConfig(config,sha) {
   return {...result,NODE_ENV:'production',NEXT_PUBLIC_HOSTING_PLATFORM:'oracle',INFIRALS_BUILD_WEBPACK:'yes',NEXT_TELEMETRY_DISABLED:'1',DEPLOYMENT_VERSION:sha};
 }
 export function buildCommandPlan(nodeExecutable) {
-  return [['npm',['ci','--include=dev','--no-audit','--no-fund']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
+  return [['npm',['ci','--include=dev','--no-audit','--no-fund']],[nodeExecutable,['scripts/hosting/apply-next-font-url-compat.mjs']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
 }
 export function productionNextConfig(source,sha) {
   if(!shaPattern.test(sha))throw Error('COMMIT_INVALID');
