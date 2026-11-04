@@ -1,0 +1,9 @@
+.placement { margin:20px 0 8px; }
+.badge.badge { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:10px; min-height:44px; max-width:100%; padding:8px 22px 8px 12px; color:#fffdf1; font:700 12px/1.3 Arial,Helvetica,sans-serif; text-decoration:none; text-transform:uppercase; letter-spacing:.025em; vertical-align:top; }
+.badge::before { content:""; position:absolute; inset:0; z-index:-1; background:#171717; border-left:3px solid #fff100; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%); }
+.badge:hover::before { background:#303030; }
+.badge:focus-visible { outline:2px solid var(--content-accent,#255b56); outline-offset:5px; }
+.google { display:grid; place-items:center; flex:0 0 26px; height:26px; border-radius:50%; background:#fff; }
+.label { min-width:0; }
+.plus { flex-shrink:0; color:#fff100; }
+@media(max-width:360px) { .badge.badge { gap:8px; padding-right:16px; font-size:11px; } }
