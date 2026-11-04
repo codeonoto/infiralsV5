@@ -1,5 +1,12 @@
 # INFIRALS monetization setup
 
+Deployment policy updated at the owner's request on 4 November 2026: Minecraft
+may stop temporarily during website builds and resumes on completion or failure.
+The additional 3 GiB build cap, one-CPU restriction, 2048 MiB Node heap, one-worker
+setting and minimum-free-RAM gate were removed. The original 5 GiB build safety
+limit remains. No swap, fstab or sysctl changes were applied. A root-owned resume
+marker plus systemd `ExecStopPost` covers interrupted deployment recovery.
+
 Consent setup prepared on 4 November 2026: the existing Google European
 regulations message for `infirals.in` was republished with **Consent**, **Do not
 consent** and **Manage options**. Its publisher name is INFIRALS and privacy URL

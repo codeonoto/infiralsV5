@@ -3,6 +3,21 @@ import {lstatSync,realpathSync} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
 
 export const shaPattern=/^[0-9a-f]{40}$/;
+export function minecraftBuildLifecycle({isActive,markResume,stop,start,hasResumeMarker,removeResumeMarker}) {
+  return {
+    pause() {
+      if(!isActive())return;
+      markResume();
+      stop();
+      if(isActive())throw Error('MINECRAFT_STOP_REQUIRED_BEFORE_BUILD');
+    },
+    resume() {
+      if(!hasResumeMarker())return;
+      start();
+      removeResumeMarker();
+    },
+  };
+}
 export function archiveExtractArgs(destination) {
   // GNU tar normally closes stdin at the archive's zero-block marker. Read the
   // complete Git stream, including its padding, before closing the pipe.

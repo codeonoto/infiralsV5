@@ -6,7 +6,7 @@ import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,archiveExtractArgs,archivePipeline,shaPattern,upstreamText,releaseTransaction} from './oracle-deploy-lib.mjs';
+import {validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,archiveExtractArgs,archivePipeline,shaPattern,upstreamText,releaseTransaction,minecraftBuildLifecycle} from './oracle-deploy-lib.mjs';
 
 if(process.getuid?.()!==0)throw Error('DEPLOY_REQUIRES_ROOT_MANAGER');
 const config=validateConfig(JSON.parse(readFileSync('/etc/infirals/deploy.json','utf8')));
@@ -156,11 +156,19 @@ const target=state.activeSlot==='blue'?'green':'blue',port=config.slots[target],
 const before=readFileSync(upstream,'utf8');
 const targetSlotFile=`/etc/infirals/slots/${target}.json`,slotBefore=existsSync(targetSlotFile)?readFileSync(targetSlotFile):null;
 const bootBefore=bootState([active.service,service]);
-// Builds must fit beside the game server. Refuse a busy host rather than
-// stopping Minecraft or allowing a build to exhaust host memory.
-const availableKiB=Number(/^MemAvailable:\s+(\d+)\s+kB$/m.exec(readFileSync('/proc/meminfo','utf8'))?.[1]??0);
-if(availableKiB<4*1024*1024)throw Error('BUILD_MEMORY_RESERVE_REQUIRED');
+// Owner-approved policy: pause Minecraft during a real build, then resume it.
+// ExecStopPost also recovers this marker if the manager is killed or times out.
+const minecraftResumeMarker='/run/infirals-minecraft-deploy-resume';
+const minecraft=minecraftBuildLifecycle({
+  isActive:()=>spawnSync('systemctl',['is-active','--quiet','infirals-minecraft.service']).status===0,
+  markResume:()=>writeFileSync(minecraftResumeMarker,'resume after website build\n',{mode:0o600,flag:'wx'}),
+  stop:()=>run('systemctl',['stop','infirals-minecraft.service']),
+  start:()=>run('systemctl',['start','infirals-minecraft.service']),
+  hasResumeMarker:()=>existsSync(minecraftResumeMarker),
+  removeResumeMarker:()=>unlinkSync(minecraftResumeMarker),
+});
 try {
+  minecraft.pause();
   const outcome=await releaseTransaction({
     prepare:async()=>{
       assertTrustedParents(config.buildRoot+'/releases');assertTrustedParents(config.root+'/releases');
@@ -174,8 +182,7 @@ try {
         '--property=ProtectSystem=strict','--property=ProtectHome=yes','--property=PrivateTmp=yes','--property=UMask=0077',
         '--property=ReadWritePaths='+buildDir+' /srv/infirals-build/home',
         '--property=InaccessiblePaths=/srv/infirals /etc/infirals/production.json /etc/infirals/git /etc/credstore.encrypted',
-        '--property=MemoryHigh=2900M','--property=MemoryMax=3G','--property=OOMScoreAdjust=900',
-        '--property=CPUQuota=100%','--property=CPUWeight=10','--property=IOWeight=10','--property=TasksMax=512',
+        '--property=MemoryMax=5G','--property=TasksMax=512',
         '/usr/local/bin/node','/usr/local/lib/infirals/oracle-deploy-build.mjs',buildDir,sha],{stdio:'inherit'});
       validateTree(buildDir+'/.next/standalone',buildDir);validateTree(buildDir+'/public',buildDir);validateTree(buildDir+'/.next/static',buildDir);
       if(!existsSync(buildDir+'/.next/standalone/server.js'))throw Error('STANDALONE_SERVER_MISSING');
@@ -215,5 +222,7 @@ try {
   if(saved.activeSlot===originalState.activeSlot)Object.assign(state,originalState);
   state.failedSha=sha;state.lastResult='failed';state.lastAttemptAt=new Date().toISOString();saveState();
   console.error('Deployment failed; inspect local build journal. Existing production retained or restored.');throw error;
+} finally {
+  minecraft.resume();
 }
 
