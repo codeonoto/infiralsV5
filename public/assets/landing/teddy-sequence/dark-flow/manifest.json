@@ -1,0 +1,12 @@
+{
+  "source": "assets/landing/teddy-dark-flow-source.mp4",
+  "frames": 97,
+  "sourceFrames": 94,
+  "fps": 24,
+  "width": 960,
+  "height": 540,
+  "mobileWidth": 480,
+  "largeBytes": 2861282,
+  "smallBytes": 1027394,
+  "processing": "Nearest source frame at equal normalized progress; resize and WebP encoding. No motion interpolation, keying or colour filters."
+}

@@ -1,0 +1,11 @@
+{
+  "source": "public/assets/landing/animated-teddy-scrub-v2.mp4",
+  "frames": 97,
+  "fps": 24,
+  "width": 960,
+  "height": 541,
+  "mobileWidth": 480,
+  "largeBytes": 2562346,
+  "smallBytes": 911680,
+  "processing": "Resize and WebP encoding only; original background and character preserved."
+}

@@ -13,10 +13,10 @@ const stubs={
   '@/lib/content/registry':data('export const publicContent={list:()=>[]};'),
   '@/content/blog':data('export const blogPosts=[];'),
   '@/lib/admin/operations':data('export async function adminOperations(){throw Error("UNEXPECTED_OPERATIONS_LOAD");}'),
-  '@/lib/admin/access':data('export async function adminMembers(){throw Error("UNEXPECTED_DIRECTORY_LOAD");}'),
+  '@/lib/admin/access':data(`import {state} from '${stateURL}';export async function adminMembers(...args){if(state.role!=='owner')throw Error('UNEXPECTED_DIRECTORY_LOAD');state.directoryArgs=args;return [];}`),
   '@/lib/esports/admin-page-access':data(`import {state} from '${stateURL}';export async function requireAdminIdentity(){if(!state.actor)throw Error('NOT_FOUND');return {actor:state.actor,role:state.role};}`),
   '@/lib/esports/studio-server':data(`import {state} from '${stateURL}';export async function studioActor(){return state.actor;}export function studioRepository(){return {authorization:async()=>({role:state.role})};}`),
-  '@/lib/admin/article-workspace':data(`import {state} from '${stateURL}';export function readArticleWorkspace(){return state.workspace;}export function validWorkspaceCommand(value){return value?.action==='article';}export function articlePublishErrors(){return [];}export function writeArticleWorkspace(){state.writes++;return state.workspace;}`),
+  '@/lib/admin/article-workspace':data(`import {state} from '${stateURL}';export function readArticleWorkspace(){return state.workspace;}export function validWorkspaceCommand(value){return ['article','author'].includes(value?.action);}export function articlePublishErrors(){return [];}export function writeArticleWorkspace(command){state.writes++;state.lastCommand=command;return state.workspace;}`),
   '@/lib/admin/article-access':data(`import {state} from '${stateURL}';import {scopeArticleWorkspace} from '${policyURL}';export async function readArticleWorkspaceFor(identity){return scopeArticleWorkspace(identity,state.workspace);}`),
   '@/lib/admin/article-media':data(`import {state} from '${stateURL}';export async function normalizeArticleUploads(value){state.uploads++;return value;}`),
   '@/lib/admin/article-logo-copy':data('export const copyArticleTeamLogos=value=>Promise.resolve(value);'),
@@ -65,4 +65,24 @@ test('article contributors cannot load the dashboard or staff directory',async()
   state.actor='darky';state.role='article_editor';
   await assert.rejects(adminOverview(),/NOT_FOUND/);
   assert.equal((await directory.GET(new Request('https://infirals.in/api/admin/members'))).status,403);
+});
+
+
+test('account lookup includes assigned users only for owners and author linking cannot be forged',async()=>{
+  const previous={actor:state.actor,role:state.role};
+  try{
+    for(const role of ['article_editor','coowner','admin']){
+      state.actor='staff';state.role=role;
+      assert.equal((await directory.GET(new Request('https://infirals.in/api/admin/members?candidate=writer&includeAssigned=true'))).status,403);
+      const writes=state.writes,uploads=state.uploads;
+      assert.equal((await workspace.POST(request({action:'author',author:state.workspace.authors[0],accountLink:{userId:randomUUID(),access:'grant'}}))).status,403);
+      assert.equal(state.writes,writes);assert.equal(state.uploads,uploads);
+    }
+    state.actor='owner';state.role='owner';
+    const found=await directory.GET(new Request('https://infirals.in/api/admin/members?candidate=writer&includeAssigned=true'));
+    assert.equal(found.status,200);assert.deepEqual(state.directoryArgs,['owner','writer',true]);
+    const accountLink={userId:randomUUID(),access:'grant'};
+    assert.equal((await workspace.POST(request({action:'author',author:state.workspace.authors[0],accountLink}))).status,200);
+    assert.deepEqual(state.lastCommand.accountLink,accountLink);
+  }finally{Object.assign(state,previous);}
 });

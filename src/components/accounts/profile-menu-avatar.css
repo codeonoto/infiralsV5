@@ -1,0 +1,11 @@
+/* Shared compact avatar geometry used by public and Esports navigation. Colours stay local. */
+.profile-menu-avatar[data-avatar-layout=compact] { position:relative; display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; margin:0 7px 8px; padding:0; border:2px solid var(--profile-glass-border,#fffcf0); border-radius:50%; background:var(--profile-avatar-background,linear-gradient(145deg,#f7d24c,#e5ab54)); color:var(--profile-text-color,#252724); font:500 17px/1 Arial,Helvetica,sans-serif; cursor:pointer; }
+.profile-menu-avatar[data-avatar-layout=compact] .profile-menu-xp-ring { position:absolute; inset:-7px; width:calc(100% + 14px); height:calc(100% + 14px); overflow:visible; pointer-events:none; fill:none; stroke-width:4; stroke-linecap:round; }
+.profile-menu-avatar[data-avatar-layout=compact] .profile-menu-xp-ring image { display:block; width:28px; height:28px; x:-14px; y:-14px; filter:none; }
+.profile-menu-avatar[data-avatar-layout=compact] > .profile-menu-level-badge[data-level-tier] { position:absolute; display:grid; place-items:center; z-index:1; bottom:-11px; left:50%; right:auto; transform:translateX(-50%); min-width:30px; width:auto; height:18px; padding:0 7px; border:1px solid var(--profile-glass-border,#ffffffad); border-radius:5px; background:var(--profile-glass-background,#f2edcf); color:var(--profile-text-color,#30372a); box-shadow:none; font:500 10px/1 Arial,Helvetica,sans-serif; white-space:nowrap; }
+.profile-menu-avatar[data-avatar-layout=compact]:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+.profile-menu-avatar[data-avatar-layout=compact] > .profile-menu-level-badge[data-level-tier]::before { display:none; }
+@media(max-width:600px) { .profile-menu-avatar[data-avatar-layout=compact] { margin-inline:4px; } }
+
+.profile-menu-avatar > .profile-menu-level-badge[data-level-tier],
+.profile-menu-avatar[data-avatar-layout=compact] > .profile-menu-level-badge[data-level-tier] { font-family:var(--font-display),Arial,Helvetica,sans-serif; font-weight:700; font-variant-numeric:tabular-nums; }

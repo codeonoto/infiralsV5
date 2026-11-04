@@ -1,4 +1,5 @@
 .root { --bubble-hover-color:#000; }
+:global(html[data-site-theme="dark"] .home-hero) .root { --bubble-hover-color:#fff100; }
 .root[data-bubble-tone="dark"],:global(.home-black) .root { --bubble-hover-color:#fff; }
 .word { display:inline-block; white-space:nowrap; }
 .letter { position:relative; display:inline-block; }

@@ -1,4 +1,5 @@
 import "server-only";
+import {readRequestBytes,RequestBodyError} from "../security/request-body.mjs";
 
 // Development-only bridge for production disk media and its authorization API.
 // The remote API validates the user's bearer token and applies its normal policy.
@@ -17,7 +18,10 @@ export async function localProductionProfile(request:Request,path:string,token:s
   for(const key of ["content-type","if-none-match","idempotency-key","user-agent"])if(request.headers.has(key))headers.set(key,request.headers.get(key)!);
   const bearer=request.headers.get("authorization")||(token?`Bearer ${token}`:null);if(bearer)headers.set("authorization",bearer);
   if(origin)headers.set("origin",target.origin);
-  const response=await fetch(target,{method:request.method,headers,body:["GET","HEAD"].includes(request.method)?undefined:await request.arrayBuffer(),cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(30000)});
+  let body:Uint8Array<ArrayBuffer>|undefined;
+  try { body=["GET","HEAD"].includes(request.method)?undefined:await readRequestBytes(request,16*1024*1024); }
+  catch(error) { if(error instanceof RequestBodyError)return Response.json({error:{code:"FILE_TOO_LARGE"}},{status:error.status});throw error; }
+  const response=await fetch(target,{method:request.method,headers,body,cache:"no-store",redirect:"manual",signal:AbortSignal.timeout(30000)});
   const outgoing=new Headers();
   for(const key of ["content-type","etag","content-disposition","retry-after","x-content-type-options","x-profile-self"])if(response.headers.has(key))outgoing.set(key,response.headers.get(key)!);
   const location=response.headers.get("location");if(location){const redirect=new URL(location,target);if(redirect.origin===target.origin){redirect.host=source.host;redirect.protocol=source.protocol;}outgoing.set("location",redirect.href);}

@@ -21,6 +21,7 @@ const allBlocks=()=>[
  {id:'timeline-1',type:'timeline',title:'Timeline',items:[{label:'01',title:'Start',text:'Text'}]},
  {id:'cta-1',type:'cta',title:'Read next',links:[{label:'Guide',href:'/guides/minecraft/java-smp-server-setup',variant:'primary'}]},
  {id:'teams-1',type:'teams',title:'Teams',layout:'grid',showPlayers:true,items:[{id:'team-1',name:'Nongshim RedForce',code:'NS',logo:'/dev/esports-studio-media/'+ 'a'.repeat(64)+'.webp',href:'/esports',players:['Player']}]},
+ {id:'resources-1',type:'resources',title:'App links',layout:'rows',items:[{id:'app-1',name:'Example app',description:'Desktop download',logo:image('app-logo.webp'),href:'https://example.com/download',label:'Download'}]},
  {id:'related-1',type:'related',title:'Read next',ids:['N-GAME-PBZ-20261022']},
  {id:'source-1',type:'source',sourceId:'source-1'},
  {id:'faq-1',type:'faq',title:'Questions',items:[{question:'Question?',answer:'Answer.'}]},
@@ -59,15 +60,15 @@ test('block-based articles validate, snapshot and complete when sources and rela
  const draft=makeArticle(section(allBlocks()));
  assert.equal(validPreviewArticle(draft),true);
  assert.equal(articleCompletion(draft).review,true);
- assert.equal(articleImages(draft).length,10);
- assert.equal(sectionImages(draft.sections[0]).length,9);
+ assert.equal(articleImages(draft).length,11);
+ assert.equal(sectionImages(draft.sections[0]).length,10);
  const token=saveArticlePreview('blocks-editor',draft);
  const saved=readArticlePreview('blocks-editor',token);
  assert.deepEqual(saved.sections[0].blocks.map(block=>block.type),allBlocks().map(block=>block.type));
 });
 
 test('each new block factory starts valid and the section stays editable',()=>{
- for(const type of ['text','image','gallery','slideshow','quote','callout','table','video','code','stats','timeline','cta','teams','related','source','faq','compare','checklist','facts','countdown','hotspots','poll'] ){
+ for(const type of ['text','image','gallery','slideshow','quote','callout','table','video','code','stats','timeline','cta','teams','resources','related','source','faq','compare','checklist','facts','countdown','hotspots','poll'] ){
   const block=newBlock(type);
   assert.equal(validPreviewArticle(makeArticle(section([block]))).valueOf(),true,type);
  }
@@ -162,3 +163,27 @@ test('reading time and last-updated fields validate and auto stamping respects a
 
 
 
+
+test('app cards preserve links and logo metadata across preview round trips',()=>{
+ const block=allBlocks().find(block=>block.type==='resources');
+ const draft=makeArticle(section([block]));
+ const token=saveArticlePreview('app-links',draft);
+ assert.deepEqual(readArticlePreview('app-links',token).sections[0].blocks[0],block);
+ assert.equal(sectionImages(draft.sections[0])[0].src,'/article-media/app-logo.webp');
+ assert.equal(articleCompletion(draft).review,true);
+ for(const href of ['javascript:alert(1)','data:text/html,test','//example.com','https://user:password@example.com']){
+  const invalid=structuredClone(draft);invalid.sections[0].blocks[0].items[0].href=href;
+  assert.equal(validPreviewArticle(invalid),false,href);
+ }
+ const missing=structuredClone(draft);missing.sections[0].blocks[0].items[0].href='';
+ assert.equal(validPreviewArticle(missing),true);
+ assert.equal(articleCompletion(missing).review,false);
+ const badLogo=structuredClone(draft);badLogo.sections[0].blocks[0].items[0].logo.src='javascript:alert(1)';
+ assert.equal(validPreviewArticle(badLogo),false);
+ const noAlt=structuredClone(draft);noAlt.sections[0].blocks[0].items[0].logo.alt='';
+ assert.ok(articlePublishErrors(noAlt,true).some(issue=>issue.message.includes('alt')));
+ const duplicate=structuredClone(draft);duplicate.sections[0].blocks[0].items.push(duplicate.sections[0].blocks[0].items[0]);
+ assert.equal(validPreviewArticle(duplicate),false);
+ const crowded=structuredClone(draft);crowded.sections[0].blocks[0].items=Array.from({length:9},(_,i)=>({...block.items[0],id:'app-'+i}));
+ assert.equal(validPreviewArticle(crowded),false);
+});

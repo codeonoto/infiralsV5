@@ -8,5 +8,5 @@
 
 /* Anchor the reading edge to the fixed banner, never an image's intrinsic height.
    Shared by native articles, uploaded banners and the public editor preview. */
-.banner::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:-1px;height:50px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 25C160 5 220 60 400 32S650 7 800 30S1110 58 1230 26S1370 10 1440 30V60H0Z' fill='%23fff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.banner::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:-1px;height:50px;pointer-events:none;background:var(--site-surface-fff,#fff);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 25C160 5 220 60 400 32S650 7 800 30S1110 58 1230 26S1370 10 1440 30V60H0Z' fill='%23fff'/%3E%3C/svg%3E");mask-position:bottom;mask-size:100% 100%;mask-repeat:no-repeat}
 .banner + :global([class*="articleWorld"])::before{display:none}

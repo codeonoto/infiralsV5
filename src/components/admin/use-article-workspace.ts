@@ -55,9 +55,9 @@ export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[]
   }
   const seeded=Array.from(new Set(articles.map(row=>row.author).filter(name=>name!=="Unassigned"))).map(seedAuthor);
   const baseAuthors=seeded.filter(row=>row.gamertag||!seeded.some(other=>other.gamertag&&other.name===row.name)).map(row=>({...row,aliases:row.gamertag&&seeded.some(other=>!other.gamertag&&other.name===row.name)?[row.name]:[]}));
-  const authors=Array.from(new Map([...baseAuthors,...workspace.authors??[]].map(row=>[row.id,row])).values());
+  const authors=Array.from(new Map([...baseAuthors.filter(author=>!findSavedAuthor(author.sourceName,workspace.authors??[])),...workspace.authors??[]].map(row=>[row.id,row])).values());
   const projected=projectArticleWorkspace(articles,catalog,workspace);
   const records=projected.records.map(row=>{const author=findSavedAuthor(row.author,workspace.authors??[]);return author?{...row,publishedEditor:row.publishedEditor?{...row.publishedEditor,author:authorLabel(findSavedAuthor(row.publishedEditor.author,workspace.authors??[])??seedAuthor(row.publishedEditor.author))}:undefined,author:authorLabel(author),editor:row.editor?{...row.editor,author:authorLabel(author)}:row.editor}:row;});
-  return {...projected,records,authors,ready,saving,error,saveAuthor:(author:EditorAuthor)=>write({action:"author",author}),saveArticle:(article:EditorArticle,silent=false)=>write({action:"article",article},silent),publishArticle:(article:EditorArticle,force=false)=>write({action:"publish",article,path:"",force}),saveTopic:(topic:EditorTopic)=>write({action:"topic",topic}),deleteArticle:(id:string)=>write({action:"delete",id}),discard:(id:string)=>write({action:"discard",id})};
+  return {...projected,records,authors,ready,saving,error,saveAuthor:(author:EditorAuthor,accountLink?:Extract<WorkspaceCommand,{action:"author"}>["accountLink"])=>write({action:"author",author,...(accountLink?{accountLink}:{})}),saveArticle:(article:EditorArticle,silent=false)=>write({action:"article",article},silent),publishArticle:(article:EditorArticle,force=false)=>write({action:"publish",article,path:"",force}),saveTopic:(topic:EditorTopic)=>write({action:"topic",topic}),deleteArticle:(id:string)=>write({action:"delete",id}),discard:(id:string)=>write({action:"discard",id})};
 }
 

@@ -1,3 +1,3 @@
-.frame { width:100%; aspect-ratio:16 / 9; overflow:hidden; margin:28px 0 40px; border-radius:16px; background:#151315; }
+.frame { width:100%; aspect-ratio:16 / 9; overflow:hidden; margin:28px 0 40px; border-radius:16px; background:var(--site-surface-151315,#151315); }
 .frame iframe { display:block; width:100%; height:100%; border:0; }
 .frame:focus-within { outline:2px solid var(--content-accent); outline-offset:4px; }

@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import {cookies} from "next/headers";
 import {createHash} from "node:crypto";
 import {createClient as createAuthClient} from "@supabase/supabase-js";
@@ -29,7 +30,7 @@ async function handle(request:Request) {
   const service=accountDeletions(),status=await service.status(user.id,sessionId);
   if(request.method==="GET")return reply({...status,ownerKey});
   if(Number(request.headers.get("content-length")??0)>8192)return reply({error:"Invalid request."},400);
-  const raw=await request.text();if(raw.length>8192)return reply({error:"Invalid request."},400);
+  const raw=await readRequestText(request,8192);if(raw.length>8192)return reply({error:"Invalid request."},400);
   let body;try{body=JSON.parse(raw);}catch{return reply({error:"Invalid request."},400);}
   const fields:Record<string,string[]>={send:["action","captchaToken"],verify:["action","code"],schedule:["action","confirmation"],cancel:["action"],delete_now:["action","confirmation"]};
   if(!body||!fields[body.action]||Object.keys(body).length!==fields[body.action].length||Object.keys(body).some(key=>!fields[body.action].includes(key)))return reply({error:"Invalid request."},400);
@@ -73,6 +74,7 @@ async function handle(request:Request) {
   }
   return reply({pending:true,status:"processing"},202);
  } catch(error) {
+  if(error instanceof RequestBodyError)return reply({error:"Invalid request."},error.status);
   if(error instanceof Error&&["SESSION_EXPIRED","FORBIDDEN","UNAVAILABLE"].includes(error.message))return reply({error:"Sign in again or refresh your account to continue."},403);
   return reply({error:"Account deletion could not finish. Refresh its status before retrying."},503);
  }

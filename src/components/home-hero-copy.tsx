@@ -50,7 +50,7 @@ export function HomeHeroCopy() {
           <span>XSTUDIO</span>
         </Link>
         <Link href="/realms" className="hero-platform-link" aria-label="Explore Realms, our Minecraft worlds and server archive">
-          <span className="hero-platform-mark"><Image src="/brand/infxminecraft-black.png" alt="" width={100} height={100} sizes="(max-width: 600px) 34px, (max-width: 1000px) 42px, 70px" /></span>
+          <span className="hero-platform-mark"><Image className="hero-realms-logo-light" src="/brand/infxminecraft-black.png" alt="" width={100} height={100} sizes="(max-width: 600px) 34px, (max-width: 1000px) 42px, 70px" /><Image className="hero-realms-logo-dark" src="/brand/infxminecraft-dark.png" alt="" width={100} height={100} sizes="(max-width: 600px) 34px, (max-width: 1000px) 42px, 70px" /></span>
           <span>REALMS</span>
         </Link>
       </div>

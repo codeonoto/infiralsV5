@@ -1,6 +1,6 @@
 "use client";
 
-import { DesktopIcon, MoonIcon, PaletteIcon, SunIcon } from "@phosphor-icons/react";
+import { MoonIcon, PaletteIcon, SunIcon } from "@phosphor-icons/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { esportsAccentPresets, parseEsportsAccent, type EsportsAccent } from "@/lib/esports/accent-color";
 import type { EsportsColorMode, EsportsColorModePreference } from "@/lib/esports/accent-color";
@@ -68,7 +68,6 @@ export function EsportsThemeSettings({ accent, onChange, collapsed, onExpand, co
       {invalid && <p className={s.colorError} id={errorId} role="status">Use #RGB or #RRGGBB.</p>}
       <div className={`${rail.platformHeading} ${s.modeHeading}`}><span className={rail.platformIcon}><SunIcon size={16} aria-hidden="true" /></span><span>Appearance</span></div>
       <div className={s.modes} role="group" aria-label="Color mode">
-        <button type="button" aria-label="Use system theme" title="System" aria-pressed={colorModePreference === "system"} onClick={() => onColorModeChange("system")}><DesktopIcon size={18} aria-hidden="true" /></button>
         <button type="button" aria-label="Use light theme" title="Light" aria-pressed={colorModePreference === "light"} onClick={() => onColorModeChange("light")}><SunIcon size={18} aria-hidden="true" /></button>
         <button type="button" aria-label="Use dark theme" title="Dark" aria-pressed={colorModePreference === "dark"} onClick={() => onColorModeChange("dark")}><MoonIcon size={18} aria-hidden="true" /></button>
       </div>

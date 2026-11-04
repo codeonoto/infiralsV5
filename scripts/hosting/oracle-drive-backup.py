@@ -4,6 +4,7 @@ No synchronization/mirror, no Drive-wide cleanup, no plaintext uploads. Keeps at
 most five verified snapshots per category, moving older managed files to Trash
 only after current copies pass remote checksum and download verification.
 """
+from contextlib import nullcontext
 import configparser
 from datetime import datetime, timezone
 import fcntl
@@ -25,6 +26,7 @@ KEEP = 5
 APP_NAME = re.compile(r'backup-(\d{4}-\d{2}-\d{2}T\d{6}Z)\.infbackup')
 WORLD_NAME = re.compile(r'world-(\d{8}T\d{6}Z)\.infbackup')
 SOURCE_WORLD = re.compile(r'world-(\d{8}T\d{6}Z)\.tar\.gz')
+WORLD_SOURCE = Path('/var/backups/infirals-minecraft')
 CATEGORIES = {'supabase': (Path('/var/backups/infirals-supabase'), APP_NAME),
               'website': (Path('/var/backups/infirals'), APP_NAME),
               'minecraft': (STATE / 'minecraft', WORLD_NAME)}
@@ -208,6 +210,45 @@ def validate_encrypted(path, recipient):
         raise ValueError('BACKUP_RECOVERY_KEY_MISMATCH')
 
 
+def prune_minecraft_local(latest, remote, state):
+    """Keep one encrypted recovery point only after Drive verifies this exact file."""
+    folder = CATEGORIES['minecraft'][0]
+    check_private(folder, True)
+    check_private(WORLD_SOURCE, True)
+    info = safe_file(latest, folder, 20 * 1024 ** 3 + 32 * 1024 ** 2)
+    if not valid_name('minecraft', latest.name):
+        raise ValueError('BACKUP_NAME_INVALID')
+    hashes = digests(latest)
+    row = remote.listing('minecraft').get(latest.name)
+    saved = state.get('minecraft', {}).get(latest.name, {})
+    if (not row or not saved.get('downloadVerifiedAt') or saved.get('id') != row['ID']
+            or saved.get('bytes') != info.st_size or row['Size'] != info.st_size
+            or saved.get('sha256') != hashes['sha256'] or saved.get('md5') != hashes['md5']
+            or row['Hashes']['MD5'] != hashes['md5']):
+        raise ValueError('MINECRAFT_LOCAL_RETENTION_UNVERIFIED')
+    stamp = WORLD_NAME.fullmatch(latest.name)[1]
+    candidates = []
+    for parent, pattern in [(WORLD_SOURCE, SOURCE_WORLD), (folder, WORLD_NAME)]:
+        for path in parent.iterdir():
+            match = pattern.fullmatch(path.name)
+            if not match or path == latest:
+                continue
+            checked = safe_file(path, parent, 20 * 1024 ** 3 + 32 * 1024 ** 2)
+            if match[1] > stamp:
+                raise ValueError('MINECRAFT_NEWER_LOCAL_BACKUP_PRESENT')
+            candidates.append((path, checked))
+    # Validate the whole plan before removing anything. The maintenance lock
+    # excludes the stopped-world writer throughout selection, upload and cleanup.
+    for path, before in candidates:
+        after = path.lstat()
+        if (after.st_ino, after.st_size, after.st_mtime_ns) != (before.st_ino, before.st_size, before.st_mtime_ns):
+            raise ValueError('BACKUP_SOURCE_CHANGED')
+    for path, _ in candidates:
+        path.unlink()
+    return {'removed': len(candidates), 'freedBytes': sum(info.st_size for _, info in candidates),
+            'retained': latest.name, 'localCopies': 1}
+
+
 def check_private(path, directory=False):
     info = path.lstat()
     good_type = stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)
@@ -255,39 +296,41 @@ def main():
     atomic_json(STATE / 'last-run.json', report)
     try:
         for category in ['supabase', 'website', 'minecraft']:
-            folder, pattern = CATEGORIES[category]
-            if category == 'minecraft':
-                folder.mkdir(mode=0o700, exist_ok=True)
-                check_private(folder, True)
-                worlds = sorted(p for p in Path('/var/backups/infirals-minecraft').iterdir()
-                                if SOURCE_WORLD.fullmatch(p.name))
-                if not worlds:
-                    raise ValueError('MINECRAFT_BACKUP_MISSING')
-                source = worlds[-1]
-                safe_file(source, source.parent, 20 * 1024 ** 3)
-                latest = folder / (source.name[:-7] + '.infbackup')
-                if not latest.exists():
-                    result = subprocess.run(['/usr/bin/python3', str(Path(__file__).with_name('oracle-minecraft-recovery.py')),
-                                             'encrypt-latest', str(latest)], capture_output=True, timeout=3600)
-                    if result.returncode:
-                        raise ValueError('MINECRAFT_ENCRYPTION_FAILED')
-                files = [latest]
-            else:
-                files = sorted(p for p in folder.iterdir() if pattern.fullmatch(p.name))[-KEEP:]
-            if not files:
-                raise ValueError('BACKUP_SOURCE_MISSING')
-            for path in files:
-                safe_file(path, folder, 20 * 1024 ** 3 + 32 * 1024 ** 2)
-                validate_encrypted(path, target['recipientSha256'])
-            report['categories'][category] = upload_category(category, files, remote, state, save)
-            if category == 'minecraft':
-                # Encrypted local transfer cache only; never removes world tar.gz
-                # or existing server backup points. The current file is verified.
-                for old in folder.iterdir():
-                    if old != latest and WORLD_NAME.fullmatch(old.name):
-                        safe_file(old, folder, 20 * 1024 ** 3 + 32 * 1024 ** 2)
-                        old.unlink()
-            atomic_json(STATE / 'last-run.json', report)
+            with (open('/run/lock/infirals-minecraft-maintenance.lock', 'a') if category == 'minecraft' else nullcontext()) as maintenance:
+                if maintenance is not None:
+                    fcntl.flock(maintenance, fcntl.LOCK_EX)
+                folder, pattern = CATEGORIES[category]
+                if category == 'minecraft':
+                    folder.mkdir(mode=0o700, exist_ok=True)
+                    check_private(folder, True)
+                    worlds = sorted(p for p in WORLD_SOURCE.iterdir()
+                                    if SOURCE_WORLD.fullmatch(p.name))
+                    if worlds:
+                        source = worlds[-1]
+                        safe_file(source, source.parent, 20 * 1024 ** 3)
+                        latest = folder / (source.name[:-7] + '.infbackup')
+                        if not latest.exists():
+                            result = subprocess.run(['/usr/bin/python3', str(Path(__file__).with_name('oracle-minecraft-recovery.py')),
+                                                     'encrypt-latest', str(latest)], capture_output=True, timeout=3600)
+                            if result.returncode:
+                                raise ValueError('MINECRAFT_ENCRYPTION_FAILED')
+                    else:
+                        cached = sorted(p for p in folder.iterdir() if WORLD_NAME.fullmatch(p.name))
+                        if not cached:
+                            raise ValueError('MINECRAFT_BACKUP_MISSING')
+                        latest = cached[-1]
+                    files = [latest]
+                else:
+                    files = sorted(p for p in folder.iterdir() if pattern.fullmatch(p.name))[-KEEP:]
+                if not files:
+                    raise ValueError('BACKUP_SOURCE_MISSING')
+                for path in files:
+                    safe_file(path, folder, 20 * 1024 ** 3 + 32 * 1024 ** 2)
+                    validate_encrypted(path, target['recipientSha256'])
+                report['categories'][category] = upload_category(category, files, remote, state, save)
+                if category == 'minecraft':
+                    report['categories'][category]['localRetention'] = prune_minecraft_local(latest, remote, state)
+                atomic_json(STATE / 'last-run.json', report)
         report.update(ok=True, completedAt=now())
         atomic_json(STATE / 'last-success.json', report)
         return report

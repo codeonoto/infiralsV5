@@ -1,0 +1,11 @@
+{
+  "source": "assets/landing/teddy-dark-source.mp4",
+  "frames": 97,
+  "fps": 24,
+  "width": 960,
+  "height": 541,
+  "mobileWidth": 480,
+  "largeBytes": 2937312,
+  "smallBytes": 1040626,
+  "processing": "Resize and WebP encoding only; original background and character preserved."
+}

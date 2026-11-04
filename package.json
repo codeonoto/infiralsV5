@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "node --require ./tools/minimatch-compat/register.cjs ./node_modules/eslint/bin/eslint.js .",
     "typecheck": "tsc --noEmit",
     "test:profile:p2": "node tests/profile-p2-database.test.mjs",
     "test:profile:p2:services": "node scripts/run-profile-p2-services.mjs",
@@ -64,6 +64,10 @@
     "jsqr": "^1.4.0",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "minimatch": "11.0.4"
+  },
+  "overrides": {
+    "minimatch": "$minimatch"
   }
 }

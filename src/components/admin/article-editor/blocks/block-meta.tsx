@@ -19,6 +19,7 @@ export const blockLabels:Record<EditorBlockType,string>={
   timeline:"Timeline",
   cta:"Call to action",
   teams:"Teams",
+  resources:"App / website",
   related:"Related articles",
   source:"Source",
   faq:"FAQ",
@@ -44,6 +45,7 @@ export const blockDescriptions:Record<EditorBlockType,string>={
   timeline:"A dated sequence of events",
   cta:"Primary and secondary buttons",
   teams:"Team logo, name, code and roster",
+  resources:"Logo, name and a download, purchase or website link",
   related:"In-body cards from published articles",
   source:"Cite a saved source inline",
   faq:"Accessible accordion of questions and answers",
@@ -69,6 +71,7 @@ export const blockIcons:Record<EditorBlockType,Icon>={
   timeline:ClockCounterClockwiseIcon,
   cta:MegaphoneIcon,
   teams:UsersThreeIcon,
+  resources:CardsIcon,
   related:CardsIcon,
   source:BookmarkSimpleIcon,
   faq:ChatsCircleIcon,
@@ -106,6 +109,7 @@ export function blockSummary(block:EditorBlock):string{
     case "timeline":return `${block.items.length} ${block.items.length===1?"event":"events"}${block.title.trim()?` · ${block.title.trim()}`:""}`;
     case "cta":return `${block.links.length} ${block.links.length===1?"button":"buttons"}${block.title.trim()?` · ${block.title.trim()}`:""}`;
     case "teams":return `${block.items.length} ${block.items.length===1?"team":"teams"} · ${block.layout==="grid"?"cards":"rows"}${block.showPlayers?" · rosters":""}`;
+    case "resources":return `${block.items.length} ${block.items.length===1?"app or website":"apps and websites"} · ${block.layout==="grid"?"cards":"rows"}`;
     case "related":return `${block.ids.length} ${block.ids.length===1?"article":"articles"}`;
     case "source":return block.sourceId?`Source · ${block.sourceId}`:"No source selected";
     case "faq":return `${block.items.length} ${block.items.length===1?"question":"questions"}${block.title.trim()?` · ${block.title.trim()}`:""}`;

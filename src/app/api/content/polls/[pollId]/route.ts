@@ -1,58 +1,41 @@
-import {NextResponse} from "next/server";
+import {createHash} from "node:crypto";
 import {readPoll, savePollVote, validPollId} from "@/lib/content/poll-store";
-import {hasAccountSession} from "@/lib/accounts/signed-in";
+import {accountSessionUserId} from "@/lib/accounts/signed-in";
+import {publicWorkspace} from "@/lib/content/published-workspace";
+import {publishedPoll,pollAcceptsVote} from "@/lib/content/poll-policy";
+import {studioOriginAllowed} from "@/lib/esports/studio-origin";
+import {readRequestText} from "@/lib/security/request-body.mjs";
 
 export const dynamic = "force-dynamic";
-const voterCookie = "infirals_poll_voter";
-const cookiePattern = /^[a-f0-9]{32}$/i;
+const headers = {"Cache-Control":"private, no-store", "Vary":"Cookie", "X-Content-Type-Options":"nosniff"};
+const reply = (data:unknown,status=200)=>Response.json(data,{status,headers});
+const voterKey = (id:string)=>createHash("sha256").update("infirals-poll-account\0"+id).digest("hex");
+type Context = {params:Promise<{pollId:string}>};
 
-function voterFrom(request: Request) {
-  const header = request.headers.get("cookie") ?? "";
-  for (const part of header.split(";")) {
-    const [name, value] = part.trim().split("=");
-    if (name === voterCookie && value && cookiePattern.test(value)) return {id: value, fresh: false};
-  }
-  return {id: crypto.randomUUID().replaceAll("-", ""), fresh: true};
-}
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try { return new URL(origin).host === new URL(request.url).host; } catch { return false; }
-}
-function withCookie(response: NextResponse, voter: {id: string; fresh: boolean}, url: string) {
-  if (!voter.fresh) return response;
-  response.cookies.set(voterCookie, voter.id, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: url.startsWith("https://"),
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-  });
-  return response;
-}
-
-export async function GET(request: Request, {params}: {params: Promise<{pollId: string}>}) {
+export async function GET(_request:Request,{params}:Context) {
   const {pollId} = await params;
-  if (!validPollId(pollId)) return NextResponse.json({error: "Unknown poll."}, {status: 404});
-  const voter = voterFrom(request);
-  const totals = await readPoll(pollId, voter.id);
-  return withCookie(NextResponse.json(totals), voter, request.url);
-}
-
-export async function POST(request: Request, {params}: {params: Promise<{pollId: string}>}) {
-  const {pollId} = await params;
-  if (!validPollId(pollId)) return NextResponse.json({error: "Unknown poll."}, {status: 404});
-  if (!sameOrigin(request)) return NextResponse.json({error: "Invalid origin."}, {status: 403});
-  if (!(await hasAccountSession())) return NextResponse.json({error: "Sign in to vote."}, {status: 401});
-  let body: unknown;
-  try { body = await request.json(); } catch { return NextResponse.json({error: "Invalid vote."}, {status: 400}); }
-  const optionId = body && typeof body === "object" && "optionId" in body ? (body as {optionId?: unknown}).optionId : undefined;
-  if (typeof optionId !== "string" || !optionId) return NextResponse.json({error: "Choose an option."}, {status: 400});
-  const voter = voterFrom(request);
+  if (!validPollId(pollId)) return reply({error:"Unknown poll."},404);
   try {
-    const totals = await savePollVote(pollId, optionId, voter.id);
-    return withCookie(NextResponse.json(totals), voter, request.url);
-  } catch {
-    return NextResponse.json({error: "Vote could not be saved."}, {status: 400});
-  }
+    if (!publishedPoll((await publicWorkspace()).published ?? [],pollId)) return reply({error:"Unknown poll."},404);
+    const user = await accountSessionUserId();
+    return reply(await readPoll(pollId,user ? voterKey(user) : ""));
+  } catch { return reply({error:"Poll is unavailable."},503); }
+}
+
+export async function POST(request:Request,{params}:Context) {
+  const {pollId} = await params;
+  if (!validPollId(pollId)) return reply({error:"Unknown poll."},404);
+  if (!studioOriginAllowed(request,process.env.MEMBER_PROFILE_ORIGIN,process.env.NODE_ENV==="development")) return reply({error:"Invalid origin."},403);
+  const user = await accountSessionUserId();
+  if (!user) return reply({error:"Sign in to vote."},401);
+  let body:unknown;
+  try { body=JSON.parse(await readRequestText(request,1024)); }
+  catch { return reply({error:"Invalid vote."},400); }
+  if (!body || typeof body!=="object" || Array.isArray(body) || Object.keys(body).length!==1 || !("optionId" in body)) return reply({error:"Choose an option."},400);
+  try {
+    const poll=publishedPoll((await publicWorkspace()).published ?? [],pollId);
+    if (!poll) return reply({error:"Unknown poll."},404);
+    if (!pollAcceptsVote(poll,body.optionId)) return reply({error:"This option is unavailable or the poll is closed."},400);
+    return reply(await savePollVote(pollId,body.optionId as string,voterKey(user)));
+  } catch { return reply({error:"Vote could not be saved."},503); }
 }

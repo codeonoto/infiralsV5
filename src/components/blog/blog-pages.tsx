@@ -1,4 +1,4 @@
-import {AuthorNames} from "../content/author-names";
+import {ArticleMetadata} from "@/components/content/article-meta";
 import bannerStyle from "../content/article-banner.module.css";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +6,6 @@ import { Nunito_Sans } from "next/font/google";
 import { ArrowDownIcon, BookOpenIcon } from "@phosphor-icons/react/dist/ssr";
 import { blogPosts, blogReadingTime, type BlogPost } from "@/content/blog";
 import { blogTheme } from "@/lib/content/blog-theme";
-import { articleBylineDate, formatContentDate } from "@/lib/content/format";
 import { BlogCatalog } from "./blog-catalog";
 import { RelatedArticleRail } from "../content/related-article-rail";
 import { BlogParagraph } from "./blog-paragraph";
@@ -34,14 +33,12 @@ export function BlogListing({posts=blogPosts}:{posts?:BlogPost[]}) {
 }
 export function BlogArticle({ post,heroSlot,sectionsSlot,relatedSlot,actionSlot,contentsEntries,showPublishedTime=false,readingMinutes,updatedAt }: { post: BlogPost;heroSlot?:React.ReactNode;sectionsSlot?:React.ReactNode;relatedSlot?:React.ReactNode;actionSlot?:React.ReactNode;contentsEntries?:{id:string;title:string}[];showPublishedTime?:boolean;readingMinutes?:number;updatedAt?:string|null }) {
   const related = blogPosts.filter(other => other.slug !== post.slug);
-  const published=articleBylineDate({kind:"blog",publishedAt:post.published,showPublishedTime});
   const minutes=readingMinutes??blogReadingTime(post);
-  const showUpdated=!!updatedAt&&Number.isFinite(Date.parse(updatedAt))&&Date.parse(updatedAt)>Date.parse(post.published)+60000;
   const entries = [...(contentsEntries??post.sections.map(section => ({ id: section.id, title: section.title }))), { id: "sources", title: "Reading & sources" }];
   return <BlogFrame topic={blogTheme(post.topic)}><div className={g.guide + " " + c.articleTheme + " " + s.article}>
     {heroSlot??<div className={`${g.hero} ${s.cover} ${bannerStyle.banner}`}><Image src={post.image} alt={post.imageAlt} width={1600} height={900} priority sizes="100vw" unoptimized={post.image.startsWith("/article-media/")} /></div>}
     <div className={g.articleWorld}><div className={`${g.reading} ${c.articleReading}`}>
-      <header className={`${g.header} ${c.articleHeader}`}><nav className={g.breadcrumb} aria-label="Breadcrumb"><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{post.title}</span></nav><span className={g.chapter}>{post.topic} · {post.format}</span><h1>{post.title}</h1><p className={g.lead}>{post.excerpt}</p><dl className={g.meta + " " + c.byline}><div><dt>By</dt><dd><AuthorNames names={[post.author]} profiles={post.authorProfiles}/></dd></div><div><dt>Published</dt><dd><time dateTime={published.value}>{published.text}</time></dd></div><div><dt>Read time</dt><dd>{minutes} min</dd></div>{showUpdated&&<div><dt>Last updated</dt><dd><time dateTime={updatedAt!}>{formatContentDate(updatedAt!)}</time></dd></div>}</dl></header>
+      <header className={`${g.header} ${c.articleHeader}`}><nav className={g.breadcrumb} aria-label="Breadcrumb"><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{post.title}</span></nav><span className={g.chapter}>{post.topic} · {post.format}</span><h1>{post.title}</h1><p className={g.lead}>{post.excerpt}</p><ArticleMetadata kind="blog" publishedAt={post.published} showPublishedTime={showPublishedTime} names={[post.author]} profiles={post.authorProfiles} readingMinutes={minutes} updatedAt={updatedAt}/></header>
       <GuideContents entries={entries} className={c.articleToc} />
       <article className={frame.prose + " " + g.body + " " + c.readingBody} aria-label={post.title}>
         {sectionsSlot??post.sections.map(section => <section key={section.id} id={section.id}><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <BlogParagraph key={paragraph.text} paragraph={paragraph} />)}{section.cards && <div className={s.ideas}>{section.cards.map(card => <div key={card.title}><h3>{card.title}</h3><p><ArticleText text={card.body} /></p></div>)}</div>}{section.image && <figure className={s.figure}><Image src={section.image.src} alt={section.image.alt} width={1200} height={800} sizes="(max-width:1023px) 100vw, 700px" unoptimized={section.image.src.startsWith("/article-media/")} /></figure>}</section>)}

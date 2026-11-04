@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import {toast} from "sonner";
+import Link from "next/link";
+import {notify} from "@/components/ui/site-toaster";
 import {useEffect,useState} from "react";
 import {ArrowClockwiseIcon,MagnifyingGlassIcon,ShieldCheckIcon,UsersThreeIcon,PlusIcon,XIcon} from "@phosphor-icons/react";
 import type {AdminMember} from "@/lib/admin/access";
@@ -10,7 +11,7 @@ import s from "./admin-access.module.css";
 
 const roles=[{id:"member",label:"Remove access"},{id:"coowner",label:"Coowner"},{id:"admin",label:"Admin"},{id:"game_editor",label:"Game Editor"},{id:"article_editor",label:"Article Contributor"}];
 function AccessRow({member,editable,reload,adding=false}:{member:AdminMember;editable:boolean;reload:()=>Promise<void>;adding?:boolean}){
-  const [role,setRole]=useState(adding?"admin":member.role),[games,setGames]=useState(member.gameIds),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+  const [role,setRole]=useState(adding?"article_editor":member.role),[games,setGames]=useState(member.gameIds),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
   const changed=role!==member.role||JSON.stringify([...games].sort())!==JSON.stringify([...member.gameIds].sort());
   async function save(){
     if(!editable||!changed)return;
@@ -18,10 +19,10 @@ function AccessRow({member,editable,reload,adding=false}:{member:AdminMember;edi
     try{
       const response=await fetch("/api/admin/esports",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"access",account:member.id,role:role==="member"?"revoke":role,gameIds:role==="game_editor"?games:[]})});
       const result=await response.json();if(!response.ok)throw Error(result.error??"The role could not be updated.");
-      await reload();toast.success(adding?"Person added.":"Role updated.");
+      await reload();notify.success(adding?"Person added.":"Role updated.");
     }catch(error){setMessage(error instanceof Error?error.message:"The role could not be updated. Try again.");}finally{setBusy(false);}
   }
-  return <div className={s.member}><div className={s.identity}><Image src={member.avatar} width={43} height={43} alt="" unoptimized/><div><strong>{member.name}</strong><span>@{member.username}</span><a href={member.email?`mailto:${member.email}`:undefined}>{member.email??"No email on this account"}</a></div></div><div className={s.role}><AdminBadge tone={member.role==="owner"?"accent":member.role==="member"?"neutral":"success"} dot>{member.role==="owner"?"Owner":member.role==="member"?"Not added":roles.find(row=>row.id===member.role)?.label??"Event Editor"}</AdminBadge>{editable&&<AdminField label={`Role for ${member.username}`}><select value={role} onChange={event=>{setRole(event.target.value);setMessage("");}} disabled={busy}>{member.role==="editor"&&<option value="editor" disabled>Event Editor</option>}{roles.filter(row=>!adding||row.id!=="member").map(row=><option key={row.id} value={row.id}>{row.label}</option>)}</select></AdminField>}{!editable&&<small>{member.role==="owner"?"Protected owner account":"View only"}</small>}</div><div className={s.scope}>{role==="game_editor"?<fieldset disabled={!editable||busy}><legend>Assigned games</legend>{esportsGames.map(game=><label key={game.id}><input type="checkbox" checked={games.includes(game.id)} onChange={event=>setGames(old=>event.target.checked?[...old,game.id]:old.filter(id=>id!==game.id))}/>{game.label}</label>)}</fieldset>:<span>{role==="member"?"Community account":role==="article_editor"?"Own articles · create and edit drafts · no publish or delete":role==="editor"?`${member.eventIds.length} assigned events`:"All games & workspaces"}</span>}</div><div className={s.save}>{editable&&<AdminButton variant="secondary" disabled={!changed||busy||role==="game_editor"&&!games.length} onClick={()=>{void save();}}>{busy?"Saving…":adding?"Add access":"Save role"}</AdminButton>}{message&&<p role="status">{message}</p>}</div></div>;
+  return <div className={s.member}><div className={s.identity}><Image src={member.avatar} width={43} height={43} alt="" unoptimized/><div><strong>{member.name}</strong><span>@{member.username}</span><a href={member.email?`mailto:${member.email}`:undefined}>{member.email??"No email on this account"}</a></div></div><div className={s.role}><AdminBadge tone={member.role==="owner"?"accent":member.role==="member"?"neutral":"success"} dot>{member.role==="owner"?"Owner":member.role==="member"?"Not added":roles.find(row=>row.id===member.role)?.label??"Event Editor"}</AdminBadge>{editable&&<AdminField label={`Role for ${member.username}`}><select value={role} onChange={event=>{setRole(event.target.value);setMessage("");}} disabled={busy}>{member.role==="editor"&&<option value="editor" disabled>Event Editor</option>}{roles.filter(row=>!adding||row.id!=="member").map(row=><option key={row.id} value={row.id}>{row.label}</option>)}</select></AdminField>}{!editable&&<small>{member.role==="owner"?"Protected owner account":"View only"}</small>}</div><div className={s.scope}>{role==="game_editor"?<fieldset disabled={!editable||busy}><legend>Assigned games</legend>{esportsGames.map(game=><label key={game.id}><input type="checkbox" checked={games.includes(game.id)} onChange={event=>setGames(old=>event.target.checked?[...old,game.id]:old.filter(id=>id!==game.id))}/>{game.label}</label>)}</fieldset>:<span>{role==="member"?"Community account":role==="article_editor"?"Own drafts and author profile · create and edit · no publish or delete":role==="editor"?`${member.eventIds.length} assigned events`:"All games & workspaces"}{role==="article_editor"&&<><br/><small>An author is linked automatically. Edit their name, gamertag and photo in <Link href="/admin/articles?section=creator">Creator Room</Link>.</small></>}</span>}</div><div className={s.save}>{editable&&<AdminButton variant="secondary" disabled={!changed||busy||role==="game_editor"&&!games.length} onClick={()=>{void save();}}>{busy?"Saving…":adding?"Add access":"Save role"}</AdminButton>}{message&&<p role="status">{message}</p>}</div></div>;
 }
 
 export function AdminAccess({role}:{role:string}){

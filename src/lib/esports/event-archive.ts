@@ -25,12 +25,20 @@ export function archiveStandings(archive: EventArchiveData, matches: EventArchiv
 }
 export function archivePlayerStats(archive: EventArchiveData, matches: EventArchiveMatch[], filters: ArchiveFilters) {
   const ids=new Set(matches.map(match=>match.id));
-  return archive.players.map(player=>{
+  const detailed=archive.players.map(player=>{
     const played=player.matches.filter(match=>ids.has(match.matchId));
     const finish=played.reduce((sum,match)=>sum+match.finish,0);
     const teamFinish=matches.reduce((sum,match)=>sum+(match.results.find(row=>row.teamId===player.teamId)?.finish??0),0);
     return {...player,contribution:teamFinish?100*finish/teamFinish:null,played:played.length,finish,average:played.length?finish/played.length:0,max:Math.max(0,...played.map(match=>match.finish)),zero:played.filter(match=>match.finish===0).length,fivePlus:played.filter(match=>match.finish>=5).length,team:archive.teams.find(team=>team.id===player.teamId)!};
-  }).filter(player=>player.played>0)
+  }).filter(player=>player.played>0);
+  const totals=archive.playerTotals;
+  const aggregate=totals&&(filters.stageId==="all"||filters.stageId===totals.stageId)&&filters.day==="all"&&filters.map==="all"&&filters.group==="all"&&!archive.players.some(player=>player.matches.some(row=>archive.matches.some(match=>match.id===row.matchId&&match.stageId===totals.stageId)))?totals.rows.map(row=>{
+    const team=archive.teams.find(team=>team.id===row.teamId)!;
+    const member=team.roster.find(player=>player.id===row.id);
+    const teamFinish=totals.rows.filter(player=>player.teamId===row.teamId).reduce((sum,player)=>sum+player.finish,0);
+    return {...row,role:member?.role??"Player",matches:[],team,contribution:totals.complete&&teamFinish?100*row.finish/teamFinish:null,average:row.played?row.finish/row.played:0,max:row.max??null,zero:row.zero??null,fivePlus:row.fivePlus??null};
+  }):[];
+  return [...detailed.filter(row=>!aggregate.some(total=>total.id===row.id)),...aggregate]
     .sort((a,b)=>b.finish-a.finish||b.average-a.average||a.name.localeCompare(b.name))
     .map((player,index)=>({...player,rank:index+1}))
     .filter(player=>(filters.teamId==="all"||player.teamId===filters.teamId)&&(filters.role==="all"||player.role===filters.role)&&`${player.name} ${player.team.name} ${player.team.code}`.toLowerCase().includes(filters.query.toLowerCase()));

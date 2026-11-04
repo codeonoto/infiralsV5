@@ -5,7 +5,7 @@ import bannerStyle from "@/components/content/article-banner.module.css";
 import {ArticleSectionContent, type ArticleBlockContext, type RelatedCard} from "@/components/content/article-blocks";
 import {articleSectionContents, articleSectionHeadingId} from "@/components/content/article-headings";
 import type {PublicAuthorProfile} from "@/lib/content/author-profile";
-import type {ReactNode,CSSProperties} from "react";
+import {Fragment,type ReactNode,type CSSProperties} from "react";
 import {ThumbsUpIcon,ThumbsDownIcon,EyeIcon} from "@phosphor-icons/react/dist/ssr";
 import {ContentArticle} from "@/components/content/pages";
 import {BlogArticle} from "@/components/blog/blog-pages";
@@ -44,11 +44,11 @@ function BlogSections({rows,context,level=2}:{rows:EditorSection[];context:Artic
   const Heading=level===2?"h2":"h3";
   return <>{rows.map(row=>{
     const headingId=articleSectionHeadingId(row.title||"Untitled section",row.id);
-    return <section key={row.id}>
+    return <Fragment key={row.id}>
       <Heading id={headingId}>{row.title||"Untitled section"}</Heading>
       <ArticleSectionContent section={row} context={context}/>
       <BlogSections rows={row.children} context={context} level={3}/>
-    </section>;
+    </Fragment>;
   })}</>;
 }
 

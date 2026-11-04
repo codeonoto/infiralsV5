@@ -112,6 +112,58 @@ class DriveSafetyTests(unittest.TestCase):
                     self.assertTrue(previous.issubset(remote.files))
                 self.assertEqual(remote.deleted, [])
 
+    def test_local_world_retention_keeps_one_encrypted_copy_and_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw, cache = root / 'raw', root / 'cache'
+            raw.mkdir(); cache.mkdir()
+            newest = cache / 'world-20261102T203000Z.infbackup'
+            newest.write_bytes(b'verified-encrypted')
+            old = cache / 'world-20261101T203000Z.infbackup'
+            old.write_bytes(b'old-encrypted')
+            for day in [1, 2]:
+                (raw / f'world-2026110{day}T203000Z.tar.gz').write_bytes(b'raw-world')
+            unknown = raw / 'operator-note.txt'
+            unknown.write_text('keep')
+            remote, state = FakeDrive(), {}
+            with patch.dict(drive.CATEGORIES, {'minecraft': (cache, drive.WORLD_NAME)}), patch.object(drive, 'WORLD_SOURCE', raw), patch.object(drive, 'check_private'):
+                drive.upload_category('minecraft', [newest], remote, state, lambda: None)
+                result = drive.prune_minecraft_local(newest, remote, state)
+                self.assertEqual(result['removed'], 3)
+                self.assertEqual(list(cache.iterdir()), [newest])
+                self.assertEqual(list(raw.iterdir()), [unknown])
+                self.assertEqual(drive.prune_minecraft_local(newest, remote, state)['removed'], 0)
+
+    def test_local_world_retention_refuses_failed_or_unverified_drive_and_newer_source(self):
+        for mode in ['fail_upload', 'corrupt_download', 'missing_receipt', 'changed_remote', 'newer_source']:
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                raw, cache = root / 'raw', root / 'cache'
+                raw.mkdir(); cache.mkdir()
+                newest = cache / 'world-20261102T203000Z.infbackup'
+                newest.write_bytes(b'encrypted')
+                old = raw / 'world-20261101T203000Z.tar.gz'
+                old.write_bytes(b'old')
+                remote, state = FakeDrive(), {}
+                with patch.dict(drive.CATEGORIES, {'minecraft': (cache, drive.WORLD_NAME)}), patch.object(drive, 'WORLD_SOURCE', raw), patch.object(drive, 'check_private'):
+                    if mode in ['fail_upload', 'corrupt_download']:
+                        setattr(remote, mode, True)
+                        with self.assertRaises(ValueError):
+                            drive.upload_category('minecraft', [newest], remote, state, lambda: None)
+                            drive.prune_minecraft_local(newest, remote, state)
+                    else:
+                        drive.upload_category('minecraft', [newest], remote, state, lambda: None)
+                        if mode == 'missing_receipt':
+                            state.clear()
+                        elif mode == 'changed_remote':
+                            remote.files[newest.name] = b'changed'
+                        else:
+                            (raw / 'world-20261103T203000Z.tar.gz').write_bytes(b'newer')
+                        with self.assertRaises(ValueError):
+                            drive.prune_minecraft_local(newest, remote, state)
+                    self.assertTrue(old.exists())
+                    self.assertTrue(newest.exists())
+
     def test_unknown_duplicate_or_traversal_remote_entries_are_refused(self):
         row = {'Name': 'backup-2026-10-27T120000Z.infbackup', 'Path': 'backup-2026-10-27T120000Z.infbackup',
                'ID': 'known-id', 'Size': 123, 'Hashes': {'MD5': '0' * 32}, 'IsDir': False}

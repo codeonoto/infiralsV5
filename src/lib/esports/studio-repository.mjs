@@ -111,6 +111,7 @@ export class StudioRepository {
     if(role!=='revoke'&&(!studioRoles.includes(role)||role==='owner'||!Array.isArray(gameIds)||gameIds.some(game=>!studioGameIds.includes(game))||role==='game_editor'&&!gameIds.length))throw new StudioError('INVALID_ROLE');
     if((await db.query('select 1 from esports_studio.owner_accounts where user_id=$1',[target])).rowCount)throw new StudioError('PROTECTED_OWNER');
     if(actor===target)throw new StudioError('SELF_ACCESS');
+    if(role==='article_editor'){await db.query("select article_room.link_author_account($1,$2,null,'grant')",[actor,target]);return;}
     if(role==='revoke')await db.query('delete from esports_studio.members where user_id=$1',[target]);
     else await db.query("insert into esports_studio.members(user_id,role,event_ids,game_ids) values($1,$2,'{}',$3) on conflict(user_id) do update set role=excluded.role,event_ids=excluded.event_ids,game_ids=excluded.game_ids",[target,role,role==='game_editor'?gameIds:[]]);
   });}

@@ -15,7 +15,7 @@ export type StudioResult = {teamId:string; rank:number|null; eliminations:number
 export type StudioPlayerResult={teamId:string;playerId:string;eliminations:number|null;damage:number|null;knocks:number|null;assists:number|null};
 export type StudioMatch = {id:string;stageId:string;number:number;day?:number;dayMatchNumber?:number;lobbyId?:string;map:string;date:string;group:string;expectedTeams:number;status:"upcoming"|"live"|"completed"|"reported";reportedWinner?:{teamId:string;eliminations:number;placement:number;bonus:number};results:StudioResult[];playerResults?:StudioPlayerResult[]};
 export type StudioTieBreaker="wins"|"eliminations"|"placement"|"last-match-placement";
-export type StudioDocument = {artwork?:Record<string,import("./studio-artwork").StudioArtwork>;version:1;event:CompletedEsportsEvent;status:"upcoming"|"ongoing"|"completed";stageId:string;matches:StudioMatch[];liveUntil:string|null;liveFeed?:{enabled:boolean;stageId:string;showLiveBadge?:boolean};podiumVerified:boolean;awardsVerified:boolean;scheduleVerified:boolean;sourceUrl:string;note:string;eventPlan?:StudioEventPlan;tieBreakers?:StudioTieBreaker[]};
+export type StudioDocument = {artwork?:Record<string,import("./studio-artwork").StudioArtwork>;version:1;playerStatistics?:{sourceUrl:string;checkedAt:string;totals:NonNullable<NonNullable<CompletedEsportsEvent["archive"]>["playerTotals"]>};event:CompletedEsportsEvent;status:"upcoming"|"ongoing"|"completed";stageId:string;matches:StudioMatch[];liveUntil:string|null;liveFeed?:{enabled:boolean;stageId:string;showLiveBadge?:boolean};podiumVerified:boolean;awardsVerified:boolean;scheduleVerified:boolean;sourceUrl:string;note:string;eventPlan?:StudioEventPlan;tieBreakers?:StudioTieBreaker[]};
 export type StudioRecord = {id:string;revision:number;draft:StudioDocument;published:StudioDocument|null;publishedAt:string|null;updatedAt:string;history:{revision:number;action:string;at:string;note:string}[]};
 export const liveLeaseMs=15*60*1000;
 export const studioGameLabels:Record<StudioGame,string>={bgmi:"BGMI",pubgm:"PUBG Mobile",ffmax:"FF MAX"};
@@ -41,6 +41,8 @@ export function validateStudioDocument(input:unknown,publishing=false):string[] 
   const d=input as StudioDocument;
   if(d.version!==1||!d.event||!["bgmi","pubgm","ffmax"].includes(d.event.game)||!Array.isArray(d.matches)||!d.event.archive)return ["Unsupported event data."];
   const a=d.event.archive;
+  if(d.playerStatistics){const stats=d.playerStatistics;const totals=stats.totals;if(!/^https:\/\//.test(stats.sourceUrl)||!Number.isFinite(Date.parse(stats.checkedAt))||!totals||!a.stages.some(stage=>stage.id===totals.stageId)||typeof totals.complete!=="boolean"||!Array.isArray(totals.rows)||totals.rows.length>200||new Set(totals.rows.map(row=>row.id)).size!==totals.rows.length||totals.rows.some(row=>!a.teams.some(team=>team.id===row.teamId&&team.roster.some(player=>player.id===row.id&&!player.isStaff))||!integer(row.played,1000)||!integer(row.finish,10000)||!integer(row.rank,200)||[row.max,row.zero,row.fivePlus].some(value=>value!=null&&!integer(value,1000))||[row.damage,row.knocks,row.assists].some(value=>value!==null&&!integer(value,10000000))))errors.push("Check imported player totals, identities and source.");}
+
   if(d.event.trailerUrl&&(typeof d.event.trailerUrl!=="string"||d.event.trailerUrl.length>2048||!youtubeVideoId(d.event.trailerUrl)))errors.push("Enter a valid YouTube trailer link or video ID.");
   if(d.liveFeed!==undefined&&(!d.liveFeed||typeof d.liveFeed!=="object"||Array.isArray(d.liveFeed)||typeof d.liveFeed.enabled!=="boolean"||(d.liveFeed.showLiveBadge!==undefined&&typeof d.liveFeed.showLiveBadge!=="boolean")||!a.stages.some(s=>s.id===d.liveFeed?.stageId)))errors.push("Choose a valid Live Feed stage and visibility.");
   if(!validDate(d.event.startsOn)||!validDate(d.event.endsOn)||d.event.endsOn<d.event.startsOn)errors.push("Enter valid event start and end dates.");
@@ -187,6 +189,7 @@ export function projectStudioEvent(d:StudioDocument,at:string,now=Date.now()):Co
     const rows=a.players.filter(p=>currentPlayers.some(r=>r.playerId===p.id)).map(p=>{const stats=currentPlayers.filter(r=>r.playerId===p.id);return {id:p.id,name:p.name,teamId:p.teamId,rank:0,played:stats.length,finish:stats.reduce((n,r)=>n+r.eliminations!,0),damage:stats.every(r=>r.damage!==null)?stats.reduce((n,r)=>n+r.damage!,0):null,knocks:stats.every(r=>r.knocks!==null)?stats.reduce((n,r)=>n+r.knocks!,0):null,assists:stats.every(r=>r.assists!==null)?stats.reduce((n,r)=>n+r.assists!,0):null};}).sort((a,b)=>b.finish-a.finish||(b.damage??-1)-(a.damage??-1)).map((p,i)=>({...p,rank:i+1}));
     a.playerTotals={stageId:stage.id,complete:false,rows};
   }
+  if(!currentPlayers.length&&d.playerStatistics?.totals.stageId===stage.id)a.playerTotals=structuredClone(d.playerStatistics.totals);
   e.status=d.status==="completed"?undefined:"Ongoing";e.lastImportedAt=at;e.plannedCounts=d.eventPlan;
   if(d.status!=="completed"){e.podium=[];e.awards=[];e.honoraryAwards=[];e.teamAwards=[];}
   const schedule=studioDaySchedule(d,now);

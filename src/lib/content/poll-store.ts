@@ -42,7 +42,7 @@ export function validPollId(value: string) {
 
 export async function readPoll(pollId: string, voterId: string): Promise<PollTotals> {
   const data = await load();
-  const poll = data.polls[pollId];
+  const poll = Object.hasOwn(data.polls,pollId) ? data.polls[pollId] : undefined;
   const counts = poll ? { ...poll.counts } : {};
   const total = Object.values(counts).reduce((sum, count) => sum + Math.max(0, Number(count) || 0), 0);
   const previous = poll?.voters[voterId] ?? (voterId ? voted.get(`${voterId}:${pollId}`) : undefined) ?? null;
@@ -53,7 +53,7 @@ export async function savePollVote(pollId: string, optionId: string, voterId: st
   if (!validPollId(pollId) || !optionPattern.test(optionId)) throw new Error("INVALID_POLL");
   return serial(async () => {
     const data = await load();
-    const poll = data.polls[pollId] ?? (data.polls[pollId] = { counts: {}, voters: {} });
+    const poll = Object.hasOwn(data.polls,pollId) ? data.polls[pollId] : (data.polls[pollId] = { counts: {}, voters: {} });
     const previous = poll.voters[voterId] ?? voted.get(`${voterId}:${pollId}`);
     if (previous) {
       const counts = { ...poll.counts };

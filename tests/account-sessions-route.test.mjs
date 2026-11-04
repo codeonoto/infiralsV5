@@ -1,3 +1,4 @@
+import * as requestBody from "../src/lib/security/request-body.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ Object.assign(process.env,{MEMBER_PROFILE_ORIGIN:origin,MEMBER_PROFILE_AUTH_URL:
 function fixture() {
  const exports={},calls=[],token='x.'+Buffer.from(JSON.stringify({session_id:sid})).toString('base64url')+'.x';
  const repository={transaction:async(subject,role,fn)=>{assert.equal(subject,id);assert.equal(role,'service_role');return fn({query:async(sql,args)=>{calls.push({sql,args});return {rows:[{value:sql.includes('revoke_')?{removed:1,currentRemoved:args[1]===sid}:[{id:sid,agent:'Mozilla/5.0 (Windows NT 10.0) Chrome/130.0',current:true}]}]};}});}};
- new Function('require','exports',compiled)(name=>name==='node:crypto'?{createHash}:name==='next/headers'?{cookies:async()=>({getAll:()=>[],delete:()=>{}})}:name.includes('supabase/server')?{createClient:async()=>({auth:{getUser:async()=>({data:{user:{id}}}),getSession:async()=>({data:{session:{access_token:token}}}),signOut:async()=>{calls.push('signOut');}}})}:name.includes('member-profile/server')?{accountDeletions:()=>({repository})}:{sessionDevice},exports);
+ new Function('require','exports',compiled)(name=>name.includes('security/request-body')?requestBody:name==='node:crypto'?{createHash}:name==='next/headers'?{cookies:async()=>({getAll:()=>[],delete:()=>{}})}:name.includes('supabase/server')?{createClient:async()=>({auth:{getUser:async()=>({data:{user:{id}}}),getSession:async()=>({data:{session:{access_token:token}}}),signOut:async()=>{calls.push('signOut');}}})}:name.includes('member-profile/server')?{accountDeletions:()=>({repository})}:{sessionDevice},exports);
  const request=(body,headers={})=>new Request(origin+'/api/account/sessions',{method:body?'POST':'GET',headers:{origin,'X-Profile-Owner':owner,...headers},...(body?{body:JSON.stringify(body)}:{})});
  return {exports,request,calls};
 }

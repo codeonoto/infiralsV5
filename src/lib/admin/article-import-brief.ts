@@ -45,7 +45,7 @@ The template uses \`sections[].blocks\`. Pick the block that fits the material i
 
 ${blocks}
 
-Use facts for event details, stats for verified figures, timeline for a sequence, checklist for takeaways, FAQ for real reader questions, table for comparisons, quote for real quotes, callout for a useful aside, and poll only when the operator wants a reader poll. Video, countdown and poll blocks require real information from the operator. A poll may include \`expiresEnabled: true\` and a real IST \`expiresAt\` (\`YYYY-MM-DDTHH:mm\`); after that time readers see final results only. Image files, galleries, hotspots, comparisons, teams, related articles and source blocks are added manually in the editor. Use the image marker section below when a section needs a picture.
+Use facts for event details, stats for verified figures, timeline for a sequence, checklist for takeaways, FAQ for real reader questions, table for comparisons, quote for real quotes, callout for a useful aside, and poll only when the operator wants a reader poll. Video, countdown and poll blocks require real information from the operator. A poll may include \`expiresEnabled: true\` and a real IST \`expiresAt\` (\`YYYY-MM-DDTHH:mm\`); after that time readers see final results only. Image files, galleries, hotspots, comparisons, teams, related articles and source blocks are added manually in the editor. Use resources blocks for useful verified app or website links, with name, optional description, href and action label. Use rows or grid layout. Do not invent destinations or include logo URLs; the operator adds logos manually. Use the image marker section below when a section needs a picture.
 
 ## Image markers
 

@@ -40,3 +40,10 @@ test('public bylines link to the bound visitor profile without exposing account 
   assert.equal('accountId' in profiles[0],false);
   assert.equal(authorProfilePath(article.author,[{...profiles[0],username:'//evil'}]),null);
 });
+
+test('contributors edit only their own public author identity and cannot rebind an account',()=>{
+ assert.doesNotThrow(()=>authorizeArticleCommand(actor,workspace,{action:'author',author:{...author,name:'Updated name',gamertag:'New tag',photo:{src:'/article-media/photo.webp',alt:'Photo',caption:'',credit:''}}}));
+ for(const fields of [{id:'other'},{accountId:'rupesh'},{username:'rupesh'},{sourceName:'Rupesh'},{aliases:['Rupesh']},{bio:'Changed protected field'},{title:'Owner'},{extra:'forged'}])assert.throws(()=>authorizeArticleCommand(actor,workspace,{action:'author',author:{...author,...fields}}),/FORBIDDEN/);
+ assert.throws(()=>authorizeArticleCommand(actor,{...workspace,authors:[]},{action:'author',author}),/FORBIDDEN/);
+ for(const row of workspace.authors)assert.doesNotThrow(()=>authorizeArticleCommand({...actor,role:'owner'},workspace,{action:'author',author:row}));
+});

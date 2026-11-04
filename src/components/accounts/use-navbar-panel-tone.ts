@@ -1,6 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { publicNavbarPalette } from "../navigation/public-navbar-palette";
+import { navbarSurfacePath } from "../navigation/navbar-section-mask";
 
 export function useNavbarPanelTone(open: boolean, enabled = true, panelKey: string | null = null) {
   const panel = useRef<HTMLDivElement>(null);
@@ -10,8 +12,72 @@ export function useNavbarPanelTone(open: boolean, enabled = true, panelKey: stri
     const update = () => {
       frame = 0;
       const element = panel.current;
+      const publicHeader=document.querySelector<HTMLElement>("[data-public-navbar]");
+      if(element && publicHeader) {
+        const mode = document.documentElement.dataset.siteTheme === "dark" ? "dark" : "light";
+        const home = publicHeader.dataset.home === "true";
+        const hero = document.querySelector<HTMLElement>("[data-company-hero]");
+        const initialTone = publicHeader.dataset.initialTone || "canvas";
+        const baseTone = initialTone === "creators" && hero && hero.getBoundingClientRect().bottom <= element.getBoundingClientRect().top ? "canvas" : initialTone;
+        const palette = publicNavbarPalette(mode, baseTone, home);
+        const background=palette["--nav-control-bg"];
+        const foreground=palette["--nav-control-fg"];
+        element.dataset.publicNavbarMenu="";
+        element.style.setProperty("--public-menu-bg",background);
+        element.style.setProperty("--public-menu-ink",foreground);
+        element.style.setProperty("--profile-glass-background",background);
+        element.style.setProperty("--profile-text-color",foreground);
+        element.style.setProperty("--profile-control-bg","color-mix(in srgb,currentColor 6%,transparent)");
+        element.style.setProperty("--profile-control-border","color-mix(in srgb,currentColor 14%,transparent)");
+        const rect = element.getBoundingClientRect();
+        const children = Array.from(element.children).filter(child => !child.hasAttribute("data-menu-paint"));
+        for (const tone of ["dark", "white"]) {
+          let layer = element.querySelector<HTMLElement>(`:scope > [data-menu-paint="${tone}"]`);
+          if (!layer) {
+            layer = document.createElement("div");
+            layer.dataset.menuPaint = tone;
+            layer.setAttribute("aria-hidden", "true");
+            layer.inert = true;
+            element.append(layer);
+          }
+          const signature = children.map(child => child.outerHTML).join("");
+          if (layer.dataset.signature !== signature) {
+            layer.replaceChildren(...children.map(child => child.cloneNode(true)));
+            layer.querySelectorAll("[id],[aria-controls]").forEach(copy => { copy.removeAttribute("id"); copy.removeAttribute("aria-controls"); });
+            layer.dataset.signature = signature;
+          }
+          const paint = publicNavbarPalette(mode, tone, home);
+          layer.style.setProperty("--public-menu-bg", paint["--nav-control-bg"]);
+          layer.style.setProperty("--public-menu-ink", paint["--nav-control-fg"]);
+          const paths: string[] = [];
+          document.querySelectorAll<HTMLElement>("main [data-nav-tone],main[data-nav-tone]").forEach(section => {
+            if (section.dataset.navTone !== tone) return;
+            const bounds = section.getBoundingClientRect();
+            if (bounds.bottom <= rect.top || bounds.top >= rect.bottom) return;
+            const chapter = section.matches(".home-black,.home-white");
+            const surface = getComputedStyle(section, chapter ? "::before" : null);
+            const scale = bounds.width / Math.max(1, section.offsetWidth);
+            const inset = chapter ? (parseFloat(surface.left) || 0) * scale : 0;
+            paths.push(navbarSurfacePath({left:bounds.left-rect.left+inset,right:bounds.right-rect.left-inset,top:bounds.top-rect.top,bottom:bounds.bottom-rect.top,radius:(parseFloat(surface.borderTopLeftRadius)||0)*scale}));
+          });
+          layer.style.clipPath = `path("${paths.join(" ") || "M 0 0 H 0 V 0 Z"}")`;
+          children.forEach((child,index) => {
+            (layer!.children[index] as HTMLElement)?.toggleAttribute("data-paint-hover", child.matches(":hover,:focus-visible"));
+          });
+        }
+        return;
+      }
       const nav = document.querySelector<HTMLElement>(".reference-header > .header-inner .reference-nav");
       if (!element || !nav) return;
+      if(document.documentElement.dataset.siteTheme === "dark") {
+        element.style.background = "#141414";
+        element.style.color = "#f1f0e9";
+        element.style.filter = "none";
+        element.style.backdropFilter = "none";
+        element.querySelectorAll<HTMLElement>(".desktop-dropdown-tone").forEach(layer=>{layer.style.display="none";});
+        return;
+      }
+      element.querySelectorAll<HTMLElement>(".desktop-dropdown-tone").forEach(layer=>{layer.style.removeProperty("display");});
       const profile = Boolean(nav.closest("[data-profile-theme]"));
       const base = getComputedStyle(nav);
       element.style.background = profile ? base.background : "transparent";
@@ -80,13 +146,21 @@ export function useNavbarPanelTone(open: boolean, enabled = true, panelKey: stri
       if (performance.now() < openingUntil) openingFrame = requestAnimationFrame(paintOpening);
     };
     openingFrame = requestAnimationFrame(paintOpening);
+    const mountedPanel = panel.current;
+    const hoverEvents = ["pointerover", "pointerout", "focusin", "focusout"];
+    hoverEvents.forEach(event => document.addEventListener(event, schedule, true));
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("infirals:surface", schedule);
+    const paletteObserver = new MutationObserver(schedule);
+    const publicHeader=document.querySelector("[data-public-navbar]");
+    if(publicHeader)paletteObserver.observe(publicHeader,{attributes:true,attributeFilter:["style"]});
     const observer = new ResizeObserver(schedule);
     if (panel.current) observer.observe(panel.current);
-    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(openingFrame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
+    return () => { hoverEvents.forEach(event => document.removeEventListener(event, schedule, true)); mountedPanel?.querySelectorAll(":scope > [data-menu-paint]").forEach(layer=>layer.remove()); cancelAnimationFrame(frame); cancelAnimationFrame(openingFrame); observer.disconnect(); paletteObserver.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
   // A different portal can replace the panel while the menu remains open.
   }, [open, enabled, panelKey]);
   return panel;
 }
+
+

@@ -12,7 +12,9 @@ export function navigateWithTransition(href: string) {
   window.dispatchEvent(new CustomEvent(navigationEvent, { detail: href }));
 }
 
-const transitionColor = "rgb(243, 240, 233)";
+function getTransitionColor() {
+  return document.documentElement.dataset.siteTheme === "dark" ? "rgb(20, 20, 20)" : "rgb(243, 240, 233)";
+}
 
 const tileDuration = .44;
 const tileStagger = .06;
@@ -46,7 +48,7 @@ export function RouteTransition() {
     // Keep its in-flight reveal instead of covering the screen a second time.
     if (changed && fromPath !== null && isEsportsWorkspacePath(fromPath) && isEsportsWorkspacePath(pathname) && pending.current && element.dataset.phase === "enter") return;
     const instantEsportsArrival = (!changed && isEsportsWorkspacePath(pathname)) || (changed && fromPath !== null && isInstantEsportsNavigation(fromPath, pathname));
-    if (isAccountFlowRoute(pathname) || instantEsportsArrival || (!changed && pathname === "/")) {
+    if (isAccountFlowRoute(pathname) || instantEsportsArrival) {
       arrivalPending.current = false;
       delete document.documentElement.dataset.routeRefresh;
       tween.current?.kill();
@@ -73,7 +75,7 @@ export function RouteTransition() {
       if (timeout.current) clearTimeout(timeout.current);
       delete document.documentElement.dataset.routeRefresh;
       element.dataset.phase = "enter";
-      const color = element.dataset.esports === "true" ? element.dataset.color || transitionColor : transitionColor;
+      const color = element.dataset.esports === "true" ? element.dataset.color || getTransitionColor() : getTransitionColor();
       element.dataset.to = color;
       element.dataset.color = color;
       const finish = () => {
@@ -112,13 +114,13 @@ export function RouteTransition() {
         reveal();
       };
       timeout.current = setTimeout(completeArrival, 1800);
-      element.dataset.color = transitionColor;
+      element.dataset.color = getTransitionColor();
       gsap.set(element, { "--transition-color": element.dataset.color });
       element.dataset.phase = "leave";
       const tiles = element.querySelectorAll(".site-transition-tile");
       if (document.documentElement.dataset.routeRefresh === "true") {
         element.dataset.phase = "covered";
-        gsap.set(tiles, { clipPath: "inset(0% 0% 0% 0%)", backgroundColor: transitionColor });
+        gsap.set(tiles, { clipPath: "inset(0% 0% 0% 0%)", backgroundColor: getTransitionColor() });
         let cancelled = false;
         let frame = 0;
         document.fonts.ready.then(() => {
@@ -160,7 +162,7 @@ export function RouteTransition() {
       const theme=esports?document.querySelector<HTMLElement>('[data-ui-theme="default"]'):null;
       element.dataset.esports=String(esports);
       const styles=theme?getComputedStyle(theme):null;
-      const color=styles?.getPropertyValue("--es-bg").trim()||transitionColor;
+      const color=styles?.getPropertyValue("--es-bg").trim()||getTransitionColor();
       element.style.setProperty("--transition-accent",styles?.getPropertyValue("--es-accent").trim()||"#2569b1");
       element.style.setProperty("--transition-ink",styles?.getPropertyValue("--es-ink").trim()||"#211a1b");
       element.dataset.phase = "leave";
@@ -198,6 +200,7 @@ export function RouteTransition() {
     function navigate(href: string) {
       const destination = new URL(href, window.location.href);
       if (destination.origin !== window.location.origin) return;
+      window.dispatchEvent(new Event("infirals:close-navbar-menus"));
       const target = destination.pathname + destination.search + destination.hash;
       if (destination.pathname === pathname) { router.push(target); return; }
       if (pending.current) return;
@@ -229,9 +232,10 @@ export function RouteTransition() {
         tween.current?.kill();
         if (timeout.current) clearTimeout(timeout.current);
         pending.current = true;
+        element.dataset.esports = "false";
         element.dataset.phase = "covered";
         gsap.set(element.querySelectorAll(".site-transition-tile"), {
-          clipPath: "inset(0%)", backgroundColor: transitionColor,
+          clipPath: "inset(0%)", backgroundColor: getTransitionColor(),
         });
         timeout.current = setTimeout(() => {
           gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });

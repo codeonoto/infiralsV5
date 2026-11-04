@@ -45,12 +45,15 @@ h1,h2 { font-family:var(--font-display),Impact,sans-serif; font-weight:400; text
 .inner-page-art { position:relative; width:100%; height:420px; border-radius:32px; overflow:hidden; margin-top:50px; }.inner-page-art img { object-fit:cover; }@media(max-width:767px) { .inner-page-art { height:250px; border-radius:22px; margin-top:35px; } }
 
 
-/* Native page scrollbar with translucent glass-like highlights. */
+/* Neutral page scrollbars follow the saved website theme. */
+html { --scrollbar-track:#e5e5e5; --scrollbar-thumb:#85857f; --scrollbar-hover:#60605b; --scrollbar-active:#40403b; }
+html[data-site-theme=dark] { --scrollbar-track:#141414; --scrollbar-thumb:#65655f; --scrollbar-hover:#85857d; --scrollbar-active:#a3a39a; }
 html::-webkit-scrollbar { width:12px; height:12px; }
-html::-webkit-scrollbar-track { background:linear-gradient(90deg,rgba(245,248,250,.12),rgba(245,248,250,.4),rgba(215,232,245,.12)); border-left:1px solid rgba(255,255,255,.22); }
-html::-webkit-scrollbar-thumb { min-height:48px; border:3px solid transparent; border-radius:20px; background:linear-gradient(100deg,rgba(255,255,255,.9),rgba(170,181,189,.65) 42%,rgba(224,232,239,.82)); background-clip:padding-box; box-shadow:inset 1px 0 1px rgba(255,255,255,.95),inset -1px 0 2px rgba(40,50,60,.28); }
-html::-webkit-scrollbar-thumb:hover { background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(144,157,168,.8) 45%,rgba(231,238,244,.9)); background-clip:padding-box; }
+html::-webkit-scrollbar-track { background:var(--scrollbar-track); }
+html::-webkit-scrollbar-thumb { min-height:48px; border:3px solid var(--scrollbar-track); border-radius:20px; background:var(--scrollbar-thumb); background-clip:padding-box; }
+html::-webkit-scrollbar-thumb:hover { background:var(--scrollbar-hover); background-clip:padding-box; }
+html::-webkit-scrollbar-thumb:active { background:var(--scrollbar-active); background-clip:padding-box; }
 html::-webkit-scrollbar-button { display:none; }
-html::-webkit-scrollbar-corner { background:transparent; }
-@supports not selector(::-webkit-scrollbar) { html { scrollbar-width:thin; scrollbar-color:#aab5bd #e5e5e5; } }
-@media(forced-colors:active) { html { scrollbar-color:auto; } }
+html::-webkit-scrollbar-corner { background:var(--scrollbar-track); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width:thin; scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track); } }
+@media(forced-colors:active) { html { scrollbar-color:auto; } html::-webkit-scrollbar-track,html::-webkit-scrollbar-corner { background:Canvas; } html::-webkit-scrollbar-thumb { background:ButtonText; border-color:Canvas; } }

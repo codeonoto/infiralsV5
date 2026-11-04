@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { PublicSiteHeader } from "./navigation/public-site-header";
+import { SiteThemeControl, useSiteTheme } from "./site-theme";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -76,6 +78,7 @@ function PageLabel({ pathname }: { pathname: string }) {
 export function SiteHeader(props: { profilePreview?: boolean; contentNavigation?: ContentNavigation } = {}) {
   const pathname = usePathname();
   if (isEsportsWorkspacePath(pathname)) return null;
+  if (!props.profilePreview && pathname !== "/realms" && !pathname.startsWith("/u/") && pathname !== "/account/profile/edit" && !pathname.startsWith("/dev/profile")) return <PublicSiteHeader contentNavigation={props.contentNavigation}/>;
   return <SiteHeaderContent {...props} />;
 }
 
@@ -84,6 +87,7 @@ function SiteHeaderContent({ profilePreview = false, contentNavigation = { guide
   const mobileGroups = mobilePageGroups.map((group, index) => index === 2 ? [...contentNavigationLinks(contentNavigation, true), ...group] : group);
   const pathname = contentNavigationPath(usePathname());
   const account = useNavbarAccount();
+  const {mode} = useSiteTheme();
   const [open, setOpen] = useState(false);
   const motionEnabled = useMotionPreference();
   const menuMotion = motionEnabled;
@@ -122,6 +126,21 @@ function SiteHeaderContent({ profilePreview = false, contentNavigation = { guide
         // Circular arcs match the actual CSS corners, even while the chapter scales.
         paths[tone].push(radius > 0 ? `M ${left+radius} ${top} H ${right-radius} A ${radius} ${radius} 0 0 1 ${right} ${top+radius} V ${bottom} H ${left} V ${top+radius} A ${radius} ${radius} 0 0 1 ${left+radius} ${top} Z` : `M ${left} ${top} H ${right} V ${bottom} H ${left} Z`);
       });
+      // Match the real controls exactly, including the signed-in account group.
+      // Duplicate tone layers must not run their own responsive layout.
+      const compact = window.matchMedia("(max-width:1300px)").matches;
+      const slots = compact ? [".wordmark", ".reference-account-actions", ".reference-menu-button"] : [".wordmark", ".reference-nav", ".reference-nav-actions"];
+      const geometry = slots.map(selector => ({selector, rect:element.querySelector<HTMLElement>(`:scope > .header-inner ${selector}`)?.getBoundingClientRect()}));
+      element.querySelectorAll<HTMLElement>(".header-tone-layer").forEach(layer => {
+        layer.querySelectorAll<HTMLElement>(".wordmark,.reference-nav,.reference-nav-actions,.reference-account-actions,.reference-menu-button").forEach(copy=>{
+          if(!slots.some(selector=>copy.matches(selector))) ["position","left","top","width","height","margin"].forEach(property=>copy.style.removeProperty(property));
+        });
+        geometry.forEach(({selector,rect}) => {
+          const copy=layer.querySelector<HTMLElement>(selector);
+          if(!copy||!rect)return;
+          Object.assign(copy.style,{position:"absolute",left:`${snap(rect.left-headerRect.left)}px`,top:`${snap(rect.top-headerRect.top)}px`,width:`${rect.width}px`,height:`${rect.height}px`,margin:"0"});
+        });
+      });
       // Finish geometry reads before changing styles; unchanged masks need no write.
       if (element.dataset.heroRest !== heroRest) element.dataset.heroRest = heroRest;
       element.querySelectorAll<HTMLElement>(".header-tone-layer").forEach(layer => {
@@ -137,8 +156,9 @@ function SiteHeaderContent({ profilePreview = false, contentNavigation = { guide
     window.addEventListener("infirals:surface", schedule);
     const observer = new ResizeObserver(schedule);
     observer.observe(element);
+    element.querySelectorAll<HTMLElement>(":scope > .header-inner, :scope > .header-inner .reference-nav-actions").forEach(node=>observer.observe(node));
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); window.removeEventListener("infirals:surface", schedule); };
-  }, [pathname]);
+  }, [pathname, mode]);
   if ((pathname.startsWith("/u/") || pathname === "/dev/profile-design" || pathname === "/account/profile/edit") && !profilePreview) return null;
   if (pathname === "/realms") return <RealmsHeader />;
   return <header ref={header} className="site-header reference-header" data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-tone={pathname === "/esports/about" || pathname === "/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/careers")}>
@@ -146,12 +166,12 @@ function SiteHeaderContent({ profilePreview = false, contentNavigation = { guide
     <div className="header-inner">
       <Link className="wordmark" href="/" aria-label="INFIRALS home" aria-current={pathname === "/" ? "page" : undefined} onClick={event => { if (pathname === "/") {event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({top:0,behavior:"instant"});} }}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></Link>
       <DesktopNavigation key={pathname} pathname={pathname} contentNavigation={contentNavigation}/>
-      <div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar/><ProfileMenu {...account} navbar /></> : account === undefined ? null : <RegisterButton className="reference-register"/>}</div><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger asChild><button className="reference-menu-button" aria-label="Open navigation"><ListIcon size={24} aria-hidden="true"/></button></Dialog.Trigger><Dialog.Portal forceMount><AnimatePresence>
+      <div className="reference-nav-actions"><SiteThemeControl/><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar/><ProfileMenu {...account} navbar /></> : account === undefined ? null : <RegisterButton className="reference-register"/>}</div><Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Trigger asChild><button className="reference-menu-button" aria-label="Open navigation"><ListIcon size={24} aria-hidden="true"/></button></Dialog.Trigger><Dialog.Portal forceMount><AnimatePresence>
         {open && <Dialog.Overlay forceMount asChild key="menu-overlay"><motion.div className="registration-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:menuMotion ? .3 : 0}}/></Dialog.Overlay>}
         {open && <Dialog.Content forceMount asChild key="mobile-menu"><motion.div className="reference-mobile-menu" initial={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 1}} animate={{y:0,opacity:1}} exit={{y:menuMotion ? "-100%" : 0,opacity:menuMotion ? .65 : 0}} transition={{duration:menuMotion ? .48 : 0,ease:[.22,1,.36,1]}}>
         <Dialog.Title className="sr-only">INFIRALS navigation</Dialog.Title>
         <Dialog.Description className="sr-only">Explore our platforms, worlds, creators and community.</Dialog.Description>
-        <div className="mobile-menu-top"><Dialog.Close className="mobile-menu-close" aria-label="Close navigation"><XIcon size={24} aria-hidden="true"/></Dialog.Close>{account === undefined ? null : <Link className="mobile-menu-register" href={account ? "/account" : "/auth"} onClick={() => setOpen(false)}>{account ? "My Profile" : "Register now"}</Link>}</div>
+        <div className="mobile-menu-top"><SiteThemeControl/><Dialog.Close className="mobile-menu-close" aria-label="Close navigation"><XIcon size={24} aria-hidden="true"/></Dialog.Close>{account === undefined ? null : <Link className="mobile-menu-register" href={account ? "/account" : "/auth"} onClick={() => setOpen(false)}>{account ? "My Profile" : "Register now"}</Link>}</div>
         <nav aria-label="Mobile navigation">
           <Link href="/" className="mobile-menu-brand" aria-label="INFIRALS home" onClick={() => setOpen(false)}><BrandLogo decorative/><span>INFIRALS</span></Link>
           {mobileGroups.map((group,index) => <div className="mobile-menu-page-group" key={group[0].href}>
@@ -164,7 +184,7 @@ function SiteHeaderContent({ profilePreview = false, contentNavigation = { guide
       </AnimatePresence></Dialog.Portal></Dialog.Root></div>
     </div>
     {(pathname.startsWith("/blog/") ? [] : ["dark","white"]).map(skin => <div key={skin} className="header-tone-layer" data-skin={skin} aria-hidden="true" inert>
-      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{groups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar decorative/><ProfileMenu {...account} navbar decorative /></> : account === undefined ? null : <span className="reference-register">Register now</span>}</div><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
+      <div className="header-inner"><span className="wordmark" data-current={pathname === "/" || undefined}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></span><div className="desktop-nav reference-nav">{desktopLinks.map(item => <span className="nav-label" data-current={pathname === item.href || undefined} key={item.href}>{item.label}<NavMarker/></span>)}{groups.map(group => <span className="nav-label desktop-dropdown-label" data-current={group.items.some(item => pathname === item.href.split("#")[0] || pathname.startsWith(`${item.href}/`)) || undefined} key={group.label}>{group.label}<CaretDownIcon size={15}/><NavMarker/></span>)}<span className="nav-label" data-current={pathname === "/store" || undefined}>Store<NavMarker/></span></div><div className="reference-nav-actions"><SiteThemeControl decorative/><div className="reference-account-actions">{account ? <><ProfileUtilities className="reference-utilities" navbar decorative/><ProfileMenu {...account} navbar decorative /></> : account === undefined ? null : <span className="reference-register">Register now</span>}</div><span className="reference-menu-button"><ListIcon size={24}/></span></div></div>
     </div>)}
   </header>;
 }

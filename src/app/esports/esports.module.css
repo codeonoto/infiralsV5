@@ -33,7 +33,7 @@
 .error { position:absolute; bottom:40px; left:6%; font-size:14px; color:#fff100; }
 .tag { display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono); font-size:11px; letter-spacing:-.02em; }
 .tag i { width:7px; height:7px; border-radius:50%; background:#d1ffca; flex-shrink:0; }
-.chapter { position:relative; z-index:5; margin-top:-100svh; background:#fff; color:#000; border-radius:64px 64px 0 0; padding:80px clamp(72px,8vw,180px) 0 var(--page-gutter); font-family:Arial,Helvetica,sans-serif; }
+.chapter { position:relative; z-index:5; margin-top:-100svh; background:var(--site-surface-fff,#fff); color:var(--site-ink-000,#000); border-radius:64px 64px 0 0; padding:80px clamp(72px,8vw,180px) 0 var(--page-gutter); font-family:Arial,Helvetica,sans-serif; }
 .chapter h2 { font-family:var(--font-display),Impact,sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-.035em; margin:0; }
 .chapter h3,.chapter h4 { font-family:var(--font-editorial),Impact,sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:-.035em; margin:0; }
 .chapter p { margin:0; }
@@ -53,7 +53,7 @@
 .gameLogo { height:64px; width:100%; display:flex; align-items:center; justify-content:center; }
 .gameLogo img { display:block; width:100%; max-width:220px; height:64px; object-fit:contain; }
 .gameLogo img[src*="counter-strike"] { filter:brightness(0) invert(1); }
-.smallNote { font:14px/1.6 Arial,Helvetica,sans-serif; color:#777; margin-top:28px!important; max-width:800px; }
+.smallNote { font:14px/1.6 Arial,Helvetica,sans-serif; color:var(--site-ink-777,#777); margin-top:28px!important; max-width:800px; }
 .joinSection { text-align:center; padding:96px 0 160px; scroll-margin-top:140px; }
 .chapter .rulesSection { padding-bottom:64px; }
 .joinSection h2 { font-size:clamp(64px,8vw,150px); font-weight:700; line-height:.95; }

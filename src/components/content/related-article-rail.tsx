@@ -17,7 +17,7 @@ export type RelatedArticleCardData = {id:string;path:string;title:string;summary
  * “Read next” block so both always keep the same design (banner on top).
  */
 export function RelatedArticleCard({ card }: { card: RelatedArticleCardData }) {
-  return <li className={`${h.card} ${c.topicCard} ${theme.theme} ${s.card}`} data-topic={card.topic ?? "games"} data-article-id={card.id} style={card.accent ? {"--content-accent":card.accent} as CSSProperties : undefined}>
+  return <li className={`${h.card} ${c.topicCard} ${theme.theme} ${s.card}`} data-topic={card.topic ?? "games"} data-article-id={card.id} style={card.accent ? {"--content-custom-accent":card.accent,"--content-accent":`var(--content-custom-resolved,${card.accent})`} as CSSProperties : undefined}>
     <div className={h.cardBand}><span>{card.topicLabel ?? topicLabels[card.topic as ContentTopic] ?? card.topic ?? "Games"}</span><span>{card.label ?? (card.kind === "guide" ? "Guide" : "News")}</span></div>
     <Link href={card.path} className={`${h.cardFace} ${s.cardLink}`} aria-label={card.title}>
       {card.hero && <div className={`${h.cardMedia} ${c.coverMedia}`} aria-hidden="true"><Image src={card.hero.src} width={card.hero.width ?? 1600} height={card.hero.height ?? 900} alt="" loading="lazy" unoptimized style={card.relatedStyle}/></div>}

@@ -20,6 +20,6 @@ NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectHome=yes
 ProtectSystem=strict
-ReadWritePaths=/etc/infirals/drive-backup /var/lib/infirals-drive-backup /run/lock
+ReadWritePaths=/etc/infirals/drive-backup /var/lib/infirals-drive-backup /var/backups/infirals-minecraft /run/lock
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 

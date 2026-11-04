@@ -218,3 +218,14 @@ test('pasted AI replies with prose or a fenced JSON block import cleanly',()=>{
   assert.equal(parseArticleImport('Here is the file and the copyable version:\n\n```json\n'+json+'\n```\n\nLet me know.',topics).title,'Imported article');
   assert.equal(parseArticleImport('Download ready.\n\n'+json+'\n\nThanks',topics).title,'Imported article');
 });
+
+test('AI import supports bounded resource links with manual logos',()=>{
+ const file=fixture();
+ const resource={type:'resources',title:'Useful apps',layout:'grid',items:[{name:'Example',description:'Official download',href:'https://example.com/download',label:'Download'}]};
+ file.article.sections[0].blocks=[{type:'text',text:filler()+' Source.[^1]'},resource];
+ delete file.article.sections[0].text;delete file.article.sections[0].codeBlocks;
+ const draft=parse(file),block=draft.sections[0].blocks[1];
+ assert.equal(block.type,'resources');assert.equal(block.items[0].logo,null);assert.equal(block.items[0].href,resource.items[0].href);assert.ok(block.items[0].id);assert.equal(validPreviewArticle(draft),true);
+ for(const href of ['javascript:alert(1)','//evil.example','relative']){resource.items[0].href=href;assert.throws(()=>parse(file),/URL|path/);}
+ resource.items[0].href='https://example.com';resource.items[0].logo='https://example.com/logo.png';assert.throws(()=>parse(file),/unsupported field/);
+});

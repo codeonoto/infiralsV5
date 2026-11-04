@@ -48,6 +48,7 @@ import { CodeBlock } from "./code-block";
 import { RelatedArticleCard } from "./related-article-rail";
 import { notify } from "@/components/ui/site-toaster";
 import { articleInlineParts } from "@/lib/content/inline-code.mjs";
+import {resourceLogoStyle} from "@/lib/admin/article-editor-model";
 import type {
   ArticleKind,
   CalloutTone,
@@ -90,6 +91,7 @@ type StatsBlock = Extract<EditorBlock, { type: "stats" }>;
 type TimelineBlock = Extract<EditorBlock, { type: "timeline" }>;
 type CtaBlock = Extract<EditorBlock, { type: "cta" }>;
 type TeamsBlockType = Extract<EditorBlock, { type: "teams" }>;
+type ResourcesBlockType = Extract<EditorBlock, { type: "resources" }>;
 type RelatedBlockType = Extract<EditorBlock, { type: "related" }>;
 type SourceBlockType = Extract<EditorBlock, { type: "source" }>;
 type FaqBlock = Extract<EditorBlock, { type: "faq" }>;
@@ -807,6 +809,26 @@ function TeamsContent({ block }: { block: TeamsBlockType }) {
   </section>;
 }
 
+function ResourcesContent({ block }: { block: ResourcesBlockType }) {
+  const items = block.items.filter(item => item.name.trim());
+  const title = block.title.trim();
+  if (!items.length && !title) return null;
+  return <section className={s.teamsBlock} data-block="resources" data-layout={block.layout} aria-label={title || "Apps and websites"}>
+    {title ? <h3 className={s.blockTitle}>{title}</h3> : null}
+    <div className={s.teamGrid}>{items.map(item => {
+      const name = item.name.trim();
+      const href = safeHref(item.href);
+      const logo = safeImageSource(item.logo?.src || "");
+      const card = <>
+        <span className={`${s.teamLogo} ${s.resourceLogo}`}>{logo ? <img src={logo} alt={item.logo?.alt || name} width={56} height={56} style={item.logo ? resourceLogoStyle(item.logo) : undefined} loading="lazy" decoding="async" /> : <span className={s.teamInitials} aria-hidden="true">{initials(name)}</span>}</span>
+        <span className={s.teamBody}><strong className={s.teamName}>{name}</strong>{item.description.trim() ? <span className={s.resourceDescription}>{item.description}</span> : null}</span>
+        {href ? <span className={s.resourceAction}>{item.label.trim() || "Visit website"}<ArrowUpRightIcon size={16} aria-hidden="true" /></span> : null}
+      </>;
+      return href ? <a key={item.id} className={`${s.teamCard} ${s.resourceCard}`} {...linkAttributes(href)} aria-label={`${item.label.trim() || "Visit website"}: ${name}`}>{card}</a> : <div key={item.id} className={`${s.teamCard} ${s.resourceCard}`}>{card}</div>;
+    })}</div>
+  </section>;
+}
+
 function RelatedContent({ block, context }: { block: RelatedBlockType; context: ArticleBlockContext }) {
   const cards = block.ids.flatMap(id => {
     const card = context.related.find(item => item.id === id);
@@ -1277,6 +1299,7 @@ function BlockContent({ block, context }: { block: EditorBlock; context: Article
     case "timeline": return <TimelineContent block={block} />;
     case "cta": return <CtaContent block={block} />;
     case "teams": return <TeamsContent block={block} />;
+    case "resources": return <ResourcesContent block={block} />;
     case "related": return <RelatedContent block={block} context={context} />;
     case "source": return <SourceContent block={block} context={context} teams={teams} />;
     case "faq": return <FaqContent block={block} teams={teams} />;

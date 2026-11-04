@@ -33,9 +33,16 @@ function pageTheme(): CSSProperties {
   const start = computed?.getPropertyValue("--profile-theme-start").trim() || background;
   const end = computed?.getPropertyValue("--profile-theme-end").trim() || start;
   const rgb = background.match(/[\d.]+/g)?.slice(0, 3).map(Number);
-  const dark = profile ? profile.dataset.profileTheme === "dark" : Boolean(rgb && rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722 < 110);
+  const dark = profile ? profile.dataset.profileTheme === "dark" : document.documentElement.dataset.siteTheme === "dark" || Boolean(rgb && rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722 < 110);
   return {
-    "--toast-page-start": start, "--toast-page-end": end,
+    "--toast-page-start": dark && !profile ? "#1c1c1c" : start, "--toast-page-end": dark && !profile ? "#202420" : end,
+    "--toast-surface-base": dark ? "#101412" : "white",
+    "--toast-border-mix": dark ? "30%" : "12%",
+    "--toast-shadow": dark ? "#00000060" : "#1d2c2310",
+    "--toast-success": dark ? "#54d99a" : "#17bd78",
+    "--toast-info": dark ? "#67ceef" : "#00b5e9",
+    "--toast-error": dark ? "#ff8192" : "#ff4260",
+    "--toast-warning": dark ? "#f3c363" : "#df990b",
     "--toast-surface-mix": dark ? "90%" : "38%",
     "--toast-text": dark ? "#f5f5ed" : "#30372f",
     "--toast-muted": dark ? "#b8c0b7" : "#737d7a",

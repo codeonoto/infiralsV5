@@ -1,31 +1,10 @@
 {
   "date": "2026-10-14",
-  "status": "PASS",
+  "status": "FAIL",
   "scope": "Fresh actual loopback PG; synthetic counters only. No pg_cron extension/job, hosted data or email.",
-  "checks": [
-    {
-      "name": "Unset limits are BLOCKED; reporting never enables release or maintenance",
-      "status": "PASS"
-    },
-    {
-      "name": "Repeated reports overwrite one private row and exclude member identity/secret values",
-      "status": "PASS"
-    },
-    {
-      "name": "Exact cap hit alerts, old-window usage ignored, no counter/asset deletion",
-      "status": "PASS"
-    },
-    {
-      "name": "Anonymous/member/service roles cannot call monitor or read snapshot; RLS enabled",
-      "status": "PASS"
-    },
-    {
-      "name": "Transaction lock skips overlapping report and leaves previous observed time intact",
-      "status": "PASS"
-    }
-  ],
+  "checks": [],
   "artifact": "supabase/migrations/20261014223000_member_profile_operations_monitor.sql",
-  "sha256": "13d1435e951e2db1bd5bf92b08fc1737cb0e98dcfb6b906644a1d3ca4ac9467e",
-  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Temp\\infirals-p7-monitor-NDl71h",
+  "sha256": "87cc0eac009bc0c520e4c6863b457f33a591b97f57ce7ff080430c98fb4d6413",
+  "runtimeDirectory": "C:\\Users\\onoto\\AppData\\Local\\Packages\\sandbox.{780f2331-fd18-427a-97cb-99ef11b579c3}\\AC\\Temp\\infirals-p7-monitor-cTNxlc",
   "stopped": true
 }

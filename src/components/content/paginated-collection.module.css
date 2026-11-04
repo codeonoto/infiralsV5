@@ -2,7 +2,7 @@
 .grid:focus { outline:none; }
 .pagination { display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:28px; grid-column:1 / -1; font:600 13px/1.4 Arial,Helvetica,sans-serif; color:var(--content-accent); }
 .pagination span { margin-right:8px; font-variant-numeric:tabular-nums; }
-.pagination button { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--content-line); border-radius:50%; background:var(--content-accent); color:#fff; cursor:pointer; }
+.pagination button { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--content-line); border-radius:50%; background:var(--content-accent); color:var(--content-on-accent,#fff); cursor:pointer; }
 .pagination button:hover:not(:disabled) { background:var(--content-accent-hover); }
 .pagination button:disabled { background:var(--content-soft); color:var(--content-accent); opacity:.4; cursor:default; }
 .pagination button:focus-visible { outline:2px solid var(--content-accent); outline-offset:4px; }

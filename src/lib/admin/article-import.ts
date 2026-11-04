@@ -19,6 +19,7 @@ const blockGuide={
   stats:{shape:{type:"stats",title:"Numbers",items:[{label:"Label",value:"128",note:"Context"}]}},
   timeline:{shape:{type:"timeline",title:"Timeline",items:[{label:"01",title:"Event",text:"What happened"}]}},
   cta:{shape:{type:"cta",title:"Read next",links:[{label:"Button label",href:"/guides",variant:"primary"}]}},
+  resources:{shape:{type:"resources",title:"Apps and websites",layout:"rows",items:[{name:"App or website name",description:"Optional short description",href:"https://example.com/download",label:"Download"}]}},
   checklist:{shape:{type:"checklist",title:"Key points",items:["Point"]}},
   faq:{shape:{type:"faq",title:"Questions",items:[{question:"Question?",answer:"Answer"}]}},
   facts:{shape:{type:"facts",title:"Quick facts",items:[{label:"Event",value:"BMIC 2026"}]}},
@@ -61,7 +62,7 @@ export function articleImportTemplate(kind:ArticleKind,topics:EditorTopic[],mini
       "Before writing, read and apply the attached humanizer skill (remove AI-sounding prose) and the attached seo-audit skill (search intent, title, summary, headings, internal links candidates and on-page SEO). Do not copy those skill files into the article.",
       `Minimum length: the imported body copy must contain at least ${target.toLocaleString("en-IN")} words, excluding code blocks. The live reference is ${articleImportReferenceUrl} (${articleImportReferenceWords.toLocaleString("en-IN")} words). If the operator asks for a longer article, follow the longer number. Count the words before returning. Never return a short article.`,
       "Use only verified information supplied by the user or supported by real sources. Do not invent facts, quotes, tests, authors, dates, video ids or source URLs. Ask for missing facts rather than guessing.",
-      "Use sections with title, blocks and children (empty array when there are none). Use blocks instead of the legacy text/codeBlocks fields. Choose the block that suits each part of the article: text for paragraphs and lists, quote for real quotes, callout for a useful aside, table for comparisons, stats for verified figures, timeline for a sequence, checklist for takeaways, FAQ for reader questions, facts for event details, poll only when a real reader poll is wanted, video only with a real user-supplied YouTube id, countdown only with a real event date. Do not use image files, galleries, compare, hotspots, teams, related or source blocks: those are added manually in the editor. Use only the text image marker described below when a section needs a picture.",
+      "Use sections with title, blocks and children (empty array when there are none). Use blocks instead of the legacy text/codeBlocks fields. Choose the block that suits each part of the article: text for paragraphs and lists, quote for real quotes, callout for a useful aside, table for comparisons, stats for verified figures, timeline for a sequence, checklist for takeaways, FAQ for reader questions, facts for event details, poll only when a real reader poll is wanted, video only with a real user-supplied YouTube id, countdown only with a real event date. Do not use image files, galleries, compare, hotspots, teams, related or source blocks: those are added manually in the editor. Use resources blocks for useful verified app or website download, purchase or visit links; include name, optional description, href and label, with rows or grid layout. Never invent destinations or logo URLs. Logos are selected manually. Use only the text image marker described below when a section needs a picture.",
       "Where a section needs an image, insert one standalone text block with an image marker at the exact position: [IMAGE: short shot description | type: photo | orientation: landscape | alt: useful alt text]. Use _imageGuide for the allowed types and examples. Do not add image URLs or image fields. The operator replaces this marker with the real image.",
       "Each block shape is listed in _blockGuide. Do not add fields that are not in the shape. Use empty strings for optional text and empty arrays for missing optional lists. Do not add ids; the importer creates them. Poll blocks may set expiresEnabled and a real expiresAt in IST; after that time readers see final results only.",
       "Markdown is allowed inside text blocks: paragraphs, bold, links, lists and tables. Use single backticks for exact commands, paths, versions, dates and setting labels. No HTML, image URLs or Markdown images. Use the image marker described below when a section needs an image.",
@@ -160,6 +161,19 @@ function parseBlocks(value:unknown,path:string):EditorBlock[]{
         const items=list(block.items,`${location}.items`,blockLimits.timelineItems,1).map((item,itemIndex)=>{const row=object(item,`${location}.items[${itemIndex}]`);keys(row,["label","title","text"],`${location}.items[${itemIndex}]`);return {label:string(row.label??"",`${location}.items[${itemIndex}].label`,40),title:string(row.title,`${location}.items[${itemIndex}].title`,200,true),text:string(row.text,`${location}.items[${itemIndex}].text`,1000,true)};});
         return {id:crypto.randomUUID(),type:"timeline",title:string(block.title??"",`${location}.title`,200),items};
       }
+      case "resources":{
+        keys(block,["type","title","layout","items"],location);
+        const layout=string(block.layout??"rows",`${location}.layout`,10);
+        if(layout!=="rows"&&layout!=="grid")fail(`${location}.layout must be rows or grid.`);
+        const items=list(block.items,`${location}.items`,blockLimits.resourceItems,1).map((item,index)=>{
+          const path=`${location}.items[${index}]`,row=object(item,path);
+          keys(row,["name","description","href","label"],path);
+          const url=href(row.href,`${path}.href`,true);
+          if(!/^https?:\/\//i.test(url)&&!/^\/(?!\/)/.test(url))fail(`${path}.href must be an http(s) URL or internal path.`);
+          return {id:crypto.randomUUID(),name:string(row.name,`${path}.name`,200,true),description:string(row.description??"",`${path}.description`,blockLimits.resourceDescription),href:url,label:string(row.label??"Visit website",`${path}.label`,blockLimits.resourceLabel,true),logo:null};
+        });
+        return {id:crypto.randomUUID(),type:"resources",title:string(block.title??"",`${location}.title`,200),layout:layout as "rows"|"grid",items};
+      }
       case "cta":{
         keys(block,["type","title","links"],location);
         const links=list(block.links,`${location}.links`,blockLimits.ctaLinks,1).map((link,linkIndex)=>{const row=object(link,`${location}.links[${linkIndex}]`);keys(row,["label","href","variant"],`${location}.links[${linkIndex}]`);const variant=string(row.variant??"primary",`${location}.links[${linkIndex}].variant`,20);if(!["primary","secondary"].includes(variant))fail(`${location}.links[${linkIndex}].variant must be primary or secondary.`);return {label:string(row.label,`${location}.links[${linkIndex}].label`,120,true),href:href(row.href,`${location}.links[${linkIndex}].href`,true),variant:variant as "primary"|"secondary"};});
@@ -192,7 +206,7 @@ function parseBlocks(value:unknown,path:string):EditorBlock[]{
         if(expiresEnabled&&(!expiresAt||!validDate(expiresAt)))fail(`${location}.expiresAt must be a valid YYYY-MM-DDTHH:mm date in IST when expiry is enabled.`);
         return {id:crypto.randomUUID(),type:"poll",title:string(block.title??"",`${location}.title`,blockLimits.pollTitle),question:string(block.question,`${location}.question`,blockLimits.pollQuestion,true),options,expiresEnabled,expiresAt};
       }
-      default:return fail(`${location}.type "${type}" is not supported by the importer. Use text, quote, callout, table, video, code, stats, timeline, cta, checklist, faq, facts, countdown or poll. Images, galleries, hotspots, comparisons, teams, related and source blocks are added manually.`);
+      default:return fail(`${location}.type "${type}" is not supported by the importer. Use text, quote, callout, table, video, code, stats, timeline, cta, resources, checklist, faq, facts, countdown or poll. Images, galleries, hotspots, comparisons, teams, related and source blocks are added manually.`);
     }
   });
 }
@@ -208,6 +222,7 @@ function countBlocks(blocks:EditorBlock[]|undefined):number{
       case "stats":total+=words(`${block.title} ${block.items.map(item=>`${item.label} ${item.value} ${item.note}`).join(" ")}`);break;
       case "timeline":total+=words(block.items.map(item=>`${item.label} ${item.title} ${item.text}`).join(" "));break;
       case "cta":total+=words(block.links.map(link=>link.label).join(" "));break;
+      case "resources":total+=words([block.title,...block.items.flatMap(item=>[item.name,item.description,item.label])].join(" "));break;
       case "checklist":total+=words(block.items.join(" "));break;
       case "faq":total+=words(block.items.map(item=>`${item.question} ${item.answer}`).join(" "));break;
       case "facts":total+=words(block.items.map(item=>`${item.label} ${item.value}`).join(" "));break;

@@ -9,10 +9,10 @@
 .desktop-dropdown-trigger:is(:hover,:focus-visible,[data-state="open"],[data-current]) .nav-marker path { stroke-dashoffset:0; }
 .desktop-dropdown-trigger:focus-visible { outline:3px solid #427b39; outline-offset:3px; border-radius:8px; }
 .desktop-dropdown {
-  --dropdown-bg:#fff; --dropdown-fg:#444;
+  --dropdown-bg:var(--site-panel-ffffff,#fff); --dropdown-fg:var(--site-ink-444,#444);
   width:240px; max-width:calc(100vw - 40px); padding:16px 18px;
   background:var(--dropdown-bg); color:var(--dropdown-fg); border:0;
-  border-radius:22px; isolation:isolate; box-shadow:0 8px 24px #0000000d,inset 0 0 0 1px color-mix(in srgb,currentColor 8%,transparent); z-index:110;
+  border-radius:22px; isolation:isolate; box-shadow:0 8px 24px var(--site-line-0000000d,#0000000d),inset 0 0 0 1px color-mix(in srgb,currentColor 8%,transparent); z-index:110;
   font-family:var(--font-body),Arial,sans-serif; transform-origin:var(--radix-popover-content-transform-origin);
   animation:desktop-dropdown-enter .2s ease-out;
   position:relative; overflow:hidden;
@@ -51,27 +51,36 @@
 .reference-header:has(> .header-inner .desktop-dropdown-trigger:nth-child(4)[data-state="open"]) .header-tone-layer .desktop-dropdown-label:nth-child(4) > svg:first-of-type,
 .reference-header:has(> .header-inner .desktop-dropdown-trigger:nth-child(5)[data-state="open"]) .header-tone-layer .desktop-dropdown-label:nth-child(5) > svg:first-of-type { transform:rotate(180deg); }
 /* One outer rounded clip; complementary base and section layers never overlap. */
-body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar]) { border:0!important; outline:none; box-shadow:none!important; clip-path:none; background:transparent!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
-body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar])::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--menu-base-background,#f3f3f3); clip-path:var(--menu-base-clip,none); }
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown:not([data-public-navbar-menu]),.notification-menu[data-navbar]:not([data-public-navbar-menu])) { border:0!important; outline:none; box-shadow:none!important; clip-path:none; background:transparent!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown:not([data-public-navbar-menu]),.notification-menu[data-navbar]:not([data-public-navbar-menu]))::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--menu-base-background,#f3f3f3); clip-path:var(--menu-base-clip,none); }
 body:not([data-profile-quick-theme]) :is(.desktop-dropdown-tone,.notification-menu-tone) { display:block; border:0!important; border-radius:0; box-shadow:none!important; }
 /* Flatten overlapping tone paints before rounding. Clipping each composited
    layer separately lets the dark backing show through the grey perimeter. */
-body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar]) {
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown:not([data-public-navbar-menu]),.notification-menu[data-navbar]:not([data-public-navbar-menu])) {
   border-radius:22px!important;
   clip-path:none;
   overflow:hidden;
   -webkit-mask-image:linear-gradient(#000,#000);
   mask-image:linear-gradient(#000,#000);
 }
-body:not([data-profile-quick-theme]) :is(.desktop-dropdown,.notification-menu[data-navbar])::before,
+body:not([data-profile-quick-theme]) :is(.desktop-dropdown:not([data-public-navbar-menu]),.notification-menu[data-navbar]:not([data-public-navbar-menu]))::before,
 body:not([data-profile-quick-theme]) :is(.desktop-dropdown-tone,.notification-menu-tone) {
   border-radius:0!important;
 }
 
-.reference-account-pending { display:inline-block; width:110px; height:38px; border-radius:999px; background:var(--nav-control-bg, #88888812); pointer-events:none; }
+.reference-account-pending { display:inline-block; width:110px; height:38px; border-radius:999px; background:var(--nav-control-bg, var(--site-surface-88888812,#88888812)); pointer-events:none; }
 
 /* Admin portals carry their own opaque palette outside the workspace root. */
 body:not([data-profile-quick-theme]) :is(.profile-account-dropdown,.notification-menu)[data-appearance="admin"]{background:var(--profile-glass-background)!important;color:var(--profile-text-color)!important;border:1px solid var(--profile-glass-border)!important;box-shadow:0 12px 36px #0003!important;font-family:Arial,Helvetica,sans-serif}
 body:not([data-profile-quick-theme]) :is(.profile-account-dropdown,.notification-menu)[data-appearance="admin"]::before{background:var(--profile-glass-background)!important;clip-path:none}
 [data-appearance="admin"] .desktop-dropdown-link{color:inherit}
 [data-appearance="admin"] .desktop-dropdown-link:hover{background:color-mix(in srgb,currentColor 6%,transparent)}
+
+/* Cursor-origin fill shared by navigation and account menu rows. */
+:is(.desktop-dropdown,.reference-mobile-menu) { --menu-fill:#fff100; }
+html[data-site-theme=dark] :is(.desktop-dropdown,.reference-mobile-menu) { --menu-fill:#b8a900; }
+:is(.desktop-dropdown-link,.mobile-menu-page-group > a) { position:relative; isolation:isolate; overflow:hidden; border-radius:8px; --fill-x:50%; --fill-y:50%; --fill-radius:600px; }
+:is(.desktop-dropdown-link,.mobile-menu-page-group > a)::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:var(--menu-fill,#fff100); clip-path:circle(0px at var(--fill-x) var(--fill-y)); transition:clip-path .65s cubic-bezier(.4,0,.2,1); }
+:is(.desktop-dropdown-link,.mobile-menu-page-group > a):not(:disabled):is(:hover,:focus-visible)::before { clip-path:circle(var(--fill-radius) at var(--fill-x) var(--fill-y)); }
+html body :is(.desktop-dropdown-link,.mobile-menu-page-group > a):not(:disabled):is(:hover,:focus-visible) { color:#141414; }
+@media(prefers-reduced-motion:reduce) { :is(.desktop-dropdown-link,.mobile-menu-page-group > a)::before { transition:none; } }

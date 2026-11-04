@@ -19,7 +19,7 @@ export function FolderCard({title,subtitle,cover}:{title:string;subtitle:string;
       frame = 0;
       if (!card.matches(":hover,:focus-within")) return;
       const bounds = card.getBoundingClientRect();
-      const headerBottom = document.querySelector(".reference-header")?.getBoundingClientRect().bottom ?? 100;
+      const headerBottom = document.querySelector("[data-public-navbar], .reference-header")?.getBoundingClientRect().bottom ?? 100;
       // Prints start in the pocket, directly behind the title panel.
       const pocket = print?.offsetTop ?? bounds.height * .24;
       const available = Math.max(0, bounds.top + pocket - headerBottom - 20);

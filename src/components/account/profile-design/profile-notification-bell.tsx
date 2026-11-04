@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Popover } from "radix-ui";
 import { Bell, Check, Checks, GearSix, UserPlus, X } from "@phosphor-icons/react";
 import { useNavbarPanelTone } from "@/components/accounts/use-navbar-panel-tone";
+import { NavbarMenuSurface } from "@/components/navigation/navbar-menu-surface";
 import { profileFetch } from "@/lib/member-profile/client";
 import { useProfileRuntime } from "./profile-runtime";
 import { notificationBadgeTone, notificationCategory, notificationDisplay, notificationFilterLabels, type NotificationItem as Item } from "./profile-notification-model";
@@ -181,10 +182,10 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
     }
     if(value)setSessionRead(readIds(ownerKey));
     setOpen(value);
-  }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><Popover.Content ref={panel} style={{ ...theme, ...panelStyle }} className="notification-menu" data-appearance={appearance} data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
+  }}><Popover.Trigger ref={trigger} className={`${styles.utility} notification-bell-trigger`} aria-label="Open notifications" aria-description={`${unread.length} unread notifications`}><Bell size={21} aria-hidden="true" /><NotificationBadge count={unread.length} tone={badgeTone} /></Popover.Trigger><Popover.Portal><NavbarMenuSurface navbarMotion={navbar && !appearance} ref={panel} style={{ ...theme, ...panelStyle }} className="notification-menu" data-appearance={appearance} data-navbar={navbar || undefined} side="bottom" align="end" sideOffset={22} collisionPadding={12} aria-label="Notifications">
     {content()}
     {navbar && !appearance && ["dark", "white"].map(skin => <div key={skin} className="desktop-dropdown-tone notification-menu-tone" data-skin={skin} aria-hidden="true" inert>{content(true)}</div>)}
-  </Popover.Content></Popover.Portal></Popover.Root>;
+  </NavbarMenuSurface></Popover.Portal></Popover.Root>;
 }
 
 

@@ -4,7 +4,7 @@ import {blockLimits,type EditorBlockType} from "@/lib/admin/article-editor-model
 import {blockPalette} from "./block-meta";
 import b from "./blocks.module.css";
 
-/** Palette for all 15 block types. */
+/** Add any supported article block. */
 export function BlockPalette({onAdd,count,disabled=false}:{onAdd:(type:EditorBlockType)=>void;count:number;disabled?:boolean}){
   const atLimit=count>=blockLimits.blocksPerSection;
   return <section className={b.palette} aria-label="Add a content block">

@@ -14,6 +14,7 @@ export type StatsBlock=Extract<EditorBlock,{type:"stats"}>;
 export type TimelineBlock=Extract<EditorBlock,{type:"timeline"}>;
 export type CtaBlock=Extract<EditorBlock,{type:"cta"}>;
 export type TeamsBlock=Extract<EditorBlock,{type:"teams"}>;
+export type ResourcesBlock=Extract<EditorBlock,{type:"resources"}>;
 export type RelatedBlock=Extract<EditorBlock,{type:"related"}>;
 export type SourceBlock=Extract<EditorBlock,{type:"source"}>;
 export type FaqBlock=Extract<EditorBlock,{type:"faq"}>;

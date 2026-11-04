@@ -48,7 +48,9 @@ test('migration and repository enforce protected owners and game boundaries in P
   try{
     await runtime.initialise();await runtime.start();started=true;await db.connect();
     await db.query(`create role anon;create role authenticated;create role esports_studio_adapter;
-      create schema auth;create table auth.users(id uuid primary key,email text);
+      create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz default now());
+      create table public.account_profiles(user_id uuid primary key,username text);
+      create schema storage;create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
       create schema esports_studio;
       create table esports_studio.members(user_id uuid primary key,role text check(role in ('owner','editor')),event_ids text[] not null default '{}',created_at timestamptz default now());
       create table esports_studio.events(id text primary key,game text,revision int not null default 1,draft jsonb,published jsonb,published_at timestamptz,updated_at timestamptz default now(),updated_by uuid);
@@ -64,6 +66,10 @@ test('migration and repository enforce protected owners and game boundaries in P
     await db.query(await fs.readFile(new URL('../supabase/migrations/20261027090000_studio_access_roles.sql',import.meta.url),'utf8'));
     await db.query('grant usage on schema esports_studio to esports_studio_adapter;grant select,insert,update,delete on all tables in schema esports_studio to esports_studio_adapter;revoke insert,update,delete on esports_studio.owner_accounts from esports_studio_adapter');
     assert.deepEqual((await db.query('select role,count(*)::int n from esports_studio.members group by role order by role')).rows,[{role:'coowner',n:1},{role:'owner',n:2}]);
+    // Use the real Article Room migrations required by contributor grants.
+    for(const migration of ['20261029160000_article_room.sql','20261101155629_article_contributor_access.sql','20261103130000_article_author_self_edit.sql','20261103160000_article_author_account_controls.sql'])await db.query(await fs.readFile(new URL('../supabase/migrations/'+migration,import.meta.url),'utf8'));
+    await db.query('insert into auth.users(id,email) values($1,$2)',[article,'article@example.test']);
+    await db.query('insert into public.account_profiles values($1,$2)',[article,'article_member']);
     repo=new StudioRepository(url);
     await repo.grant(owner,editor,'game_editor',['bgmi']);
     await repo.grant(owner,article,'article_editor');

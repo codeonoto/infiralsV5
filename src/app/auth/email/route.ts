@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import { NextResponse, type NextRequest } from "next/server";
 import { accountsEnabled } from "@/lib/accounts";
 import { resolveIdentifier } from "@/lib/accounts/resolve-identifier";
@@ -13,10 +14,10 @@ export async function POST(request: NextRequest) {
   if (Number(request.headers.get("content-length")) > 4096) return reply({ error: "Request is too large." }, 413);
   let body;
   try {
-    const raw = await request.text();
+    const raw = await readRequestText(request,4096);
     if (raw.length > 4096) return reply({ error: "Request is too large." }, 413);
     body = JSON.parse(raw);
-  } catch { return reply({ error: "Invalid request." }, 400); }
+  } catch (error) { return reply({ error: "Invalid request." }, error instanceof RequestBodyError ? error.status : 400); }
   if (typeof body?.identifier !== "string" || body.identifier.length > 254 || !["password", "send", "verify", "recovery"].includes(body?.action)) return reply({ error: "Check your sign-in details." }, 400);
   if (body.action !== "verify" && (typeof body.captchaToken !== "string" || !body.captchaToken || body.captchaToken.length > 4096)) return reply({ error: "Complete the security check first." }, 400);
   if (body.action === "password" && (typeof body.password !== "string" || !body.password || body.password.length > 128)) return reply({ error: "Check your sign-in details." }, 400);

@@ -35,6 +35,7 @@ export type EditorStat={label:string;value:string;note:string};
 export type EditorTimelineItem={label:string;title:string;text:string};
 export type EditorCtaLink={label:string;href:string;variant:CtaVariant};
 export type EditorTeamItem={id:string;name:string;code:string;logo:string;href:string;players:string[]};
+export type EditorResourceItem={id:string;name:string;description:string;logo:EditorImage|null;href:string;label:string};
 export type EditorFaqItem={question:string;answer:string};
 
 export type ImagePresentation="standard"|"poster";
@@ -56,6 +57,7 @@ export type EditorBlock =
   |{id:string;type:"timeline";title:string;items:EditorTimelineItem[]}
   |{id:string;type:"cta";title:string;links:EditorCtaLink[]}
   |{id:string;type:"teams";title:string;layout:TeamLayout;showPlayers:boolean;items:EditorTeamItem[]}
+  |{id:string;type:"resources";title:string;layout:TeamLayout;items:EditorResourceItem[]}
   |{id:string;type:"related";title:string;ids:string[]}
   |{id:string;type:"source";sourceId:string}
   |{id:string;type:"faq";title:string;items:EditorFaqItem[]}
@@ -66,7 +68,7 @@ export type EditorBlock =
   |{id:string;type:"hotspots";title:string;image:EditorImage|null;points:EditorHotspot[]}
   |{id:string;type:"poll";title:string;question:string;options:EditorPollOption[];expiresEnabled?:boolean;expiresAt?:string};
 
-export const editorBlockTypes=["text","image","gallery","slideshow","quote","callout","table","video","code","stats","timeline","cta","teams","related","source","faq","compare","checklist","facts","countdown","hotspots","poll"] as const;
+export const editorBlockTypes=["text","image","gallery","slideshow","quote","callout","table","video","code","stats","timeline","cta","teams","resources","related","source","faq","compare","checklist","facts","countdown","hotspots","poll"] as const;
 export type EditorBlockType=typeof editorBlockTypes[number];
 export const imagePresentations={standard:"Standard image",poster:"Poster · full width, uncropped"} as const;
 export const calloutTones=["info","tip","warning","prediction","note"] as const;
@@ -92,6 +94,9 @@ export const blockLimits={
   ctaLinks:5,
   teamItems:12,
   teamPlayers:12,
+  resourceItems:8,
+  resourceDescription:500,
+  resourceLabel:60,
   relatedIds:6,
   codeBlocks:20,
   imageCaption:3000,
@@ -139,6 +144,7 @@ export function newBlock(type:EditorBlockType):EditorBlock{
     case "timeline":return {id,type,title:"",items:[{label:"",title:"",text:""}]};
     case "cta":return {id,type,title:"",links:[{label:"",href:"",variant:"primary"}]};
     case "teams":return {id,type,title:"",layout:"grid",showPlayers:true,items:[]};
+    case "resources":return {id,type,title:"",layout:"rows",items:[{id:newBlockId(),name:"",description:"",logo:null,href:"",label:"Visit website"}]};
     case "related":return {id,type,title:"Read next",ids:[]};
     case "source":return {id,type,sourceId:""};
     case "faq":return {id,type,title:"Questions and answers",items:[{question:"",answer:""}]};
@@ -167,7 +173,7 @@ export function altFromImageName(name:string,fallback="Article image"){
 export type EditorSection={id:string;title:string;blocks?:EditorBlock[];text:string;image:EditorImage|null;imageWidth?:number;codeBlocks?:EditorCodeBlock[];placement:"left"|"right"|"above"|"below";children:EditorSection[]};
 export type EditorSource={id:string;title:string;url:string;publisher:string};
 export type EditorArticle={id:string;title:string;summary:string;kind:ArticleKind;topic:string;author:string;publishedAt:string;showPublishedTime?:boolean;coverageDate:string;coverageFollowsPublish?:boolean;banner:EditorImage|null;sections:EditorSection[];sources:EditorSource[];relatedIds:string[];accent:string;customAccent:boolean;readingMinutes?:number;updatedAt?:string;updatedAtAuto?:boolean};
-export type EditorAuthor={id:string;sourceName:string;aliases?:string[];name:string;gamertag:string;title:string;bio:string;photo:EditorImage|null;accountId?:string;username?:string};
+export type EditorAuthor={id:string;sourceName:string;aliases?:string[];name:string;gamertag:string;title:string;bio:string;photo:EditorImage|null;accountId?:string;username?:string;accountRole?:string};
 export const authorLabel=(author:EditorAuthor)=>author.gamertag?`${author.name} (${author.gamertag})`:author.name;
 export function authorIdentityKeys(author:EditorAuthor){return Array.from(new Set([author.sourceName,authorLabel(author),...(author.aliases??[])].filter(Boolean).map(name=>name.trim().toLowerCase())));}
 export function seedAuthor(label:string):EditorAuthor{const match=label.match(/^(.*?)\s*\(([^)]+)\)$/);return {id:`existing:${label}`,sourceName:label,name:match?.[1]??label,gamertag:match?.[2]??"",title:"",bio:"",photo:null};}
@@ -230,6 +236,7 @@ export function sectionImages(section:EditorSection):EditorImage[]{
     else if(block.type==="gallery"||block.type==="slideshow")images.push(...block.images);
     else if(block.type==="compare"){if(block.before)images.push(block.before);if(block.after)images.push(block.after);}
     else if(block.type==="hotspots"&&block.image)images.push(block.image);
+    else if(block.type==="resources")images.push(...block.items.flatMap(item=>item.logo?[item.logo]:[]));
   }
   for(const child of section.children)images.push(...sectionImages(child));
   return images;
@@ -264,6 +271,10 @@ export function incompleteBlockIssue(block:EditorBlock,sectionName:string):strin
     case "teams":{
       if(!block.items.length)return `Add at least one esports team to the teams block in “${sectionName}”.`;
       return block.items.every(item=>item.name.trim())?null:`Add a name to every team row in “${sectionName}”.`;
+    }
+    case "resources":{
+      if(!block.items.length)return `Add an app or website to the block in “${sectionName}”.`;
+      return block.items.every(item=>item.name.trim()&&item.href.trim()&&item.label.trim())?null:`Add a name, URL and button text to every app or website in “${sectionName}”.`;
     }
     case "related":{
       if(!block.ids.length)return `Choose related articles for the related block in “${sectionName}”.`;
@@ -366,4 +377,9 @@ export function moveBlock(blocks:EditorBlock[],id:string,direction:number):Edito
   const index=blocks.findIndex(block=>block.id===id);if(index<0)return blocks;
   const next=index+direction;if(next<0||next>=blocks.length)return blocks;
   const result=[...blocks];[result[index],result[next]]=[result[next],result[index]];return result;
+}
+
+export function resourceLogoStyle(image:EditorImage){
+  const {x,y,zoom}=imageFraming(image,"card");
+  return {transform:`translate(${50-x}%, ${50-y}%) scale(${zoom})`,transformOrigin:"center"};
 }

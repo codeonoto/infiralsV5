@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,lstatSync,realpathSync,copyFileSync,renameSync,symlinkSync,statfsSync,unlinkSync} from 'node:fs';
 import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -156,6 +156,10 @@ const target=state.activeSlot==='blue'?'green':'blue',port=config.slots[target],
 const before=readFileSync(upstream,'utf8');
 const targetSlotFile=`/etc/infirals/slots/${target}.json`,slotBefore=existsSync(targetSlotFile)?readFileSync(targetSlotFile):null;
 const bootBefore=bootState([active.service,service]);
+// Builds must fit beside the game server. Refuse a busy host rather than
+// stopping Minecraft or allowing a build to exhaust host memory.
+const availableKiB=Number(/^MemAvailable:\s+(\d+)\s+kB$/m.exec(readFileSync('/proc/meminfo','utf8'))?.[1]??0);
+if(availableKiB<4*1024*1024)throw Error('BUILD_MEMORY_RESERVE_REQUIRED');
 try {
   const outcome=await releaseTransaction({
     prepare:async()=>{
@@ -170,7 +174,8 @@ try {
         '--property=ProtectSystem=strict','--property=ProtectHome=yes','--property=PrivateTmp=yes','--property=UMask=0077',
         '--property=ReadWritePaths='+buildDir+' /srv/infirals-build/home',
         '--property=InaccessiblePaths=/srv/infirals /etc/infirals/production.json /etc/infirals/git /etc/credstore.encrypted',
-        '--property=MemoryMax=5G','--property=TasksMax=512',
+        '--property=MemoryHigh=2900M','--property=MemoryMax=3G','--property=OOMScoreAdjust=900',
+        '--property=CPUQuota=100%','--property=CPUWeight=10','--property=IOWeight=10','--property=TasksMax=512',
         '/usr/local/bin/node','/usr/local/lib/infirals/oracle-deploy-build.mjs',buildDir,sha],{stdio:'inherit'});
       validateTree(buildDir+'/.next/standalone',buildDir);validateTree(buildDir+'/public',buildDir);validateTree(buildDir+'/.next/static',buildDir);
       if(!existsSync(buildDir+'/.next/standalone/server.js'))throw Error('STANDALONE_SERVER_MISSING');

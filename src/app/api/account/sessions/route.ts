@@ -1,3 +1,4 @@
+import {readRequestText,RequestBodyError} from "@/lib/security/request-body.mjs";
 import {createHash} from "node:crypto";
 import {cookies} from "next/headers";
 import {createClient} from "@/lib/supabase/server";
@@ -30,7 +31,7 @@ async function handle(request:Request) {
    return reply({sessions:rows.map((row:SessionRow)=>({id:row.id,current:row.current,createdAt:row.createdAt,lastSeenAt:row.lastSeenAt,...sessionDevice(row.agent)}))});
   }
   if(Number(request.headers.get("content-length")??0)>1024)return reply({error:"Invalid request."},400);
-  const raw=await request.text();if(raw.length>1024)return reply({error:"Invalid request."},400);
+  const raw=await readRequestText(request,1024);if(raw.length>1024)return reply({error:"Invalid request."},400);
   let body;try{body=JSON.parse(raw);}catch{return reply({error:"Invalid request."},400);}
   if(!body||!["one","others"].includes(body.action)||Object.keys(body).some(key=>!["action","sessionId"].includes(key))||body.action==="one"&&(typeof body.sessionId!=="string"||!/^[0-9a-f-]{36}$/i.test(body.sessionId))||body.action==="others"&&Object.keys(body).length!==1)return reply({error:"Invalid request."},400);
   const result=await repository.transaction(user.id,"service_role",async (db:ValueConnection<Revocation>)=>(await db.query("select member_profile.revoke_member_session($1,$2,$3) value",[currentId,body.action==="one"?body.sessionId:null,body.action==="others"])).rows[0].value,"read committed");
@@ -39,5 +40,5 @@ async function handle(request:Request) {
    const store=await cookies();for(const item of store.getAll())if(item.name.startsWith("sb-")&&item.name.includes("-auth-token"))store.delete(item.name);
   }
   return reply(result);
- }catch(error){return reply({error:error instanceof Error&&error.message==="SESSION_EXPIRED"?"This session has ended. Sign in again.":"Sessions could not be updated. Refresh and retry."},error instanceof Error&&["SESSION_EXPIRED","FORBIDDEN"].includes(error.message)?403:503);}
+ }catch(error){if(error instanceof RequestBodyError)return reply({error:"Invalid request."},error.status);return reply({error:error instanceof Error&&error.message==="SESSION_EXPIRED"?"This session has ended. Sign in again.":"Sessions could not be updated. Refresh and retry."},error instanceof Error&&["SESSION_EXPIRED","FORBIDDEN"].includes(error.message)?403:503);}
 }
