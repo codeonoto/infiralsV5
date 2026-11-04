@@ -12,6 +12,13 @@ const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join(''
 const target={repository:'git@github.com:codeonoto/infiralsV5.git',branch:'codex/oracle-production',origin:'https://infirals.in',root:'/srv/infirals',buildRoot:'/srv/infirals-build',slots:{blue:3100,green:3101}};
 const gnuTar=process.env.INFIRALS_TEST_GNU_TAR??(process.platform==='win32'?null:'tar');
 
+test('only the named public advertising configuration can join public build flags',()=>{
+  const input={NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public-test-key',ADSENSE_PUBLISHER_ID:'ca-pub-7722122582852042',ADSENSE_ARTICLE_SLOT:'1234567890',ADSENSE_SERVING_ENABLED:'false',ADSENSE_CONSENT_READY:'true'};
+  const result=publicBuildConfig(input,sha);
+  for(const [name,value] of Object.entries(input))assert.equal(result[name],value);
+  for(const name of ['ADSENSE_PRIVATE_KEY','ARTICLE_DATABASE_URL','SUPABASE_SERVICE_ROLE_KEY'])assert.throws(()=>publicBuildConfig({...input,[name]:'private-fixture'},sha),/BUILD_CONFIG_CONTAINS_PRIVATE_NAME/);
+});
+
 test('actual Git archive is fully consumed by GNU tar and extracted byte-for-byte',{skip:!gnuTar},async()=>{
   const directory=mkdtempSync(path.join(os.tmpdir(),'infirals-git-archive-'));
   const run=(args)=>{const result=spawnSync('git',args,{cwd:directory,encoding:'utf8'});assert.equal(result.status,0,result.stderr||result.error?.message);return result.stdout;};

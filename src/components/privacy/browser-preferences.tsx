@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { CookieIcon, XIcon } from "@phosphor-icons/react";
 import { CookieNotice } from "./cookie-notice";
+import { AdvertisingPrivacySettings } from "./advertising-consent";
 import "./privacy.css";
 
 const preferenceCookie = "infirals_preferences";
@@ -77,7 +78,8 @@ export function BrowserPreferences({ children }: { children: ReactNode }) {
         <Dialog.Description>Choose what this browser remembers. You can change these settings at any time.</Dialog.Description>
         <div className="privacy-choice"><div><strong>Essential</strong><p>Saves this choice and supports security checks when you request email updates.</p></div><span className="privacy-always">Always on</span></div>
         <label className="privacy-choice"><div><strong>Remember my notification email</strong><p>Shows your masked email across Notify Me forms for 90 days. Your full email is kept on the server, not in this cookie.</p></div><input className="privacy-switch" type="checkbox" checked={draft} onChange={event => setDraft(event.target.checked)} /></label>
-        <div className="privacy-choice"><div><strong>Traffic & performance</strong><p>No third-party analytics or performance trackers are loaded on this website. This cookie choice controls notification memory. We do not use advertising cookies.</p></div><span className="privacy-always">No cookies</span></div>
+        <div className="privacy-choice"><div><strong>Traffic & performance</strong><p>We do not load third-party analytics or performance trackers. The notification-memory choice does not grant advertising consent.</p></div><span className="privacy-always">No analytics</span></div>
+        <AdvertisingPrivacySettings onOpen={() => setOpen(false)} />
         <p className="privacy-error" role="status">{storageError}</p><div className="cookie-actions"><button className="privacy-primary" onClick={() => void save(draft)}>Save preferences</button><button className="privacy-secondary" onClick={() => void save(false)}>Essential only</button></div>
         <Link href="/privacy">Read our privacy & cookie details</Link>
       </Dialog.Content></Dialog.Portal>

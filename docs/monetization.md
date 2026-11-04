@@ -1,27 +1,51 @@
 # INFIRALS monetization setup
 
-AdSense integration is dormant by default. No account approval, revenue, or live
-deployment is implied by this code.
+Consent setup prepared on 4 November 2026: the existing Google European
+regulations message for `infirals.in` was republished with **Consent**, **Do not
+consent** and **Manage options**. Its publisher name is INFIRALS and privacy URL
+is `https://infirals.in/privacy`. All supported European regions have the direct
+reject button. Advertising consent mode and RTB partner-consent checks are on;
+analytics consent mode remains off. Auto ads was independently verified OFF.
+
+The standard AdSense tag loads Google's published CMP on public route entries.
+Manual ad units remain separately gated OFF while the site is under review.
+The privacy page and Cookie settings expose Google's revocation flow where its
+European message applies, using the official callback queue and TCF applicability
+signal. A blocked/unavailable CMP shows a readable status instead of a fake
+working control. Notification preferences never grant advertising consent.
+
+The Oracle public-build allowlist now permits exactly the four public
+`ADSENSE_*` identifiers/switches in `.env.example` alongside `NEXT_PUBLIC_*`.
+Set those public values in `/etc/infirals/build-public.json` for prerendered pages
+and in the runtime configuration when activating later; runtime-only changes
+do not enable static article placements. Runtime credentials remain excluded.
+Before activating, update the current "advertising disabled" disclosures too.
+
+Live preview after deployment: `/privacy?fc=alwaysshow&fctype=gdpr`. This is
+Google's official message preview, not a location test or proof of site approval.
+
+Manual ad serving is dormant by default. The standard tag loads for consent
+management; no account approval or revenue is implied by this code.
 
 The existing owner account's public publisher ID is configured as the default:
 `ca-pub-7722122582852042`. The dashboard showed `infirals.in` as **Requires review**
-and ads.txt **Not found** on 4 November 2026. No review request was submitted:
-the verification changes first need to be live. The dashboard also displayed a
+and ads.txt **Not found** during the initial check on 4 November 2026. After the
+verification deployment, review was requested and the status became **Getting
+ready**. The dashboard also displayed a
 green ownership check; this is not site approval.
 
 1. Add `infirals.in` to the owner's Google AdSense account. Complete the account's
    requested identity, payment and site-review steps directly with Google.
 2. Set `ADSENSE_PUBLISHER_ID` to the real `ca-pub-` identifier (16 digits).
    Rebuild/deploy: the root ownership meta tag and `/ads.txt` then identify that
-   account without loading advertising scripts. Without a valid ID, `/ads.txt`
+   account without enabling ad placements. Without a valid ID, `/ads.txt`
    returns 404 instead of publishing a made-up seller.
 3. Wait for site approval. Create a responsive display ad unit and set its
    10-digit ID as `ADSENSE_ARTICLE_SLOT`.
 4. Before serving, publish/test a Google-certified advertising CMP, including
    consent withdrawal. Google AdSense Privacy & messaging is an option. Update
    `src/content/legal.ts`, `cookie-notice.tsx` and `browser-preferences.tsx` to
-   describe actual advertising providers and choices; these currently state
-   that advertising cookies are absent. The existing functional preference
+   describe actual advertising providers, serving status and choices. The functional preference
    must never be treated as advertising consent. `ADSENSE_CONSENT_READY` is an
    operator readiness gate; it does not install a CMP or collect consent.
 5. Only after these steps, set both `ADSENSE_CONSENT_READY=true` and

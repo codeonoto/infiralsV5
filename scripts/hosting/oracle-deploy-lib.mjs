@@ -44,9 +44,12 @@ export function validateGitEntries(output) {
 }
 export function publicBuildConfig(config,sha) {
   if(!shaPattern.test(sha))throw Error('COMMIT_INVALID');
+  // These identifiers and switches are public page configuration. Runtime
+  // credentials remain excluded from the isolated prerender/build environment.
+  const publicAdvertisingNames=new Set(['ADSENSE_PUBLISHER_ID','ADSENSE_ARTICLE_SLOT','ADSENSE_SERVING_ENABLED','ADSENSE_CONSENT_READY']);
   const result={};
   for(const [key,value] of Object.entries(config)) {
-    if(!key.startsWith('NEXT_PUBLIC_'))throw Error('BUILD_CONFIG_CONTAINS_PRIVATE_NAME: '+key);
+    if(!key.startsWith('NEXT_PUBLIC_')&&!publicAdvertisingNames.has(key))throw Error('BUILD_CONFIG_CONTAINS_PRIVATE_NAME: '+key);
     if(typeof value!=='string')throw Error('BUILD_CONFIG_INVALID');
     result[key]=value;
   }
