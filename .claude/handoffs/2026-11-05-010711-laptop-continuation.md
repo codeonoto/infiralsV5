@@ -42,3 +42,8 @@ Default dev SSH identity is resolved from the current user's home: `~/.ssh/infir
 
 ## Validation and Pending Work
 Git remote heads verified; candidate snapshot size checked, no oversized GitHub files detected; common credential-pattern scan reviewed. Handoff validator runs separately after document creation. No application tests/build/browser checks were run because this session only preserves existing work; WIP correctness remains unverified. Production running commit and ignored local assets/configuration still require separate verification/transfer.
+
+## Backup Completion and Live Verification
+Snapshot commit `9a5b16262873f2655601a0472dedbc26f751c540` successfully pushed to `origin/codex/laptop-continuation-20261105`; remote SHA matched and working tree was clean. Owner explicitly confirmed full pending work commit/push.
+
+Live `https://infirals.in` returned HTTP 200 with `X-Infirals-Release: 70ebcc157c3076057e86e3ff3e45891553164e74`, matching the verified production branch tip. This proves the website is on that production release, not on the WIP laptop snapshot. No deployment performed. Header verification only; not a browser or application-flow test.
