@@ -1,7 +1,16 @@
 import type { Competition, PublishedCompetition } from './competition';
 import type { GameId } from './types';
+import {formatPrize,type PrizeCurrency} from './prize-currency';
 
 export type CompetitionListingCategory = 'past' | 'ongoing' | 'upcoming';
+
+export function competitionPrizeLabel(value:string|null):string{
+  if(!value)return 'To be confirmed';
+  const match=/^(INR|USD|CNY|₹|\$|¥)\s*(\d[\d,]*(?:\.\d+)?)$/i.exec(value.trim());
+  if(!match)return value;
+  const amount=Number(match[2].replaceAll(',','')),currency=({'₹':'INR','$':'USD','¥':'CNY'} as Record<string,PrizeCurrency>)[match[1]]??match[1].toUpperCase() as PrizeCurrency;
+  return Number.isSafeInteger(amount)?formatPrize(amount,currency):value;
+}
 
 export function competitionListingCategory(record: PublishedCompetition): CompetitionListingCategory {
   const event = record.published, phase = event.lifecycle?.phase ?? event.status;

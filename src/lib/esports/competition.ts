@@ -22,7 +22,7 @@ export type Competition = {
   sources: CompetitionSource[]; evidence: CompetitionEvidence[];
   teams: CompetitionTeam[]; stages: CompetitionStage[]; series: CompetitionSeries[];
   brMatches: { id: string; stageId: string; startsAt: string | null; map: string; number?:number; expectedTeams?: number; sourceIds?: Record<string,string>; sourceUrl: string; results: { teamId: string; placement: number; eliminations: number; points: number | null }[] }[];
-  standings: { stageId: string; throughMatch: number | null; sourceUrl: string; rows: { teamId: string; rank: number; played: number | null; points: number; wins: number | null; eliminations: number | null }[] }[];
+  standings: { stageId: string; throughMatch: number | null; sourceUrl: string; rows: { teamId: string; rank: number; played: number | null; points: number; wins: number | null; eliminations: number | null; placementPoints?:number|null;bonusPoints?:number|null }[] }[];
   fixtures?: { id: string; stageId: string; startsAt: string | null; label: string; sourceUrl: string; broadcastUrl?: string; resultImageUrl?: string; teamListImageUrl?: string }[];
   statistics?: { id: string; teamId: string; playerId: string; stageId: string; matchId: string | null; sourceUrl: string; metrics: Record<string, number | null> }[];
   matchStandings?: { id: string; stageId: string; map: string; sourceUrl: string; rows: { teamId: string; scoreboardRank: number; placementPoints: number; eliminations: number; points: number }[] }[];

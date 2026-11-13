@@ -4,6 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import React from 'react';
+import 'react/jsx-runtime';
+import 'react/jsx-dev-runtime';
+import 'react-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 const source = text => 'data:text/javascript,' + encodeURIComponent(text);
 const css = source('export default new Proxy({}, {get:(_target,key)=>String(key)});');
@@ -31,6 +34,15 @@ function record(game, id, phase, start, end = null) {
   return { id, game, published, checkedAt: '2026-11-13T17:00:00Z', publishedAt: '2026-11-13T17:00:00Z' };
 }
 const result = {};
+const {CompetitionBanner,CompetitionStandings,CompetitionSeriesList}=await import('../src/components/esports/competition-presentation.tsx');
+const {CompetitionLiveFeed}=await import('../src/components/esports/competition-live-feed.tsx');
+const br=emptyCompetition('bgmi','Theme fixture','2026-11-01','2026-11-30');
+br.id='test-theme';br.prizePool='INR 7500000';br.lifecycle={phase:'ongoing',stageId:'stage'};
+br.teams=[{id:'a',name:'Fixture Alpha',roster:[]},{id:'b',name:'Fixture Beta',roster:[]}];
+br.stages=[{id:'stage',name:'Fixture final',format:'battle-royale',rules:[]}];
+br.standings=[{stageId:'stage',throughMatch:null,rows:[{rank:1,teamId:'a',played:null,wins:null,eliminations:null,placementPoints:null,points:10},{rank:2,teamId:'b',played:1,wins:0,eliminations:0,placementPoints:0,points:0}]}];
+const tactical={...br,game:'cs2',format:'tactical',standings:[],series:[{id:'series',stageId:'stage',teamIds:['a','b'],bestOf:3,score:[2,1],status:'completed',startsAt:'2026-11-13T09:00:00Z',maps:[{id:'map',name:'Fixture map',mode:null,score:[13,11],winnerId:'a'}],sourceUrl:'https://example.com/fixture'}]};
+result.theme={banner:renderToStaticMarkup(React.createElement(CompetitionBanner,{event:br,checkedAt:'2026-11-13T17:00:00Z'})),standings:renderToStaticMarkup(React.createElement(CompetitionStandings,{event:br,board:br.standings[0]})),series:renderToStaticMarkup(React.createElement(CompetitionSeriesList,{event:tactical})),feed:renderToStaticMarkup(React.createElement(CompetitionLiveFeed,{record:{published:tactical,checkedAt:'2026-11-13T17:00:00Z'},now:Date.parse('2026-11-13T17:01:00Z')}))};
 for (const game of ['valorant', 'cs2', 'pubg', 'codm']) {
   const competitions = [record(game, `${game}-past-source`, 'schedule-ended', '2026-01-01', '2026-01-03'), record(game, `${game}-future-source`, 'upcoming', '2026-12-01', '2026-12-03'), record(game, `${game}-current-source`, 'ongoing', '2026-11-11', '2026-11-15')];
   result[game] = {

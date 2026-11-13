@@ -10,7 +10,6 @@ import { ongoingEventRecords,scheduledEventRecord } from "@/lib/esports/ongoing-
 import { eventDetailSection } from "@/lib/esports/live-status";
 import { competitionRecordWithMedia as publishedCompetition } from "@/lib/esports/automation-server";
 import { CompetitionRecordView } from "@/components/esports/competition-record";
-import { EsportsWorkspaceShell } from "@/components/esports/esports-workspace-shell";
 import { studioPublicState } from "@/lib/esports/studio-server";
 
 type Props = { params: Promise<{ game: string; segments?: string[] }>; searchParams: Promise<EsportsQuery> };
@@ -58,8 +57,7 @@ export default async function GameEsportsPage({ params, searchParams }: Props) {
     const competition=await publishedCompetition(section.eventSlug,game);
     if(competition?.published){
       if(section.ongoing)permanentRedirect(esportsHref(game,`events/${competition.id}`,query));
-      const page=await esportsPageData({designPreview:true,game,view:"event"});
-      return <EsportsWorkspaceShell initialGame={game} data={page.data} fallbackView="event"><CompetitionRecordView event={competition.published} checkedAt={competition.checkedAt}/></EsportsWorkspaceShell>;
+      return <CompetitionRecordView event={competition.published} checkedAt={competition.checkedAt} activeTab={normalizeEventTab(queryValue(query.tab))}/>;
     }
     if((await (await import("@/lib/esports/studio-server")).publicStudioSnapshot()).deleted.includes(section.eventSlug))notFound();
     const studio=(await studioPublicState()).find(r=>r.id===section.eventSlug&&r.event.game===game);
