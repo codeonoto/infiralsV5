@@ -23,3 +23,8 @@ test('completed search uses published event art and keeps winner thumbnail separ
  const event={...schedule(),game:'bgmi',id:'bmsd-2026',slug:'bmsd-2026',startsOn:'2026-09-22',endsOn:'2026-10-18',bannerSrc:'/winner.webp',podium:[{rank:1,teamId:'soul'}],checkpoint:{teams:[{id:'soul',team:'SouL',rank:1}]}};
  const entries=searchEsports({...empty(),completedEvents:[event]},'bmsd 2026');assert.equal(entries.length,1);assert.deepEqual(entries[0].logoVariants,variants);assert.equal(entries[0].winnerPhotoSrc,'/winner.webp');assert.equal(entries[0].winnerName,'SouL');
 });
+
+test('published all-game records use canonical routes and retain their real coverage label',()=>{
+ const record={id:'codm-worlds-2026',game:'codm',published:{id:'codm-worlds-2026',game:'codm',name:'World Championship 2026',startsOn:'2026-11-01',endsOn:null,coverage:'calendar',status:'unverified'}};
+ const result=searchEsports({...empty(),competitions:[record]},'codm championship');assert.equal(result.length,1);assert.equal(result[0].href,'/esports/call-of-duty-mobile/events/codm-worlds-2026');assert.equal(result[0].tags[0].label,'Calendar');assert.equal(result[0].detail,'2026-11-01');
+});

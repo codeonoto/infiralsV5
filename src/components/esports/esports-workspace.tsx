@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext } from "react";
+import { CompetitionList } from "./competition-record";
 import { esportsGames, type CompletedEsportsEvent, type EsportsView, type GameId, type PreviewData, type ScheduledEsportsEvent } from "@/lib/esports/types";
 import { BgmiShowdown } from "./bgmi-showdown";
 import { ValorantShowdown } from "./valorant-showdown";
@@ -31,5 +32,6 @@ export function EsportsWorkspace({view,data,completedEvent,scheduledEvent,ongoin
       : game==="bgmi"&&data.bgmi ? <BgmiShowdown key={view} data={data.bgmi} view={view==="event"||view==="match"?"live":view}/>
       : game==="valorant"&&data.valorant ? <ValorantShowdown key={view} data={data.valorant} view={view}/>
       : inactiveFeed;
-  return shellGame?content:<EsportsWorkspaceShell initialGame={game} data={data} fallbackView={view}>{content}</EsportsWorkspaceShell>;
+  const allContent=<>{content}{!completedEvent&&!scheduledEvent&&["live","ongoing","past"].includes(view)&&<CompetitionList records={data.competitions??[]} game={game} ongoing={view==="ongoing"}/>}</>;
+  return shellGame?allContent:<EsportsWorkspaceShell initialGame={game} data={data} fallbackView={view}>{allContent}</EsportsWorkspaceShell>;
 }

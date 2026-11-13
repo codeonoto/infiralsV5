@@ -66,6 +66,7 @@ export interface ArchiveEvent {
 }
 
 export interface PreviewData {
+  competitions?: import("./competition").PublishedCompetition[];
   searchEntries?:import("./search").EsportsSearchEntry[];
   rankings?:import("./rankings").RankingBoard[];
   events: FeedEvent[];

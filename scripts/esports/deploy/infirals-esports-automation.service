@@ -1,0 +1,22 @@
+[Unit]
+Description=INFIRALS esports source discovery and 2026 backfill
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=infirals
+Group=infirals
+WorkingDirectory=/srv/infirals
+EnvironmentFile=/etc/infirals/esports-automation.env
+ExecStart=/usr/local/bin/node /usr/local/lib/infirals/esports-worker-run.mjs
+TimeoutStartSec=20min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/infirals/shared/esports-automation
+
+# Installation is separate from source preparation. Verify the actual service
+# user, Node path, release path and shared database directory before activation.
