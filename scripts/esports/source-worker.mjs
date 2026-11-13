@@ -123,7 +123,7 @@ export async function processSource(store, job, { request = fetch, collector = n
       // Inventory status may close a feed, but cannot publish an unreviewed detailed result body.
       const publish=store.config().autoPublishCalendar&&document.coverage==='calendar'&&!document.legacyId;
       const record = old && (old.locked || !old.managed) ? old : store.write(document, { actor: 'source-inventory', revision: old?.revision ?? 0, automated: true,verifiedAdapter:document.coverage!=='calendar'||Boolean(document.teams.length||document.stages.length), publish, now, sourceLease: job, reason: 'Source-backed event inventory; result coverage is separate.' });
-      if(store.config().automaticMode&&store.config().autoPublishResults&&entry.document.lifecycle?.sourceState)store.publishEventState(record.id,record.revision,entry.document,job,now);
+      if(store.config().automaticMode&&(store.config().autoPublishResults||store.config().autoPublishCalendar))store.publishEventState(record.id,record.revision,entry.document,job,now);
       for (const descriptor of entry.sources) store.registerSource({ ...descriptor, game: entry.document.game, eventId: record.id, pollMinutes: pollInterval(record.draft, now) }, now);
       added++;
     }

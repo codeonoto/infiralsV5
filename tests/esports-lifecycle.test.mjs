@@ -77,11 +77,19 @@ test('BGMI imports explicit per-match eliminations and preserves existing player
 });
 test('inventory closure never leaks a newer private score draft into the public record',()=>{
   const s=new AutomationStore(':memory:');try{
+    s.configure({...s.config(),automaticMode:true,autoPublishResults:true},'owner');
     const d=event();let r=s.write(d,{actor:'worker',revision:0,automated:true,verifiedAdapter:true,publish:true,now});
     r=s.write({...r.draft,prizePool:'Private pending correction'},{actor:'worker',revision:r.revision,automated:true,verifiedAdapter:true,now});
     s.registerSource({game:'bgmi',eventId:null,url:'https://esportsamaze.com/bgmi/tournaments',adapter:'inventory-esportsamaze'},now);const job=s.claimSource(now);
     const incoming=structuredClone(d);sourceLifecycle(incoming,'completed',urls.bgmi,now);s.publishEventState(d.id,r.revision,incoming,job,now);
     assert.equal(s.record(d.id).published.status,'completed');assert.equal(s.record(d.id).published.prizePool,null);assert.equal(s.record(d.id).draft.prizePool,'Private pending correction');
+  }finally{s.close();}
+});
+test('inventory can publish calendar-only facts while keeping unconfirmed detailed data private',()=>{
+  const s=new AutomationStore(':memory:');try{
+    const d=event();d.prizePool='Private unconfirmed correction';const r=s.write(d,{actor:'worker',revision:0,automated:true,verifiedAdapter:true,now});s.configure({...s.config(),automaticMode:true,autoPublishCalendar:true},'owner');
+    s.registerSource({game:'bgmi',url:'https://esportsamaze.com/bgmi/tournaments',adapter:'inventory-esportsamaze'},now);const job=s.claimSource(now),calendar=emptyCompetition('bgmi',d.name,d.startsOn,d.endsOn);calendar.sources=d.sources;calendar.evidence=d.evidence;s.publishEventState(d.id,r.revision,calendar,job,now);
+    assert.equal(s.record(d.id).published.coverage,'calendar');assert.equal(s.record(d.id).published.prizePool,null);assert.equal(s.record(d.id).published.teams.length,0);assert.equal(s.record(d.id).draft.prizePool,'Private unconfirmed correction');
   }finally{s.close();}
 });
 test('source postponements update automatic schedules without replacing results or leaving a LIVE lease',async()=>{

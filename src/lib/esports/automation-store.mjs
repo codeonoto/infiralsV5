@@ -132,8 +132,18 @@ export class AutomationStore {
   }
   resume(id, revision, actor) { return this.transaction(() => { const old = this.record(id); if (!old || old.revision !== revision) throw Error('CONFLICT'); this.db.prepare('UPDATE events SET locked=0,managed=1,revision=revision+1 WHERE id=?').run(id); this.log('resume', `${id}: automation resumed by ${actor}.`); return this.record(id); }); }
   publishEventState(id,revision,incoming,job,now){return this.transaction(()=>{
-    const old=this.record(id);if(!old||old.revision!==revision)throw Error('CONFLICT');if(!old.published||old.locked||!old.managed||!incoming.lifecycle?.sourceState)return old;
+    const old=this.record(id);if(!old||old.revision!==revision)throw Error('CONFLICT');if(old.locked||!old.managed)return old;
     if(!this.db.prepare("SELECT 1 FROM sources WHERE id=? AND lease=? AND state='running' AND lease_until>?").get(job.id,job.lease,now))throw Error('The source lease expired.');
+    // Expose verified calendar facts while a new event's detailed results stabilize.
+    // Existing legacy pages retain their complete original publication until migration.
+    if(!old.published){
+      if(!this.config().autoPublishCalendar||incoming.coverage!=='calendar'||old.draft.legacyId||incoming.id!==id||incoming.game!==old.game)return old;
+      const calendar=structuredClone(incoming);if(old.draft.media)calendar.media=old.draft.media;calendar.lifecycle={...calendar.lifecycle,...competitionLifecycle(calendar,now)};
+      const errors=validateCompetition(calendar);if(errors.length)throw Error(errors.join(' '));
+      this.db.prepare('UPDATE events SET published=?,published_at=? WHERE id=?').run(JSON.stringify(calendar),now,id);
+      this.db.prepare('INSERT INTO history(event_id,at,actor,action,document) VALUES(?,?,?,?,?)').run(id,now,'source-inventory','calendar-publish',JSON.stringify(calendar));return this.record(id);
+    }
+    if(!this.config().autoPublishResults||!incoming.lifecycle?.sourceState)return old;
     const d=structuredClone(old.published),url=incoming.lifecycle.sourceUrl;
     d.sources=[...d.sources.filter(s=>s.url!==url),...incoming.sources.filter(s=>s.url===url)];
     for(const key of ['startsOn','endsOn','organizer','venue','prizePool'])if(incoming[key]!==null)d[key]=incoming[key];
