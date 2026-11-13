@@ -82,6 +82,7 @@ export function garenaInventory(html, url, now) {
 
 function prepare(document, url, now) {
   const d = structuredClone(document);
+  if(d.lifecycle){delete d.lifecycle.windowStartsAt;delete d.lifecycle.windowEndsAt;}
   d.sources = d.sources.filter(s => s.url !== url); d.sources.push(source(url, now));
   d.evidence = d.evidence.filter(e => e.sourceUrl !== url);
   d.fixtures ??= []; d.statistics ??= [];

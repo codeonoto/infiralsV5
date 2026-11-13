@@ -78,6 +78,15 @@ test('inventory closure never leaks a newer private score draft into the public 
     assert.equal(s.record(d.id).published.status,'completed');assert.equal(s.record(d.id).published.prizePool,null);assert.equal(s.record(d.id).draft.prizePool,'Private pending correction');
   }finally{s.close();}
 });
+test('source postponements update automatic schedules without replacing results or leaving a LIVE lease',async()=>{
+  const s=new AutomationStore(':memory:');try{
+    const d=event();sourceLifecycle(d,'ongoing',urls.bgmi,now);d.liveUntil='2026-11-13T12:15:00Z';s.write(d,{actor:'worker',revision:0,automated:true,verifiedAdapter:true,publish:true,now});s.configure({...s.config(),automaticMode:true,autoPublishResults:true,autoPublishCalendar:true},'owner');
+    s.registerSource({game:'bgmi',url:'https://esportsamaze.com/bgmi/tournaments',adapter:'inventory-esportsamaze'},now);const job=s.claimSource(now);
+    const html=flight({slug:'test-2026',name:d.name,id:'source-tournament',game:{slug:'bgmi'},startDate:'2026-11-20',endDate:'2026-11-22',status:'UPCOMING'});
+    await processSource(s,job,{request:async()=>new Response(html,{headers:{'Content-Type':'text/html'}}),now});
+    const result=s.record(d.id);assert.equal(result.published.startsOn,'2026-11-20');assert.equal(result.draft.endsOn,'2026-11-22');assert.equal(result.published.teams.length,2);assert.equal(result.published.liveUntil,null);assert.equal(s.publishedFeeds('bgmi',now).length,0);
+  }finally{s.close();}
+});
 test('BGMI displayed standings retain source tie order and must match one full stage score scope',()=>{
   const d=event(),root={tournamentSlug:'test-2026',teams:{a:{name:'A',slug:'a',gameSlug:'bgmi'},b:{name:'B',slug:'b',gameSlug:'bgmi'}},stages:[{stageName:'Final'}],matches:[{id:'m',stageName:'Final',mapName:'Erangel',matchNumber:1,scheduledAt:now,status:'COMPLETED',results:[{teamId:'a',rank:1,wwcd:true,placePoints:10,elimsPoints:0,totalPoints:10},{teamId:'b',rank:2,wwcd:false,placePoints:6,elimsPoints:4,totalPoints:10}]}]};
   const table=`<table><tr>${['#','Squad','MP','WWCD','Elims','Place','Total'].map(v=>'<th>'+v+'</th>').join('')}</tr><tr><td>1</td><td><a href='/bgmi/teams/b'>B</a></td><td>1</td><td>—</td><td>4</td><td>6</td><td>10</td></tr><tr><td>2</td><td><a href='/bgmi/teams/a'>A</a></td><td>1</td><td>1</td><td>0</td><td>10</td><td>10</td></tr></table>`;

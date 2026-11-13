@@ -114,6 +114,7 @@ export async function processSource(store, job, { request = fetch, collector = n
       let document=entry.document;
       if(old&&(old.draft.coverage!=='calendar'||old.draft.teams.length||old.draft.stages.length)){
         document=structuredClone(old.draft);
+        for(const key of ['startsOn','endsOn','organizer','venue','prizePool'])if(entry.document[key]!==null)document[key]=entry.document[key];
         if(entry.document.lifecycle?.sourceState){document.lifecycle=entry.document.lifecycle;document.status=entry.document.status;}
         document.sources=[...document.sources.filter(s=>s.url!==job.url),...entry.document.sources];
         document.evidence=[...document.evidence.filter(e=>e.sourceUrl!==job.url),...entry.document.evidence];

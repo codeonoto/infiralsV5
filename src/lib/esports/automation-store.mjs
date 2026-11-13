@@ -134,7 +134,8 @@ export class AutomationStore {
     if(!this.db.prepare("SELECT 1 FROM sources WHERE id=? AND lease=? AND state='running' AND lease_until>?").get(job.id,job.lease,now))throw Error('The source lease expired.');
     const d=structuredClone(old.published),url=incoming.lifecycle.sourceUrl;
     d.sources=[...d.sources.filter(s=>s.url!==url),...incoming.sources.filter(s=>s.url===url)];
-    d.lifecycle={...incoming.lifecycle};d.status=incoming.status;if(['completed','cancelled'].includes(d.status))d.liveUntil=null;
+    for(const key of ['startsOn','endsOn','organizer','venue','prizePool'])if(incoming[key]!==null)d[key]=incoming[key];
+    d.lifecycle={...incoming.lifecycle};d.status=incoming.status;if(d.status!=='ongoing')d.liveUntil=null;
     d.lifecycle={...d.lifecycle,...competitionLifecycle(d,now)};
     const errors=validateCompetition(d);if(errors.length)throw Error(errors.join(' '));
     const changed=contentHash(d)!==contentHash(old.published);
