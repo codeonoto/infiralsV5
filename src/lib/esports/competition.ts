@@ -28,7 +28,7 @@ export type Competition = {
   matchStandings?: { id: string; stageId: string; map: string; sourceUrl: string; rows: { teamId: string; scoreboardRank: number; placementPoints: number; eliminations: number; points: number }[] }[];
   teamStatistics?: { id: string; teamId: string; stageId: string; sourceUrl: string; metrics: Record<string, number | null> }[];
   liveUntil?: string | null;
-  lifecycle?: { sourceState?: "upcoming"|"ongoing"|"completed"|"cancelled"; sourceUrl?: string; observedAt?: string; stageId?: string|null; phase?: "upcoming"|"ongoing"|"completed"|"cancelled"|"schedule-ended"; feedVisible?: boolean; matchLive?: boolean; closureReason?: string|null };
+  lifecycle?: { sourceState?: "upcoming"|"ongoing"|"completed"|"cancelled"; sourceUrl?: string; observedAt?: string; stageId?: string|null; phase?: "upcoming"|"ongoing"|"completed"|"cancelled"|"schedule-ended"; feedVisible?: boolean; matchLive?: boolean; closureReason?: string|null;windowStartsAt?:string|null;windowEndsAt?:string|null };
   broadcasts?: { id:string; url:string; title:string; sourceUrl:string; stageId?:string|null; startsAt?:string|null; kind:"channel"|"live"|"recording" }[];
   media?: { logoSrc?:string; bannerSrc?:string; logoVariants?:{light:string;dark:string}; teamLogos?:Record<string,string> };
   awards: { title: string; recipient: string; sourceUrl: string }[];

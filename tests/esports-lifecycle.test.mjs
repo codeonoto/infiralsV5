@@ -30,6 +30,10 @@ test('stale match leases and event windows close without fabricating final resul
   const closed=competitionLifecycle(d,'2026-11-18T12:00:00Z');assert.equal(closed.phase,'schedule-ended');assert.equal(closed.feedVisible,false);assert.equal(d.status,'ongoing');
   d.startsOn=null;d.endsOn=null;d.status='unverified';delete d.lifecycle;d.liveUntil=null;d.fixtures=[{id:'f',stageId:'final',startsAt:now,label:'Final',sourceUrl:urls.bgmi}];assert.equal(competitionLifecycle(d,now).feedVisible,true);assert.equal(competitionLifecycle(d,'2026-11-15T12:00:00Z').feedVisible,false);
 });
+test('fixture-only event windows survive trimmed feeds and catalog summaries, then close on time',()=>{
+  const d=event('ffmax');d.startsOn=null;d.endsOn=null;d.fixtures=[{id:'f1',stageId:'final',startsAt:now,label:'Opening',sourceUrl:urls.ffmax},{id:'f2',stageId:'final',startsAt:'2026-11-20T12:00:00Z',label:'Final',sourceUrl:urls.ffmax}];d.lifecycle=competitionLifecycle(d,now);
+  const summary={...d,fixtures:undefined,teams:undefined,stages:undefined};assert.equal(competitionLifecycle(summary,'2026-11-18T12:00:00Z').feedVisible,true);assert.equal(competitionLifecycle(summary,'2026-11-22T12:00:00Z').feedVisible,false);
+});
 test('public feeds contain published data only and omit player payloads; images keep automation enabled',()=>{
   const s=new AutomationStore(':memory:');try{
     const d=event();d.teams[0].roster=[{id:'p',name:'Player',role:'Player'}];d.lifecycle={...competitionLifecycle(d,now)};

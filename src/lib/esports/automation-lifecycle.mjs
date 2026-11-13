@@ -18,13 +18,18 @@ export function competitionLifecycle(document, now = new Date().toISOString()) {
   const times=(document.fixtures??[]).map(f=>f.startsAt).filter(validTime).map(Date.parse).sort((a,b)=>a-b);
   // Date-only international schedules get a full extra day before closing an unconfirmed feed.
   const graceEnd = document.endsOn ? Date.parse(document.endsOn + 'T23:59:59Z') + 86400000 : null;
-  const closedBySchedule = !freshLive && (graceEnd !== null && moment > graceEnd || !document.endsOn&&times.length>0&&moment>times.at(-1)+86400000);
+  // Preserve the full fixture window when emitting a trimmed live feed or catalog summary.
+  const windowStart=validTime(document.lifecycle?.windowStartsAt)?Date.parse(document.lifecycle.windowStartsAt):times.length?times[0]-2*3600000:null;
+  const fixtureEnd=times.length?times.at(-1)+86400000:null;
+  const priorEnd=validTime(document.lifecycle?.windowEndsAt)?Date.parse(document.lifecycle.windowEndsAt):null;
+  const windowEnd=graceEnd??(fixtureEnd!==null&&priorEnd!==null?Math.max(fixtureEnd,priorEnd):fixtureEnd??priorEnd);
+  const closedBySchedule = !freshLive && windowEnd!==null&&moment>windowEnd;
   const starts = document.startsOn && document.startsOn <= day;
-  const ongoing = !closedBySource && !closedBySchedule && (freshLive || sourceState === 'ongoing' || starts && (!document.endsOn || day <= document.endsOn) || !document.startsOn&&times.length>0&&moment>=times[0]-2*3600000&&moment<=times.at(-1)+8*3600000);
+  const ongoing = !closedBySource && !closedBySchedule && (freshLive || sourceState === 'ongoing' || starts && (!document.endsOn || day <= document.endsOn) || !document.startsOn&&windowStart!==null&&windowEnd!==null&&moment>=windowStart&&moment<=windowEnd);
   const stages = new Set((document.stages??[]).map(s=>s.id));
   const recent = [...(document.brMatches??[]), ...(document.series??[]), ...(document.fixtures ?? [])].filter(m=>stages.has(m.stageId) && (!m.startsAt || Date.parse(m.startsAt)<=moment)).sort((a,b)=>String(b.startsAt??'').localeCompare(String(a.startsAt??'')))[0];
   const stageId = stages.has(document.lifecycle?.stageId) ? document.lifecycle.stageId : recent?.stageId ?? document.standings?.at(-1)?.stageId ?? document.stages?.[0]?.id ?? null;
-  return { phase: sourceState === 'cancelled' ? 'cancelled' : closedBySource ? 'completed' : closedBySchedule ? 'schedule-ended' : ongoing ? 'ongoing' : 'upcoming', feedVisible: Boolean(ongoing && (document.teams?.length || document.series?.length || document.fixtures?.length || document.lifecycle?.feedVisible)), matchLive: Boolean(ongoing && freshLive), stageId, closureReason: closedBySource ? 'Source confirmed event closure' : closedBySchedule ? 'Scheduled event window ended; final results may still be incomplete' : null };
+  return { phase: sourceState === 'cancelled' ? 'cancelled' : closedBySource ? 'completed' : closedBySchedule ? 'schedule-ended' : ongoing ? 'ongoing' : 'upcoming', feedVisible: Boolean(ongoing && (document.teams?.length || document.series?.length || document.fixtures?.length || document.lifecycle?.feedVisible)), matchLive: Boolean(ongoing && freshLive), stageId,windowStartsAt:windowStart===null?null:new Date(windowStart).toISOString(),windowEndsAt:windowEnd===null?null:new Date(windowEnd).toISOString(), closureReason: closedBySource ? 'Source confirmed event closure' : closedBySchedule ? 'Scheduled event window ended; final results may still be incomplete' : null };
 }
 
 /** Small published-only envelope for the existing public polling loop. */
