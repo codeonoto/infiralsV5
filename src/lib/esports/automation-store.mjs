@@ -4,11 +4,12 @@ import { dirname, resolve } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { defaultAutomationConfig, validateAutomationConfig, validateCompetition, nextScan, gameProfiles, scanSlot, allowedSource, canonicalSource } from './automation-model.mjs';
 import {competitionLifecycle,competitionFeedDocument} from './automation-lifecycle.mjs';
+const stableJSON=value=>JSON.stringify(value,(_key,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 
 function contentHash(document) {
   const d = structuredClone(document); d.sources = d.sources.map(s => ({ ...s, checkedAt: '' })).sort((a,b)=>a.url.localeCompare(b.url)); d.liveUntil = null;
   if(d.lifecycle)d.lifecycle.observedAt='';
-  return createHash('sha256').update(JSON.stringify(d)).digest('hex');
+  return createHash('sha256').update(stableJSON(d)).digest('hex');
 }
 
 /** One durable database shared by the website and workers on the same host. */
@@ -175,7 +176,7 @@ export class AutomationStore {
     const data = structuredClone(document); data.sources = data.sources.map(s => ({ ...s, checkedAt: '' })).sort((a,b)=>a.url.localeCompare(b.url)); data.liveUntil = null; data.evidence = [];
     if(data.lifecycle)data.lifecycle.observedAt='';
     for (const key of ['series','brMatches','teams','stages','statistics','teamStatistics','matchStandings','fixtures']) if (Array.isArray(data[key])) data[key].sort((a,b)=>a.id.localeCompare(b.id));
-    const hash = createHash('sha256').update(JSON.stringify(data)).digest('hex');
+    const hash = createHash('sha256').update(stableJSON(data)).digest('hex');
     const old = this.db.prepare('SELECT stability_hash,stable_since FROM sources WHERE id=? AND lease=? AND lease_until>?').get(job.id, job.lease, now); if (!old) throw Error('The source lease expired.');
     const since = old.stability_hash === hash ? old.stable_since : now;
     this.db.prepare('UPDATE sources SET stability_hash=?,stable_since=? WHERE id=? AND lease=?').run(hash, since, job.id, job.lease);
