@@ -37,6 +37,9 @@ test('fixture-only event windows survive trimmed feeds and catalog summaries, th
 test('historical sources get their second stability observation without waiting a full day',()=>{
   const s=new AutomationStore(':memory:');try{const d=event();s.write(d,{actor:'worker',revision:0,automated:true,verifiedAdapter:true});const id=s.registerSource({game:'bgmi',eventId:d.id,url:urls.bgmi,adapter:'esportsamaze',pollMinutes:1440},now),job=s.claimSource(now);s.finishSource(job,{state:'stabilizing',now});assert.equal(Date.parse(s.source(id).nextCheck)-Date.parse(now),600000);}finally{s.close();}
 });
+test('automatic discovery retries failed historical months daily and refreshes older coverage weekly',()=>{
+  const s=new AutomationStore(':memory:');try{s.configure({...s.config(),enabled:true,automaticMode:true,games:['bgmi']},'owner');s.seed();s.db.prepare("UPDATE jobs SET state='scanned',checked_at='2026-11-05T12:00:00Z'").run();s.db.prepare("UPDATE jobs SET state='held',checked_at='2026-11-12T13:00:00Z' WHERE period='2026-02'").run();s.db.prepare("UPDATE jobs SET state='held',checked_at='2026-11-12T10:00:00Z' WHERE period='2026-01'").run();s.schedule(now);assert.equal(s.db.prepare("SELECT state FROM jobs WHERE period='2026-01'").get().state,'queued');assert.equal(s.db.prepare("SELECT state FROM jobs WHERE period='2026-02'").get().state,'held');assert.equal(s.db.prepare("SELECT state FROM jobs WHERE period='2026-03'").get().state,'queued');}finally{s.close();}
+});
 test('public feeds contain published data only and omit player payloads; images keep automation enabled',()=>{
   const s=new AutomationStore(':memory:');try{
     const d=event();d.teams[0].roster=[{id:'p',name:'Player',role:'Player'}];d.lifecycle={...competitionLifecycle(d,now)};

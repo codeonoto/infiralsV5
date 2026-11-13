@@ -50,6 +50,7 @@ export class AutomationStore {
       this.db.prepare("INSERT INTO meta VALUES('slot',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(slot);
       const local = new Date(new Date(now).getTime() + 330 * 60000).toISOString().slice(0, 7);
       for (const game of c.games) this.db.prepare("INSERT INTO jobs(game,period) VALUES(?,?) ON CONFLICT(game,period) DO UPDATE SET state=CASE WHEN state='running' THEN state ELSE 'queued' END,error=NULL").run(game, local);
+      if(c.automaticMode)this.db.prepare(`UPDATE jobs SET state='queued',error=NULL WHERE game IN (${c.games.map(()=>'?').join(',')}) AND period LIKE '2026-%' AND ((state='held' AND checked_at<?) OR (state='scanned' AND checked_at<?))`).run(...c.games,new Date(Date.parse(now)-86400000).toISOString(),new Date(Date.parse(now)-7*86400000).toISOString());
       this.db.prepare(`UPDATE sources SET next_check=?,state=CASE WHEN state='running' THEN state ELSE 'queued' END WHERE enabled=1 AND game IN (${c.games.map(() => '?').join(',')}) AND (adapter LIKE 'inventory-%' OR event_id IN (SELECT id FROM events WHERE json_extract(draft,'$.endsOn')>=? OR json_extract(draft,'$.endsOn') IS NULL))`).run(now, ...c.games, now.slice(0, 10));
       this.log('scheduled', `Discovery queued for ${slot}.`, now); return true;
     });
