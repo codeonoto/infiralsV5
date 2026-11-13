@@ -112,7 +112,7 @@ export async function processSource(store, job, { request = fetch, collector = n
       if (old) { entry.document.id = old.id; if (old.draft.legacyId) entry.document.legacyId = old.draft.legacyId; }
       // An inventory refresh cannot replace detailed event data or a manual date correction.
       let document=entry.document;
-      if(old?.draft.coverage!=='calendar'&&old){
+      if(old&&(old.draft.coverage!=='calendar'||old.draft.teams.length||old.draft.stages.length)){
         document=structuredClone(old.draft);
         if(entry.document.lifecycle?.sourceState){document.lifecycle=entry.document.lifecycle;document.status=entry.document.status;}
         document.sources=[...document.sources.filter(s=>s.url!==job.url),...entry.document.sources];
@@ -121,7 +121,7 @@ export async function processSource(store, job, { request = fetch, collector = n
       document.lifecycle={...document.lifecycle,...competitionLifecycle(document,now)};
       // Inventory status may close a feed, but cannot publish an unreviewed detailed result body.
       const publish=store.config().autoPublishCalendar&&document.coverage==='calendar'&&!document.legacyId;
-      const record = old && (old.locked || !old.managed) ? old : store.write(document, { actor: 'source-inventory', revision: old?.revision ?? 0, automated: true,verifiedAdapter:document.coverage!=='calendar', publish, now, sourceLease: job, reason: 'Source-backed event inventory; result coverage is separate.' });
+      const record = old && (old.locked || !old.managed) ? old : store.write(document, { actor: 'source-inventory', revision: old?.revision ?? 0, automated: true,verifiedAdapter:document.coverage!=='calendar'||Boolean(document.teams.length||document.stages.length), publish, now, sourceLease: job, reason: 'Source-backed event inventory; result coverage is separate.' });
       if(store.config().automaticMode&&store.config().autoPublishResults&&entry.document.lifecycle?.sourceState)store.publishEventState(record.id,record.revision,entry.document,job,now);
       for (const descriptor of entry.sources) store.registerSource({ ...descriptor, game: entry.document.game, eventId: record.id, pollMinutes: pollInterval(record.draft, now) }, now);
       added++;

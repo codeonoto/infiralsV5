@@ -70,6 +70,8 @@ test('Garena uses the explicit WIB timezone and retains image-only evidence', ()
 test('BGMI accepts published finishing placements and rejects incomplete lobbies', () => {
   const root = { tournamentSlug: 'test-2026', teams: { a: { name: 'A', gameSlug: 'bgmi' }, b: { name: 'B', gameSlug: null } }, stages: [{ stageName: 'Final' }], matches: [{ id: 'm', stageName: 'Final', mapName: 'Erangel', scheduledAt: now, status: 'COMPLETED', results: [{ teamId: 'a', rank: 1, wwcd: true, placePoints: 10, elimsPoints: 3, totalPoints: 13 }, { teamId: 'b', rank: 2, wwcd: false, placePoints: 6, elimsPoints: 2, totalPoints: 8 }] }] };
   const d = esportsamazeResults(flight(root), doc('bgmi'), roots.bgmi, { slug: 'test-2026' }, now); assert.equal(d.brMatches[0].results[0].placement, 1);
+  root.teams.b.gameSlug='pubgm';assert.equal(esportsamazeResults(flight(root),doc('bgmi'),roots.bgmi,{slug:'test-2026'},now).brMatches.length,1);
+  root.teams.b.gameSlug='valorant';assert.throws(()=>esportsamazeResults(flight(root),doc('bgmi'),roots.bgmi,{slug:'test-2026'},now),/another game/);root.teams.b.gameSlug='bgmi';
   root.matches[0].results[1].rank = 3; assert.throws(() => esportsamazeResults(flight(root), doc('bgmi'), roots.bgmi, { slug: 'test-2026' }, now), /finishing/);
 });
 test('AI details require exact evidence and never produce numeric results', () => {
@@ -86,6 +88,7 @@ test('BGMI reconciles sponsored team aliases and preserves existing match/stat I
   const root = {tournamentSlug:'test-2026',teams:{a:{name:'Team A',displayName:'Sponsor Team A',gameSlug:'bgmi'},b:{name:'Team B',gameSlug:'bgmi'}},stages:[{stageName:'Final'}],matches:[{id:'source-1',stageName:'Final',status:'COMPLETED',mapName:'Erangel',scheduledAt:now,results:[{teamId:'a',rank:1,wwcd:true,placePoints:10,elimsPoints:3,totalPoints:13},{teamId:'b',rank:2,wwcd:false,placePoints:6,elimsPoints:2,totalPoints:8}]}]};
   const first = esportsamazeResults(flight(root),d,roots.bgmi,{slug:'test-2026'},now);
   assert.equal(first.brMatches.length,1);assert.equal(first.brMatches[0].id,'legacy-match-1');assert.equal(first.teams.length,2);assert.equal(first.brMatches[0].sourceIds[roots.bgmi],'source-1');
+  root.stages[0].stageName='Grand Finals';root.matches[0].stageName='Grand Finals';const alias=esportsamazeResults(flight(root),first,roots.bgmi,{slug:'test-2026'},now);assert.equal(alias.stages.length,1);assert.equal(alias.brMatches.length,1);assert.equal(alias.brMatches[0].id,'legacy-match-1');root.stages[0].stageName='Final';root.matches[0].stageName='Final';
   root.matches[0].results[0].elimsPoints=4;root.matches[0].results[0].totalPoints=14;
   const correction=esportsamazeResults(flight(root),first,roots.bgmi,{slug:'test-2026'},later);
   assert.equal(correction.brMatches[0].id,'legacy-match-1');assert.equal(resultCorrection(first,correction),true);

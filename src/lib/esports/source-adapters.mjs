@@ -322,7 +322,9 @@ export function esportsamazeResults(html, document, url, context, now) {
   const d = prepare(document, url, now), norm = v => String(v).toLowerCase().replace(/[^a-z0-9]/g, '');
   const teamIds = new Map();
   for (const [id, t] of Object.entries(root.teams)) {
-    if (t.gameSlug && t.gameSlug !== 'bgmi') throw Error('The source contains another game.');
+    // International BGMI events include PUBG Mobile teams; the tournament itself
+    // is still scoped by its exact BGMI URL and structured tournament slug.
+    if (t.gameSlug && !['bgmi','pubgm'].includes(t.gameSlug)) throw Error('The source contains another game.');
     const key = sourceId('esam', id), aliases = [t.name, t.displayName].filter(Boolean).map(norm);
     const legacyTeams = d.legacyId ? d.teams.filter(v => !v.id.startsWith('esam-') && (v.sourceIds?.[url] === id || aliases.includes(norm(v.name)))) : [];
     if (legacyTeams.length > 1) throw Error('Unresolved source team alias. Review the identity mapping.');
@@ -336,10 +338,16 @@ export function esportsamazeResults(html, document, url, context, now) {
     }
     teamIds.set(id, teamId);
   }
+  const stageIds=new Map();
+  const lobbySignature=rows=>JSON.stringify(rows.map(r=>[r.teamId,r.placement,r.eliminations]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
   for (const stage of root.stages) {
-    const old = d.stages.filter(s => norm(s.name) === norm(stage.stageName));
+    let old = d.stages.filter(s => norm(s.name) === norm(stage.stageName));
+    // A source may call an existing Finals stage "Grand Finals". Reuse it only
+    // when a complete source lobby uniquely identifies the existing stage.
+    if(!old.length&&d.legacyId){const proven=new Set();for(const m of root.matches.filter(m=>m.stageName===stage.stageName&&m.status==='COMPLETED'&&m.results?.length)){const signature=lobbySignature(m.results.map(r=>({teamId:teamIds.get(r.teamId),placement:r.rank,eliminations:r.elimsPoints})));for(const prior of d.brMatches.filter(v=>v.map===m.mapName&&lobbySignature(v.results)===signature))proven.add(prior.stageId);}if(proven.size>1)throw Error('Unresolved source stage identity across existing scorecards.');if(proven.size===1)old=d.stages.filter(s=>s.id===[...proven][0]);}
     if (old.length > 1) throw Error('Unresolved stage identity.');
     const stageId = old[0]?.id ?? sourceId('esam-stage', norm(stage.stageName));
+    stageIds.set(stage.stageName,stageId);
     if (!old.length) d.stages.push({ id: stageId, name: stage.stageName, format: 'Battle royale', rules: [] });
     for (const m of root.matches.filter(m => m.stageName === stage.stageName && m.status === 'COMPLETED')) {
       if (!m.results?.length) continue;
@@ -363,7 +371,7 @@ export function esportsamazeResults(html, document, url, context, now) {
       if(m.status==='LIVE'||m.status==='IN_PROGRESS'){d.liveUntil=new Date(Date.parse(now)+15*60000).toISOString();sourceLifecycle(d,'ongoing',url,now,stageId);}
     }
   }
-  const rendered=publishedEsamStandings(html,root,teamIds,d,url);
+  const rendered=publishedEsamStandings(html,root,teamIds,stageIds,url);
   if(rendered)d.standings=[...d.standings.filter(b=>b.stageId!==rendered.stageId),rendered];
   d.coverage = d.brMatches.length ? 'partial' : d.coverage;
   d.missing = [...(!rendered?['Source-ranked cumulative standings and tie-break confirmation']:[]),...(!d.statistics.length?['Player statistics']:[]),...(!['completed','cancelled'].includes(d.lifecycle?.sourceState)?['Event completion confirmation']:[])];
@@ -372,7 +380,7 @@ export function esportsamazeResults(html, document, url, context, now) {
 }
 
 /** Preserve the source's displayed rank order, and verify its exact score scope against raw lobbies. */
-function publishedEsamStandings(html,root,teamIds,d,url){
+function publishedEsamStandings(html,root,teamIds,stageIds,url){
   const tables=elements(parseDocument(html),'table');
   for(const table of tables){
     const headers=elements(table,'th').map(plain);
@@ -380,7 +388,7 @@ function publishedEsamStandings(html,root,teamIds,d,url){
     const rows=[];
     for(const tr of elements(table,'tr')){
       const cells=elements(tr,'td');if(cells.length<7)continue;
-      const link=elements(cells[1],'a').find(a=>/^\/bgmi\/teams\/[^/?]+$/.test(a.attribs?.href??''));if(!link)throw Error('The source standings team identity changed.');
+      const link=elements(cells[1],'a').find(a=>/^\/(bgmi|pubgm)\/teams\/[^/?]+$/.test(a.attribs?.href??''));if(!link)throw Error('The source standings team identity changed.');
       const slug=link.attribs.href.split('/').at(-1),entries=Object.entries(root.teams).filter(([,t])=>t.slug===slug);
       if(entries.length!==1||!teamIds.get(entries[0][0]))throw Error('The source standings team identity is ambiguous.');
       const values=[0,2,3,4,5,6].map(i=>plain(cells[i]));
@@ -395,8 +403,7 @@ function publishedEsamStandings(html,root,teamIds,d,url){
       return rows.every(r=>{const v=sums.get(r.teamId);return v&&['played','wins','eliminations','placementPoints','points'].every(k=>r[k]===null||v[k]===r[k]);})&&sums.size===rows.length;
     });
     if(candidates.length!==1)throw Error('The source standings do not match one complete stage score scope.');
-    const stage=d.stages.find(s=>s.name.toLowerCase().replace(/[^a-z0-9]/g,'')===candidates[0].stageName.toLowerCase().replace(/[^a-z0-9]/g,''));
-    return {stageId:stage.id,throughMatch:root.matches.filter(m=>m.stageName===candidates[0].stageName&&m.status==='COMPLETED').length,sourceUrl:url,rows};
+    return {stageId:stageIds.get(candidates[0].stageName),throughMatch:root.matches.filter(m=>m.stageName===candidates[0].stageName&&m.status==='COMPLETED').length,sourceUrl:url,rows};
   }
   return null;
 }
@@ -433,7 +440,7 @@ function esportsamazeDetails(html,document,url,context,now){
   }else{
     const root=objects.find(v=>Array.isArray(v.playerRows)&&Array.isArray(v.teamRows));if(!root)throw Error('The source player statistics are unavailable.');
     for(const row of root.playerRows){
-      if(row.gameSlug!=='bgmi'||!row.playerId||!row.ign||!row.teamId)throw Error('The source player-stat identity changed.');
+      if(!['bgmi','pubgm'].includes(row.gameSlug)||!row.playerId||!row.ign||!row.teamId)throw Error('The source player-stat identity changed.');
       const team=teamFor(row.teamId,row.teamName),player=playerFor(team,row.playerId,row.ign,row.role);
       for(const [matchId,r] of Object.entries(row.matchStats??{})){
         const match=d.brMatches.find(m=>m.id===sourceId('esam-match',matchId)||Object.values(m.sourceIds??{}).includes(matchId));
