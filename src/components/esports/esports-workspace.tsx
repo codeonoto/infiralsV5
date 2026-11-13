@@ -7,7 +7,7 @@ import { BgmiShowdown } from "./bgmi-showdown";
 import { ValorantShowdown } from "./valorant-showdown";
 import { ScheduledEventDetail } from "./scheduled-event-detail";
 import { EsportsLiveDashboard, OngoingEventList } from "./esports-live-dashboard";
-import { CompletedEventBanner, CompletedEventList, EmptyEsportsSection, NoLiveMatches } from "./completed-event-list";
+import { CompletedEventBanner, CompletedEventList, EmptyEsportsSection } from "./completed-event-list";
 import { EsportsWorkspaceShell, EsportsWorkspaceShellContext } from "./esports-workspace-shell";
 import { RankingBoard } from "./ranking-board";
 import { EventNews } from "./event-news";
@@ -17,9 +17,7 @@ export function EsportsWorkspace({view,data,completedEvent,scheduledEvent,ongoin
   const shellGame=useContext(EsportsWorkspaceShellContext);
   const game=completedEvent?.game??scheduledEvent?.game??shellGame??initialGame;
   const currentGame=esportsGames.find(item=>item.id===game)!;
-  const inactiveFeed=["bgmi","pubgm","ffmax"].includes(game)
-    ? <EsportsLiveDashboard key={game} game={game} gameName={currentGame.label} events={data.completedEvents??[]} scheduledEvents={data.scheduledEvents??[]} initial={data.liveFeeds?.[game]??(game==="pubgm"?data.pubgmFeed:undefined)}/>
-    : <><NoLiveMatches gameName={currentGame.label}/><hr className={liveStyles.sectionDivider}/><CompletedEventList events={data.completedEvents??[]} scheduledEvents={data.scheduledEvents} game={game}/></>;
+  const inactiveFeed=<EsportsLiveDashboard key={game} game={game} gameName={currentGame.label} events={data.completedEvents??[]} scheduledEvents={data.scheduledEvents??[]} competitions={data.competitions??[]} initial={data.liveFeeds?.[game]??(game==="pubgm"?data.pubgmFeed:undefined)}/>;
   const content=scheduledEvent
     ? <ScheduledEventDetail event={scheduledEvent} record={ongoingEvent} tab={eventTab} initialFeed={data.liveFeeds?.[game]??data.pubgmFeed}/>
     : completedEvent

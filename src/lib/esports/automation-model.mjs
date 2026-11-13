@@ -12,8 +12,8 @@ export const gameProfiles = {
 const databasePaths = { bgmi: '/pubgmobile/', pubgm: '/pubgmobile/', ffmax: '/freefire/', pubg: '/pubg/', valorant: '/valorant/', cs2: '/counterstrike/', codm: '/callofduty/' };
 export const defaultAutomationConfig = {
   enabled: false, games: Object.keys(gameProfiles), slots: ['07:00', '17:00', '23:00'], year: 2026,
-  autoPublishCalendar: false, autoPublishResults: false, maxSearch: 100, maxFetch: 200, maxModel: 200, maxDirect: 1000, maxUSD: 5,
-  minimumStableSeconds: 600,
+  autoPublishCalendar: false, autoPublishResults: false, maxSearch: 30, maxFetch: 60, maxModel: 60, maxDirect: 5000, maxUSD: .25,
+  minimumStableSeconds: 600, automaticMode: false,
 };
 const date = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const text = (value, max = 300) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
@@ -51,6 +51,7 @@ export function validateAutomationConfig(c) {
   for (const key of ['maxSearch', 'maxFetch', 'maxModel']) if (!integer(c[key], 1, 500)) throw Error('Daily request limits must be between 1 and 500.');
   if (c.maxDirect !== undefined && !integer(c.maxDirect, 1, 5000) || c.minimumStableSeconds !== undefined && !integer(c.minimumStableSeconds, 60, 86400) || c.autoPublishResults !== undefined && typeof c.autoPublishResults !== 'boolean') throw Error('Choose valid result-check settings and direct-read limits.');
   if (typeof c.maxUSD !== 'number' || !Number.isFinite(c.maxUSD) || c.maxUSD < 0.01 || c.maxUSD > 25) throw Error('Daily estimated spending limit must be between $0.01 and $25.');
+  if(c.automaticMode!==undefined&&typeof c.automaticMode!=='boolean')throw Error('Choose a valid automation mode.');
   return { ...defaultAutomationConfig, ...c, slots: [...c.slots].sort(), games: [...c.games] };
 }
 export function scanSlot(now, slots) {
@@ -75,6 +76,9 @@ function validateDocument(d) {
   for (const key of ['fixtures', 'statistics', 'teamStatistics', 'matchStandings']) if (d[key] !== undefined && (!Array.isArray(d[key]) || d[key].length > (key === 'statistics' ? 50000 : 5000))) errors.push(`Invalid ${key} collection.`);
   if (errors.length) return errors;
   if (d.missing.some(v => !text(v)) || d.coverage === 'complete' && d.missing.length) errors.push('Complete coverage cannot contain missing data.');
+  if(d.lifecycle?.sourceState && (!['upcoming','ongoing','completed','cancelled'].includes(d.lifecycle.sourceState) || !d.sources.some(s=>s.url===d.lifecycle.sourceUrl) || !Number.isFinite(Date.parse(d.lifecycle.observedAt)))) errors.push('Check the source-backed event lifecycle.');
+  const asset=value=>typeof value==='string'&&value.startsWith('/')&&!value.startsWith('//')&&!/[\\\u0000-\u001f]/.test(value);
+  if(d.media && (!Object.values({logo:d.media.logoSrc,banner:d.media.bannerSrc,...d.media.logoVariants,...d.media.teamLogos}).every(v=>v===undefined||asset(v)))) errors.push('Use saved site paths for manually supplied images.');
   if (d.supersededBy !== undefined && (typeof d.supersededBy !== 'string' || !/^[a-z0-9-]{3,100}$/.test(d.supersededBy) || d.supersededBy === d.id)) errors.push('Choose a different canonical event for this duplicate.');
   const sources = new Set(d.sources.map(s => s.url));
   if (!sources.size || d.sources.some(s => !allowedSource(s.url, d.game) || !text(s.label) || !Number.isFinite(Date.parse(s.checkedAt)))) errors.push('Use registered source URLs with real check times.');
@@ -124,6 +128,7 @@ function validateDocument(d) {
   for (const stat of d.teamStatistics ?? []) if (!text(stat.id, 100) || !teams.has(stat.teamId) || !stages.has(stat.stageId) || !sources.has(stat.sourceUrl) || !stat.metrics || Object.entries(stat.metrics).some(([k, v]) => !metrics.includes(k) || v !== null && (typeof v !== 'number' || !Number.isFinite(v) || v < 0))) errors.push('Check team statistics and their source scope.');
   for (const board of d.matchStandings ?? []) if (!text(board.id, 100) || !stages.has(board.stageId) || !sources.has(board.sourceUrl) || !text(board.map) || !Array.isArray(board.rows) || !board.rows.length || new Set(board.rows.map(r => r.teamId)).size !== board.rows.length || new Set(board.rows.map(r => r.scoreboardRank)).size !== board.rows.length || board.rows.some(r => !teams.has(r.teamId) || !integer(r.scoreboardRank, 1) || !integer(r.placementPoints) || !integer(r.eliminations) || !integer(r.points) || r.placementPoints + r.eliminations !== r.points)) errors.push('Check per-match scoreboard rows; scoreboard rank is not finishing placement.');
   const external = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password; } catch { return false; } };
+  if(d.broadcasts && (!Array.isArray(d.broadcasts)||d.broadcasts.length>300||d.broadcasts.some(b=>!text(b.id,150)||!text(b.title)||!external(b.url)||!sources.has(b.sourceUrl)||!['channel','live','recording'].includes(b.kind)))) errors.push('Check broadcast links and their event source.');
   for (const fixture of d.fixtures ?? []) if (!text(fixture.id, 150) || !stages.has(fixture.stageId) || !text(fixture.label) || !sources.has(fixture.sourceUrl) || ['broadcastUrl','resultImageUrl','teamListImageUrl'].some(k => fixture[k] !== undefined && !external(fixture[k])) || fixture.startsAt !== null && (!Number.isFinite(Date.parse(fixture.startsAt)) || !/(Z|[+-]\d\d:\d\d)$/.test(fixture.startsAt))) errors.push('Check fixture identities, timezone and source.');
   for (const key of ['statistics','teamStatistics','fixtures','matchStandings']) if (new Set((d[key] ?? []).map(v => v.id)).size !== (d[key] ?? []).length) errors.push('Check duplicate statistics, fixture or scoreboard IDs.');
   for (const a of d.awards) if (!text(a.title) || !text(a.recipient) || !sources.has(a.sourceUrl)) errors.push('Awards need a named recipient and source.');

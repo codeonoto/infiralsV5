@@ -391,6 +391,7 @@ export interface BmsdCheckpoint {
 }
 
 export interface PubgmOfficialFeed {
+  competitionFeeds?: import("./competition").PublishedCompetition[];
   state: "connected" | "unavailable";
   checkedAt: string;
   message: string;

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 
 const slugs = { bgmi: 'bgmi', pubgm: 'pubg-mobile', ffmax: 'free-fire-max', pubg: 'pubg-pc', valorant: 'valorant', cs2: 'cs2', codm: 'call-of-duty-mobile' };
 const number = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
+const dataHash = value => createHash('sha256').update(JSON.stringify(value,(key,v)=>/^(logoSrc|logoVariants|bannerSrc|logoBackground|logoSource|image|imageSrc|imageVariants)$/.test(key)?undefined:v)).digest('hex');
 
 /** Read published source records only. This does not write to the existing Studio. */
 export function legacyCompetition(event, publication = null, now = new Date().toISOString()) {
@@ -57,12 +58,16 @@ export function syncLegacy(store, snapshot, now = new Date().toISOString()) {
     if (deleted.has(id)) continue;
     const publication = publications.get(id), hash = createHash('sha256').update(JSON.stringify([event, publication?.published ?? null])).digest('hex');
     const key = 'legacy:' + id, previous = store.db.prepare('SELECT value FROM meta WHERE key=?').get(key)?.value;
-    if (previous === hash) continue;
+    const dataKey='legacy-data:'+id, currentDataHash=dataHash([event,publication?.published??null]),previousDataHash=store.db.prepare('SELECT value FROM meta WHERE key=?').get(dataKey)?.value;
+    // Upgrade from the original full-document hash without treating an image edit as a score correction.
+    // With no prior data-only hash, retain the conservative original change check.
+    if(previous===hash||previousDataHash===currentDataHash){store.db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(dataKey,currentDataHash);store.db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,hash);continue;}
     try {
       const document = legacyCompetition(event, publication ? { document: publication.published, at: publication.publishedAt } : null, now), old = store.record(id);
       if (!old) { store.write(document, { actor: 'legacy-sync', revision: 0, automated: true, verifiedAdapter: true, now }); imported++; }
       else if (previous) { store.propose(document, 'The original Studio publication changed. Reconcile it before resuming source updates.', now); if (!old.locked) store.lock(id, old.revision, true, 'legacy-sync:publication-changed'); held++; }
       store.db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,hash);
+      store.db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(dataKey,currentDataHash);
     } catch { store.log('legacy-held', `${id}: existing event could not be mirrored. Review its source schema.`, now); held++; }
   }
   return { imported, held };

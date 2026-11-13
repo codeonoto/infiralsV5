@@ -34,7 +34,8 @@ export function feedCheckpointForDisplay(feed:PubgmOfficialFeed,now=Date.now()) 
 export function unavailableStageSnapshot(feed:PubgmOfficialFeed|undefined,at:string):PubgmOfficialFeed {
   const stages=feedEntries(feed).filter(entry=>entry.stageFeed&&visibleFeedEventId(entry,Date.parse(at)));
   const unavailable=(entry:PubgmOfficialFeed):PubgmOfficialFeed=>({...entry,state:"unavailable",checkedAt:at,liveMatch:undefined,otherLiveFeeds:undefined,otherStageFeeds:undefined,message:"Live match status could not be verified."});
-  return stages.length?{...unavailable(stages[0]),otherStageFeeds:stages.slice(1).map(unavailable)}:{state:"unavailable",checkedAt:at,lastImportedAt:feed?.lastImportedAt,message:"Live match status could not be verified."};
+  const competitionFeeds=(feed?.competitionFeeds??[]).map(r=>({...r,published:{...r.published,liveUntil:null,lifecycle:{...r.published.lifecycle,matchLive:false}}}));
+  return stages.length?{...unavailable(stages[0]),competitionFeeds,otherStageFeeds:stages.slice(1).map(unavailable)}:{state:"unavailable",checkedAt:at,competitionFeeds,lastImportedAt:feed?.lastImportedAt,message:"Live match status could not be verified."};
 }
 
 /** Event dates, published scores and a playing broadcast do not prove a match is live. */

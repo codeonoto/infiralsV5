@@ -50,3 +50,12 @@ test('real API preserves optimistic revisions and rejects malformed game data',a
     assert.equal((await post({action:'resume',id:record.id,revision:s.record(record.id).revision})).status,200);assert.equal(s.record(record.id).managed,true);
   }finally{s.close();}
 });
+test('image-only API saves preserve automation, optimistic revisions and game permissions',async()=>{
+  const s=setup();try{
+    const record=s.record(s.eventIndex('pubg')[0].id),other=s.record(s.eventIndex('valorant')[0].id);
+    assert.equal((await post({action:'media',id:other.id,revision:other.revision,media:{logoSrc:'/new.webp'}})).status,403);
+    assert.equal((await post({action:'media',id:record.id,revision:0,media:{logoSrc:'/new.webp'}})).status,409);
+    assert.equal((await post({action:'media',id:record.id,revision:record.revision,media:{logoSrc:'/new.webp'}})).status,200);
+    assert.equal(s.record(record.id).managed,true);assert.equal(s.record(record.id).draft.media.logoSrc,'/new.webp');
+  }finally{s.close();}
+});

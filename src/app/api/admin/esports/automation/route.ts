@@ -71,12 +71,13 @@ export async function POST(request: Request) {
       if (body.action === "source-check") store.requestCheck(body.sourceId);
       return reply({ ok: true });
     });
-    if (!["save", "publish", "unpublish", "lock", "resume", "restore", "accept-proposal", "link-duplicate"].includes(body.action) || !Number.isInteger(body.revision) || body.revision < 0 || typeof body.id !== "string") return reply({ error: "Choose a saved event and a valid action." }, 400);
+    if (!["save", "publish", "unpublish", "lock", "resume", "restore", "accept-proposal", "link-duplicate", "media"].includes(body.action) || !Number.isInteger(body.revision) || body.revision < 0 || typeof body.id !== "string") return reply({ error: "Choose a saved event and a valid action." }, 400);
     return await withAutomationStore(store => {
       const existing = store.record(body.id), document = body.document as Competition;
       const game = existing?.game ?? document?.game;
       if (!canManageGame({ role: access.role, game_ids: access.gameIds }, game)) return reply({ error: "You cannot manage this game." }, 403);
       if (body.action === "unpublish") return reply({ record: store.unpublish(body.id, body.revision, access.actor) });
+      if(body.action==='media')return reply({record:store.updateMedia(body.id,body.revision,body.media,access.actor)});
       if (body.action === "resume") return reply({ record: store.resume(body.id, body.revision, access.actor) });
       if (body.action === "restore") return reply({ record: store.restore(body.id, body.historyId, body.revision, access.actor) });
       if (body.action === "accept-proposal") return reply({ record: store.acceptProposal(body.id, body.proposalId, body.revision, access.actor) });

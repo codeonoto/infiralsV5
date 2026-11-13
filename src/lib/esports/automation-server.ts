@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import type { AutomationStore } from "./automation-store.mjs";
 import type { PublishedCompetition } from "./competition";
+import type { GameId } from "./types";
 
 export async function withAutomationStore<T>(read: (store: AutomationStore) => T): Promise<T> {
   const { AutomationStore } = await import("./automation-store.mjs");
@@ -15,7 +16,7 @@ export const publishedCompetitions = cache(async (): Promise<PublishedCompetitio
   const records = await withAutomationStore(store => store.published(true)) as PublishedCompetition[];
   if (!records.some(r => r.published.legacyId)) return records;
   const deleted = (await (await import("./studio-server")).publicStudioSnapshot()).deleted;
-  return records.filter(r => !r.published.legacyId || !deleted.includes(r.published.legacyId));
+  return manualMedia(records.filter(r => !r.published.legacyId || !deleted.includes(r.published.legacyId)));
 });
 
 export const publishedCompetition = cache(async (id: string, game: string): Promise<PublishedCompetition | null> => {
@@ -23,4 +24,23 @@ export const publishedCompetition = cache(async (id: string, game: string): Prom
   const record = await withAutomationStore(store => store.publishedRecord(id, game)) as PublishedCompetition | null;
   if (record?.published.legacyId && (await (await import("./studio-server")).publicStudioSnapshot()).deleted.includes(record.published.legacyId)) return null;
   return record;
+});
+
+async function manualMedia(records:PublishedCompetition[]):Promise<PublishedCompetition[]>{
+  if(!records.some(r=>r.published.legacyId))return records;
+  const snapshot=await(await import('./studio-server')).publicStudioSnapshot();
+  return records.filter(r=>!snapshot.deleted.includes(r.id)).map(r=>{
+    const base=snapshot.published.find(p=>p.id===r.id)?.published.event??snapshot.catalog.find(e=>e.id===r.id);
+    if(!base)return r;
+    return {...r,published:{...r.published,media:{logoSrc:base.logoSrc,logoVariants:base.logoVariants,bannerSrc:base.bannerSrc,teamLogos:Object.fromEntries((base.archive?.teams??[]).filter(t=>t.logoSrc).map(t=>[t.id,t.logoSrc!])),...r.published.media}}};
+  });
+}
+export const competitionLiveState=cache(async(game:GameId)=>{
+  if(process.env.ESPORTS_AUTOMATION_ENABLED!=='true')return {feeds:[] as PublishedCompetition[],managedIds:[] as string[],publication:''};
+  const state=await withAutomationStore(store=>({feeds:store.publishedFeeds(game) as PublishedCompetition[],records:store.published(true).filter(r=>r.game===game),publication:store.publicationSignature(game)}));
+  const feeds=await manualMedia(state.feeds);
+  return {feeds,managedIds:state.records.map(r=>r.id),publication:state.publication};
+});
+export const competitionRecordWithMedia=cache(async(id:string,game:string)=>{
+  const record=await publishedCompetition(id,game);return record?(await manualMedia([record]))[0]??null:null;
 });

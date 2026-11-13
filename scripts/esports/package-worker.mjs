@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 // An explicit allowlist keeps private configuration, local databases and unrelated tools out.
 const files = [
   'scripts/esports/automation-worker.mjs', 'scripts/esports/source-worker.mjs',
-  ...['automation-model','automation-store','automation-legacy','source-adapters','source-data','studio-repository','studio-permissions','public-snapshot-cache'].map(n => `src/lib/esports/${n}.mjs`),
+  ...['automation-model','automation-store','automation-legacy','automation-lifecycle','source-adapters','source-data','studio-repository','studio-permissions','public-snapshot-cache'].map(n => `src/lib/esports/${n}.mjs`),
 ];
 const root = resolve('output/esports-worker'); mkdirSync(root,{recursive:true});
 const lock = JSON.parse(readFileSync('package-lock.json','utf8')), dependencies = {};

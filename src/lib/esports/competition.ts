@@ -3,7 +3,7 @@ import type { GameId } from "./types";
 export type CompetitionFormat = "battle-royale" | "tactical" | "codm";
 export type CompetitionSource = { url: string; label: string; checkedAt: string };
 export type CompetitionEvidence = { field: string; quote: string; sourceUrl: string };
-export type CompetitionTeam = { id: string; name: string; sourceIds?: Record<string,string>; roster: { id: string; name: string; role: string }[] };
+export type CompetitionTeam = { id: string; name: string; sourceIds?: Record<string,string>; roster: { id: string; name: string; role: string; sourceIds?:Record<string,string> }[] };
 export type CompetitionStage = { id: string; name: string; format: string; rules: string[] };
 export type CompetitionSeries = {
   id: string; stageId: string; teamIds: [string | null, string | null]; startsAt: string | null;
@@ -21,13 +21,16 @@ export type Competition = {
   organizer: string | null; venue: string | null; prizePool: string | null;
   sources: CompetitionSource[]; evidence: CompetitionEvidence[];
   teams: CompetitionTeam[]; stages: CompetitionStage[]; series: CompetitionSeries[];
-  brMatches: { id: string; stageId: string; startsAt: string | null; map: string; expectedTeams?: number; sourceIds?: Record<string,string>; sourceUrl: string; results: { teamId: string; placement: number; eliminations: number; points: number | null }[] }[];
+  brMatches: { id: string; stageId: string; startsAt: string | null; map: string; number?:number; expectedTeams?: number; sourceIds?: Record<string,string>; sourceUrl: string; results: { teamId: string; placement: number; eliminations: number; points: number | null }[] }[];
   standings: { stageId: string; throughMatch: number | null; sourceUrl: string; rows: { teamId: string; rank: number; played: number | null; points: number; wins: number | null; eliminations: number | null }[] }[];
   fixtures?: { id: string; stageId: string; startsAt: string | null; label: string; sourceUrl: string; broadcastUrl?: string; resultImageUrl?: string; teamListImageUrl?: string }[];
   statistics?: { id: string; teamId: string; playerId: string; stageId: string; matchId: string | null; sourceUrl: string; metrics: Record<string, number | null> }[];
   matchStandings?: { id: string; stageId: string; map: string; sourceUrl: string; rows: { teamId: string; scoreboardRank: number; placementPoints: number; eliminations: number; points: number }[] }[];
   teamStatistics?: { id: string; teamId: string; stageId: string; sourceUrl: string; metrics: Record<string, number | null> }[];
   liveUntil?: string | null;
+  lifecycle?: { sourceState?: "upcoming"|"ongoing"|"completed"|"cancelled"; sourceUrl?: string; observedAt?: string; stageId?: string|null; phase?: "upcoming"|"ongoing"|"completed"|"cancelled"|"schedule-ended"; feedVisible?: boolean; matchLive?: boolean; closureReason?: string|null };
+  broadcasts?: { id:string; url:string; title:string; sourceUrl:string; stageId?:string|null; startsAt?:string|null; kind:"channel"|"live"|"recording" }[];
+  media?: { logoSrc?:string; bannerSrc?:string; logoVariants?:{light:string;dark:string}; teamLogos?:Record<string,string> };
   awards: { title: string; recipient: string; sourceUrl: string }[];
   coverage: "calendar" | "partial" | "complete"; missing: string[];
 };
@@ -35,7 +38,7 @@ export type CompetitionRecord = { id: string; game: GameId; revision: number; dr
 export type CompetitionHistory = { id: number; at: string; actor: string; action: string };
 export type CompetitionProposal = { id: number; at: string; reason: string; document?: Competition };
 export type PublishedCompetition = { id: string; game: GameId; published: Competition; checkedAt: string; publishedAt: string };
-export type AutomationConfig = { enabled: boolean; games: GameId[]; slots: string[]; year: number; autoPublishCalendar: boolean; autoPublishResults: boolean; maxSearch: number; maxFetch: number; maxModel: number; maxDirect: number; maxUSD: number; minimumStableSeconds: number };
+export type AutomationConfig = { enabled: boolean; games: GameId[]; slots: string[]; year: number; autoPublishCalendar: boolean; autoPublishResults: boolean; automaticMode?:boolean; maxSearch: number; maxFetch: number; maxModel: number; maxDirect: number; maxUSD: number; minimumStableSeconds: number };
 export type AutomationSource = { id: string; eventId: string | null; game: GameId; url: string; adapter: string; context: Record<string, unknown>; enabled: boolean; autoPublish: boolean; pollMinutes: number; nextCheck: string; lastChecked: string | null; state: string; error: string | null };
 export type AutomationSnapshot = {
   config: AutomationConfig; records: CompetitionRecord[];

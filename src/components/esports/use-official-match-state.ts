@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { GameId, PubgmOfficialFeed } from "@/lib/esports/types";
 import { feedEntries,liveEvidenceMaxAge,unavailableStageSnapshot,verifiedLiveEventId,visibleFeedEventId } from "@/lib/esports/live-status";
+import {competitionLifecycle} from '@/lib/esports/automation-lifecycle.mjs';
+import type {Competition} from '@/lib/esports/competition';
 
 export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   const router=useRouter();
@@ -12,7 +14,6 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   const [feed,setFeed]=useState(initial);
   const [now,setNow]=useState(()=>initial?.checkedAt?Date.parse(initial.checkedAt):0);
   useEffect(()=>{
-    if(!["bgmi","pubgm","ffmax"].includes(game))return;
     let current:AbortController|undefined;
     async function refresh(){
       if(document.hidden||current)return;
@@ -38,6 +39,9 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   },[game,router]);
   useEffect(()=>{
     const expiries=feedEntries(feed).flatMap(f=>{const m=f.liveMatch;if(!m)return [];const expiry=m.source==="INFIRALS Esports Studio"?Date.parse(m.expiresAt??""):Date.parse(m.observedAt)+liveEvidenceMaxAge;return expiry>Date.now()?[expiry]:[];});
+    for(const r of feed?.competitionFeeds??[]){const expiry=Date.parse(r.published.liveUntil??'');if(expiry>Date.now())expiries.push(expiry);}
+    // Refresh the clock even when the endpoint is unavailable so event windows and LIVE leases expire.
+    expiries.push(Date.now()+60000);
     if(!expiries.length)return;
     const expires=Math.min(...expiries);
     const delay=Math.max(0,expires-Date.now()+1);
@@ -48,5 +52,6 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   const liveEventIds=liveFeeds.map(f=>f.liveMatch!.eventId);
   const visibleFeeds=feedEntries(feed).filter(f=>visibleFeedEventId(f,now));
   const visibleEventIds=visibleFeeds.map(f=>visibleFeedEventId(f,now)!);
-  return {feed,liveFeeds,liveEventIds,liveEventId:liveEventIds[0],visibleFeeds,visibleEventIds};
+  const competitionFeeds=(feed?.competitionFeeds??[]).map(r=>({...r,published:{...r.published,lifecycle:{...r.published.lifecycle,...competitionLifecycle(r.published,new Date(now).toISOString())} as Competition['lifecycle']}})).filter(r=>r.published.lifecycle?.feedVisible);
+  return {feed,now,liveFeeds,liveEventIds,liveEventId:liveEventIds[0],visibleFeeds,visibleEventIds,competitionFeeds};
 }

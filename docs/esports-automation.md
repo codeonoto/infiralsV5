@@ -2,7 +2,15 @@
 
 Yeh INFIRALS website ke `/esports` pages aur existing Esports Studio ke liye hai. SocialMediaAutomation project alag hai aur usmein changes nahi kiye gaye.
 
-## Live activation — 13 November 2026
+## Automatic mode follow-up — 13 November 2026
+
+Owner requested automatic non-image work. The follow-up connects the canonical source records to all seven public live feeds, adds source-backed event lifecycle/closure, stable automatic corrections with retained history, broadcast links, and separate manual artwork uploads. Date-only schedules open an event feed; only fresh explicit match evidence can show a LIVE badge. Source-confirmed completion closes the feed immediately; an expired schedule closes an unconfirmed feed without inventing final results. Failed polls retain last verified scores and clear LIVE claims.
+
+The original Studio remains read-only to workers. Its image-only edits no longer pause automation. Manual images can also be uploaded from Automation → event → Manual images; this changes only artwork and leaves automated publishing enabled. Explicit data edits and locks remain protected. Native BGMI imports include source-ranked cumulative tables, roster IDs and explicit per-match player eliminations; no default-zero damage/statistics are inferred. AI enrichment in automatic mode is limited to event-scoped scalar facts and source-listed broadcasts. It cannot change score participants, stages or numeric results.
+
+Activation target: automaticMode=true, autoPublishCalendar=true, autoPublishResults=true, with enabled per-source result publishing. Daily ceiling stays **$0.25 estimated**, not a fixed charge. Invalid/ambiguous/blocked or image-only numerical source data stays pending and retries; complete 2026 coverage is not claimed. Deployment verification is recorded after activation.
+
+## Initial live activation — 13 November 2026
 
 Owner ki explicit deployment approval ke baad production release `60466914524f9a4b68b40099915e04d84ad4d9b5` Oracle green slot par deploy hui. Release production `70ebcc15` se isolated checkout mein bani; unrelated local homepage/navbar/WIP changes include nahi hue.
 
@@ -51,9 +59,9 @@ BR finishing placement, cumulative rank and per-match points-table rank are sepa
 
 The Automation desk provides schedule/game selection, daily limits, recorded calls/tokens and estimated cost, source status/errors, manual checks, per-source intervals/context/publishing, event metadata, format-specific previews, advanced data editing, protected drafts, editor locks, proposal review, revision restore and duplicate linking.
 
-Auto-publication needs global result publishing **and** the individual source's publishing switch, two unchanged observations separated by the configured stability window (default 600 seconds), valid game-specific results, no unresolved decisions and no published-result correction. Changed published scores wait for review. AI detail extractions always wait for review. Saving manually protects the draft; **Resume automation** explicitly returns control to readers. Unpublishing also locks the event.
+Auto-publication needs global result publishing **and** the individual source's publishing switch, two unchanged observations separated by the configured stability window (default 600 seconds), valid game-specific results and an enabled publication mode. In review mode, changed published scores and AI details wait for review. In automatic mode, stable validated corrections and event-scoped metadata publish automatically; invalid/ambiguous source data stays held. Saving manually protects the draft; **Resume automation** explicitly returns control to readers. Unpublishing also locks the event.
 
-Existing Studio PostgreSQL data is read only. Catalog/published records are mirrored with stable legacy IDs, rosters, archived BR scores and player stats. Existing publications changing upstream create proposals and locks. Upstream deletion unpublishes/locks the mirror and remains hidden on public routes. The first canonical publication of a legacy event requires review; the admin explains that it will become that event's public page. Original Studio data is retained. Reconcile duplicate source stages/scorecards before that migration. Later legacy auto-publication additionally requires a successful original-Studio sync within 30 minutes.
+Existing Studio PostgreSQL data is read only. Catalog/published records are mirrored with stable legacy IDs, rosters, archived BR scores and player stats. Existing non-image publications changing upstream create proposals and locks; image-only edits stay separate. Upstream deletion unpublishes/locks the mirror and remains hidden on public routes. In review mode, the first canonical publication of a legacy event requires review; automatic mode permits validated stable adapter publication after a recent original-Studio sync. The admin explains that it will become that event's public page. Original Studio data is retained. Reconcile duplicate source stages/scorecards before that migration. Later legacy auto-publication additionally requires a successful original-Studio sync within 30 minutes.
 
 Known BGMI slugs, official PUBG Mobile event IDs and FFWS naming aliases link to existing event IDs. Other ambiguous identities remain held. Linking an unpublished duplicate transfers source registrations with publishing off, keeps the old draft/history and hides it from the active list. Restoring its pre-link revision can recover the draft.
 
@@ -65,7 +73,7 @@ Node **24.5+** with builtin `node:sqlite` is required. Website processes and wor
 
 Local default: `.local/esports-automation.sqlite`. Oracle target: `/srv/infirals/shared/esports-automation/state.sqlite`. The containing directory is writable by the website/worker user and outside releases. Database files, WAL/SHM, backups, downloaded source fixtures and private configuration are ignored by Git.
 
-Initial daily ceilings: 100 searches, 200 AI page fetches, 200 model calls, 1000 direct source reads, $5 estimated. Budget day is UTC, resetting at 05:30 IST. Model usage comes from provider response tokens. Conservative estimates use Flash peak rates; provider billing may be lower/different. Timeouts retain uncertain paid reservations. Direct source reads have no model fee but count toward the read limit. Shared provider-account spending from other projects is outside this ledger.
+Daily defaults: 30 searches, 60 AI page fetches, 60 model calls, 5000 direct source reads, $0.25 estimated. Budget day is UTC, resetting at 05:30 IST. Model usage comes from provider response tokens. Conservative estimates use Flash peak rates; provider billing may be lower/different. Timeouts retain uncertain paid reservations. Direct source reads have no model fee but count toward the read limit. Shared provider-account spending from other projects is outside this ledger.
 
 Pricing verified against [DeepSeek models/pricing](https://api-docs.deepseek.com/quick_start/pricing/) and [Search/Fetch documentation](https://api-docs.deepseek.com/guides/search/) on 13 November 2026. Review rates when the provider changes them. Hosts are spaced and HTTP 403/429 triggers a one-hour cooldown; blocked pages are not bypassed.
 
@@ -88,7 +96,7 @@ The backup command uses SQLite's online backup API. Never copy only the main dat
 
 The activation above was explicitly approved by the owner. The general `AGENTS.md` hold still applies to future deployments; this approval covered this esports release and scheduled checks.
 
-The existing Oracle site uses blue/green releases. A worker cannot assume `/srv/infirals/current` or depend on source scripts being present in Next's standalone bundle. `scripts/esports/package-worker.mjs` creates an explicit ten-module worker package under `output/esports-worker` with pinned runtime dependencies and source hashes. No config, keys or database are included. Generate its isolated lockfile and test it before transfer:
+The existing Oracle site uses blue/green releases. A worker cannot assume `/srv/infirals/current` or depend on source scripts being present in Next's standalone bundle. `scripts/esports/package-worker.mjs` creates an explicit eleven-module worker package under `output/esports-worker` with pinned runtime dependencies and source hashes. No config, keys or database are included. Generate its isolated lockfile and test it before transfer:
 
 ```powershell
 node scripts/esports/package-worker.mjs

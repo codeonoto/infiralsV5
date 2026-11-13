@@ -1,5 +1,6 @@
 import { allowedSource } from '../../src/lib/esports/automation-model.mjs';
-import { inventoryAdapters, resultAdapters, pubgRelatedSources } from '../../src/lib/esports/source-adapters.mjs';
+import { inventoryAdapters, resultAdapters, pubgRelatedSources,esportsamazeRelatedSources } from '../../src/lib/esports/source-adapters.mjs';
+import {competitionLifecycle} from '../../src/lib/esports/automation-lifecycle.mjs';
 
 export const sourceSeeds = [
   { game: 'pubg', url: 'https://pubgesports.com/en/tournament?YEAR=2026&REGION_TYPE=ALL&SIZE=100', adapter: 'inventory-pubg' },
@@ -96,8 +97,11 @@ export async function processSource(store, job, { request = fetch, collector = n
     if (old.locked) return { state: 'locked' };
     if (!collector) throw Error('The AI source reader needs the worker API key.');
     const proposal = await collector.enrich(old.draft, job.url, now);
-    store.propose(proposal, 'AI extracted source-backed details. Review the evidence before accepting.', now);
-    return { state: 'review', events: 1 };
+    if(!store.config().automaticMode){store.propose(proposal, 'AI extracted source-backed details. Review the evidence before accepting.', now);return { state: 'review', events: 1 };}
+    proposal.lifecycle={...proposal.lifecycle,...competitionLifecycle(proposal,now)};
+    const stable=store.stableSource(job,proposal,now),publish=stable&&job.autoPublish&&store.config().autoPublishResults;
+    const record=store.write(proposal,{actor:'deepseek-details',revision:old.revision,automated:true,verifiedAdapter:true,publish,sourceLease:job,now,reason:stable?null:'Waiting for stable source details.'});
+    return {state:!record.managed?'review':publish?'published':'stabilizing',events:1};
   }
   const html = ['pubgm', 'inventory-pubgm'].includes(job.adapter) ? await readPubgm(store, job, request) : await readSource(store, job, request);
   if (job.adapter.startsWith('inventory-')) {
@@ -107,7 +111,18 @@ export async function processSource(store, job, { request = fetch, collector = n
       const old = eventMatch(store, entry.document, entry.sources);
       if (old) { entry.document.id = old.id; if (old.draft.legacyId) entry.document.legacyId = old.draft.legacyId; }
       // An inventory refresh cannot replace detailed event data or a manual date correction.
-      const record = old && (old.draft.coverage !== 'calendar' || old.locked || !old.managed) ? old : store.write(entry.document, { actor: 'source-inventory', revision: old?.revision ?? 0, automated: true, publish: store.config().autoPublishCalendar && !entry.document.legacyId, now, sourceLease: job, reason: 'Source-backed event inventory; result coverage is separate.' });
+      let document=entry.document;
+      if(old?.draft.coverage!=='calendar'&&old){
+        document=structuredClone(old.draft);
+        if(entry.document.lifecycle?.sourceState){document.lifecycle=entry.document.lifecycle;document.status=entry.document.status;}
+        document.sources=[...document.sources.filter(s=>s.url!==job.url),...entry.document.sources];
+        document.evidence=[...document.evidence.filter(e=>e.sourceUrl!==job.url),...entry.document.evidence];
+      }
+      document.lifecycle={...document.lifecycle,...competitionLifecycle(document,now)};
+      // Inventory status may close a feed, but cannot publish an unreviewed detailed result body.
+      const publish=store.config().autoPublishCalendar&&document.coverage==='calendar'&&!document.legacyId;
+      const record = old && (old.locked || !old.managed) ? old : store.write(document, { actor: 'source-inventory', revision: old?.revision ?? 0, automated: true,verifiedAdapter:document.coverage!=='calendar', publish, now, sourceLease: job, reason: 'Source-backed event inventory; result coverage is separate.' });
+      if(store.config().automaticMode&&store.config().autoPublishResults&&entry.document.lifecycle?.sourceState)store.publishEventState(record.id,record.revision,entry.document,job,now);
       for (const descriptor of entry.sources) store.registerSource({ ...descriptor, game: entry.document.game, eventId: record.id, pollMinutes: pollInterval(record.draft, now) }, now);
       added++;
     }
@@ -116,16 +131,27 @@ export async function processSource(store, job, { request = fetch, collector = n
   const old = store.record(job.eventId); if (!old) throw Error('The source event no longer exists.');
   if (old.locked) return { state: 'locked' };
   const adapter = resultAdapters[job.adapter]; if (!adapter) throw Error('Result adapter is not installed for this source.');
-  const document = await adapter(html, old.draft, job.url, job.context, now);
+  let document = await adapter(html, old.draft, job.url, job.context, now);
+  // Supplement structured results with explicitly evidenced scalar details/broadcasts.
+  // A failed optional AI read never blocks the free, validated result adapter.
+  const extraKey='details-at:'+job.eventId,lastExtra=store.db.prepare('SELECT value FROM meta WHERE key=?').get(extraKey)?.value;
+  if(collector&&store.config().automaticMode&&!document.broadcasts?.length&&competitionLifecycle(document,now).phase==='ongoing'&&(!lastExtra||Date.parse(now)-Date.parse(lastExtra)>86400000)){
+    store.db.prepare('INSERT INTO meta VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(extraKey,now);
+    try{document=await collector.enrich(document,job.url,now);}catch{store.log('details-pending',`${document.id}: optional event details or broadcasts remain pending; structured result collection continues.`,now);}
+  }
   if (job.adapter === 'pubg') for (const descriptor of pubgRelatedSources(html, job.url)) store.registerSource({ ...descriptor, game: job.game, eventId: job.eventId, pollMinutes: pollInterval(document, now) }, now);
+  if(job.adapter==='esportsamaze')for(const descriptor of esportsamazeRelatedSources(html,job.url,job.context))store.registerSource({...descriptor,game:job.game,eventId:job.eventId,pollMinutes:pollInterval(document,now)},now);
+  document.lifecycle={...document.lifecycle,...competitionLifecycle(document,now)};
   const stable = store.stableSource(job, document, now), correction = resultCorrection(old.published, document);
   const unresolved = document.series.some(m => m.status === 'reported');
   const legacySync = store.db.prepare("SELECT value FROM meta WHERE key='legacy-sync-at'").get()?.value;
-  const legacyReady = !document.legacyId || old.published && legacySync && Date.parse(now) - Date.parse(legacySync) < 30 * 60000;
-  const publish = Boolean(store.config().autoPublishResults && job.autoPublish && stable && !correction && !unresolved && legacyReady);
-  const reason = correction ? 'Published results changed at the source. Review the correction before publishing.' : unresolved ? 'A source decision or series format needs review.' : !legacyReady ? 'The existing detailed event needs reviewed publication and a recent Studio sync.' : !stable ? 'Waiting for another unchanged source observation.' : null;
+  const automatic=store.config().automaticMode;
+  const legacyReady = !document.legacyId || (old.published||automatic) && legacySync && Date.parse(now) - Date.parse(legacySync) < 30 * 60000;
+  const publish = Boolean(store.config().autoPublishResults && job.autoPublish && stable && (!correction||automatic) && (!unresolved||automatic) && legacyReady);
+  const reason = publish ? unresolved?'Available source data updated automatically. Some formats or scorecards remain unconfirmed.':null : correction ? 'Published results changed at the source. Waiting for a stable confirmed correction.' : unresolved&&!automatic ? 'A source decision or series format needs review.' : !legacyReady ? 'Waiting for a recent original-Studio sync before updating this event.' : !stable ? 'Waiting for another unchanged source observation.' : null;
   const record = store.write(document, { actor: `adapter:${job.adapter}`, revision: old.revision, automated: true, verifiedAdapter: true, publish, now, sourceLease: job, reason });
-  return { state: correction || unresolved || !record.managed || !legacyReady ? 'review' : publish ? 'published' : stable ? 'ready' : 'stabilizing', events: 1 };
+  if(publish&&correction)store.log('source-correction',`${document.id}: a stable, validated source correction was published; the previous revision is retained.`,now);
+  return { state: publish?'published':!record.managed||!legacyReady||!automatic&&(correction||unresolved)?'review':stable?'ready':'stabilizing', events: 1 };
 }
 
 export async function runSources(store, { maxSources = 10, force = false, request = fetch, collector = null, onProgress = null, now = null } = {}) {

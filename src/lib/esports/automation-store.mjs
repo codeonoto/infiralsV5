@@ -3,9 +3,11 @@ import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { defaultAutomationConfig, validateAutomationConfig, validateCompetition, nextScan, gameProfiles, scanSlot, allowedSource, canonicalSource } from './automation-model.mjs';
+import {competitionLifecycle,competitionFeedDocument} from './automation-lifecycle.mjs';
 
 function contentHash(document) {
   const d = structuredClone(document); d.sources = d.sources.map(s => ({ ...s, checkedAt: '' })).sort((a,b)=>a.url.localeCompare(b.url)); d.liveUntil = null;
+  if(d.lifecycle)d.lifecycle.observedAt='';
   return createHash('sha256').update(JSON.stringify(d)).digest('hex');
 }
 
@@ -127,7 +129,21 @@ export class AutomationStore {
     });
   }
   resume(id, revision, actor) { return this.transaction(() => { const old = this.record(id); if (!old || old.revision !== revision) throw Error('CONFLICT'); this.db.prepare('UPDATE events SET locked=0,managed=1,revision=revision+1 WHERE id=?').run(id); this.log('resume', `${id}: automation resumed by ${actor}.`); return this.record(id); }); }
-  registerSource({ game, eventId = null, url, adapter, context = {}, pollMinutes = 180, autoPublish = false }, now = new Date().toISOString()) {
+  publishEventState(id,revision,incoming,job,now){return this.transaction(()=>{
+    const old=this.record(id);if(!old||old.revision!==revision)throw Error('CONFLICT');if(!old.published||old.locked||!old.managed||!incoming.lifecycle?.sourceState)return old;
+    if(!this.db.prepare("SELECT 1 FROM sources WHERE id=? AND lease=? AND state='running' AND lease_until>?").get(job.id,job.lease,now))throw Error('The source lease expired.');
+    const d=structuredClone(old.published),url=incoming.lifecycle.sourceUrl;
+    d.sources=[...d.sources.filter(s=>s.url!==url),...incoming.sources.filter(s=>s.url===url)];
+    d.lifecycle={...incoming.lifecycle};d.status=incoming.status;if(['completed','cancelled'].includes(d.status))d.liveUntil=null;
+    d.lifecycle={...d.lifecycle,...competitionLifecycle(d,now)};
+    const errors=validateCompetition(d);if(errors.length)throw Error(errors.join(' '));
+    const changed=contentHash(d)!==contentHash(old.published);
+    this.db.prepare('UPDATE events SET published=?,published_at=CASE WHEN ? THEN ? ELSE published_at END WHERE id=?').run(JSON.stringify(d),changed?1:0,now,id);
+    if(changed)this.db.prepare('INSERT INTO history(event_id,at,actor,action,document) VALUES(?,?,?,?,?)').run(id,now,'source-inventory','event-state',JSON.stringify(d));return this.record(id);
+  });}
+  updateMedia(id,revision,media,actor){return this.transaction(()=>{const old=this.record(id);if(!old||old.revision!==revision)throw Error('CONFLICT');const draft={...old.draft,media};const errors=validateCompetition(draft);if(errors.length)throw Error(errors.join(' '));const published=old.published?{...old.published,media}:null,now=new Date().toISOString();this.db.prepare('UPDATE events SET draft=?,published=?,published_at=CASE WHEN published IS NOT NULL THEN ? ELSE published_at END,revision=revision+1 WHERE id=?').run(JSON.stringify(draft),published?JSON.stringify(published):null,now,id);this.db.prepare('INSERT INTO history(event_id,at,actor,action,document) VALUES(?,?,?,?,?)').run(id,now,actor,'images',JSON.stringify(draft));return this.record(id);});}
+  registerSource({ game, eventId = null, url, adapter, context = {}, pollMinutes = 180, autoPublish = undefined }, now = new Date().toISOString()) {
+    autoPublish??=Boolean(this.config().automaticMode&&!adapter.startsWith('inventory-'));
     const adapterGames = { pubg: 'pubg', riot: 'valorant', blast: 'cs2', esportsamaze: 'bgmi', codm: 'codm', garena: 'ffmax', pubgm: 'pubgm', ai: game };
     if (!gameProfiles[game] || !allowedSource(url, game) || typeof adapter !== 'string' || adapterGames[adapter.replace(/^inventory-/, '')] !== game || !Number.isInteger(pollMinutes) || pollMinutes < 5 || pollMinutes > 10080 || typeof autoPublish !== 'boolean' || !context || Array.isArray(context) || typeof context !== 'object' || JSON.stringify(context).length > 20000) throw Error('Choose a registered source and supported adapter.');
     const canonical = canonicalSource(url), id = createHash('sha256').update(game + '|' + (eventId ?? '') + '|' + canonical).digest('hex').slice(0, 32);
@@ -156,6 +172,7 @@ export class AutomationStore {
   }
   stableSource(job, document, now = new Date().toISOString()) {
     const data = structuredClone(document); data.sources = data.sources.map(s => ({ ...s, checkedAt: '' })).sort((a,b)=>a.url.localeCompare(b.url)); data.liveUntil = null; data.evidence = [];
+    if(data.lifecycle)data.lifecycle.observedAt='';
     for (const key of ['series','brMatches','teams','stages','statistics','teamStatistics','matchStandings','fixtures']) if (Array.isArray(data[key])) data[key].sort((a,b)=>a.id.localeCompare(b.id));
     const hash = createHash('sha256').update(JSON.stringify(data)).digest('hex');
     const old = this.db.prepare('SELECT stability_hash,stable_since FROM sources WHERE id=? AND lease=? AND lease_until>?').get(job.id, job.lease, now); if (!old) throw Error('The source lease expired.');
@@ -223,12 +240,17 @@ export class AutomationStore {
   publishedRecord(id, game) {
     const row = this.db.prepare('SELECT id,game,published,published_at FROM events WHERE id=? AND game=? AND published IS NOT NULL').get(id, game);
     if (!row) return null;
-    const document = JSON.parse(row.published);
+    const document = JSON.parse(row.published);document.lifecycle={...document.lifecycle,...competitionLifecycle(document)};
     return { id: row.id, game: row.game, published: document, publishedAt: row.published_at, checkedAt: document.sources.map(s => s.checkedAt).sort().at(-1) ?? row.published_at };
   }
+  publishedFeeds(game,now=new Date().toISOString()){
+    return this.db.prepare("SELECT id,game,published,published_at FROM events WHERE game=? AND published IS NOT NULL AND json_extract(published,'$.supersededBy') IS NULL AND (json_extract(published,'$.status')='ongoing' OR json_extract(published,'$.endsOn')>=? OR json_extract(published,'$.endsOn') IS NULL)").all(game,new Date(Date.parse(now)-2*86400000).toISOString().slice(0,10)).flatMap(r=>{const d=JSON.parse(r.published);if(!competitionLifecycle(d,now).feedVisible)return [];return [{id:r.id,game:r.game,published:competitionFeedDocument(d,now),publishedAt:r.published_at,checkedAt:d.sources.map(s=>s.checkedAt).sort().at(-1)??r.published_at}];});
+  }
+  publicationSignature(game){return this.db.prepare('SELECT id,published_at FROM events WHERE game=? AND published IS NOT NULL ORDER BY id').all(game).map(r=>r.id+':'+r.published_at).join('|');}
   published(summaries = false) {
     return this.db.prepare(`SELECT id,game,${summaries ? "json_remove(published,'$.teams','$.series','$.brMatches','$.standings','$.statistics','$.teamStatistics','$.matchStandings','$.fixtures','$.stages','$.evidence')" : 'published'} published,published_at FROM events WHERE published IS NOT NULL ORDER BY published_at DESC`).all().map(r => {
       const document = JSON.parse(r.published);
+      document.lifecycle={...document.lifecycle,...competitionLifecycle(document)};
       return { id: r.id, game: r.game, published: document, publishedAt: r.published_at, checkedAt: document.sources.map(s => s.checkedAt).sort().at(-1) ?? r.published_at };
     });
   }

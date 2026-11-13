@@ -8,7 +8,7 @@ import { esportsGames } from "@/lib/esports/types";
 import { pageMetadata } from "@/lib/metadata";
 import { ongoingEventRecords,scheduledEventRecord } from "@/lib/esports/ongoing-events";
 import { eventDetailSection } from "@/lib/esports/live-status";
-import { publishedCompetition } from "@/lib/esports/automation-server";
+import { competitionRecordWithMedia as publishedCompetition } from "@/lib/esports/automation-server";
 import { CompetitionRecordView } from "@/components/esports/competition-record";
 import { EsportsWorkspaceShell } from "@/components/esports/esports-workspace-shell";
 import { studioPublicState } from "@/lib/esports/studio-server";
