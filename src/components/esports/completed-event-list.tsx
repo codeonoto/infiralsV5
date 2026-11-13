@@ -14,6 +14,9 @@ import { EventStatusBadge } from "./event-status-badge";
 import s from "./completed-event-list.module.css";
 import live from "./bgmi-live-feed.module.css";
 import { ScheduledEventCard } from "./scheduled-event-card";
+import type { PublishedCompetition } from "@/lib/esports/competition";
+import { competitionListingRecords } from "@/lib/esports/competition-listing";
+import { CompetitionEventCard } from "./competition-event-card";
 
 const formatDate = (value: string) => formatEsportsDate(new Date(`${value}T00:00:00Z`));
 
@@ -35,27 +38,30 @@ function EventTags({ event, centered = false, status }: { event: CompletedEsport
   return <div className={`${s.tags} ${centered ? s.centeredTags : ""}`} aria-label="Event tags"><EventStatusBadge status={status??event.status??"Completed"} badge={event.statusBadge}/>{event.listingTags?.map(tag=><span key={tag.kind+tag.label} data-tag={tag.kind}>{tag.kind === "tier" && <CrownIcon size={13} aria-hidden="true" />}{tag.label}</span>)}<EventCustomTags tags={event.customTags}/>{organizers.length>0&&<><i className={s.tagsDivider} aria-hidden="true" /><div className={s.organizerBox}><span>Organised by</span><strong>{organizers.join(" · ")}</strong></div></>}</div>;
 }
 
-export function ScheduledEventList({events,game,status}:{events:ScheduledEsportsEvent[];game:GameId;status:"Ongoing"|"Upcoming"}) {
+export function ScheduledEventList({events,game,status,competitions=[]}:{events:ScheduledEsportsEvent[];game:GameId;status:"Ongoing"|"Upcoming";competitions?:PublishedCompetition[]}) {
   const records=events.filter(event=>event.game===game&&event.status===status);
+  const automated=competitionListingRecords(competitions,game,status==="Ongoing"?"ongoing":"upcoming",records.map(e=>e.id)),count=records.length+automated.length;
   const id=status==="Ongoing"?"ongoing-events-title":"upcoming-events-title";
-  return <section className={s.archive} aria-labelledby={id}><header className={s.heading}><h2 id={id}>{status} events</h2><div className={s.archiveControls}><span>{records.length} events</span>{records.some(event=>event.prizeCurrency&&event.prizeCurrency!=="INR")&&<PrizeCurrencyToggle />}</div></header>{records.length?<div className={s.cards}>{records.map(event=><ScheduledEventCard key={event.id} event={event} />)}</div>:<div className={s.noRecords}>No {status.toLowerCase()} events are listed for this game yet.</div>}</section>;
+  return <section className={s.archive} aria-labelledby={id}><header className={s.heading}><h2 id={id}>{status} events</h2><div className={s.archiveControls}><span>{count} {count===1?"event":"events"}</span>{records.some(event=>event.prizeCurrency&&event.prizeCurrency!=="INR")&&<PrizeCurrencyToggle />}</div></header>{count?<div className={s.cards}>{records.map(event=><ScheduledEventCard key={event.id} event={event} />)}{automated.map(record=><CompetitionEventCard key={record.id} record={record}/>)}</div>:<div className={s.noRecords}>No {status.toLowerCase()} events are listed for this game yet.</div>}</section>;
 }
 
-export function CompletedEventList({ events, game, scheduledEvents = [], calendarPosition = "after", includePast = true }: { events: CompletedEsportsEvent[]; game: GameId; scheduledEvents?: ScheduledEsportsEvent[]; calendarPosition?: "before" | "after"; includePast?:boolean }) {
+export function CompletedEventList({ events, game, scheduledEvents = [], calendarPosition = "after", includePast = true, competitions = [] }: { events: CompletedEsportsEvent[]; game: GameId; scheduledEvents?: ScheduledEsportsEvent[]; calendarPosition?: "before" | "after"; includePast?:boolean; competitions?:PublishedCompetition[] }) {
   const {formatPrize,showInr}=usePrizeCurrency();
   const records = events.filter(event => event.game === game).sort((a,b) => b.endsOn.localeCompare(a.endsOn));
+  const automated=competitionListingRecords(competitions,game,"past",records.map(e=>e.id)),count=records.length+automated.length;
   const ongoing = scheduledEvents.filter(event=>event.game===game&&event.status==="Ongoing");
   const upcoming = scheduledEvents.filter(event=>event.game===game&&event.status==="Upcoming");
-  const calendarSection=(status:"Ongoing"|"Upcoming")=><ScheduledEventList events={scheduledEvents} game={game} status={status} />;
-  const past = <section className={s.archive} aria-labelledby="completed-events-title"><header className={s.heading}><h2 id="completed-events-title">Past events</h2><div className={s.archiveControls}><span>{records.length} {records.length === 1 ? "event" : "events"}</span>{records.some(event=>event.prizeCurrency && event.prizeCurrency!=="INR") && <PrizeCurrencyToggle />}</div></header>{records.length ? <div className={s.cards}>{records.map(event => <Link className={s.eventCard} key={event.id} href={esportsHref(event.game,`events/${event.slug}`)}>
+  const ongoingCount=ongoing.length+competitionListingRecords(competitions,game,"ongoing",ongoing.map(e=>e.id)).length,upcomingCount=upcoming.length+competitionListingRecords(competitions,game,"upcoming",upcoming.map(e=>e.id)).length;
+  const calendarSection=(status:"Ongoing"|"Upcoming")=><ScheduledEventList events={scheduledEvents} game={game} status={status} competitions={competitions} />;
+  const past = <section className={s.archive} aria-labelledby="completed-events-title"><header className={s.heading}><h2 id="completed-events-title">Past events</h2><div className={s.archiveControls}><span>{count} {count === 1 ? "event" : "events"}</span>{records.some(event=>event.prizeCurrency && event.prizeCurrency!=="INR") && <PrizeCurrencyToggle />}</div></header>{count ? <div className={s.cards}>{records.map(event => <Link className={s.eventCard} key={event.id} href={esportsHref(event.game,`events/${event.slug}`)}>
     <div className={s.banner} data-image-kind={event.bannerKind} style={{background:event.cardBannerBackground}}><EventLogo variants={event.cardBannerSrc||event.bannerSrc?undefined:event.logoVariants} src={event.cardBannerSrc||event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} width={1600} height={900} unoptimized /></div>
     <EventTags event={event} />
     <div className={s.cardHeading}><div><h3>{event.name}</h3><p>{event.datesLabel??`${formatDate(event.startsOn)} – ${formatDate(event.endsOn)}`}</p></div><ArrowUpRightIcon size={22} aria-hidden="true" /></div>
     <ol className={s.podium} aria-label="Top three teams">{eventPodiumRows(event).slice(0,3).map(({team,champion},index) => <li key={team.id} data-winner={index === 0 || undefined} data-smash-winner={champion||undefined}><span>{index === 0 ? <TrophyIcon size={18} aria-hidden="true" /> : `0${index+1}`}</span><span className={s.logo} style={{background:team.logoBackground}}><Image src={team.logoSrc} alt="" width={40} height={40} unoptimized /></span><span><small>{champion?"Smash winner":index === 0 ? "Winner" : index === 1 ? "Runner-up" : "Third place"}</small><strong>{team.team}</strong></span><b>{team.points}<small>pts</small></b>{champion&&<span className={live.smashWinner}>SMASH WINNER</span>}</li>)}</ol>
     <dl className={s.facts}><div><dt><MapPinIcon size={16} aria-hidden="true" />Venue</dt><dd>{event.checkpoint.venue}</dd></div><div><dt><UsersThreeIcon size={16} aria-hidden="true" />Finalists</dt><dd>{event.checkpoint.teams.length} teams</dd></div><div><dt><TrophyIcon size={16} aria-hidden="true" />Prize pool</dt><dd>{showInr && event.prizeCurrency && event.prizeCurrency!=="INR" ? formatPrize(event.prizePoolInr,event.prizeCurrency) : event.prizePool}</dd></div></dl>
     <span className={s.cardFooter}>View event<ArrowUpRightIcon size={17} aria-hidden="true" /></span>
-  </Link>)}</div> : <div className={s.noRecords}>No completed events have been added for this game yet.</div>}</section>;
-  return calendarPosition==="before" ? <>{ongoing.length>0&&calendarSection("Ongoing")}{upcoming.length>0&&<>{ongoing.length>0&&<hr className={live.sectionDivider} />}{calendarSection("Upcoming")}</>}{includePast&&<>{(ongoing.length>0||upcoming.length>0)&&<hr className={live.sectionDivider} />}{past}</>}</> : <>{past}{ongoing.length>0&&<><hr className={live.sectionDivider} />{calendarSection("Ongoing")}</>}{upcoming.length>0&&<><hr className={live.sectionDivider} />{calendarSection("Upcoming")}</>}</>;
+  </Link>)}{automated.map(record=><CompetitionEventCard key={record.id} record={record}/>)}</div> : <div className={s.noRecords}>No past events are listed for this game yet.</div>}</section>;
+  return calendarPosition==="before" ? <>{ongoingCount>0&&calendarSection("Ongoing")}{upcomingCount>0&&<>{ongoingCount>0&&<hr className={live.sectionDivider} />}{calendarSection("Upcoming")}</>}{includePast&&<>{(ongoingCount>0||upcomingCount>0)&&<hr className={live.sectionDivider} />}{past}</>}</> : <>{past}{ongoingCount>0&&<><hr className={live.sectionDivider} />{calendarSection("Ongoing")}</>}{upcomingCount>0&&<><hr className={live.sectionDivider} />{calendarSection("Upcoming")}</>}</>;
 }
 
 export function CompletedEventBanner({ event, status }: { event: CompletedEsportsEvent; status?:"Upcoming"|"Ongoing"|"Completed" }) {
