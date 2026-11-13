@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { publishedCompetitions } from "./automation-server";
 import {esportsRouteData} from "./page-projection";
 import type { GameId,EsportsView, PreviewData } from "./types";
 import { combineStudioFeeds } from "./studio-live-feed";
@@ -14,6 +15,7 @@ const loadEsportsPageData=cache(async (designPreview:boolean):Promise<{preview:b
     const ids=new Set(published.map(r=>r.id));
     const liveFeeds=Object.fromEntries(["bgmi","pubgm","ffmax"].map(game=>[game,combineStudioFeeds(published.filter(r=>r.event.game===game))]));
     return { preview: true, data: {
+      competitions: (await publishedCompetitions()).filter(r=>!completedEvents.some(e=>e.game===r.game&&e.name.toLowerCase()===r.published?.name.toLowerCase())&&!schedule.some(e=>e.game===r.game&&e.name.toLowerCase()===r.published?.name.toLowerCase())),
       rankings:(await publicStudioSnapshot()).rankings,
       standings:[],
       valorant: undefined,

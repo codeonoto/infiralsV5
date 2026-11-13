@@ -8,7 +8,7 @@ export function esportsShellData(data:PreviewData):PreviewData{
  };
 }
 export function esportsRouteData(data:PreviewData,game:GameId,view:EsportsView):PreviewData{
- return {...data,events:data.events.filter(e=>e.game===game),archive:[],standings:[],
+ return {...data,competitions:data.competitions?.filter(r=>r.game===game),events:data.events.filter(e=>e.game===game),archive:[],standings:[],
   completedEvents:data.completedEvents?.filter(e=>e.game===game).map(e=>({...e,archive:undefined,news:undefined,awards:[],honoraryAwards:[],teamAwards:[],checkpoint:{...e.checkpoint,teams:e.checkpoint.teams.map(t=>({...t,roster:undefined})),matches:[],pastDays:[],broadcasts:[],broadcastLinks:[],qualificationStages:[]}})),
   scheduledEvents:data.scheduledEvents?.filter(e=>e.game===game),
   rankings:view==='rankings'?data.rankings?.filter(b=>b.game===game):[],

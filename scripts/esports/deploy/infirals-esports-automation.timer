@@ -1,0 +1,11 @@
+[Unit]
+Description=Process queued esports checks every five minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=infirals-esports-automation.service
+
+[Install]
+WantedBy=timers.target

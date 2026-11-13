@@ -8,6 +8,9 @@ import { esportsGames } from "@/lib/esports/types";
 import { pageMetadata } from "@/lib/metadata";
 import { ongoingEventRecords,scheduledEventRecord } from "@/lib/esports/ongoing-events";
 import { eventDetailSection } from "@/lib/esports/live-status";
+import { publishedCompetition } from "@/lib/esports/automation-server";
+import { CompetitionRecordView } from "@/components/esports/competition-record";
+import { EsportsWorkspaceShell } from "@/components/esports/esports-workspace-shell";
 import { studioPublicState } from "@/lib/esports/studio-server";
 
 type Props = { params: Promise<{ game: string; segments?: string[] }>; searchParams: Promise<EsportsQuery> };
@@ -18,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const section=esportsRoute(route.segments);
   if(!game || !section)return {robots:{index:false,follow:false}};
   if(section.eventSlug) {
+    const competition=await publishedCompetition(section.eventSlug,game);
+    if(competition?.published)return {...pageMetadata(competition.published.name,"Event dates, source-backed results and coverage status.",esportsHref(game,`events/${competition.id}`)),robots:{index:false,follow:false}};
     const studio=(await studioPublicState()).find(r=>r.id===section.eventSlug&&r.event.game===game);
     const scheduled=studio?(studio.document.status==="completed"?undefined:studio.scheduled):(process.env.NODE_ENV==="development"||process.env.ESPORTS_STUDIO_ENABLED==="true")?await scheduledEventRecord(section.eventSlug,game):undefined;
     if(studio?.document.status==="completed")return {...pageMetadata(`${studio.event.name} · Completed event`,"Event results and standings.",esportsHref(game,`events/${studio.id}`)),robots:{index:false,follow:false}};
@@ -50,6 +55,12 @@ export default async function GameEsportsPage({ params, searchParams }: Props) {
   const canonical=esportsHref(game,segments.join("/"));
   if(`/esports/${route.game}${segments.length ? "/"+segments.join("/") : ""}` !== canonical || query.game !== undefined || query.canvas !== undefined)permanentRedirect(esportsHref(game,segments.join("/"),query));
   if(section.eventSlug){
+    const competition=await publishedCompetition(section.eventSlug,game);
+    if(competition?.published){
+      if(section.ongoing)permanentRedirect(esportsHref(game,`events/${competition.id}`,query));
+      const page=await esportsPageData({designPreview:true,game,view:"event"});
+      return <EsportsWorkspaceShell initialGame={game} data={page.data} fallbackView="event"><CompetitionRecordView event={competition.published} checkedAt={competition.checkedAt}/></EsportsWorkspaceShell>;
+    }
     if((await (await import("@/lib/esports/studio-server")).publicStudioSnapshot()).deleted.includes(section.eventSlug))notFound();
     const studio=(await studioPublicState()).find(r=>r.id===section.eventSlug&&r.event.game===game);
     if(studio?.document.status==="completed"&&section.ongoing)permanentRedirect(esportsHref(game,`events/${studio.id}`,query));

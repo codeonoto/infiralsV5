@@ -29,6 +29,10 @@ export function esportsSearchEntries(data:PreviewData):EsportsSearchEntry[]{
     if(!claim(event.game,event.id))continue;
     entries.push({kind:"event",label:event.name,detail:event.dates,keywords:`${gameKeywords(event.game)} ${event.id}`,href:esportsHref(event.game,eventDetailSection(event)),...eventLogoArtwork(event),tags:eventTags(event.game,event.status,[{kind:"tier",label:event.tier??"S-Tier"}])});
   }
+  for(const record of data.competitions??[]){
+    const event=record.published;if(!event||!claim(event.game,event.id))continue;
+      entries.push({kind:"event",label:event.name,detail:(event.startsOn??"2026 · Dates pending")+(event.endsOn?" to "+event.endsOn:""),keywords:`${gameKeywords(event.game)} ${event.id}`,href:esportsHref(event.game,`events/${event.id}`),...gameLogoArtwork(event.game),tags:eventTags(event.game,event.coverage==="calendar"?"Calendar":event.status)});
+  }
   if(data.bgmi&&!(data.completedEvents??[]).some(event=>event.game==="bgmi"&&(data.bgmi!.id===event.id||data.bgmi!.id.startsWith(`${event.id}-`)))&&!eventIds.has(`bgmi:${data.bgmi.id}`)){
     claim("bgmi",data.bgmi.id);
     entries.push({kind:"event",label:data.bgmi.event,detail:"BGMI · Live feed",keywords:`${gameKeywords("bgmi")} ${data.bgmi.fullName}`,href:esportsHref("bgmi"),...eventLogoArtwork({game:"bgmi",id:data.bgmi.id,logoSrc:data.bgmi.eventLogoSrc,logoVariants:data.bgmi.eventLogoVariants}),tags:eventTags("bgmi")});
