@@ -183,7 +183,7 @@ export class AutomationStore {
     return old.stability_hash === hash && Date.parse(now) - Date.parse(since) >= this.config().minimumStableSeconds * 1000;
   }
   finishSource(job, { state = 'checked', error = null, now = new Date().toISOString() } = {}) {
-    const failures = error ? job.failures + 1 : 0, delay = error ? Math.min(1440, job.pollMinutes * 2 ** Math.min(failures, 4)) : job.pollMinutes;
+    const failures = error ? job.failures + 1 : 0, delay = error ? Math.min(1440, job.pollMinutes * 2 ** Math.min(failures, 4)) : state==='stabilizing'?Math.min(job.pollMinutes,Math.max(5,Math.ceil(this.config().minimumStableSeconds/60))):job.pollMinutes;
     const next = new Date(Date.parse(now) + delay * 60000).toISOString();
     const result = this.db.prepare('UPDATE sources SET state=?,error=?,last_checked=?,next_check=?,lease=NULL,lease_until=NULL,manual_requested=0,failures=? WHERE id=? AND lease=? AND lease_until>?').run(state, error, now, next, failures, job.id, job.lease, now);
     if (!result.changes) throw Error('The source lease expired.');
