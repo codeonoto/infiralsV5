@@ -2,6 +2,18 @@
 
 Yeh INFIRALS website ke `/esports` pages aur existing Esports Studio ke liye hai. SocialMediaAutomation project alag hai aur usmein changes nahi kiye gaye.
 
+## Live activation — 13 November 2026
+
+Owner ki explicit deployment approval ke baad production release `60466914524f9a4b68b40099915e04d84ad4d9b5` Oracle green slot par deploy hui. Release production `70ebcc15` se isolated checkout mein bani; unrelated local homepage/navbar/WIP changes include nahi hue.
+
+Website health checks, production build, TypeScript, lint aur 63 focused esports tests passed. Existing PostgreSQL permission tests ke 2 checks bhi passed. Authenticated admin UI ke browser flow ka live write test nahi kiya: verification browser signed out tha; private admin route hidden thi aur automation API ne unauthenticated request ko `403` diya. Existing BGMS public page aur CS2 events page ne new release par `200` diya.
+
+166 event records persistent Oracle SQLite mein migrated hain. These include partial imports/calendar records; full 2026 coverage complete nahi hai. New automatic publications are off (`autoPublishCalendar=false`, `autoPublishResults=false`). Existing Studio data remains intact. Admin review ke baad publication available hai.
+
+`infirals-esports-automation.timer` enabled hai. First worker run successfully exited with code `0`; heartbeat `13 November 2026, 19:41:20 IST` verified. Discovery slots `07:00`, `17:00`, `23:00` IST hain; queue timer every five minutes aur per-source intervals active hain. Daily ceiling owner ke cost concern ke baad **$0.25 estimated**, searches `30`, AI fetches/model calls `60` each aur direct reads `1000` configured hain. Imported same-day usage estimate approximately `$0.1309` hai, including initial backfill; yeh fixed daily charge nahi hai. Same-day search count already lowered request quota se above tha, so new paid searches pause until the next UTC budget day; direct source checks completed successfully.
+
+Live entry: [Esports Studio](https://infirals.in/admin/esports) → choose game → Automation. Sign in with an existing authorized account first. Runtime key is private, worker package is root-owned, app/worker share the persistent database, and the original website deployment timer was resumed. Initial migration backup and pre-change production configuration backup were retained privately.
+
 ## Kahan dekhein
 
 - Local read-only report: `http://127.0.0.1:3014`, jab report server running ho.
@@ -72,9 +84,9 @@ node --conditions=react-server --import ./tests/register-typescript.mjs --test t
 
 The backup command uses SQLite's online backup API. Never copy only the main database file while a WAL writer is active. Backups default to `.local/esports/backups/`; `--db` and `--out` select explicit paths. Existing backup destinations are not overwritten.
 
-## Prepared deployment, not activated
+## Deployment setup
 
-Website and worker deployment remain on hold under `AGENTS.md`. No production config, service, timer or published data was changed in this implementation.
+The activation above was explicitly approved by the owner. The general `AGENTS.md` hold still applies to future deployments; this approval covered this esports release and scheduled checks.
 
 The existing Oracle site uses blue/green releases. A worker cannot assume `/srv/infirals/current` or depend on source scripts being present in Next's standalone bundle. `scripts/esports/package-worker.mjs` creates an explicit ten-module worker package under `output/esports-worker` with pinned runtime dependencies and source hashes. No config, keys or database are included. Generate its isolated lockfile and test it before transfer:
 
