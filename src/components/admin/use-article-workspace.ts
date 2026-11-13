@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {findSavedAuthor} from "@/lib/content/author-profile";
 

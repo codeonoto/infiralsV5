@@ -3,6 +3,21 @@ import {lstatSync,realpathSync} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
 
 export const shaPattern=/^[0-9a-f]{40}$/;
+export function minecraftBuildLifecycle({isActive,markResume,stop,start,hasResumeMarker,removeResumeMarker}) {
+  return {
+    pause() {
+      if(!isActive())return;
+      markResume();
+      stop();
+      if(isActive())throw Error('MINECRAFT_STOP_REQUIRED_BEFORE_BUILD');
+    },
+    resume() {
+      if(!hasResumeMarker())return;
+      start();
+      removeResumeMarker();
+    },
+  };
+}
 export function archiveExtractArgs(destination) {
   // GNU tar normally closes stdin at the archive's zero-block marker. Read the
   // complete Git stream, including its padding, before closing the pipe.
@@ -44,9 +59,12 @@ export function validateGitEntries(output) {
 }
 export function publicBuildConfig(config,sha) {
   if(!shaPattern.test(sha))throw Error('COMMIT_INVALID');
+  // These identifiers and switches are public page configuration. Runtime
+  // credentials remain excluded from the isolated prerender/build environment.
+  const publicAdvertisingNames=new Set(['ADSENSE_PUBLISHER_ID','ADSENSE_ARTICLE_SLOT','ADSENSE_SERVING_ENABLED','ADSENSE_CONSENT_READY']);
   const result={};
   for(const [key,value] of Object.entries(config)) {
-    if(!key.startsWith('NEXT_PUBLIC_'))throw Error('BUILD_CONFIG_CONTAINS_PRIVATE_NAME: '+key);
+    if(!key.startsWith('NEXT_PUBLIC_')&&!publicAdvertisingNames.has(key))throw Error('BUILD_CONFIG_CONTAINS_PRIVATE_NAME: '+key);
     if(typeof value!=='string')throw Error('BUILD_CONFIG_INVALID');
     result[key]=value;
   }
@@ -54,7 +72,7 @@ export function publicBuildConfig(config,sha) {
   return {...result,NODE_ENV:'production',NEXT_PUBLIC_HOSTING_PLATFORM:'oracle',INFIRALS_BUILD_WEBPACK:'yes',NEXT_TELEMETRY_DISABLED:'1',DEPLOYMENT_VERSION:sha};
 }
 export function buildCommandPlan(nodeExecutable) {
-  return [['npm',['ci','--include=dev','--no-audit','--no-fund']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
+  return [['npm',['ci','--include=dev','--no-audit','--no-fund']],[nodeExecutable,['scripts/hosting/apply-next-font-url-compat.mjs']],['npm',['run','lint']],['npm',['run','typecheck']],[nodeExecutable,['--conditions=react-server','--test','tests/profile-disk-storage.test.mjs']],['npm',['run','build','--','--webpack']]];
 }
 export function productionNextConfig(source,sha) {
   if(!shaPattern.test(sha))throw Error('COMMIT_INVALID');

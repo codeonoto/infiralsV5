@@ -5,12 +5,37 @@ import {spawn,spawnSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
-import {publicBuildConfig,buildCommandPlan,productionNextConfig,archiveExtractArgs,archivePipeline,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction} from '../scripts/hosting/oracle-deploy-lib.mjs';
+import {publicBuildConfig,buildCommandPlan,productionNextConfig,archiveExtractArgs,archivePipeline,validateConfig,validateGitEntries,validateSavedRelease,assertTrustedParents,upstreamText,releaseTransaction,minecraftBuildLifecycle} from '../scripts/hosting/oracle-deploy-lib.mjs';
 const sha='a'.repeat(40);
 const files=['package-lock.json','next.config.ts','tests/profile-disk-storage.test.mjs'];
 const entries=files.map(filename=>'100644 blob '+sha+'\t'+filename+'\0').join('');
 const target={repository:'git@github.com:codeonoto/infiralsV5.git',branch:'codex/oracle-production',origin:'https://infirals.in',root:'/srv/infirals',buildRoot:'/srv/infirals-build',slots:{blue:3100,green:3101}};
 const gnuTar=process.env.INFIRALS_TEST_GNU_TAR??(process.platform==='win32'?null:'tar');
+
+test('Minecraft resumes after a failed build and an intentionally stopped server stays stopped',()=>{
+  for(const initiallyActive of [true,false]) {
+    let active=initiallyActive,marker=false;
+    const events=[];
+    const lifecycle=minecraftBuildLifecycle({isActive:()=>active,markResume:()=>{marker=true;events.push('marker');},stop:()=>{active=false;events.push('stop');},start:()=>{active=true;events.push('start');},hasResumeMarker:()=>marker,removeResumeMarker:()=>{marker=false;events.push('remove');}});
+    assert.throws(()=>{try{lifecycle.pause();assert.equal(active,false);throw Error('BUILD_FAILED_FIXTURE');}finally{lifecycle.resume();}},/BUILD_FAILED_FIXTURE/);
+    assert.equal(active,initiallyActive);assert.equal(marker,false);
+    assert.deepEqual(events,initiallyActive?['marker','stop','start','remove']:[]);
+  }
+});
+
+test('a failed Minecraft start preserves the marker for systemd recovery',()=>{
+  let marker=true,fail=true;
+  const lifecycle=minecraftBuildLifecycle({isActive:()=>false,markResume:()=>{},stop:()=>{},start:()=>{if(fail)throw Error('START_FAILED_FIXTURE');},hasResumeMarker:()=>marker,removeResumeMarker:()=>{marker=false;}});
+  assert.throws(()=>lifecycle.resume(),/START_FAILED_FIXTURE/);assert.equal(marker,true);
+  fail=false;lifecycle.resume();assert.equal(marker,false);
+});
+
+test('only the named public advertising configuration can join public build flags',()=>{
+  const input={NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public-test-key',ADSENSE_PUBLISHER_ID:'ca-pub-7722122582852042',ADSENSE_ARTICLE_SLOT:'1234567890',ADSENSE_SERVING_ENABLED:'false',ADSENSE_CONSENT_READY:'true'};
+  const result=publicBuildConfig(input,sha);
+  for(const [name,value] of Object.entries(input))assert.equal(result[name],value);
+  for(const name of ['ADSENSE_PRIVATE_KEY','ARTICLE_DATABASE_URL','SUPABASE_SERVICE_ROLE_KEY'])assert.throws(()=>publicBuildConfig({...input,[name]:'private-fixture'},sha),/BUILD_CONFIG_CONTAINS_PRIVATE_NAME/);
+});
 
 test('actual Git archive is fully consumed by GNU tar and extracted byte-for-byte',{skip:!gnuTar},async()=>{
   const directory=mkdtempSync(path.join(os.tmpdir(),'infirals-git-archive-'));

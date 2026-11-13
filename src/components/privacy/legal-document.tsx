@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { LegalDocument as Document } from "@/content/legal";
 import { CookieSettingsButton } from "./browser-preferences";
+import { AdvertisingPrivacySettings } from "./advertising-consent";
 
 export function LegalDocument({ document, cookieSettings = false }: { document: Document; cookieSettings?: boolean }) {
   const updatedAt = document.updatedAt ?? "2026-10-18";
@@ -15,7 +16,7 @@ export function LegalDocument({ document, cookieSettings = false }: { document: 
       {section.bullets && <ul>{section.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
       {section.links && <ul className="legal-related-links">{section.links.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>}
     </section>)}
-    {cookieSettings && <CookieSettingsButton/>}
+    {cookieSettings && <><CookieSettingsButton/><AdvertisingPrivacySettings/></>}
     <p>Contact: <a href="mailto:official@infirals.in">official@infirals.in</a></p>
   </article></main>;
 }

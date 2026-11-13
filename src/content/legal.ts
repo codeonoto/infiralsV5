@@ -186,7 +186,7 @@ export const termsDocument: LegalDocument = {
 
 export const privacyDocument: LegalDocument = {
   "title": "Privacy & cookies",
-  "updatedAt": "2026-10-26",
+  "updatedAt": "2026-11-04",
   "introduction": [
     "This notice explains how INFIRALS handles information when you browse the website, create an account, use a member profile, connect another service or request launch announcements. It also explains the choices available for cookies and browser storage.",
     "Some profile information is public, while account and security records are private. Read the visibility information below before adding content. For a privacy request, contact official@infirals.in; for account or profile assistance, contact help@infirals.in."
@@ -457,8 +457,14 @@ export const privacyDocument: LegalDocument = {
       "id": "third-parties",
       "title": "Analytics, advertising and third-party content",
       "paragraphs": [
-        "This website does not load third-party analytics or performance trackers. The cookie preference controls optional notification memory. We do not use advertising cookies or enable open and click tracking for notification emails.",
+        "We use Google's Privacy & messaging service to manage advertising choices. Google receives technical information, such as your IP address and browser information, to deliver the service and determine which consent message applies. Consent records may be stored in cookies or browser storage. Advertising is currently disabled while our site is under review.",
+        "When advertising is enabled, Google AdSense and advertising partners may use cookies and similar technologies to deliver, measure and personalise ads based on visits to this and other websites. Google's consent message lists the relevant partners and data purposes. Where the European consent message applies, you can choose Consent, Do not consent or Manage options. Use Advertising choices in Cookie settings or below to review or withdraw your choice.",
+        "The notification-memory preference is separate from Google's advertising choices. Accepting notification memory does not grant advertising consent. We do not load third-party analytics or performance trackers, or enable open and click tracking for notification emails.",
         "External social links and third-party media operate under the destination provider's own privacy practices. Visiting a creator channel, joining Discord or activating external media may involve that provider's cookies or account settings. The INFIRALS preference dialog does not control cookies saved by a separate website."
+      ],
+      "links": [
+        { "label": "How Google uses information from sites that use its services", "href": "https://policies.google.com/technologies/partner-sites" },
+        { "label": "Google advertising and privacy choices", "href": "https://policies.google.com/technologies/ads" }
       ]
     },
     {

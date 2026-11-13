@@ -1,4 +1,4 @@
-﻿/* eslint-disable @next/next/no-img-element -- Article media includes data URLs, /article-media uploads and local assets whose dimensions are not route-static. */
+/* eslint-disable @next/next/no-img-element -- Article media includes data URLs, /article-media uploads and local assets whose dimensions are not route-static. */
 "use client";
 
 // Public block renderer for Article Room sections. It is a client module so the
