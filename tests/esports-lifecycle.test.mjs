@@ -34,6 +34,9 @@ test('fixture-only event windows survive trimmed feeds and catalog summaries, th
   const d=event('ffmax');d.startsOn=null;d.endsOn=null;d.fixtures=[{id:'f1',stageId:'final',startsAt:now,label:'Opening',sourceUrl:urls.ffmax},{id:'f2',stageId:'final',startsAt:'2026-11-20T12:00:00Z',label:'Final',sourceUrl:urls.ffmax}];d.lifecycle=competitionLifecycle(d,now);
   const summary={...d,fixtures:undefined,teams:undefined,stages:undefined};assert.equal(competitionLifecycle(summary,'2026-11-18T12:00:00Z').feedVisible,true);assert.equal(competitionLifecycle(summary,'2026-11-22T12:00:00Z').feedVisible,false);
 });
+test('an old start date with no end date does not imply an event is still ongoing',()=>{
+  const d=event();d.startsOn='2026-01-01';d.endsOn=null;assert.equal(competitionLifecycle(d,now).feedVisible,false);sourceLifecycle(d,'ongoing',urls.bgmi,now);assert.equal(competitionLifecycle(d,now).feedVisible,true);
+});
 test('historical sources get their second stability observation without waiting a full day',()=>{
   const s=new AutomationStore(':memory:');try{const d=event();s.write(d,{actor:'worker',revision:0,automated:true,verifiedAdapter:true});const id=s.registerSource({game:'bgmi',eventId:d.id,url:urls.bgmi,adapter:'esportsamaze',pollMinutes:1440},now),job=s.claimSource(now);s.finishSource(job,{state:'stabilizing',now});assert.equal(Date.parse(s.source(id).nextCheck)-Date.parse(now),600000);}finally{s.close();}
 });

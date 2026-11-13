@@ -25,7 +25,7 @@ export function competitionLifecycle(document, now = new Date().toISOString()) {
   const windowEnd=graceEnd??(fixtureEnd!==null&&priorEnd!==null?Math.max(fixtureEnd,priorEnd):fixtureEnd??priorEnd);
   const closedBySchedule = !freshLive && windowEnd!==null&&moment>windowEnd;
   const starts = document.startsOn && document.startsOn <= day;
-  const ongoing = !closedBySource && !closedBySchedule && (freshLive || sourceState === 'ongoing' || starts && (!document.endsOn || day <= document.endsOn) || !document.startsOn&&windowStart!==null&&windowEnd!==null&&moment>=windowStart&&moment<=windowEnd);
+  const ongoing = !closedBySource && !closedBySchedule && (freshLive || sourceState === 'ongoing' || starts && (document.endsOn ? day <= document.endsOn : document.startsOn === day) || !document.startsOn&&windowStart!==null&&windowEnd!==null&&moment>=windowStart&&moment<=windowEnd);
   const stages = new Set((document.stages??[]).map(s=>s.id));
   const recent = [...(document.brMatches??[]), ...(document.series??[]), ...(document.fixtures ?? [])].filter(m=>stages.has(m.stageId) && (!m.startsAt || Date.parse(m.startsAt)<=moment)).sort((a,b)=>String(b.startsAt??'').localeCompare(String(a.startsAt??'')))[0];
   const stageId = stages.has(document.lifecycle?.stageId) ? document.lifecycle.stageId : recent?.stageId ?? document.standings?.at(-1)?.stageId ?? document.stages?.[0]?.id ?? null;
