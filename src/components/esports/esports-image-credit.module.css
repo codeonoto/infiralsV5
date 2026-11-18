@@ -1,0 +1,13 @@
+.credit {
+  position:absolute; inset:var(--es-credit-inset,auto 7px 7px auto); z-index:1;
+  display:inline-flex; align-items:center; gap:5px;
+  width:max-content; max-width:calc(100% - 14px); padding:4px 7px;
+  background:var(--es-bg,#141414); color:var(--es-ink,#f2ede5);
+  border:1px dashed var(--es-soft-line,#827b71);
+  font:500 10px/1.35 var(--font-esports-ui,Arial,sans-serif); text-align:left;
+}
+.credit svg { color:var(--es-accent-ink,currentColor); flex:none; }
+.credit span { overflow-wrap:anywhere; min-width:0; }
+a.credit:hover,a.credit:focus-visible {
+  background:var(--es-accent-soft); color:var(--es-ink); border-color:var(--es-accent-ink); text-decoration:none;
+}

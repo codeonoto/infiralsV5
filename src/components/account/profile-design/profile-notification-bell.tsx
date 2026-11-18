@@ -38,10 +38,12 @@ export function NotificationBadge({ count, tone = "mixed", decorative = false }:
   return value > 0 ? <span className="notification-unread-badge" data-category={decorative ? mirrored.tone : tone} aria-hidden="true">{value > 99 ? "99+" : value}</span> : null;
 }
 
-export function ProfileNotificationBell({ navbar = false, appearance, panelStyle }: { navbar?: boolean; appearance?: "esports"|"admin"; panelStyle?: CSSProperties }) {
+export function ProfileNotificationBell({ navbar = false, appearance, panelStyle, preview = false }: {
+  navbar?: boolean; appearance?: "esports" | "admin"; panelStyle?: CSSProperties; preview?: boolean;
+}) {
   const runtime = useProfileRuntime();
   const runtimeOwnerKey = runtime?.ownerKey;
-  const enabled = navbar || Boolean(runtime);
+  const enabled = !preview && (navbar || Boolean(runtime));
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>("View all");
   const [items, setItems] = useState<Item[]>([]);
@@ -68,8 +70,9 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
   const categoryUnread = unread.filter(item => filter === "View all" || notificationCategory(item) === filter.toLowerCase());
 
   useEffect(() => {
+    if (!enabled) return;
     window.dispatchEvent(new CustomEvent(badgeEvent, { detail: { count: unread.length, tone: badgeTone } }));
-  }, [unread.length, badgeTone]);
+  }, [enabled, unread.length, badgeTone]);
 
   useEffect(() => {
     let disposed = false;
@@ -103,7 +106,7 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
   }
 
   async function load() {
-    if (!runtime && !navbar) return;
+    if (!enabled) return;
     if(refreshing.current){setLoading(!loaded.current);return;}
     if(loaded.current&&Date.now()-refreshedAt.current<15000)return;
     refreshing.current=true;
@@ -146,7 +149,18 @@ export function ProfileNotificationBell({ navbar = false, appearance, panelStyle
       <div className="notification-menu-actions">
         {decorative ? <><span><Checks size={18} /></span><span><GearSix size={18} /></span><span><X size={18} /></span></> : <>
           <button type="button" aria-label={`Mark ${filter === "View all" ? "all notifications" : filter.toLowerCase()} as read`} title="Mark this category as read" disabled={!categoryUnread.length || loading || !ownerKey} onClick={() => markRead(categoryUnread.map(item => item.id))}><Checks size={18} aria-hidden="true" /></button>
-          {runtime ? <button type="button" aria-label="Notification preferences" onClick={() => { runtime.navigate("notifications"); setOpen(false); }}><GearSix size={18} aria-hidden="true" /></button> : <Popover.Close asChild><Link href="/account/profile/edit?section=notifications" aria-label="Notification preferences"><GearSix size={18} aria-hidden="true" /></Link></Popover.Close>}
+          {runtime && appearance !== "esports" ? (
+            <button type="button" aria-label="Notification preferences" onClick={() => { runtime.navigate("notifications"); setOpen(false); }}>
+              <GearSix size={18} aria-hidden="true" />
+            </button>
+          ) : (
+            <Popover.Close asChild>
+              <Link href="/account/profile/edit?section=notifications" aria-label={appearance === "esports" ? "Notification preferences (opens in a new tab)" : "Notification preferences"}
+                target={appearance === "esports" ? "_blank" : undefined} rel={appearance === "esports" ? "noopener noreferrer" : undefined}>
+                <GearSix size={18} aria-hidden="true" />
+              </Link>
+            </Popover.Close>
+          )}
           <Popover.Close aria-label="Close notifications"><X size={18} aria-hidden="true" /></Popover.Close>
         </>}
       </div>

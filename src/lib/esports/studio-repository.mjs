@@ -158,16 +158,44 @@ export class StudioRepository {
    const row=(await db.query("update esports_studio.rankings set revision=revision+1,document=$1,updated_at=now(),updated_by=$2 where id='main' returning revision,document",[JSON.stringify(document),actor])).rows[0];
    await db.query('insert into esports_studio.rankings_history(revision,document,actor_id) values($1,$2,$3)',[row.revision,JSON.stringify(document),actor]);return {...row,document:scopedDocument(member,row.document,'boards')};
   },true);}
-  async publicSnapshot(){
-    return versionedSnapshot(publicSnapshots,this.key,version=>this.transaction(async db=>
+  async publicSnapshot(listing = false){
+    const key = listing ? this.key + ':listing' : this.key;
+    return versionedSnapshot(publicSnapshots,key,version=>this.transaction(async db=>
       (await db.query(`with payload as materialized (
 select jsonb_build_object(
-    'catalog',(select coalesce(jsonb_agg(c.event order by c.id),'[]'::jsonb) from esports_studio.catalog c where not exists(select 1 from esports_studio.event_trash t where t.id=c.id)),
+    'catalog',(select coalesce(jsonb_agg(
+      case when not $2::boolean then c.event
+        else (c.event-'archive'-'checkpoint') || jsonb_build_object(
+          'organizers',coalesce(c.event#>'{archive,organizers}',c.event->'organizers'),
+          'checkpoint',(c.event->'checkpoint')-'matches'-'pastDays'-'broadcasts'-'qualificationStages',
+          'archive',jsonb_build_object('teams',coalesce((select jsonb_agg(jsonb_build_object('id',team->'id','logoSrc',team->'logoSrc'))
+            from jsonb_array_elements(coalesce(c.event#>'{archive,teams}','[]'::jsonb)) team where team->>'logoSrc' is not null),'[]'::jsonb))
+        ) end order by c.id),'[]'::jsonb) from esports_studio.catalog c where not exists(select 1 from esports_studio.event_trash t where t.id=c.id)),
     'published',(select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'published',e.published,'publishedAt',e.published_at) order by e.published_at desc),'[]'::jsonb) from esports_studio.events e where e.published is not null and not exists(select 1 from esports_studio.event_trash t where t.id=e.id)),
     'rankings',(select coalesce(jsonb_agg(item->'published'),'[]'::jsonb) from esports_studio.rankings r cross join lateral jsonb_array_elements(r.document->'boards') item where item->'published'<>'null'::jsonb),
     'newsroom',(select jsonb_set(document,'{posts}',(select coalesce(jsonb_agg(post-'draft'),'[]'::jsonb) from jsonb_array_elements(document->'posts') post)) from esports_studio.newsroom where id='main'),
     'deleted',(select coalesce(jsonb_agg(id),'[]'::jsonb) from esports_studio.event_trash)
   ) as snapshot
+      ) select md5(snapshot::text) as version,case when md5(snapshot::text)=$1::text then null else snapshot end as snapshot from payload`,[version,listing])).rows[0]));
+  }
+  async publicEvent(id){
+    return this.transaction(async db=>(await db.query(`select
+      (select c.event from esports_studio.catalog c where (c.id=$1 or c.event->>'slug'=$1)
+        and not exists(select 1 from esports_studio.event_trash t where t.id=c.id)
+        order by (c.id=$1) desc limit 1) as catalog,
+      (select jsonb_build_object('id', id, 'published', published, 'publishedAt', published_at)
+        from esports_studio.events where id=$1 and published is not null
+        and not exists(select 1 from esports_studio.event_trash t where t.id=$1)) as published,
+      exists(select 1 from esports_studio.event_trash where id=$1) as deleted`,[id])).rows[0]);
+  }
+  async publicRankingNavigation(){
+    return versionedSnapshot(publicSnapshots,this.key+':rankings:navigation',version=>this.transaction(async db=>
+      (await db.query(`with payload as materialized (
+        select coalesce(jsonb_agg(jsonb_set(board, '{rows}', jsonb_build_array(board #> '{rows,0}')) order by board->>'id'), '[]'::jsonb) as snapshot
+        from esports_studio.rankings r
+        cross join lateral jsonb_array_elements(r.document->'boards') item
+        cross join lateral (select item->'published' as board) published
+        where jsonb_array_length(board->'rows') > 0
       ) select md5(snapshot::text) as version,case when md5(snapshot::text)=$1::text then null else snapshot end as snapshot from payload`,[version])).rows[0]));
   }
   async publicLiveSnapshot(game){

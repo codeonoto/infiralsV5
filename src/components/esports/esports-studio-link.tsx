@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import { BroadcastIcon } from "@phosphor-icons/react";
 import { useNavbarAccount, useNavbarAccountGeneration } from "@/components/accounts/use-navbar-account";
 import { EsportsSessionContext } from "./esports-initial-session";
+import { EsportsUtilityLink } from "./esports-utility-link";
 
-export function EsportsStudioLink({ iconClassName }: { iconClassName?: string }) {
+export function EsportsStudioLink() {
   const initial = useContext(EsportsSessionContext);
   const account = useNavbarAccount(initial.account);
   const generation=useNavbarAccountGeneration();
@@ -36,5 +36,5 @@ export function EsportsStudioLink({ iconClassName }: { iconClassName?: string })
     return () => { controller?.abort(); window.removeEventListener("focus", refresh); window.clearInterval(timer); };
   }, [account,generation]);
   if (!account || access.generation !== generation || !access.allowed) return null;
-  return <Link href="/admin/esports" aria-label="Esports Studio Room"><span className={iconClassName}><BroadcastIcon size={18} aria-hidden="true" /></span><span>Studio Room</span></Link>;
+  return <EsportsUtilityLink href="/admin/esports" label="Esports Studio"><BroadcastIcon size={18} aria-hidden="true" /></EsportsUtilityLink>;
 }

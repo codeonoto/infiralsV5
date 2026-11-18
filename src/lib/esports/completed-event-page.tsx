@@ -4,13 +4,15 @@ import { EsportsWorkspace } from "@/components/esports/esports-workspace";
 import { esportsPageData } from "./page-data";
 import { normalizeEventTab } from "./section-navigation";
 import type { GameId } from "./types";
-import { studioPublicState } from "./studio-server";
+import { publicStudioEvent } from "./studio-server";
+import { projectStudioEvent } from "./studio-model";
 
 export async function completedEventRecord(slug: string, game?: GameId) {
   if (process.env.NODE_ENV !== "development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true") notFound();
-  const { completedCatalogEvents } = await import("./catalog-server");
-  const published=(await studioPublicState()).find(r=>r.id===slug);
-  const event = published?(published.document.status==="completed"?published.event:undefined):(await completedCatalogEvents()).find(record => record.slug === slug);
+  const { published, catalog } = await publicStudioEvent(slug);
+  const event = published ? (published.published.status === "completed"
+    ? projectStudioEvent(published.published, new Date(published.publishedAt).toISOString()) : undefined)
+    : catalog && !catalog.scheduled ? catalog : undefined;
   if (!event || (game && event.game !== game)) notFound();
   return (await import("./newsroom-server")).withEventNews(event);
 }

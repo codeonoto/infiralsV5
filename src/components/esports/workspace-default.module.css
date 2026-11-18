@@ -67,3 +67,26 @@
 @supports not (scrollbar-gutter:stable) {
   :global(html):has(.page) { overflow-y:scroll; }
 }
+
+/* Public esports uses both navigation rows above the full-width content. */
+.page.page.page[data-esports-top-navigation] {
+  --es-rail-width:0px;
+  --es-frame-inset:0px;
+  --es-content-inset:clamp(14px, 3vw, 44px);
+  --es-hub-frame-width:min(1440px, calc(100% - 2 * var(--es-content-inset)));
+  --es-topbar-height:124px;
+}
+.page.page.page[data-esports-top-navigation] > div {
+  padding:0 var(--es-content-inset) 48px;
+}
+.page.page.page[data-esports-top-navigation] > div:has([data-esports-home]) {
+  padding-bottom:0;
+}
+.page[data-esports-top-navigation] .ambient { left:0; }
+.page[data-esports-top-navigation] main a:hover,
+.page[data-esports-top-navigation] main a:hover :is(h3,strong) {
+  text-decoration:none;
+}
+.page[data-esports-top-navigation] main a:hover :is(h3,strong) {
+  color:var(--es-accent-ink);
+}

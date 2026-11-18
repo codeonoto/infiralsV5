@@ -23,3 +23,7 @@
 @media(min-width:901px) { .navigation { position:sticky; top:calc(var(--es-topbar-height,82px) + var(--event-title-height,100px)); z-index:42; background:var(--es-bg); } }
 
 @media(max-width:900px){.navigation { position:sticky; inset:auto; top:var(--es-topbar-height,72px); padding-bottom:8px; }}
+@media (min-width:901px) {
+  .menu { flex-wrap:nowrap; overflow-x:auto; }
+  .navigation .menu a { flex:1 0 auto; justify-content:center; padding-inline:12px; }
+}

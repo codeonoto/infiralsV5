@@ -28,6 +28,9 @@ export function allowedSource(url, game) {
       return u.pathname.startsWith(`/esports/${slugs[game]}/`);
     }
     if (u.hostname === 'liquipedia.net') return u.pathname.toLowerCase().startsWith(databasePaths[game]);
+    if (game === 'pubgm' && u.hostname === 'press.levelinfinite.com') return /^\/en(?:-US|-GB)?\/2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-FORMAT-AND-DETAILS-REVEALED(?:[-A-Z]*)\/?$/i.test(u.pathname);
+    if (game === 'pubg' && u.hostname === 'esportsamaze.com') return /^\/pubg\/tournaments\/pubg-india-challenge-2026(?:\/format)?\/?$/.test(u.pathname);
+    if (game === 'pubg' && u.hostname === 'www.talkesport.com') return u.pathname === '/news/pubg/pubg-india-challenge-2026-registration-schedule/';
     if (game === 'valorant' && u.hostname === 'www.vlr.gg' || game === 'valorant' && u.hostname === 'vlr.gg') return true;
     if (game === 'codm' && ['playmobile.gg', 'www.playmobile.gg'].includes(u.hostname)) return true;
     return gameProfiles[game].hosts.some(h => u.hostname === h || u.hostname.endsWith('.' + h));

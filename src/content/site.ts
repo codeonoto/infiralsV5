@@ -1,4 +1,5 @@
 export const discordUrl = "https://discord.gg/J2ZNqmz6Wa";
+export const esportsInstagramUrl = "https://www.instagram.com/esports_infirals_/";
 export const navigation = [
   { label: "Realms", href: "/realms" },
   { label: "Creators", href: "/creators" }, { label: "Esports", href: "/esports" },

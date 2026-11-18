@@ -1,0 +1,234 @@
+{
+  "codm-eu-fall-open-qualifier-1-2026-5b76a090": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-fall-oq1",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-fall-open-qualifier-2-2026-81bb9e03": {
+    "champion": "Wanted",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-fall-oq2",
+    "logoSrc": "/assets/esports/codm-champions/wt.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/085418e5-a77a-4fad-baf7-f8361f209ac9.jpg"
+  },
+  "codm-eu-fall-open-qualifier-3-2026-148ca5f6": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-fall-oq3",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-points-major-2026-59f8284e": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-summer-points-major",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-regional-championship-2026-fda641bb": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-fall-regional-championship",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-summer-open-qualifier-1-2026-427c5d1a": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-summer-oq1",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-summer-open-qualifier-2-2026-3d3c16d0": {
+    "champion": "Exclusive",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-summer-oq2",
+    "logoSrc": "/assets/esports/codm-champions/excl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/94ac01da-04f1-4c05-8d9a-d65bcfd355b2.png"
+  },
+  "codm-eu-summer-open-qualifier-3-2026-7794974c": {
+    "champion": "Animus",
+    "source": "https://playmobile.gg/game/codm/tournaments/eu-summer-oq3",
+    "logoSrc": "/assets/esports/codm-champions/anm.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/06db95df-dc0f-4e8a-b84b-51e9e5d7cb4e.png"
+  },
+  "codm-in-fall-open-qualifier-1-2026-eb95890a": {
+    "champion": "GodLike Esports",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-fall-oq1",
+    "logoSrc": "/assets/esports/codm-champions/godl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/34d27d31-49a4-4506-abe5-38488e5d9688.png"
+  },
+  "codm-in-fall-open-qualifier-2-2026-560cfb8f": {
+    "champion": "GodLike Esports",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-fall-oq2",
+    "logoSrc": "/assets/esports/codm-champions/godl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/34d27d31-49a4-4506-abe5-38488e5d9688.png"
+  },
+  "codm-in-fall-open-qualifier-3-2026-fde8f442": {
+    "champion": "GodLike Esports",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-fall-oq3",
+    "logoSrc": "/assets/esports/codm-champions/godl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/34d27d31-49a4-4506-abe5-38488e5d9688.png"
+  },
+  "codm-in-points-major-2026-132b5bdf": {
+    "champion": "GodLike Esports",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-summer-points-major",
+    "logoSrc": "/assets/esports/codm-champions/godl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/34d27d31-49a4-4506-abe5-38488e5d9688.png"
+  },
+  "codm-in-summer-open-qualifier-1-2026-04a42385": {
+    "champion": "GodLike Esports",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-summer-oq1",
+    "logoSrc": "/assets/esports/codm-champions/godl.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/34d27d31-49a4-4506-abe5-38488e5d9688.png"
+  },
+  "codm-in-summer-open-qualifier-2-2026-70855560": {
+    "champion": "GALORYS",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-summer-oq2",
+    "logoSrc": "/assets/esports/codm-champions/glrs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/27d7262b-4882-4815-b5e4-b0fc57479632.png"
+  },
+  "codm-in-summer-open-qualifier-3-2026-20ce3b9f": {
+    "champion": "GALORYS",
+    "source": "https://playmobile.gg/game/codm/tournaments/in-summer-oq3",
+    "logoSrc": "/assets/esports/codm-champions/glrs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/27d7262b-4882-4815-b5e4-b0fc57479632.png"
+  },
+  "codm-jp-fall-open-qualifier-1-2026-fa052a2e": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-fall-oq1",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-fall-open-qualifier-2-2026-5416afcc": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-fall-oq2",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-fall-open-qualifier-3-2026-4ceb90bc": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-fall-oq3",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-points-major-2026-686c96cd": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-summer-points-major",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-regional-championship-2026-82736b82": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-fall-regional-championship",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-summer-open-qualifier-1-2026-36d5d27b": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-summer-oq1",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-summer-open-qualifier-2-2026-6195ea46": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-summer-oq2",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-jp-summer-open-qualifier-3-2026-df98fa92": {
+    "champion": "Diavolos",
+    "source": "https://playmobile.gg/game/codm/tournaments/jp-summer-oq3",
+    "logoSrc": "/assets/esports/codm-champions/dvs.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/de6bf0cf-1710-4ead-a857-e682eff79fff.jpg"
+  },
+  "codm-latam-fall-open-qualifier-1-2026-89b0855e": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-fall-oq1",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-latam-fall-open-qualifier-2-2026-dd106f74": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-fall-oq2",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-latam-fall-open-qualifier-3-2026-5a030d5a": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-fall-oq3",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-latam-points-major-2026-638903e8": {
+    "champion": "Amigos Gaming",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-summer-points-major",
+    "logoSrc": "/assets/esports/codm-champions/amg.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/1626f58b-3816-446d-887b-9958ce68b700.png"
+  },
+  "codm-latam-regional-championship-2026-3ca36e1a": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-fall-regional-championship",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-latam-summer-open-qualifier-1-2026-662786b7": {
+    "champion": "Free Agents [FA2]",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-summer-oq1"
+  },
+  "codm-latam-summer-open-qualifier-2-2026-0a938656": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-summer-oq2",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-latam-summer-open-qualifier-3-2026-ad68d000": {
+    "champion": "STREET GAMING",
+    "source": "https://playmobile.gg/game/codm/tournaments/sa-summer-oq3",
+    "logoSrc": "/assets/esports/codm-champions/str.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/9c3ce345-39f6-4565-9919-2f4130b8d8da.png"
+  },
+  "codm-na-fall-open-qualifier-1-2026-fb5958fb": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-fall-oq1",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-fall-open-qualifier-2-2026-050c3453": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-fall-oq2",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-fall-open-qualifier-3-2026-b135ed4d": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-fall-oq3",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-points-major-2026-78ab832e": {
+    "champion": "unDream",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-summer-points-major",
+    "logoSrc": "/assets/esports/codm-champions/ud.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/64b31298-d5e2-4c49-b0ce-573ee8f801f9.png"
+  },
+  "codm-na-regional-championship-2026-5eb03aec": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-fall-regional-championship",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-summer-open-qualifier-1-2026-2b8b61d5": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-summer-oq1",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-summer-open-qualifier-2-2026-d6688b5b": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-summer-oq2",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  },
+  "codm-na-summer-open-qualifier-3-2026-c2b3974e": {
+    "champion": "Sybarites",
+    "source": "https://playmobile.gg/game/codm/tournaments/na-summer-oq3",
+    "logoSrc": "/assets/esports/codm-champions/sy.webp",
+    "logoSource": "https://playmobile.gg/api/files/uploads/064acef9-8d6a-46d2-b21b-92c07ccbaceb.png"
+  }
+}

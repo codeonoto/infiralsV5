@@ -1,0 +1,75 @@
+.artwork {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 132px;
+  aspect-ratio: 16 / 9;
+  padding: clamp(12px, 3vw, 28px);
+  overflow: hidden;
+  background: var(--es-surface);
+  color: var(--es-ink);
+  text-align: left;
+}
+
+.artwork[data-detail] {
+  height: clamp(230px, 30vw, 360px);
+  aspect-ratio: auto;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(16px, 5vw, 42px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 28px);
+  min-width: 0;
+  padding-block: 12px;
+  border-block: 1px dashed var(--es-soft-line);
+}
+
+.artwork[data-detail] .inner { width: min(100%, 630px); }
+
+.logo {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(46px, 8vw, 94px);
+  aspect-ratio: 1;
+  border: 1px dashed var(--es-soft-line);
+  background: var(--es-bg);
+  overflow: hidden;
+}
+
+.artwork[data-detail] .logo { width: clamp(58px, 13vw, 144px); }
+
+.artwork .logo img {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.copy { display: grid; gap: 4px; min-width: 0; }
+
+.event, .label, .credit {
+  font: 600 11px/1.3 var(--font-esports-ui), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.event { color: var(--es-muted); }
+.label { color: var(--es-accent-ink); text-transform: uppercase; letter-spacing: .05em; }
+
+.copy strong {
+  font: 400 clamp(20px, 3vw, 36px)/1.08 var(--font-esports-default-display), sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.artwork[data-detail] .copy strong { font-size: clamp(24px, 6vw, 64px); }
+.credit { color: var(--es-muted); }
+.artwork[data-detail] .credit { width: min(100%, 630px); }
+a.credit:hover { color: var(--es-accent-ink); }

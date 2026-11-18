@@ -1,10 +1,11 @@
 "use client";
 
 import { useContext } from "react";
+import dynamic from "next/dynamic";
 import { esportsGames, type CompletedEsportsEvent, type EsportsView, type GameId, type PreviewData, type ScheduledEsportsEvent } from "@/lib/esports/types";
-import { BgmiShowdown } from "./bgmi-showdown";
-import { ValorantShowdown } from "./valorant-showdown";
-import { ScheduledEventDetail } from "./scheduled-event-detail";
+const BgmiShowdown = dynamic(() => import("./bgmi-showdown").then(module => module.BgmiShowdown));
+const ValorantShowdown = dynamic(() => import("./valorant-showdown").then(module => module.ValorantShowdown));
+const ScheduledEventDetail = dynamic(() => import("./scheduled-event-detail").then(module => module.ScheduledEventDetail));
 import { EsportsLiveDashboard, OngoingEventList } from "./esports-live-dashboard";
 import { CompletedEventBanner, CompletedEventList, EmptyEsportsSection } from "./completed-event-list";
 import { EsportsWorkspaceShell, EsportsWorkspaceShellContext } from "./esports-workspace-shell";

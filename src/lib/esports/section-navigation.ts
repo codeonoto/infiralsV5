@@ -1,4 +1,5 @@
 import type { EsportsView, GameId } from "./types";
+import { eventSection } from "./event-sections";
 
 export type EsportsPageView = "empty" | "data";
 export type EsportsQuery = Record<string, string | string[] | undefined>;
@@ -32,8 +33,8 @@ export function esportsRoute(segments: string[] = []): { view: EsportsView; even
 export function esportsRequestState(query: { game?: string; canvas?: string }) {
   return { initialGame: esportsGame(query.game) ?? "bgmi", initialContentMode: "data" as const };
 }
-export function normalizeEventTab(value?: string): string {
-  return ["overview","awards","matches","teams","progression","news","format","prizes","statistics"].includes(value ?? "") ? value! : "overview";
+export function normalizeEventTab(value?: string) {
+  return eventSection(value);
 }
 export function legacyEsportsHref(path: string, query: EsportsQuery = {}, fallbackGame: GameId = "bgmi"): string {
   const game=esportsGame(queryValue(query.game)) ?? fallbackGame;
@@ -57,12 +58,15 @@ export function pageViewSelectionHref(href: string, mode: EsportsPageView): stri
   query.canvas=mode === "empty" ? "empty" : "data";
   return esportsHref(game,"",query);
 }
-export function gameSelectionHref(href: string, game: GameId): string {
+export function gameSelectionHref(href: string, game: GameId, { hasRankings = true } = {}): string {
   const url = new URL(href, "http://esports.local");
   const current=gameFromEsportsPath(url.pathname);
   const section=current ? url.pathname.split("/").slice(3).join("/") : url.pathname.replace(/^\/esports\/?/, "");
   const components=isComponentsSection(href);
-  const destination=!components && ["events","past-events","ongoing","rankings","lineups","news"].includes(section) ? (section === "past-events" ? "events" : section) : "";
+  const available = ["events", "past-events", "ongoing", "rankings", "lineups", "news"].includes(section)
+    && (section !== "lineups" || game === "bgmi")
+    && (section !== "rankings" || hasRankings);
+  const destination = !components && available ? (section === "past-events" ? "events" : section) : "";
   const query=Object.fromEntries(url.searchParams);
   for(const key of ["section","fixture","tab"])delete query[key];
   if(components)query.canvas="data";

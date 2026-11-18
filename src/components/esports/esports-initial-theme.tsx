@@ -3,7 +3,7 @@
 import { createContext, type ReactNode } from "react";
 import { defaultEsportsAccent, type EsportsAccent, type EsportsInitialColorMode } from "@/lib/esports/accent-color";
 
-type InitialTheme = EsportsInitialColorMode & { accent: EsportsAccent; sidebarCollapsed?: boolean };
+type InitialTheme = EsportsInitialColorMode & { accent: EsportsAccent };
 export const EsportsInitialThemeContext = createContext<InitialTheme>({ preference:"system", mode:"light", accent:defaultEsportsAccent });
 
 export function EsportsInitialTheme({ initial, children }: { initial: InitialTheme; children: ReactNode }) {

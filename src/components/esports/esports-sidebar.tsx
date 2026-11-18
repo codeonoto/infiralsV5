@@ -1,80 +1,184 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { ArrowUpLeftIcon, CaretLeftIcon, CaretRightIcon, DesktopIcon, DeviceMobileIcon, InfoIcon, ListIcon, XIcon } from "@phosphor-icons/react";
-import { esportsGames, esportsLinks, type EsportsView, type GameId, type PreviewData } from "@/lib/esports/types";
+import { useSearchParams } from "next/navigation";
+import { Popover } from "radix-ui";
+import { Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowUpLeftIcon, BroadcastIcon, CalendarBlankIcon, CaretDownIcon, FlagCheckeredIcon, HouseIcon, InfoIcon, MagnifyingGlassIcon, NewspaperIcon, PaletteIcon, RankingIcon, SquaresFourIcon, TrophyIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import { esportsGames, esportsLinks, esportsPlatforms, type EsportsView, type GameId, type PreviewData } from "@/lib/esports/types";
+import { esportsHref, gameSelectionHref } from "@/lib/esports/section-navigation";
+import type { EsportsAccent, EsportsColorMode } from "@/lib/esports/accent-color";
 import { BrandLogo } from "@/components/brand-logo";
 import { EsportsAccountControls } from "./esports-account-controls";
 import { EsportsSearch } from "./esports-search";
 import { EsportsStudioLink } from "./esports-studio-link";
 import { EsportsThemeSettings } from "./esports-theme-settings";
-import type { EsportsAccent } from "@/lib/esports/accent-color";
-import type { EsportsColorMode, EsportsColorModePreference } from "@/lib/esports/accent-color";
-import { esportsHref } from "@/lib/esports/section-navigation";
+import { EsportsLocalClock } from "./esports-local-clock";
+import { EsportsUtilityLink } from "./esports-utility-link";
 import s from "./esports-sidebar.module.css";
 
-const platforms = [
-  { label: "Mobile", icon: DeviceMobileIcon, games: ["bgmi", "pubgm", "ffmax", "codm"] },
-  { label: "PC", icon: DesktopIcon, games: ["valorant", "cs2", "pubg"] },
-];
-
-export function EsportsSidebar({ game, onSelectGame, onWarmGame, collapsed, onToggle, accent, onAccentChange, colorMode, colorModePreference, onColorModeChange }: { game: GameId; onSelectGame: (game: GameId) => void; onWarmGame?: (game: GameId) => void; collapsed: boolean; onToggle: () => void; activeView?: EsportsView|null; accent: EsportsAccent; onAccentChange: (color: EsportsAccent) => void; colorMode: EsportsColorMode; colorModePreference: EsportsColorModePreference; onColorModeChange: (mode: EsportsColorModePreference) => void }) {
-  return <aside className={s.rail} aria-label="Esports sidebar" data-esports-sidebar="true" data-collapsed={collapsed} onKeyDown={event => { if (event.key === "Escape" && !collapsed) onToggle(); }}>
-    <span className={s.railDivider} aria-hidden="true"><svg width="22" height="42" viewBox="0 0 22 42"><path d="M 21.5 0 A 21 21 0 0 0 21.5 42" /></svg></span>
-    <span className={s.brandDivider} aria-hidden="true" />
-    <Link className={s.brand} href={esportsHref(game)} aria-label="INFIRALS Esports home"><span className={s.brandLockup}><span className={s.brandStamp}><BrandLogo decorative /></span><span className={s.brandWord}>INFIRALS<small>ESPORTS</small></span></span></Link>
-    <div className={s.scrollArea} id="esports-game-navigation">
-      {platforms.map(platform => {
-        const PlatformIcon = platform.icon;
-        return <nav className={s.platform} aria-label={`${platform.label} games`} key={platform.label}>
-          <div className={s.platformHeading} data-active={platform.games.includes(game)}><span className={s.platformIcon}><PlatformIcon size={21} aria-hidden="true" /></span><span>{platform.label}</span></div>
-          <div className={s.games}>{esportsGames.filter(item => platform.games.includes(item.id)).map(item => <button key={item.id} onMouseEnter={()=>onWarmGame?.(item.id)} onFocus={()=>onWarmGame?.(item.id)} onClick={() => onSelectGame(item.id)} aria-pressed={game === item.id} aria-label={item.label} title={item.label}><span className={s.gameName}>{item.label}</span><span className={s.gameShort}>{item.short}</span></button>)}</div>
-        </nav>;
-      })}
-    </div>
-    <div className={s.themeSection}><EsportsThemeSettings accent={accent} onChange={onAccentChange} collapsed={collapsed} onExpand={onToggle} colorMode={colorMode} onColorModeChange={onColorModeChange} colorModePreference={colorModePreference} /></div>
-    <nav className={s.utilities} aria-label="INFIRALS links"><EsportsStudioLink iconClassName={s.utilityIcon}/><Link href="/esports/about" aria-label="About Esports"><span className={s.utilityIcon}><InfoIcon size={18} aria-hidden="true" /></span><span>About Esports</span></Link><Link href="/" aria-label="Back to INFIRALS website"><span className={s.utilityIcon}><ArrowUpLeftIcon size={18} aria-hidden="true" /></span><span>Back to site</span></Link></nav>
-    <button className={s.collapseToggle} type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} aria-controls="esports-game-navigation" title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <CaretRightIcon size={17} weight="bold" aria-hidden="true" /> : <CaretLeftIcon size={17} weight="bold" aria-hidden="true" />}</button>
-  </aside>;
+function hasRankings(data: PreviewData, game: GameId) {
+  return Boolean(data.rankings?.some(board => board.game === game && board.rows.length > 0));
 }
 
-export function EsportsMobileDrawer({ game, onSelectGame, activeView, accent, onAccentChange, colorMode, colorModePreference, onColorModeChange, data, contentMode }: Omit<ComponentProps<typeof EsportsSidebar>, "collapsed" | "onToggle"> & { data: PreviewData; contentMode: "empty" | "data" }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+const hubShortcuts = [
+  { label: "News", href: "/esports#esports-headlines", icon: NewspaperIcon },
+  { label: "Tournaments", href: "/esports#esports-events", icon: CalendarBlankIcon },
+  { label: "Results", href: "/esports?events=completed#esports-events", icon: TrophyIcon },
+] as const;
+
+function watchHubHash(notify: () => void) {
+  window.addEventListener("hashchange", notify);
+  window.addEventListener("popstate", notify);
+  return () => {
+    window.removeEventListener("hashchange", notify);
+    window.removeEventListener("popstate", notify);
+  };
+}
+
+export function EsportsHubLinks({ active, onSelect }: { active?: string; onSelect?: (label: string) => void }) {
+  return <nav className={s.hubShortcuts} aria-label="Esports sections">
+    {hubShortcuts.map(({ label, href, icon: Icon }) => <Link key={label} href={href} prefetch={false} data-transition-ignore
+      aria-label={label} title={label} aria-current={active === label ? "location" : undefined}
+      onClick={() => onSelect?.(label)}><Icon size={16} aria-hidden="true" /><span>{label}</span></Link>)}
+  </nav>;
+}
+
+function ActiveHubLinks() {
+  const events = useSearchParams().get("events");
+  const hash = useSyncExternalStore(watchHubHash, () => window.location.hash, () => "");
+  const [selection, setSelection] = useState<{ label: string; hash: string; events: string | null }>();
+  const hashSelection = hash === "#esports-headlines" ? "News" : hash === "#esports-events" ? "Tournaments" : undefined;
+  const active = selection?.hash === hash && selection.events === events ? selection.label
+    : events === "completed" ? "Results" : events ? "Tournaments" : hashSelection;
+  return <EsportsHubLinks active={active} onSelect={label => setSelection({ label, hash, events })} />;
+}
+
+function SectionLinks({ game, view, data, pathname, ongoingEvent }: {
+  game?: GameId; view: EsportsView | null; data: PreviewData; pathname: string; ongoingEvent: boolean;
+}) {
+  if (!game) return <Suspense fallback={<EsportsHubLinks />}><ActiveHubLinks /></Suspense>;
+  return <GameSections key={pathname} game={game} view={view} data={data} ongoingEvent={ongoingEvent} />;
+}
+
+const sectionIcons = {
+  live: BroadcastIcon, ongoing: CalendarBlankIcon, past: FlagCheckeredIcon,
+  rankings: RankingIcon, lineups: UsersThreeIcon, news: NewspaperIcon,
+};
+
+function GameSections({ game, view, data, ongoingEvent }: {
+  game: GameId; view: EsportsView | null; data: PreviewData; ongoingEvent: boolean;
+}) {
+  const sections = esportsLinks.filter(section =>
+    (section.view !== "lineups" || game === "bgmi") &&
+    (section.view !== "rankings" || hasRankings(data, game)));
+  const extra = game === "bgmi" ? [] : sections.filter(section => section.view === "lineups" || section.view === "news");
+  const primary = sections.filter(section => !extra.some(item => item.view === section.view));
+  const active = view === "event" ? (ongoingEvent ? "ongoing" : "past")
+    : view === "match" ? "live" : view;
+  const activeLabel = sections.find(section => section.view === active)?.label ?? "Sections";
+  const detail = view === "event" ? "Event details" : view === "match" ? "Match preview" : undefined;
+
+  function sectionLink(section: typeof sections[number]) {
+    const slug = section.view === "live" ? "" : section.view === "past" ? "events" : section.view;
+    const Icon = sectionIcons[section.view];
+    return <Link key={section.view} href={esportsHref(game, slug)} prefetch={false} data-transition-ignore
+      aria-current={active === section.view ? (detail ? "location" : "page") : undefined}>
+      <Icon size={15} aria-hidden="true" /><span>{section.label}</span>
+    </Link>;
+  }
+
+  return <nav className={s.gameSections} aria-label="Game sections">
+    <div className={s.desktopSections}>
+      {primary.map(sectionLink)}
+      {extra.length > 0 && <SectionPicker label={extra.some(section => section.view === active) ? activeLabel : "More"}
+        highlighted={extra.some(section => section.view === active)}>{extra.map(sectionLink)}</SectionPicker>}
+      {detail && <span className={s.sectionMarker}>{detail}</span>}
+    </div>
+    <div className={s.compactSections}>
+      <SectionPicker label={activeLabel} detail={detail} highlighted={Boolean(active)}>{sections.map(sectionLink)}</SectionPicker>
+    </div>
+  </nav>;
+}
+
+function SectionPicker({ label, highlighted, detail, children }: {
+  label: string; highlighted?: boolean; detail?: string; children: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
-  const activeSection = activeView === "event" || activeView === "match" ? "past" : activeView;
-  function closeDrawer() { dialog.current?.close(); }
-  useEffect(() => {
-    if (!open) return;
-    const root = document.documentElement;
-    const previousOverflow = root.style.overflow;
-    root.style.overflow = "hidden";
-    const desktop = window.matchMedia("(min-width: 901px)");
-    const closeOnDesktop = () => { if (desktop.matches) dialog.current?.close(); };
-    desktop.addEventListener("change", closeOnDesktop);
-    return () => { root.style.overflow = previousOverflow; desktop.removeEventListener("change", closeOnDesktop); };
-  }, [open]);
-  return <div className={s.mobileNavigation}>
-    <button className={s.drawerTrigger} type="button" aria-label="Open esports navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls="esports-mobile-drawer" onClick={() => { dialog.current?.showModal(); setOpen(true); }}><ListIcon size={25} aria-hidden="true" /></button>
-    <dialog ref={dialog} id="esports-mobile-drawer" className={s.drawer} aria-labelledby="esports-drawer-title" onClose={() => setOpen(false)} onClick={event => {
-      if (event.target === event.currentTarget) {
-        const bounds = event.currentTarget.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDrawer();
-      } else if ((event.target as Element).closest("a")) closeDrawer();
-    }}>
-      <div className={s.drawerHeader}><Link className={s.drawerBrand} href={esportsHref(game)}><span className={s.brandLockup}><span className={s.brandStamp}><BrandLogo decorative /></span><span className={s.brandWord} id="esports-drawer-title">INFIRALS<small>ESPORTS</small></span></span></Link><button className={s.drawerClose} type="button" aria-label="Close esports navigation" onClick={closeDrawer} autoFocus><XIcon size={23} aria-hidden="true" /></button></div>
-      <div className={s.drawerBody}>
-        <EsportsSearch key={game} game={game} data={data} onNavigate={closeDrawer} />
-        <nav className={s.drawerSections} aria-label="Esports sections">{esportsLinks.filter(section=>(section.view!=="lineups"||game==="bgmi")&&(section.view!=="rankings"||data.rankings?.some(board=>board.game===game&&board.rows.length>0))).map(section => <Link key={section.view} href={esportsHref(game, section.view === "live" ? "" : section.view === "past" ? "events" : section.view, { canvas: contentMode })} aria-current={activeSection === section.view ? "page" : undefined}>{section.label}<CaretRightIcon size={16} aria-hidden="true" /></Link>)}</nav>
-        {platforms.map(platform => { const PlatformIcon = platform.icon; return <section className={s.drawerPlatform} aria-label={`${platform.label} games`} key={platform.label}><h2><PlatformIcon size={18} aria-hidden="true" />{platform.label} games</h2><div className={s.drawerGames}>{esportsGames.filter(item => platform.games.includes(item.id)).map(item => <button key={item.id} type="button" aria-pressed={game === item.id} onClick={() => { onSelectGame(item.id); closeDrawer(); }}>{item.label}<CaretRightIcon size={16} aria-hidden="true" /></button>)}</div></section>; })}
-        <div className={s.drawerAppearance}><EsportsThemeSettings accent={accent} onChange={onAccentChange} collapsed={false} onExpand={() => {}} colorMode={colorMode} colorModePreference={colorModePreference} onColorModeChange={onColorModeChange} /></div>
-        <nav className={s.drawerUtilities} aria-label="INFIRALS links"><EsportsStudioLink/><Link href="/esports/about"><InfoIcon size={18} aria-hidden="true" />About Esports</Link><Link href="/"><ArrowUpLeftIcon size={18} aria-hidden="true" />Back to site</Link></nav>
-      </div>
-    </dialog>
+  return <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Trigger className={s.sectionTrigger} data-active={highlighted || undefined}
+      aria-label={`Game sections: ${label}${detail ? `, ${detail}` : ""}`}>
+      <span>{label}{detail && <small>{detail}</small>}</span><CaretDownIcon size={13} aria-hidden="true" />
+    </Popover.Trigger>
+    <Popover.Content className={s.sectionPanel} align="end" sideOffset={9} collisionPadding={10} aria-label="Choose a section"
+      onClick={event => { if ((event.target as Element).closest("a")) setOpen(false); }}>
+      {children}
+    </Popover.Content>
+  </Popover.Root>;
+}
+
+function HeaderSearch({ game, data }: { game: GameId; data: PreviewData }) {
+  const [open, setOpen] = useState(false);
+  return <div className={s.headerSearch}>
+    <div className={s.desktopSearch}><EsportsSearch game={game} data={data} /></div>
+    <div className={s.compactSearch}>
+      <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Trigger className={s.searchTrigger} aria-label="Open esports search" title="Search events or games">
+          <MagnifyingGlassIcon size={19} aria-hidden="true" />
+        </Popover.Trigger>
+        <Popover.Content className={s.searchPanel} sideOffset={9} collisionPadding={12} aria-label="Esports search">
+          <EsportsSearch game={game} data={data} onNavigate={() => setOpen(false)} />
+        </Popover.Content>
+      </Popover.Root>
+    </div>
   </div>;
 }
 
-export function EsportsSectionBar({ game, view, contentMode = "data", data, accent, colorMode, mobileMenu }: { game: GameId; view: EsportsView|null; contentMode?: "empty" | "data"; data: PreviewData; accent: EsportsAccent; colorMode: EsportsColorMode; mobileMenu?: ReactNode }) {
+function GameLinks({ pathname, selectedGame, onSelect, data }: {
+  pathname: string; selectedGame?: GameId; onSelect?: () => void; data: PreviewData;
+}) {
+  return esportsPlatforms.map(platform => <div key={platform.label} className={s.gameGroup} role="group" aria-label={`${platform.label} games`}>
+    <span className={s.platformLabel}>{platform.label}</span>
+    {esportsGames.filter(item => platform.games.includes(item.id)).map(item =>
+      <Link key={item.id} href={gameSelectionHref(pathname, item.id, { hasRankings: hasRankings(data, item.id) })} prefetch={false} data-transition-ignore
+        onClick={onSelect} aria-current={selectedGame === item.id ? "true" : undefined}>{item.label}</Link>)}
+  </div>);
+}
+
+function GamePicker({ pathname, selectedGame, data }: { pathname: string; selectedGame: GameId; data: PreviewData }) {
+  const [open, setOpen] = useState(false);
+  const label = esportsGames.find(item => item.id === selectedGame)?.label;
+  return <div className={s.gamePicker}>
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger className={s.gamePickerTrigger} aria-label={`Change game, current game ${label}`}>
+        <span>{label}</span><CaretDownIcon size={13} aria-hidden="true" />
+      </Popover.Trigger>
+      <Popover.Content className={s.gamePickerPanel} align="start" sideOffset={9} aria-label="Choose a game">
+        <GameLinks pathname={pathname} selectedGame={selectedGame} data={data} onSelect={() => setOpen(false)} />
+      </Popover.Content>
+    </Popover.Root>
+  </div>;
+}
+
+function AccentControl({ accent, onChange }: { accent: EsportsAccent; onChange: (color: EsportsAccent) => void }) {
+  return <Popover.Root>
+    <Popover.Trigger className={s.accentTrigger} aria-label="Accent color" title={`Accent color · ${accent}`}>
+      <PaletteIcon size={18} aria-hidden="true" />
+      <span className={s.accentSwatchBox} aria-hidden="true">
+        <span className={s.accentSwatch} style={{ backgroundColor: accent }} />
+      </span>
+    </Popover.Trigger>
+    <Popover.Content className={s.accentPanel} align="end" sideOffset={10} aria-label="Accent color settings">
+      <EsportsThemeSettings accent={accent} onChange={onChange} />
+    </Popover.Content>
+  </Popover.Root>;
+}
+
+export function EsportsSectionBar({ pathname, game, selectedGame, view, data, ongoingEvent, accent, onAccentChange, colorMode, onColorModeChange }: {
+  pathname: string; game: GameId; selectedGame?: GameId; view: EsportsView | null; data: PreviewData; ongoingEvent: boolean;
+  accent: EsportsAccent; onAccentChange: (color: EsportsAccent) => void;
+  colorMode: EsportsColorMode; onColorModeChange: (mode: EsportsColorMode) => void;
+}) {
   const header = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const element = header.current;
@@ -86,11 +190,37 @@ export function EsportsSectionBar({ game, view, contentMode = "data", data, acce
     observer.observe(element);
     return () => { observer.disconnect(); workspace.style.removeProperty("--es-topbar-height"); };
   }, []);
-  const activeView = view === "event" || view === "match" ? "live" : view;
+
   return <header ref={header} className={s.topBar} data-esports-section-bar="true">
-    {mobileMenu}
-    <nav className={s.sectionLinks} aria-label="Esports sections">{esportsLinks.filter(section=>(section.view!=="lineups"||game==="bgmi")&&(section.view!=="rankings"||data.rankings?.some(board=>board.game===game&&board.rows.length>0))).map(section => <Link key={section.view} href={esportsHref(game,section.view === "live" ? "" : section.view === "past" ? "events" : section.view,{canvas:contentMode})} aria-current={activeView === section.view ? "page" : undefined}>{section.label}</Link>)}</nav>
-    <EsportsSearch key={game} game={game} data={data} />
-    <EsportsAccountControls accent={accent} colorMode={colorMode} />
+    <div className={s.primaryBar}>
+      <div className={s.headerIdentity}>
+      <Link className={s.brand} href="/esports" prefetch={false} data-transition-ignore aria-label="INFIRALS Esports home">
+        <span className={s.brandStamp}><BrandLogo decorative /></span>
+        <span className={s.brandWord}>INFIRALS<small>ESPORTS</small></span>
+      </Link>
+      <nav className={s.utilityLinks} aria-label="INFIRALS links">
+        <EsportsStudioLink />
+        {process.env.NODE_ENV === "development" && <EsportsUtilityLink href="/esports/components" label="Esports Components"
+          active={pathname === "/esports/components"}><SquaresFourIcon size={17} aria-hidden="true" /></EsportsUtilityLink>}
+        <EsportsUtilityLink href="/esports/about" label="Esports Team Plans"><InfoIcon size={17} aria-hidden="true" /></EsportsUtilityLink>
+        <EsportsUtilityLink href="/" label="INFIRALS Home"><ArrowUpLeftIcon size={17} aria-hidden="true" /></EsportsUtilityLink>
+      </nav>
+      <EsportsLocalClock />
+      </div>
+      <HeaderSearch key={selectedGame ?? "home"} game={game} data={data} />
+      <EsportsAccountControls accent={accent} colorMode={colorMode} onColorModeChange={onColorModeChange}
+        accentControl={<AccentControl accent={accent} onChange={onAccentChange} />} />
+    </div>
+    <div className={s.secondaryBar} data-game-page={selectedGame ? "true" : undefined} data-game={selectedGame}>
+      <nav className={s.gameNavigation} aria-label="Esports games">
+      <Link className={s.gameHome} href="/esports" prefetch={false} data-transition-ignore aria-label="Esports Home"
+        title="Esports Home" aria-current={pathname === "/esports" ? "page" : undefined}>
+        <HouseIcon size={17} aria-hidden="true" /><span>Home</span>
+      </Link>
+      {selectedGame ? <GamePicker key={selectedGame} pathname={pathname} selectedGame={selectedGame} data={data} />
+        : <div className={s.gameBar}><GameLinks pathname={pathname} data={data} /></div>}
+      </nav>
+      <SectionLinks game={selectedGame} view={view} data={data} pathname={pathname} ongoingEvent={ongoingEvent} />
+    </div>
   </header>;
 }

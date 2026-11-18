@@ -16,5 +16,5 @@ export function versionedSnapshot(cache,key,load,{now=Date.now,ttl=5000}={}) {
 
 export function invalidateSnapshots(cache,key) {
   cache.delete(key);
-  for(const name of cache.keys())if(name.startsWith(key+':live:'))cache.delete(name);
+  for(const name of cache.keys())if(name.startsWith(key+':'))cache.delete(name);
 }

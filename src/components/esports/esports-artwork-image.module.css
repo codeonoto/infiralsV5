@@ -1,0 +1,13 @@
+.placeholder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--artwork-placeholder, var(--es-surface, #ece8e0));
+}
+
+.placeholder[data-esports-artwork-placeholder="failed"] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(127 127 127 / 14%) 14px 16px);
+}
+
+.image { position: relative; }
+.image[data-esports-artwork="failed"] { visibility: hidden; }

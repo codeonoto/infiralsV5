@@ -1,5 +1,7 @@
 import { formatEsportsDate } from "@/lib/esports/date-time";
 import Link from "next/link";
+import { EsportsImageCredit } from "./esports-image-credit";
+import { ffmaxWinnerPhotos, pubgmWinnerPhotos } from "@/lib/esports/event-photos";
 import {eventPodiumRows} from "@/lib/esports/event-podium";
 import Image from "next/image";
 import {EventLogo} from "./event-logo";
@@ -19,6 +21,15 @@ import { competitionListingRecords } from "@/lib/esports/competition-listing";
 import { CompetitionEventCard } from "./competition-event-card";
 
 const formatDate = (value: string) => formatEsportsDate(new Date(`${value}T00:00:00Z`));
+
+const winnerArtwork=(event:CompletedEsportsEvent)=>event.game==="pubgm"?pubgmWinnerPhotos[event.id]:event.game==="ffmax"?ffmaxWinnerPhotos[event.id]:undefined;
+function verifiedManualArtwork(event:CompletedEsportsEvent):CompletedEsportsEvent {
+  const artwork=!event.status?winnerArtwork(event):undefined;
+  if(!artwork)return event;
+  const winner=eventPodiumRows(event)[0]?.team.team?.trim().toLowerCase();
+  if(winner!==artwork.winner)return {...event,bannerSrc:"",cardBannerSrc:undefined,bannerCredit:undefined,bannerKind:"logo"};
+  return {...event,bannerSrc:artwork.src,cardBannerSrc:undefined,bannerKind:"photo",bannerPosition:"center",bannerCredit:artwork.credit,bannerAlt:`${event.name} champion ${eventPodiumRows(event)[0].team.team}`};
+}
 
 export function EmptyEsportsSection({kind}:{kind:"rankings"|"news"}) {
   const ranking=kind==="rankings",id=`${kind}-title`;
@@ -47,14 +58,14 @@ export function ScheduledEventList({events,game,status,competitions=[]}:{events:
 
 export function CompletedEventList({ events, game, scheduledEvents = [], calendarPosition = "after", includePast = true, competitions = [] }: { events: CompletedEsportsEvent[]; game: GameId; scheduledEvents?: ScheduledEsportsEvent[]; calendarPosition?: "before" | "after"; includePast?:boolean; competitions?:PublishedCompetition[] }) {
   const {formatPrize,showInr}=usePrizeCurrency();
-  const records = events.filter(event => event.game === game).sort((a,b) => b.endsOn.localeCompare(a.endsOn));
+  const records = events.filter(event => event.game === game).map(verifiedManualArtwork).sort((a,b) => b.endsOn.localeCompare(a.endsOn));
   const automated=competitionListingRecords(competitions,game,"past",records.map(e=>e.id)),count=records.length+automated.length;
   const ongoing = scheduledEvents.filter(event=>event.game===game&&event.status==="Ongoing");
   const upcoming = scheduledEvents.filter(event=>event.game===game&&event.status==="Upcoming");
   const ongoingCount=ongoing.length+competitionListingRecords(competitions,game,"ongoing",ongoing.map(e=>e.id)).length,upcomingCount=upcoming.length+competitionListingRecords(competitions,game,"upcoming",upcoming.map(e=>e.id)).length;
   const calendarSection=(status:"Ongoing"|"Upcoming")=><ScheduledEventList events={scheduledEvents} game={game} status={status} competitions={competitions} />;
   const past = <section className={s.archive} aria-labelledby="completed-events-title"><header className={s.heading}><h2 id="completed-events-title">Past events</h2><div className={s.archiveControls}><span>{count} {count === 1 ? "event" : "events"}</span>{records.some(event=>event.prizeCurrency && event.prizeCurrency!=="INR") && <PrizeCurrencyToggle />}</div></header>{count ? <div className={s.cards}>{records.map(event => <Link className={s.eventCard} key={event.id} href={esportsHref(event.game,`events/${event.slug}`)}>
-    <div className={s.banner} data-image-kind={event.bannerKind} style={{background:event.cardBannerBackground}}><EventLogo variants={event.cardBannerSrc||event.bannerSrc?undefined:event.logoVariants} src={event.cardBannerSrc||event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} width={1600} height={900} unoptimized /></div>
+    <div className={s.banner} data-contain={!!event.bannerSrc&&winnerArtwork(event)?.fit==="contain"||undefined} data-game-fallback={!event.cardBannerSrc&&!event.bannerSrc&&!event.logoSrc || undefined} data-image-kind={event.cardBannerSrc||event.bannerSrc?event.bannerKind:"logo"} style={{background:event.cardBannerSrc||event.bannerSrc?event.cardBannerBackground:event.logoBackground??"#141414"}}>{event.cardBannerSrc||event.bannerSrc||event.logoSrc?<EventLogo variants={event.cardBannerSrc||event.bannerSrc?undefined:event.logoVariants} src={(event.cardBannerSrc||event.bannerSrc||event.logoSrc)!} alt={event.bannerAlt ?? event.name} width={1600} height={900} sizes="(max-width: 700px) 94vw, 48vw" />:<strong className={s.eventArtworkFallback}>{event.name}</strong>}{(event.cardBannerSrc||event.bannerSrc)&&event.bannerKind!=="logo"&&event.bannerCredit&&<EsportsImageCredit credit={event.bannerCredit} />}</div>
     <EventTags event={event} />
     <div className={s.cardHeading}><div><h3>{event.name}</h3><p>{event.datesLabel??`${formatDate(event.startsOn)} – ${formatDate(event.endsOn)}`}</p></div><ArrowUpRightIcon size={22} aria-hidden="true" /></div>
     <ol className={s.podium} aria-label="Top three teams">{eventPodiumRows(event).slice(0,3).map(({team,champion},index) => <li key={team.id} data-winner={index === 0 || undefined} data-smash-winner={champion||undefined}><span>{index === 0 ? <TrophyIcon size={18} aria-hidden="true" /> : `0${index+1}`}</span><span className={s.logo} style={{background:team.logoBackground}}><Image src={team.logoSrc} alt="" width={40} height={40} unoptimized /></span><span><small>{champion?"Smash winner":index === 0 ? "Winner" : index === 1 ? "Runner-up" : "Third place"}</small><strong>{team.team}</strong></span><b>{team.points}<small>pts</small></b>{champion&&<span className={live.smashWinner}>SMASH WINNER</span>}</li>)}</ol>
@@ -74,7 +85,7 @@ export function CompletedEventBanner({ event, status }: { event: CompletedEsport
   ];
   return <div className={s.detailBanner}>
     <Link className={s.back} href={esportsHref(event.game,event.status?"ongoing":"events")}><ArrowLeftIcon size={17} aria-hidden="true" />{event.status?"Events":"Past events"}</Link>
-    <div className={s.detailArtwork} data-image-kind={event.bannerKind} data-composed={Boolean(event.cardBannerSrc)||undefined} style={{background:event.bannerSrc?event.bannerBackground:event.logoBackground}}><EventLogo variants={event.bannerSrc?undefined:event.logoVariants} src={event.bannerSrc||event.logoSrc||`/assets/esports/games/${event.game==="bgmi"?"bgmi.webp":event.game==="pubgm"?"pubg.webp":"free-fire.webp"}`} alt={event.bannerAlt ?? `${event.checkpoint.teams[0]?.team} with the ${event.name} trophy`} style={{objectPosition:event.bannerPosition}} width={1600} height={900} unoptimized /></div>
+    <div className={s.detailArtwork} data-contain={!!event.bannerSrc&&winnerArtwork(event)?.fit==="contain"||undefined} data-image-kind={event.bannerKind} data-composed={Boolean(event.cardBannerSrc)||undefined} style={{background:event.bannerSrc?event.bannerBackground:event.logoBackground}}>{event.bannerSrc||event.logoSrc?<EventLogo variants={event.bannerSrc?undefined:event.logoVariants} src={(event.bannerSrc||event.logoSrc)!} alt={event.bannerAlt ?? event.name} style={{objectPosition:event.bannerPosition}} width={1600} height={900} sizes="100vw" eager />:<strong className={s.eventArtworkFallback}>{event.name}</strong>}{event.bannerSrc&&event.bannerKind!=="logo"&&event.bannerCredit&&(winnerArtwork(event)&&event.bannerSrc===winnerArtwork(event)?.src?<EsportsImageCredit credit={event.bannerCredit} source={winnerArtwork(event)!.source} />:<EsportsImageCredit credit={event.bannerCredit} />)}</div>
     <div className={s.eventMeta}>
       <div className={s.eventMetaGrid}>
         <div className={s.metaInformation}>

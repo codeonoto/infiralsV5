@@ -59,3 +59,106 @@
 .notification-menu[data-appearance="esports"] .notification-mark-read { border:1px dashed var(--es-soft-line,#b5a18e); border-radius:7px; background:var(--es-bg,#fbf4e8); }
 .notification-menu[data-appearance="esports"] .notification-request-actions button:first-child { background:var(--es-accent); color:#fff3e5; border-color:var(--es-accent); }
 .notification-menu[data-appearance="esports"] .notification-menu-empty p { font-family:var(--font-esports-ui); }
+
+/* These menus are portaled to the body, outside the public esports header. */
+body:has([data-esports-top-navigation]) :is(.profile-account-dropdown.desktop-dropdown,.notification-menu.notification-menu)[data-appearance="esports"] {
+  padding:10px;
+  border:1px dashed var(--es-soft-line)!important;
+  border-radius:0!important;
+  background:var(--es-bg)!important;
+  box-shadow:0 12px 32px #00000024!important;
+}
+body:has([data-esports-top-navigation]) :is(.profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading h2) {
+  font:400 21px/1.2 var(--font-esports-default-display),Arial,sans-serif;
+  letter-spacing:normal;
+  text-transform:uppercase;
+  color:var(--es-ink);
+  opacity:1;
+}
+body:has([data-esports-top-navigation]) :is(.profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading) {
+  margin:0 0 8px;
+  padding:8px;
+  border:1px dashed var(--es-soft-line);
+  border-inline-start:2px solid var(--es-accent-ink);
+  background:var(--es-accent-soft);
+}
+html body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link:not(:disabled):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--es-accent) 8%,transparent);
+  color:var(--es-ink);
+  border-color:var(--es-accent-ink);
+  box-shadow:inset 2px 0 var(--es-accent-ink);
+  text-decoration:none;
+}
+body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link.desktop-dropdown-link {
+  margin-top:5px;
+  border:1px dashed var(--es-soft-line);
+  border-radius:0;
+  padding:8px;
+  font:600 14px/1.2 var(--font-esports-ui),Arial,sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link::after {
+  content:none;
+}
+body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link svg {
+  color:var(--es-accent-ink);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] :is(.notification-menu-filters,.notification-menu-empty,.notification-menu-list li) {
+  border:1px dashed var(--es-soft-line)!important;
+  border-radius:0;
+  background:var(--es-surface);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] :is(.notification-menu-filters button,.notification-menu-actions button,.notification-menu-actions a,.notification-mark-read,.notification-menu-avatar,.notification-menu-item,.notification-request-actions button,.notification-menu-empty > svg,.notification-menu-retry) {
+  border-radius:0;
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-heading h2 {
+  font-size:clamp(16px,4vw,21px);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-filters {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  padding:0;
+  margin-bottom:8px;
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-filters > button {
+  min-width:0;
+  gap:3px;
+  padding-inline:2px;
+  font:600 10px/1.15 var(--font-esports-ui),Arial,sans-serif;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-filters > button + button {
+  border-inline-start:1px dashed var(--es-soft-line);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] :is(.notification-menu-actions :is(button,a),.notification-mark-read,.notification-request-actions button) {
+  border:1px dashed var(--es-soft-line)!important;
+  color:var(--es-accent-ink);
+  background:var(--es-bg);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] :is(.notification-menu-actions :is(button,a),.notification-mark-read,.notification-request-actions button):not(:disabled):is(:hover,:focus-visible) {
+  background:var(--es-accent-soft);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-list li .notification-menu-avatar {
+  background:var(--es-accent-soft);
+  color:var(--es-accent-ink);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-list li:has(.notification-menu-item:is(:hover,:focus-visible)) {
+  border-color:var(--es-accent-ink)!important;
+  background:var(--es-accent-soft);
+}
+body:has([data-esports-top-navigation]) .notification-menu[data-appearance="esports"] .notification-menu-filters > button[aria-pressed="true"] {
+  background:var(--es-accent-soft);
+  color:var(--es-accent-ink);
+  box-shadow:inset 0 -2px var(--es-accent-ink);
+}
+
+[data-ui-theme="default"][data-color-mode][data-nav-tone]::selection,
+[data-ui-theme="default"][data-color-mode][data-nav-tone] ::selection,
+[data-appearance="esports"][data-appearance]::selection,
+[data-appearance="esports"][data-appearance] ::selection {
+  background:color-mix(in srgb,var(--es-accent) 30%,transparent);
+  color:currentColor;
+}

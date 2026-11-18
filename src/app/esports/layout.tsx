@@ -7,6 +7,6 @@ import { esportsAccentCookie, esportsColorModeCookie, parseEsportsAccentCookie, 
 
 export default async function EsportsLayout({ children }: { children: React.ReactNode }) {
   const [saved,session] = await Promise.all([cookies(),esportsInitialSession()]);
-  const initial = { ...parseEsportsColorModeCookie(saved.get(esportsColorModeCookie)?.value), accent:parseEsportsAccentCookie(saved.get(esportsAccentCookie)?.value), sidebarCollapsed:saved.get("infirals-esports-sidebar")?.value==="collapsed" };
+  const initial = { ...parseEsportsColorModeCookie(saved.get(esportsColorModeCookie)?.value), accent:parseEsportsAccentCookie(saved.get(esportsAccentCookie)?.value) };
   return <EsportsInitialSession initial={session}><EsportsInitialTheme initial={initial}><PrizeCurrencyProvider>{children}</PrizeCurrencyProvider></EsportsInitialTheme></EsportsInitialSession>;
 }

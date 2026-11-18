@@ -30,7 +30,7 @@ export type Competition = {
   liveUntil?: string | null;
   lifecycle?: { sourceState?: "upcoming"|"ongoing"|"completed"|"cancelled"; sourceUrl?: string; observedAt?: string; stageId?: string|null; phase?: "upcoming"|"ongoing"|"completed"|"cancelled"|"schedule-ended"; feedVisible?: boolean; matchLive?: boolean; closureReason?: string|null;windowStartsAt?:string|null;windowEndsAt?:string|null };
   broadcasts?: { id:string; url:string; title:string; sourceUrl:string; stageId?:string|null; startsAt?:string|null; kind:"channel"|"live"|"recording" }[];
-  media?: { logoSrc?:string; bannerSrc?:string; logoVariants?:{light:string;dark:string}; teamLogos?:Record<string,string> };
+  media?: { logoSrc?:string; bannerSrc?:string; bannerCredit?:string; logoVariants?:{light:string;dark:string}; teamLogos?:Record<string,string> };
   awards: { title: string; recipient: string; sourceUrl: string }[];
   coverage: "calendar" | "partial" | "complete"; missing: string[];
 };

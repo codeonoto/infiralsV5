@@ -5,7 +5,7 @@ import { emptyNewsroom,projectNewsroom } from "./newsroom";
 import type { EventNewsEntry } from "./types";
 export const newsroomPublicState=cache(async()=>{
  if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return {news:[],managedIds:[] as string[]};
- const document=(await publicStudioSnapshot()).newsroom??emptyNewsroom();
+ const document=(await publicStudioSnapshot(true)).newsroom??emptyNewsroom();
  return {news:projectNewsroom(document),managedIds:document.posts.map((post:{id:string})=>post.id)};
 });
 export const publishedNews=cache(async()=>(await newsroomPublicState()).news);

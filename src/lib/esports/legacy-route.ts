@@ -8,9 +8,8 @@ export async function redirectLegacyEsports(path: string, query: EsportsQuery = 
     if(process.env.NODE_ENV !== "development"&&(!detail||process.env.ESPORTS_STUDIO_ENABLED!=="true"))notFound();
   }
   if(detail) {
-    const completedEsportsEvents=await (await import("./catalog-server")).completedCatalogEvents();
-    const event=completedEsportsEvents.find(record=>path === `/esports/events/${record.slug}`);
-    if(!event)notFound();
+    const { catalog: event } = await (await import("./studio-server")).publicStudioEvent(path.slice("/esports/events/".length));
+    if(!event || event.scheduled || path !== `/esports/events/${event.slug}`)notFound();
     permanentRedirect(legacyEsportsHref(path,{...query,game:event.game}));
   }
   permanentRedirect(legacyEsportsHref(path,query));

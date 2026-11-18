@@ -687,7 +687,7 @@ html[data-site-theme=light] .teddy-sequence[data-theme=dark] { visibility:hidden
 html[data-site-theme=dark] .reference-header[data-hero-rest=true] { background:#141414; color:#f1f0e9; color-scheme:dark; --nav-control-bg:#141414; --nav-control-fg:#e7ebed; }
 html[data-site-theme=dark] .reference-header[data-hero-rest=true] > .header-inner .reference-nav { background:#141414; color:#e7ebed; }
 html[data-site-theme=dark] .reference-header[data-hero-rest=true] .header-hero-glass { background:linear-gradient(#141414f5,#14141499,transparent); }
-html[data-site-theme=dark] #site-footer { background-color:#000; }
+html[data-site-theme=dark] #site-footer:not([data-esports-footer]) { background-color:#000; }
 /* Homepage surface hierarchy mirrors the separation of its light canvas and white cards. */
 html[data-site-theme=dark] .dayos-home {
   --home-dark-base:#141414;

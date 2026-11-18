@@ -1,3 +1,8 @@
+export const esportsPlatforms: { label: string; games: GameId[] }[] = [
+  { label: "Mobile", games: ["bgmi", "pubgm", "ffmax", "codm"] },
+  { label: "PC", games: ["valorant", "cs2", "pubg"] },
+];
+
 export type GameId = "bgmi" | "pubgm" | "ffmax" | "codm" | "valorant" | "cs2" | "pubg";
 export type FeedStatus = "Live" | "Upcoming" | "Completed";
 export type EsportsView = "live" | "ongoing" | "past" | "rankings" | "lineups" | "news" | "event" | "match";
@@ -107,6 +112,10 @@ export interface ScheduledEsportsEvent {
   lastImportedAt?: string;
   isLive?: boolean;
   bannerSrc?: string;
+  bannerCredit?: string;
+  bannerSource?: string;
+  bannerIsWinner?: boolean;
+  bannerFit?: "contain";
   bannerKind?: "photo"|"logo";
   bannerBackground?: string;
 }
@@ -128,6 +137,7 @@ export interface CompletedEsportsEvent {
   game: GameId;
   name: string;
   bannerSrc: string;
+  bannerCredit?: string;
   bannerAlt?: string;
   bannerKind?: "photo" | "logo";
   bannerPosition?: string;

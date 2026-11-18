@@ -48,7 +48,9 @@ test('migration and repository enforce protected owners and game boundaries in P
   try{
     await runtime.initialise();await runtime.start();started=true;await db.connect();
     await db.query(`create role anon;create role authenticated;create role esports_studio_adapter;
-      create schema auth;create table auth.users(id uuid primary key,email text);
+      create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
+      create table public.account_profiles(user_id uuid primary key,username text);
+      create schema storage;create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
       create schema esports_studio;
       create table esports_studio.members(user_id uuid primary key,role text check(role in ('owner','editor')),event_ids text[] not null default '{}',created_at timestamptz default now());
       create table esports_studio.events(id text primary key,game text,revision int not null default 1,draft jsonb,published jsonb,published_at timestamptz,updated_at timestamptz default now(),updated_by uuid);
@@ -60,9 +62,11 @@ test('migration and repository enforce protected owners and game boundaries in P
       create table esports_studio.newsroom_history(revision int,document jsonb,actor_id uuid);
       create table esports_studio.rankings(id text,revision int,document jsonb,updated_at timestamptz,updated_by uuid);
       create table esports_studio.rankings_history(revision int,document jsonb,actor_id uuid);`);
-    for(const [id,email] of [[owner,'onoto0409@gmail.com'],[secondOwner,'sblockgamer1@gmail.com'],[coowner,'sahupriyanshu368@gmail.com']])await db.query('insert into auth.users values($1,$2)',[id,email]);
+    for(const [id,email] of [[owner,'onoto0409@gmail.com'],[secondOwner,'sblockgamer1@gmail.com'],[coowner,'sahupriyanshu368@gmail.com'],[article,'article@example.test']])await db.query('insert into auth.users values($1,$2,now())',[id,email]);
+    await db.query("insert into public.account_profiles values($1,'article-editor')",[article]);
     await db.query(await fs.readFile(new URL('../supabase/migrations/20261027090000_studio_access_roles.sql',import.meta.url),'utf8'));
     await db.query('grant usage on schema esports_studio to esports_studio_adapter;grant select,insert,update,delete on all tables in schema esports_studio to esports_studio_adapter;revoke insert,update,delete on esports_studio.owner_accounts from esports_studio_adapter');
+    for(const file of ['20261029160000_article_room.sql','20261101155629_article_contributor_access.sql','20261103130000_article_author_self_edit.sql','20261103160000_article_author_account_controls.sql'])await db.query(await fs.readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
     assert.deepEqual((await db.query('select role,count(*)::int n from esports_studio.members group by role order by role')).rows,[{role:'coowner',n:1},{role:'owner',n:2}]);
     repo=new StudioRepository(url);
     await repo.grant(owner,editor,'game_editor',['bgmi']);
@@ -118,6 +122,12 @@ test('migration and repository enforce protected owners and game boundaries in P
     assert.equal(snapshot.catalog[0].archive,'historical archive');
     assert.equal(snapshot.published.length,2);
     assert.equal(Object.hasOwn(snapshot.newsroom.posts[0],'draft'),false);
+    const listing=await repo.publicSnapshot(true);
+    assert.equal(listing.catalog[0].id,'old-event');
+    assert.equal(JSON.stringify(listing).includes('historical archive'),false);
+    assert.equal((await repo.publicEvent('old-event')).catalog.archive,'historical archive');
+    assert.equal((await repo.publicEvent('bgmi-new')).published,null);
+    assert.equal((await repo.publicEvent('pubgm-event')).published.id,'pubgm-event');
     const snapshots=globalThis[Symbol.for('infirals.esports-studio.public-cache.v1')];
     snapshots.get(repo.key).expires=0;
     assert.equal(await repo.publicSnapshot(),snapshot);

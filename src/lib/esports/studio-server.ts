@@ -50,17 +50,34 @@ export async function studioAccess():Promise<StudioAccess>{
 }
 type PublicSnapshot={rankings:import("./rankings").RankingBoard[];catalog:(CompletedEsportsEvent&{scheduled?:ScheduledEsportsEvent})[];published:{id:string;published:StudioDocument;publishedAt:string}[];newsroom:NewsroomDocument|null;deleted:string[]};
 /** Request deduplication plus a five-second published-only repository cache; writes invalidate it. */
-export const publicStudioSnapshot=cache(async():Promise<PublicSnapshot>=>{
+export const publicStudioSnapshot=cache(async(listing=false):Promise<PublicSnapshot>=>{
  if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return {rankings:[],catalog:[],published:[],newsroom:null,deleted:[]};
  const repo=studioRepository();if(!repo)throw Error("ESPORTS_DATABASE_UNAVAILABLE");
- return repo.publicSnapshot();
+ return repo.publicSnapshot(listing);
 });
-export const publishedStudioRecords=cache(async():Promise<{id:string;document:StudioDocument;at:string}[]>=>{
- const snapshot=await publicStudioSnapshot();
+export const publicStudioRankingNavigation = cache(async (): Promise<PublicSnapshot["rankings"]> => {
+  if (process.env.NODE_ENV !== "development" && process.env.ESPORTS_STUDIO_ENABLED !== "true") return [];
+  const repo = studioRepository();
+  if (!repo) throw Error("ESPORTS_DATABASE_UNAVAILABLE");
+  return repo.publicRankingNavigation();
+});
+export const publicStudioEvent = cache(async (id: string): Promise<{
+  catalog: PublicSnapshot["catalog"][number] | null;
+  published: PublicSnapshot["published"][number] | null;
+  deleted: boolean;
+}> => {
+  if (process.env.NODE_ENV !== "development" && process.env.ESPORTS_STUDIO_ENABLED !== "true") return {catalog:null,published:null,deleted:false};
+  const repo = studioRepository();
+  if (!repo) throw Error("ESPORTS_DATABASE_UNAVAILABLE");
+  const record = await repo.publicEvent(id);
+  return record.deleted ? {catalog:null,published:null,deleted:true} : record;
+});
+export const publishedStudioRecords=cache(async(listing=false):Promise<{id:string;document:StudioDocument;at:string}[]>=>{
+ const snapshot=await publicStudioSnapshot(listing);
  return snapshot.published.map(row=>({id:row.id,document:row.published,at:new Date(row.publishedAt).toISOString()}));
 });
-export const studioPublicState=cache(async()=>{
- const records=await publishedStudioRecords();
+export const studioPublicState=cache(async(listing=false)=>{
+ const records=await publishedStudioRecords(listing);
  return records.map(r=>({...r,event:projectStudioEvent(r.document,r.at),scheduled:studioScheduled(r.document,r.at),feed:studioFeed(r.document,r.at)}));
 });
 

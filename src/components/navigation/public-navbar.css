@@ -121,3 +121,5 @@ html body [data-navigation-closing=true] { display:none!important; animation:non
 html[data-site-theme=light] .public-navbar[data-esports-about=true],
 html[data-site-theme=light] .public-navbar[data-esports-about=true] .public-tone-layer[data-skin=dark] { --nav-control-bg:#363c36!important; }
 html body [data-public-navbar-menu]:focus { outline:none; }
+
+html body .profile-account-dropdown[data-public-navbar-menu] .desktop-dropdown-link:not(:disabled):is(:hover,:focus-visible,[data-paint-hover]) { background:radial-gradient(ellipse at center,color-mix(in srgb,var(--public-menu-ink) 4%,transparent),color-mix(in srgb,var(--public-menu-ink) 2%,transparent) 50%,transparent 78%); }

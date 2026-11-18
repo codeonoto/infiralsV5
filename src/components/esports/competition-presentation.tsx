@@ -9,7 +9,10 @@ import { eventLogoArtwork } from '@/lib/esports/event-logo';
 import { formatEsportsDate, formatEsportsDateTime } from '@/lib/esports/date-time';
 import { esportsHref } from '@/lib/esports/section-navigation';
 import { esportsGames } from '@/lib/esports/types';
+import { competitionSchedule } from '@/lib/esports/competition-schedule';
+import { EsportsImageCredit } from './esports-image-credit';
 import { EventLogo } from './event-logo';
+import { CompetitionChampionArtwork } from './competition-champion-artwork';
 import { EventStatusBadge } from './event-status-badge';
 import { TrophyImage } from './trophy-image';
 import { EsportsSelect } from './esports-select';
@@ -31,10 +34,15 @@ export function CompetitionTags({ event, checkedAt, centered = false }: { event:
 
 export function CompetitionBanner({ event, checkedAt }: { event: Competition; checkedAt: string }) {
   const artwork = eventLogoArtwork({ game: event.game, id: event.id, ...event.media });
+  const card = competitionSchedule(event);
   const metrics = [{ label: 'Participating teams', value: event.teams.length || null }, { label: 'Stages', value: event.stages.length || null }, { label: event.format === 'battle-royale' ? 'Match scorecards' : 'Series records', value: event.brMatches.length + event.series.length + (event.matchStandings?.length ?? 0) || null }];
   return <div className={listing.detailBanner}>
     <Link className={listing.back} href={esportsHref(event.game, 'events')}><ArrowLeftIcon size={17} aria-hidden="true"/>Events</Link>
-    <div className={listing.detailArtwork} data-image-kind={event.media?.bannerSrc ? 'photo' : 'logo'} style={{ background: artwork.logoBackground }}><EventLogo src={event.media?.bannerSrc ?? artwork.logoSrc} variants={event.media?.bannerSrc ? undefined : artwork.logoVariants} alt={event.name} width={1600} height={900}/></div>
+    <div className={listing.detailArtwork} data-image-kind={card.championArtwork ? "result" : card.bannerKind ?? "logo"} data-contain={card.bannerFit === "contain" || undefined} data-winner-photo={card.bannerIsWinner || undefined} style={{ background: card.bannerBackground ?? artwork.logoBackground }}>
+      {card.championArtwork ? <CompetitionChampionArtwork eventName={event.name} result={card.championArtwork} detail />
+        : <EventLogo src={card.bannerSrc ?? card.logoSrc ?? artwork.logoSrc} variants={card.bannerSrc ? undefined : artwork.logoVariants} alt={event.name} width={1600} height={900} sizes="100vw" eager />}
+      {card.bannerSrc && card.bannerCredit && <EsportsImageCredit credit={card.bannerCredit} source={card.bannerSource} />}
+    </div>
     <div className={listing.eventMeta}><div className={listing.eventMetaGrid}><div className={listing.metaInformation}>
       <dl className={listing.eventFacts}><div><dt><CalendarBlankIcon size={16} aria-hidden="true"/>Event dates</dt><dd>{competitionDates(event)}</dd></div><div><dt><MapPinIcon size={16} aria-hidden="true"/>Venue</dt><dd>{event.venue ?? 'To be confirmed'}</dd></div></dl>
       <dl className={listing.tournamentSummary} data-count={metrics.length} aria-label="Tournament numbers">{metrics.map(m => <div key={m.label}><dt>{m.label}</dt><dd>{competitionValue(m.value)}</dd></div>)}</dl>
