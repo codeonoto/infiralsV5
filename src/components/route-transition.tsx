@@ -18,12 +18,15 @@ function getTransitionColor() {
 
 const tileDuration = .44;
 const tileStagger = .06;
+const slowNavigationDelay = 8000;
 
 export function RouteTransition() {
   const pathname = usePathname();
   const router = useRouter();
   const motion = useMotionPreference();
   const surface = useRef<HTMLDivElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const retryHref = useRef<string | null>(null);
   const tween = useRef<gsap.core.Animation | null>(null);
   const pending = useRef(false);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -151,7 +154,18 @@ export function RouteTransition() {
   }, [pathname, motion]);
 
   useEffect(() => {
-    function cover(onCovered: () => void,esports=false) {
+    function waitForDestination(element: HTMLDivElement, href: string) {
+      if (timeout.current) clearTimeout(timeout.current);
+      delete element.dataset.slow;
+      retryHref.current = href;
+      // The committed pathname reveals the destination. A slow request only shows recovery controls.
+      timeout.current = setTimeout(() => {
+        timeout.current = null;
+        element.dataset.slow = "true";
+        retryButton.current?.focus({ preventScroll: true });
+      }, slowNavigationDelay);
+    }
+    function cover(href: string, onCovered: () => void, esports: boolean) {
       const element = surface.current;
       if (!element) return;
       tween.current?.kill();
@@ -179,15 +193,8 @@ export function RouteTransition() {
         tween.current?.kill();
         gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0%)" });
         element.dataset.phase = "covered";
+        waitForDestination(element, href);
         onCovered();
-        // Also release the cover if the destination fails to commit.
-        timeout.current = setTimeout(() => {
-          tween.current?.kill();
-          gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
-          pending.current = false;
-          element.dataset.phase = "idle";
-          timeout.current = null;
-        }, 8000);
       };
       // Preserve navigation even when RAF is throttled: the old fallback
       // cancelled the tween before its router.push callback could run.
@@ -207,7 +214,7 @@ export function RouteTransition() {
       document.documentElement.dataset.siteNavigated = "true";
       if (!motion || isAccountFlowRoute(pathname) || isAccountFlowRoute(destination.pathname) || isInstantEsportsNavigation(pathname, destination.pathname)) { router.push(target); return; }
       router.prefetch(target);
-      cover(() => router.push(target),isEsportsWorkspacePath(destination.pathname));
+      cover(destination.href, () => router.push(target), isEsportsWorkspacePath(destination.pathname));
     }
     function handleClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -223,26 +230,31 @@ export function RouteTransition() {
       if (typeof href === "string" && href.startsWith("/") && !href.startsWith("//")) navigate(href);
     }
     function handleHistory() {
-      if (window.location.pathname === pathname) return;
-      document.documentElement.dataset.siteNavigated = "true";
-      if (motion && !isAccountFlowRoute(pathname) && !isAccountFlowRoute(window.location.pathname) && !isInstantEsportsNavigation(pathname, window.location.pathname)) {
-        // History already changed URL; cover synchronously before its destination paints.
-        const element = surface.current;
-        if (!element) return;
+      const element = surface.current;
+      if (!element) return;
+      const waiting = element.dataset.phase === "leave" || element.dataset.phase === "covered";
+      const destination = window.location.pathname;
+      if (destination === pathname) {
+        if (!waiting) return;
         tween.current?.kill();
         if (timeout.current) clearTimeout(timeout.current);
+        timeout.current = null;
+        pending.current = false;
+        element.dataset.phase = "idle";
+        gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
+        return;
+      }
+      document.documentElement.dataset.siteNavigated = "true";
+      if (waiting || (motion && !isAccountFlowRoute(pathname) && !isAccountFlowRoute(destination) && !isInstantEsportsNavigation(pathname, destination))) {
+        // History already changed URL; cover synchronously before its destination paints.
+        tween.current?.kill();
         pending.current = true;
         element.dataset.esports = "false";
         element.dataset.phase = "covered";
         gsap.set(element.querySelectorAll(".site-transition-tile"), {
           clipPath: "inset(0%)", backgroundColor: getTransitionColor(),
         });
-        timeout.current = setTimeout(() => {
-          gsap.set(element.querySelectorAll(".site-transition-tile"), { clipPath: "inset(0% 100% 0% 0%)" });
-          pending.current = false;
-          element.dataset.phase = "idle";
-          timeout.current = null;
-        }, 8000);
+        waitForDestination(element, window.location.href);
       }
     }
     document.addEventListener("click", handleClick, true);
@@ -255,7 +267,16 @@ export function RouteTransition() {
     };
   }, [pathname, router, motion]);
   useEffect(() => () => { tween.current?.kill(); if (timeout.current) clearTimeout(timeout.current); }, []);
-  return <div ref={surface} className="site-route-transition" data-phase="idle" aria-hidden="true">
-    {Array.from({ length: 5 }, (_, index) => <div key={index} className="site-transition-tile" style={{ top: `${index * 20}%`, backgroundPosition: `0 -${index * 20}vh` }}><div className="site-transition-logo" style={{ top: `${50 - index * 20}vh` }} /></div>)}
+  return <div ref={surface} className="site-route-transition" data-phase="idle">
+    {Array.from({ length: 5 }, (_, index) => <div key={index} className="site-transition-tile" aria-hidden="true" style={{ top: `${index * 20}%`, backgroundPosition: `0 -${index * 20}vh` }}><div className="site-transition-logo" style={{ top: `${50 - index * 20}vh` }} /></div>)}
+    <div className="site-transition-retry">
+      <p id="site-transition-status" role="status">Still loading</p>
+      <button ref={retryButton} type="button" aria-describedby="site-transition-status" onClick={() => {
+        const href = retryHref.current;
+        if (!href) return;
+        if (href === window.location.href) window.location.reload();
+        else window.location.assign(href);
+      }}>Retry</button>
+    </div>
   </div>;
 }

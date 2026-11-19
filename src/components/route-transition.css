@@ -37,6 +37,30 @@ html[data-route-refresh="true"] .site-transition-tile { clip-path: inset(0%); }
   background: #000;
   mask: url('/brand/infirals-mark.svg') center / contain no-repeat;
 }
+.site-transition-retry {
+  position: absolute;
+  top: calc(50% + clamp(60px, 7vw, 84px));
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: .75rem;
+  transform: translateX(-50%);
+  color: #211a1b;
+  font: 500 .875rem/1.3 Arial, sans-serif;
+  white-space: nowrap;
+}
+.site-route-transition[data-phase="covered"][data-slow="true"] .site-transition-retry { display: flex; }
+html[data-site-theme="dark"] .site-transition-retry { color: #fff; }
+.site-transition-retry button {
+  padding: .35rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  background: var(--transition-color);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.site-transition-retry button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 html[data-site-navigated="true"][data-motion] .home-loader { display: none; }
 html[data-motion="off"] .site-route-transition { display: none; }
 .realms-menu.realms-menu[data-state] {
