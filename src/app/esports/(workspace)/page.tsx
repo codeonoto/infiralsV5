@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { EsportsFrontPage } from "@/components/esports/esports-front-page";
-import { pageMetadata } from "@/lib/metadata";
+import { searchPageMetadata } from "@/lib/metadata";
 import { queryValue, type EsportsQuery } from "@/lib/esports/section-navigation";
 import { redirectLegacyEsports } from "@/lib/esports/legacy-route";
 
 export const metadata: Metadata = {
-  ...pageMetadata("Esports", "Find esports news, ongoing tournaments, upcoming events and recent results from INFIRALS.", "/esports"),
+  ...searchPageMetadata("/esports"),
   robots: { index: true, follow: true },
 };
 

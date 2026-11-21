@@ -11,11 +11,11 @@ export const searchPages = [
   },
   {
     label: "Creators", href: "/creators", title: "Creators: Gaming Channels & Collaboration",
-    description: "Meet the gaming creators connected with INFIRALS, explore their YouTube channels, and read our plans for collaboration, community projects and creator support.",
+    description: "Meet the INFIRALS creator roster, watch their gaming videos and find out how to introduce your channel through the Creator Program.",
   },
   {
-    label: "Esports", href: "/esports", title: "Esports: Our Plans for Competitive Gaming",
-    description: "Explore INFIRALS' plans for competitive teams across PC and mobile games, from Valorant and Counter-Strike 2 to BGMI. Rosters and recruitment are not yet announced.",
+    label: "Esports", href: "/esports", title: "Esports: Tournament Schedules, Results & News",
+    description: "Follow esports tournaments on INFIRALS. Browse upcoming matches, ongoing events, results and coverage for BGMI, PUBG Mobile, Valorant and other games.",
   },
   {
     label: "xStudio", href: "/xstudios", title: "xStudio: Creative & Technical Services Coming Soon",

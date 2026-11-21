@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { DiscordLogoIcon, YoutubeLogoIcon, LinkedinLogoIcon, InstagramLogoIcon } from "@/components/brand-icons";
-import { discordUrl } from "@/content/site";
+import { discordUrl, primaryNavigation } from "@/content/site";
 import type { ContentNavigation } from "@/lib/content/types";
 import type { FooterArticleSection } from "@/lib/content/footer-articles";
 import { footerTitleLabel } from "@/lib/content/footer-title";
@@ -53,7 +53,7 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
   }, [pathname, esportsHome]);
   if ((!esportsHome && isEsportsWorkspacePath(pathname)) || pathname.startsWith("/u/") || pathname === "/account/profile/edit" || pathname === "/realms" || pathname === "/auth" || (pathname === "/dev/profile-design" && !profilePreview)) return null;
   const groups = [
-    { title: "Explore", links: [{ label: "Realms", href: "/realms" }, { label: "Creators", href: "/creators" }, { label: "Esports", href: "/esports" }] },
+    { title: "Explore", links: primaryNavigation },
     { title: "Discover", links: [...contentNavigationLinks(contentNavigation), { label: "Blog", href: "/blog" }] },
     { title: "Coming next", links: [{ label: "xStudio", href: "/xstudios" }, { label: "xSkills", href: "/xskills" }, { label: "Store", href: "/store" }] },
     { title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Our team", href: "/about#team" }, { label: "Careers", href: "/careers" }] },

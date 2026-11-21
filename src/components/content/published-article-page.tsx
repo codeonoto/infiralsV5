@@ -13,9 +13,7 @@ export function PublishedArticlePage({row,saved}:{row:PublishedArticle;saved:Art
   const related=relatedCardsFor(a.relatedIds,saved);
   const relatedBlocks=relatedCardsFor(relatedBlockIds(a.sections),saved);
   const dates=publicationDates(row),root=a.kind==="blog"?"/blog":a.kind==="guide"?"/guides":"/news";
-  const customUpdated=draft.updatedAt?new Date(`${draft.updatedAt}:00+05:30`).toISOString():null;
-  const updatedAt=customUpdated&&Number.isFinite(Date.parse(customUpdated))&&Date.parse(customUpdated)>Date.parse(dates.publishedAt)?customUpdated:dates.updatedAt;
   const breadcrumbs=[{label:"Home",href:"/"},{label:a.kind==="blog"?"Blog":a.kind==="guide"?"Guides":"News",href:root},...(a.kind==="blog"?[]:[{label:topic?.label??topicLabels[a.topic as ContentTopic]??a.topic,href:`${root}/${row.path.split("/")[2]}`}]),{label:a.title,href:row.path}];
-  const schema=articleSchema({type:a.kind==="blog"?"BlogPosting":a.kind==="news"?"NewsArticle":"Article",path:row.path,title:a.title,description:a.summary,publishedAt:dates.publishedAt,updatedAt,image:a.banner?.src,authors:[{name:author?.name??draft.author.replace(/\s*\([^)]*\)\s*$/,"")}]});
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeSchema([schema,breadcrumbSchema(breadcrumbs)])}}/><PublicArticlePreview draft={draft} topicLabel={topic?.label} authorProfiles={publicAuthorProfiles([a.author],saved.authors??[])} publishedPath={row.path} publicBreadcrumbs={breadcrumbs} native={row.native} relatedCards={related} relatedBlocks={relatedBlocks}/></>;
+  const schema=articleSchema({type:a.kind==="blog"?"BlogPosting":a.kind==="news"?"NewsArticle":"Article",path:row.path,title:a.title,description:a.summary,...dates,image:a.banner?.src,authors:[{name:author?.name??draft.author.replace(/\s*\([^)]*\)\s*$/,"")}]});
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeSchema([schema,breadcrumbSchema(breadcrumbs)])}}/><PublicArticlePreview draft={draft} dates={dates} topicLabel={topic?.label} authorProfiles={publicAuthorProfiles([a.author],saved.authors??[])} publishedPath={row.path} publicBreadcrumbs={breadcrumbs} native={row.native} relatedCards={related} relatedBlocks={relatedBlocks}/></>;
 }

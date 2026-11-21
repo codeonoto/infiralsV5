@@ -11,6 +11,7 @@ import {ContentArticle} from "@/components/content/pages";
 import {BlogArticle} from "@/components/blog/blog-pages";
 import {publicContent} from "@/lib/content/registry";
 import {editorReadingMinutes} from "@/lib/content/reading-time";
+import {editorialUpdateDate} from "@/lib/content/format";
 import {articleRenderOptions} from "@/lib/content/routes";
 import {blogPosts,type BlogPost} from "@/content/blog";
 import {articleRoomRecords} from "@/lib/admin/article-room";
@@ -52,11 +53,11 @@ function BlogSections({rows,context,level=2}:{rows:EditorSection[];context:Artic
   })}</>;
 }
 
-export function PublicArticlePreview({draft,authorProfiles=[],topicLabel,publishedPath,relatedCards,relatedBlocks,native,publicBreadcrumbs}:{draft:EditorArticle;authorProfiles?:PublicAuthorProfile[];topicLabel?:string;publishedPath?:string;relatedCards?:RailCards;relatedBlocks?:RailCards;native?:import("@/lib/admin/article-workspace").PublishedArticle["native"];publicBreadcrumbs?:{label:string;href:string}[]}){
+export function PublicArticlePreview({draft,dates,authorProfiles=[],topicLabel,publishedPath,relatedCards,relatedBlocks,native,publicBreadcrumbs}:{draft:EditorArticle;dates?:{publishedAt:string;updatedAt:string|null};authorProfiles?:PublicAuthorProfile[];topicLabel?:string;publishedPath?:string;relatedCards?:RailCards;relatedBlocks?:RailCards;native?:import("@/lib/admin/article-workspace").PublishedArticle["native"];publicBreadcrumbs?:{label:string;href:string}[]}){
   const records=articleRoomRecords(),catalogSource=records.find(row=>row.id===draft.id),source=native?{editor:native.editor,path:publishedPath??catalogSource?.path}:catalogSource,base=native?.content??(source?.path?publicContent.find(source.path):undefined);
   const bannerUnchanged=JSON.stringify(source?.editor?.banner)===JSON.stringify(draft.banner);
   const banner=draft.banner?<PreviewBanner image={draft.banner}/>:<div/>;
-  const date=new Date(`${draft.publishedAt}+05:30`).toISOString();
+  const date=dates?.publishedAt??new Date(`${draft.publishedAt}+05:30`).toISOString();
   const style={"--preview-accent":draft.accent,"--article-color":draft.accent} as CSSProperties;
   const actionsSlot=publishedPath?<ArticleActions articleId={articlePublicId(draft.id)} title={draft.title} path={publishedPath}/>:<FeedbackPreview/>;
   // Both the preview page and the published page now pass workspace-resolved cards.
@@ -69,7 +70,7 @@ export function PublicArticlePreview({draft,authorProfiles=[],topicLabel,publish
   const contextRelated=Array.from(new Map([...relatedPoolCards[0],...relatedPoolCards[1]].map(card=>[card.id,card])).values());
   const blockContext:ArticleBlockContext={sources:draft.sources,related:contextRelated,kind:draft.kind};
   const readingMinutes=editorReadingMinutes(draft);
-  const updatedIso=draft.updatedAt?new Date(`${draft.updatedAt}:00+05:30`).toISOString():null;
+  const updatedIso=dates?dates.updatedAt:editorialUpdateDate(draft.updatedAt);
   let page:ReactNode;
   if(draft.kind==="blog"){
     const original=native?.blog??blogPosts.find(post=>`blog:${post.slug}`===draft.id);

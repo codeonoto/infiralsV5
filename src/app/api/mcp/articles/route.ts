@@ -1,6 +1,8 @@
 import {createClient} from "@supabase/supabase-js";
 import {WebStandardStreamableHTTPServerTransport} from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import {articleMcpServer} from "@/lib/admin/article-mcp";
+import {articleMcpServer,maxArticleMcpImageBytes} from "@/lib/admin/article-mcp";
+import {listMediaLibrary} from "@/lib/admin/article-media-library";
+import {storeArticleImage} from "@/lib/admin/article-media";
 import {articleEditorCatalog} from "@/lib/admin/article-room";
 import {readArticleWorkspaceFor} from "@/lib/admin/article-access";
 import {validWorkspaceCommand} from "@/lib/admin/article-workspace";
@@ -9,7 +11,7 @@ import {studioRepository} from "@/lib/esports/studio-server";
 
 export const runtime="nodejs";
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"};
-const limit=512*1024;
+const limit=4*Math.ceil(maxArticleMcpImageBytes/3)+512*1024;
 const deny=(message:string,status:number,extra?:HeadersInit)=>Response.json({error:message},{status,headers:{...headers,...extra}});
 const enabled=()=>process.env.NODE_ENV==="development"||process.env.ARTICLE_MCP_ENABLED==="true";
 
@@ -58,6 +60,8 @@ export async function POST(request:Request){
     try{parsedBody=JSON.parse(body+decoder.decode());}catch{return deny("Invalid MCP JSON.",400);}
     const server=articleMcpServer(actor,{
       read:()=>readArticleWorkspaceFor({actor,role:"article_editor",gameIds:[]}),
+      media:()=>listMediaLibrary({actor,role:"article_editor",gameIds:[]}),
+      upload:storeArticleImage,
       save:command=>{
         if(!validWorkspaceCommand(command))throw Error("INVALID_COMMAND");
         return articleRepository().write(actor,command,{draftConnection:true});

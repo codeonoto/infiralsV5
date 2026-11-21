@@ -1,0 +1,50 @@
+# INFIRALS
+
+> INFIRALS is an Indian gaming community and editorial website. It covers competitive gaming, publishes news and guides, introduces gaming creators, and documents the Minecraft worlds that shaped the community.
+
+The official website is https://infirals.in/. For articles, use the article URL and its named author, publication or update date, and linked sources. A news article's coverage date describes the day being reported. For tournament facts, use the named event or match page and its cited sources. Schedules, standings and coverage can change as an event progresses.
+
+## Main sections
+
+- [Realms](https://infirals.in/realms): INFIRALS' Minecraft archive, from Winzestiers and the four Half Heart Lifesteal seasons to INFIRALS SMP and Spirals MC. It includes community builds, competition results, videos and stories. Spirals MC ran from July 2025 to May 2026 and is closed.
+- [Esports](https://infirals.in/esports): Tournament coverage across PC and mobile games, with upcoming and ongoing events, recent results, and links to game-specific coverage. Use event pages for the available dates, participants, match results and standings.
+- [Creators](https://infirals.in/creators): Creator profiles, gaming channels and an overview of the INFIRALS Creator Program. The program page explains how creators can introduce their work and connect with the community.
+
+## Esports coverage
+
+- [BGMI](https://infirals.in/esports/bgmi): Battlegrounds Mobile India event coverage, standings and results.
+- [PUBG Mobile](https://infirals.in/esports/pubg-mobile): Mobile tournament coverage, including event schedules and results where available.
+- [Free Fire MAX](https://infirals.in/esports/free-fire-max): Game-specific events and competitive coverage.
+- [Call of Duty Mobile](https://infirals.in/esports/call-of-duty-mobile): Competitive mobile coverage and event listings.
+- [Valorant](https://infirals.in/esports/valorant): Tournament and tactical shooter coverage.
+- [Counter-Strike 2](https://infirals.in/esports/cs2): CS2 tournament and event coverage.
+- [PUBG PC](https://infirals.in/esports/pubg-pc): PUBG: Battlegrounds coverage for PC.
+- [About INFIRALS Esports](https://infirals.in/esports/about): INFIRALS' team plans and approach to competitive gaming. The coverage pages also report on events run by other organizations.
+
+## Articles
+
+- [News](https://infirals.in/news): Gaming and esports reporting. Use the article's named sources for announcements, official results, and updates.
+- [Gaming news](https://infirals.in/news/games): Game launches, updates, patches and events.
+- [Esports news](https://infirals.in/news/esports): Tournament announcements, competition formats and results.
+- [Minecraft news](https://infirals.in/news/minecraft): Minecraft releases and community coverage.
+- [Valorant news](https://infirals.in/news/valorant): Valorant updates and competitive coverage.
+- [Guides](https://infirals.in/guides): Practical tutorials and reference material for players and creators.
+- [Minecraft guides](https://infirals.in/guides/minecraft): Minecraft and server setup guides.
+- [Creator guides](https://infirals.in/guides/creator): Recording, streaming and publishing workflows for gaming creators.
+- [Esports guides](https://infirals.in/guides/esports): Practical guides for players and competitive communities.
+- [Blog](https://infirals.in/blog): Longer articles on gaming, wellbeing, esports and the creator community.
+- [Article feed](https://infirals.in/feed.xml): A machine-readable feed of recent published news, guides and blogs.
+
+## About and planned projects
+
+- [About INFIRALS](https://infirals.in/about): The community's background, team and plans.
+- [Careers](https://infirals.in/careers): Role descriptions and application details for INFIRALS.
+- [xStudio](https://infirals.in/xstudios): A planned marketplace for creative and technical work, including editing, design, development and Minecraft services.
+- [xSkill](https://infirals.in/xskills): A planned learning platform for practical creative and digital skills. Course and launch details have yet to be announced.
+- [Store](https://infirals.in/store): The planned INFIRALS merchandise store. Products and launch details have yet to be announced.
+
+## Optional
+
+- [XML sitemap](https://infirals.in/sitemap.xml): Canonical indexable URLs, including the published article archive.
+- [Privacy and Cookies](https://infirals.in/privacy): How INFIRALS handles personal data and cookies.
+- [Terms of Service](https://infirals.in/terms): Terms for using the site and participating in the community.

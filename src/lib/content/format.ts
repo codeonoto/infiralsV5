@@ -10,6 +10,14 @@ export function formatContentDateTime(value: string): string {
   return formatContentDate(value) + " · " + time + " IST";
 }
 
+/** Article Room stores its date controls as local India time without an offset. */
+export function editorialUpdateDate(value?:string):string|null{
+  if(!value||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))return null;
+  const stamp=Date.parse(value+"+05:30");
+  if(!Number.isFinite(stamp)||new Date(stamp+330*60000).toISOString().slice(0,16)!==value)return null;
+  return new Date(stamp).toISOString();
+}
+
 /** Reader-facing date: coverage for News, publication for Blogs and Guides. */
 export function articleBylineDate({kind,publishedAt,coverageDate,showPublishedTime=false}:{kind:"blog"|"guide"|"news";publishedAt:string;coverageDate?:string;showPublishedTime?:boolean}){
   const label=kind==="news"?"Coverage date":"Published";

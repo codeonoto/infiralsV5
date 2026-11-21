@@ -8,7 +8,7 @@ import c from "./content.module.css";
 /** Shared metadata cards for News, Blogs and Guides, including editor previews. */
 export function ArticleMetadata({kind,publishedAt,coverageDate,showPublishedTime=false,names,profiles,readingMinutes,updatedAt}:{kind:"news"|"blog"|"guide";publishedAt:string;coverageDate?:string;showPublishedTime?:boolean;names:string[];profiles?:PublicAuthorProfile[];readingMinutes:number;updatedAt?:string|null}){
   const date=articleBylineDate({kind,publishedAt,coverageDate,showPublishedTime});
-  const showUpdated=!!updatedAt&&Number.isFinite(Date.parse(updatedAt))&&Date.parse(updatedAt)>Date.parse(publishedAt)+60000;
+  const showUpdated=!!updatedAt&&Date.parse(updatedAt)>Date.parse(publishedAt);
   return <><dl className={`${g.meta} ${c.byline} ${c.metaCards}`}>
     <AuthorByline className={c.metaCard} names={names} profiles={profiles}/>
     {date.value&&<div className={c.metaCard}><dt>{date.label}</dt><dd><time dateTime={date.value}>{date.text}</time></dd></div>}

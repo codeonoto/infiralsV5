@@ -9,6 +9,13 @@ Give each agent a dedicated INFIRALS account. In Access & roles, assign it the A
 | `list_article_drafts` | Returns your unpublished drafts, available topics and the workspace revision. |
 | `read_article_draft` | Reads one draft and its current revision. |
 | `create_article_draft` | Saves a News, Guide or Blog draft with text sections and sources. |
-| `update_article_draft` | Updates the fields you supply. Supplying sections or sources replaces that list. |
+| `update_article_draft` | Updates the draft details. Supplying sections or sources replaces that list. |
+| `update_article_block` | Appends or replaces one block in a section. It uses the same block formats as Article Room, including text, galleries, tables and code. |
+| `list_article_media` | Searches the media library available to the signed-in contributor. |
+| `set_article_image` | Sets the cover or adds a photo to a section, with alt text, caption and credit. |
 
-Start with the list tool. Pick a topic for the article type and pass the returned revision when creating or editing a draft. If another editor saves in the meantime, read the latest draft and review the differences before retrying. Open the saved draft in Article Room for editorial review, artwork and publication.
+Start with the list tool. Pick a topic for the article type and pass the returned revision when creating or editing a draft. Use the revision returned by each save for your next edit. If another editor saves in the meantime, read the latest draft and review the differences before retrying.
+
+To edit copy in a section that already contains images, call `read_article_draft` and pass the section and text block IDs to `update_article_block`. For example, the replacement block can be `{"type":"text","text":"Revised paragraph."}`. The other blocks in the section stay in place.
+
+To use a library image, pass `{"type":"library","src":"<src returned by list_article_media>"}` as the `image` argument to `set_article_image`. To upload a new PNG, JPEG, WebP or AVIF, pass `{"type":"upload","name":"cover.png","base64":"<file bytes as base64>"}`. The file limit is 4 MiB. Supply a section ID to add an inline photo, or leave it out to set the cover. Uploaded images are stored as WebP. Open the saved draft in Article Room to review and publish it.
