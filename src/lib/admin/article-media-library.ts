@@ -1,7 +1,7 @@
 import "server-only";
 import {altFromImageName,articleImages,type EditorArticle,type EditorImage} from "./article-editor-model";
 import {articleEditorCatalog} from "./article-room";
-import {readArticleWorkspace} from "./article-workspace";
+import {readArticleWorkspace,type ArticleWorkspace} from "./article-workspace";
 import type {AdminIdentity} from "../esports/admin-page-access";
 import {managesAllGames} from "../esports/studio-permissions.mjs";
 import {readArticleWorkspaceFor} from "./article-access";
@@ -58,20 +58,23 @@ function mergeMedia(map:Map<string,ArticleMediaItem>,item:ArticleMediaItem){
  * 3. durable `/article-media/` objects when Supabase storage is configured.
  * Deduplicated by `src`; drafts with base64 data URLs are skipped (they already live in the draft).
  */
-export async function listMediaLibrary(identity?:AdminIdentity):Promise<ArticleMediaItem[]>{
+export async function listMediaLibrary(identity?:AdminIdentity,readScopedWorkspace?:()=>Promise<ArticleWorkspace>):Promise<ArticleMediaItem[]>{
   const items=new Map<string,ArticleMediaItem>();
   for(const image of articleEditorCatalog().media)mergeMedia(items,fromEditorImage(image,"bundled"));
 
   let saved:EditorArticle[]=[];
   try{
-    const workspace=identity?await readArticleWorkspaceFor(identity):await readArticleWorkspace(),articles=new Map<string,EditorArticle>();
+    const workspace=await (readScopedWorkspace?readScopedWorkspace():identity?readArticleWorkspaceFor(identity):readArticleWorkspace()),articles=new Map<string,EditorArticle>();
     for(const article of workspace.articles??[])articles.set(article.id,article);
     for(const published of workspace.published??[])if(published?.article)articles.set(published.article.id,published.article);
     saved=Array.from(articles.values());
-  }catch{/* A missing or invalid workspace must not block the bundled catalogue. */}
+  }catch(error){
+    if(readScopedWorkspace)throw error;
+    // A missing workspace does not block the bundled catalogue in Article Room.
+  }
   for(const article of saved)for(const image of articleImages(article))mergeMedia(items,fromEditorImage(image,"workspace"));
 
-  for(const stored of !identity||managesAllGames(identity.role)?await listStoredArticleMedia():[])mergeMedia(items,{src:stored.src,alt:stored.alt,caption:"",credit:"",name:stored.name,origin:"stored"});
+  for(const stored of !readScopedWorkspace&&(!identity||managesAllGames(identity.role))?await listStoredArticleMedia():[])mergeMedia(items,{src:stored.src,alt:stored.alt,caption:"",credit:"",name:stored.name,origin:"stored"});
 
   return Array.from(items.values()).slice(0,maxMediaItems);
 }

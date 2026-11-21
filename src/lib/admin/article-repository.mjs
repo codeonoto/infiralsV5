@@ -2,7 +2,7 @@ import pg from 'pg';
 import {createHash} from 'node:crypto';
 import {applyWorkspaceCommand} from './article-workspace.ts';
 import {canEditArticles} from '../esports/studio-permissions.mjs';
-import {authorizeArticleCommand,scopeArticleWorkspace} from './article-permissions.mjs';
+import {articleDraftConnectionWorkspace,authorizeArticleCommand,authorizeDraftConnection,scopeArticleWorkspace} from './article-permissions.mjs';
 
 function storedAuthor(author){const fields={...author};delete fields.accountId;delete fields.username;delete fields.accountRole;return fields;}
 const pools=globalThis[Symbol.for('infirals.article-room.pools.v1')]??=new Map();
@@ -28,11 +28,47 @@ export class ArticleRepository{
     const member=(await db.query('select role from esports_studio.members where user_id=$1',[actor])).rows[0];
     return scopeArticleWorkspace({actor,role:member?.role},await this.snapshot(db));
   },true);}
-  async write(actor,command,options={draftConnection:false}){return this.transaction(async db=>{
+  async ownerMcpActor(hash){
+    return this.transaction(async db=>(await db.query(`select t.actor from article_room.mcp_owner_tokens t
+      join esports_studio.members m on m.user_id=t.actor and m.role='owner'
+      where t.token_hash=$1 and t.expires_at>now()`,[hash])).rows[0]?.actor??null,true);
+  }
+  async ownerMcpTokenStatus(actor){
+    return this.transaction(async db=>(await db.query(`select t.expires_at from article_room.mcp_owner_tokens t
+      join esports_studio.members m on m.user_id=t.actor and m.role='owner'
+      where t.actor=$1 and t.expires_at>now()`,[actor])).rows[0]?.expires_at??null,true);
+  }
+  /** @param {string} actor @param {string|null} hash */
+  async setOwnerMcpToken(actor,hash=null){return this.transaction(async db=>{
+    const member=(await db.query('select role from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
+    if(member?.role!=='owner')throw Error('FORBIDDEN');
+    if(!hash){
+      await db.query('delete from article_room.mcp_owner_tokens where actor=$1',[actor]);
+      return null;
+    }
+    return (await db.query(`insert into article_room.mcp_owner_tokens(actor,token_hash,expires_at)
+      values($1,$2,clock_timestamp()+interval '30 days')
+      on conflict(actor) do update set token_hash=excluded.token_hash,expires_at=excluded.expires_at
+      returning expires_at`,[actor,hash])).rows[0].expires_at;
+  });}
+  async requireOwnerMcpToken(db,actor,hash,lock=false){
+    const {rowCount}=await db.query(`select 1 from article_room.mcp_owner_tokens
+      where actor=$1 and token_hash=$2 and expires_at>now()${lock?' for share':''}`,[actor,hash]);
+    if(!rowCount)throw Error('FORBIDDEN');
+  }
+  /** @param {string} actor @param {string|null} ownerTokenHash */
+  async readForDraftConnection(actor,ownerTokenHash=null){return this.transaction(async db=>{
+    const {rows:[member]}=await db.query('select role from esports_studio.members where user_id=$1',[actor]);
+    if(member?.role!==(ownerTokenHash?'owner':'article_editor'))throw Error('FORBIDDEN');
+    if(ownerTokenHash)await this.requireOwnerMcpToken(db,actor,ownerTokenHash);
+    return articleDraftConnectionWorkspace({actor,role:member.role},await this.snapshot(db));
+  },true);}
+  /** @param {string} actor @param {any} command @param {{draftConnection?:boolean, ownerTokenHash?:string|null}} options */
+  async write(actor,command,options={}){return this.transaction(async db=>{
     if(command.accountLink)await db.query("select pg_advisory_xact_lock(hashtext('esports-studio-members'))");
     const member=(await db.query('select role from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
     if(!canEditArticles(member?.role))throw Error('FORBIDDEN');
-    if(options.draftConnection&&(member.role!=='article_editor'||command.action!=='article'))throw Error('FORBIDDEN');
+    if(options.draftConnection&&options.ownerTokenHash)await this.requireOwnerMcpToken(db,actor,options.ownerTokenHash,true);
     if(command.accountLink){
       if(member.role!=='owner'||command.action!=='author')throw Error('FORBIDDEN');
       // Lock the target before settings, matching contributor saves and revocation.
@@ -40,7 +76,7 @@ export class ArticleRepository{
     }
     await db.query("select set_config('article_room.actor',$1,true)",[actor]);
     const current=await this.snapshot(db,true),identity={actor,role:member.role};
-    if(options.draftConnection&&current.published?.some(row=>row.article.id===command.article.id))throw Error('FORBIDDEN');
+    if(options.draftConnection)authorizeDraftConnection(identity,current,command,Boolean(options.ownerTokenHash));
     authorizeArticleCommand(identity,current,command);
     const next=applyWorkspaceCommand(current,command);
     const ids=command.action==='import'?next.articles.map(a=>a.id):['article','publish'].includes(command.action)?[command.article.id]:[];
@@ -54,7 +90,8 @@ export class ArticleRepository{
       await db.query('select article_room.link_author_account($1,$2,$3,$4)',[actor,command.accountLink.userId,command.author.id,command.accountLink.access]);
     }
     await db.query('insert into article_room.audit(revision,actor,action,article_id) values($1,$2,$3,$4)',[next.revision,actor,command.action,command.article?.id??command.id??null]);
-    return scopeArticleWorkspace(identity,await this.snapshot(db));
+    const saved=await this.snapshot(db);
+    return options.draftConnection?articleDraftConnectionWorkspace(identity,saved):scopeArticleWorkspace(identity,saved);
   });}
   async close(){pools.delete(this.key);await this.pool.end();}
 }

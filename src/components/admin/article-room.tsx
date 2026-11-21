@@ -23,6 +23,7 @@ import {AdminSelect} from "./admin-controls";
 import {ArticleAuthors,AuthorAvatar} from "./article-authors";
 import {authorLabel} from "@/lib/admin/article-editor-model";
 import {ArticleTopics} from "./article-topics";
+import {ArticleMcpConnection} from "./article-mcp-connection";
 import {ArticleAnalytics} from "./article-analytics";
 
 import {useArticleWorkspace} from "./use-article-workspace";
@@ -69,7 +70,7 @@ function ArticleCard({article,author,onEdit,onDelete,compact=false,statistics,hi
   </AdminSurface>;
 }
 
-export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview"}:{initialSection?:"overview"|"creator";articles:RoomArticle[];initialWorkspace:ArticleWorkspace;data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[]}){
+export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview",showMcpConnection=false}:{initialSection?:"overview"|"creator";articles:RoomArticle[];initialWorkspace:ArticleWorkspace;data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[];showMcpConnection?:boolean}){
 
   const appearance=useAdminAppearance(true);
 
@@ -144,7 +145,7 @@ export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticle
 
       
 
-      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted} canManageAccess={data.role==="owner"}/></>}
+      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted} canManageAccess={data.role==="owner"}/>{showMcpConnection&&<ArticleMcpConnection/>}</>}
 
       {section==="overview"?<>
 

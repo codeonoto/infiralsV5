@@ -56,8 +56,9 @@ function blockImages(block:EditorBlock){
     .flatMap(image=>image?.mobileSrc?[image.src,image.mobileSrc]:image?[image.src]:[]);
 }
 
-export function articleMcpServer(actor:string,store:DraftStore,builtInTopics:ArticleWorkspace["topics"]){
-  const server=new McpServer({name:"infirals-article-room",version:"1.0.0"});
+export function articleMcpServer(actor:string,store:DraftStore,builtInTopics:ArticleWorkspace["topics"],role:"owner"|"article_editor"="article_editor"){
+  const server=new McpServer({name:"infirals-article-room",version:"1.1.0"});
+  const owner=role==="owner";
   const topicsFor=(workspace:ArticleWorkspace)=>[...new Map([...builtInTopics,...workspace.topics].map(topic=>[`${topic.kind}/${topic.id}`,topic])).values()];
   const draftsFor=(workspace:ArticleWorkspace)=>workspace.articles.filter(draft=>
     articleId.safeParse(draft.id).success&&workspace.owners?.[draft.id]===actor&&!workspace.published?.some(row=>row.article.id===draft.id));
@@ -87,11 +88,25 @@ export function articleMcpServer(actor:string,store:DraftStore,builtInTopics:Art
     const workspace=await store.read(),draft=draftsFor(workspace).find(row=>row.id===id);
     return draft?result({revision:workspace.revision,draft}):failure("Draft unavailable.");
   }));
+  if(owner)server.registerTool("list_article_authors",{
+    description:"Find saved Creator Room authors. Use an author ID from these results to set the byline of a new draft.",
+    inputSchema:z.object({query:z.string().trim().max(120).default(""),offset:z.number().int().min(0).max(10000).default(0)}),
+    annotations:{readOnlyHint:true},
+  },({query,offset})=>run(async()=>{
+    const search=query.toLowerCase();
+    const {authors=[]}=await store.read();
+    const matches=authors.filter(author=>articleAuthorLabel(author).toLowerCase().includes(search));
+    const page=matches.slice(offset,offset+25);
+    return result({authors:page.map(author=>({id:author.id,name:author.name,gamertag:author.gamertag})),
+      nextOffset:offset+page.length<matches.length?offset+page.length:null});
+  }));
   server.registerTool("create_article_draft",{
-    description:"Create an unpublished draft. Use a topic ID from list_article_drafts. Cite verified sources and leave unsupported claims out.",
-    inputSchema:articleFields.extend({kind:z.enum(["news","guide","blog"]),revision}),
+    description:owner
+      ?"Create an unpublished draft. Choose an author ID from list_article_authors and a topic ID from list_article_drafts. Cite verified sources."
+      :"Create an unpublished draft. Use a topic ID from list_article_drafts. Cite verified sources and leave unsupported claims out.",
+    inputSchema:articleFields.extend({kind:z.enum(["news","guide","blog"]),revision,authorId:owner?z.string().min(1).max(600):z.never().optional()}),
     annotations:{destructiveHint:false},
-  },({kind,revision,...fields})=>run(()=>saveDraft(revision,fields,{kind})));
+  },({kind,revision,authorId,...fields})=>run(()=>saveDraft(revision,fields,{kind,authorId})));
   server.registerTool("update_article_draft",{
     description:"Update the supplied fields of your unpublished draft. Providing sections or sources replaces that entire list. Read the draft and use its revision first.",
     inputSchema:articleFields.partial().extend({id:articleId,revision}),
@@ -160,31 +175,36 @@ export function articleMcpServer(actor:string,store:DraftStore,builtInTopics:Art
     const workspace=await store.read();
     if(workspace.revision!==expectedRevision)return failure("The workspace changed. Read your draft again before retrying.");
     const draft=draftsFor(workspace).find(row=>row.id===id);
-    const author=articleAuthor({actor,role:"article_editor"},workspace);
+    const author=owner?draft?.author:contributorByline(workspace);
     if(!draft||!author)return failure("Draft unavailable.");
     const next=await edit(draft);
     if("isError" in next)return next;
-    return recordDraft(expectedRevision,{...next,author:articleAuthorLabel(author)});
+    return recordDraft(expectedRevision,{...next,author});
   }
 
   async function recordDraft(expectedRevision:number,draft:EditorArticle){
     const saved=await store.save({action:"article",article:autoUpdateStamp(draft),revision:expectedRevision});
-    return result({id:draft.id,title:draft.title,revision:saved.revision,status:"draft",articleRoom:"/admin/articles"});
+    return result({id:draft.id,title:draft.title,author:draft.author,revision:saved.revision,status:"draft",articleRoom:"/admin/articles"});
   }
 
-  async function saveDraft(expectedRevision:number,fields:Partial<z.infer<typeof articleFields>>,target:{id:string}|{kind:"news"|"guide"|"blog"}){
+  function contributorByline(workspace:ArticleWorkspace){
+    const author=articleAuthor({actor,role},workspace);
+    return author?articleAuthorLabel(author):null;
+  }
+
+  async function saveDraft(expectedRevision:number,fields:Partial<z.infer<typeof articleFields>>,target:{id:string}|{kind:"news"|"guide"|"blog";authorId?:string}){
     const workspace=await store.read();
     if(workspace.revision!==expectedRevision)return failure("The workspace changed. Read the draft list again before retrying.");
-    const identity={actor,role:"article_editor"};
-    const author=articleAuthor(identity,workspace);
-    if(!author)return failure("Link your account to an author in Creator Room.");
     const existing="id" in target?draftsFor(workspace).find(row=>row.id===target.id):newEditorArticle(target.kind);
     if(!existing)return failure("Draft unavailable.");
+    const selected=owner&&"authorId" in target?workspace.authors?.find(row=>row.id===target.authorId):undefined;
+    const author=owner?("id" in target?existing.author:selected?articleAuthorLabel(selected):null):contributorByline(workspace);
+    if(!author)return failure(owner?"Choose a saved author from list_article_authors.":"Link your account to an author in Creator Room.");
     const topic=topicsFor(workspace).find(row=>row.id===(fields.topic??existing.topic)&&row.kind===existing.kind);
     if(!topic)return failure("Choose a topic for this article type from list_article_drafts.");
     const {sections,sources,...textFields}=fields;
     const draft={
-      ...existing,...textFields,author:articleAuthorLabel(author),
+      ...existing,...textFields,author,
       accent:existing.customAccent?existing.accent:topic.accent,
       sections:sections?sections.map(row=>({...newSection(),title:row.title,blocks:[{id:crypto.randomUUID(),type:"text" as const,text:row.body}]})):existing.sections,
       sources:sources?sources.map(row=>({...row,id:crypto.randomUUID()})):existing.sources,

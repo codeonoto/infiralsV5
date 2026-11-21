@@ -1,0 +1,7 @@
+.body {display:grid;gap:12px;color:var(--admin-muted);font-size:13px;line-height:1.5}
+.body p {margin:0}
+.actions {display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.token {display:grid;gap:4px;min-width:0;flex:0 1 25rem}
+.token input {width:100%;min-width:0;padding:8px 10px;border:1px solid var(--admin-line);border-radius:8px;background:var(--admin-surface);color:var(--admin-ink)}
+.token input:focus-visible {outline:2px solid var(--admin-ink);outline-offset:2px}
+.error {color:var(--admin-danger)}
