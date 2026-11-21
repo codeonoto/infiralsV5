@@ -45,6 +45,16 @@ export class StudioRepository {
     if(!managesAllGames(member.role))throw new StudioError('FORBIDDEN');
     return (await db.query('select user_id as id,role,event_ids as "eventIds",game_ids as "gameIds" from esports_studio.members order by created_at')).rows;
   });}
+  /** @param {string} actor @param {string|null} before */
+  async memberAccessHistory(actor,before=null){return this.transaction(async db=>{
+    const member=await this.access(db,actor);
+    if(!managesAllGames(member.role))throw new StudioError('FORBIDDEN');
+    return (await db.query(`select id::text, actor_id as "actorId", target_id as "targetId",
+      before_role as "beforeRole", after_role as "afterRole", before_games as "beforeGames", after_games as "afterGames",
+      before_events as "beforeEvents", after_events as "afterEvents", changed_at as "changedAt"
+      from esports_studio.member_access_history where ($1::bigint is null or id<$1)
+      order by id desc limit 26`,[before])).rows;
+  });}
   async overview(actor){return this.transaction(async db=>{
     const member=await this.access(db,actor),ids=await this.visibleEventIds(db,member);
     const counts=(await db.query(`select count(*)::int total,
@@ -103,7 +113,7 @@ export class StudioRepository {
     record.history=(await db.query('select revision,action,note,created_at as at from esports_studio.history where event_id=$1 order by revision desc limit 30',[id])).rows;
     return {revision:expected+1,record};
   },true);}
-  async grant(actor,target,role,gameIds=[]){return this.transaction(async db=>{
+  async grant(actor,target,role,gameIds=[],expected){return this.transaction(async db=>{
     // A global lock prevents concurrent owner removals from leaving no owner.
     await db.query("select pg_advisory_xact_lock(hashtext('esports-studio-members'))");
     const member=await this.access(db,actor);
@@ -111,6 +121,13 @@ export class StudioRepository {
     if(role!=='revoke'&&(!studioRoles.includes(role)||role==='owner'||!Array.isArray(gameIds)||gameIds.some(game=>!studioGameIds.includes(game))||role==='game_editor'&&!gameIds.length))throw new StudioError('INVALID_ROLE');
     if((await db.query('select 1 from esports_studio.owner_accounts where user_id=$1',[target])).rowCount)throw new StudioError('PROTECTED_OWNER');
     if(actor===target)throw new StudioError('SELF_ACCESS');
+    if(expected){
+      const current=(await db.query('select role,game_ids,event_ids from esports_studio.members where user_id=$1 for update',[target])).rows[0];
+      const scope=(values)=>JSON.stringify([...new Set(values)].sort());
+      if(expected.role!==(current?.role??'member')||scope(expected.gameIds)!==scope(current?.game_ids??[])||
+        scope(expected.eventIds)!==scope(current?.event_ids??[]))throw new StudioError('STALE_ACCESS');
+    }
+    await db.query("select set_config('esports_studio.access_actor',$1,true)",[actor]);
     if(role==='article_editor'){await db.query("select article_room.link_author_account($1,$2,null,'grant')",[actor,target]);return;}
     if(role==='revoke')await db.query('delete from esports_studio.members where user_id=$1',[target]);
     else await db.query("insert into esports_studio.members(user_id,role,event_ids,game_ids) values($1,$2,'{}',$3) on conflict(user_id) do update set role=excluded.role,event_ids=excluded.event_ids,game_ids=excluded.game_ids",[target,role,role==='game_editor'?gameIds:[]]);

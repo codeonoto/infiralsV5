@@ -32,13 +32,14 @@ class ObserverTests(unittest.TestCase):
 
     def test_traffic_aggregates_requests_not_people_and_removes_identifying_paths(self):
         lines = ('10.0.0.1 - - [28/Oct/2026:06:00:00 +0000] "GET /u/alice?token=secret HTTP/2.0" 200 120 "https://google.com/" "Mozilla Android"\n'
-                 '10.0.0.1 - - [28/Oct/2026:06:01:00 +0000] "GET /api/private/user123 HTTP/2.0" 500 80 "-" "Googlebot"\n')
+                 '10.0.0.1 - - [28/Oct/2026:06:01:00 +0000] "GET /api/admin/user123 HTTP/2.0" 500 80 "-" "Googlebot"\n')
         with patch('builtins.open', side_effect=lambda *args, **kwargs: BytesIO(lines.encode())):
             result = observer.traffic(datetime(2026, 10, 28, 7, tzinfo=timezone.utc).timestamp())
         self.assertEqual(result['requests'], 4)  # Both bounded log files read.
         self.assertEqual(result['uniqueClients'], 1)
         self.assertEqual(result['bytesSent'], 400)
         self.assertEqual(result['devices']['Bot'], 2)
+        self.assertEqual(result['windows']['today']['serverErrorPaths'], [{'path': '/api/admin', 'errors': 2}])
         encoded = json.dumps(result)
         for private in ['10.0.0.1', 'alice', 'user123', 'token=']:
             self.assertNotIn(private, encoded)

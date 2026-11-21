@@ -309,7 +309,7 @@
 
 .studio.studio button.primary {
   background:linear-gradient(135deg,#30343a 0%,#151719 100%);
-  color:var(--es-ink);
+  color:var(--es-print-text);
   border:1px dashed var(--es-soft-line);
 }
 .studio.studio button.primary:not(:disabled):hover {
@@ -668,3 +668,18 @@
 .stageCard:has(> .teamCardFlag) { position:relative; }.stageCard:has(> .teamCardFlag) > .entityHeader { padding-right:32px; }.teamCardFlag { position:absolute; right:14px; top:14px; line-height:1; }
 
 .previewTeams > div { position:relative; }.previewTeams > div > .miniTeam { padding-right:32px; }
+
+.studio.studio button.primary:disabled {
+  background:var(--es-surface);
+  color:var(--es-muted);
+  opacity:1;
+}
+@media(max-width:760px){
+  .studio .top{gap:7px}
+  .studio .topIdentity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;flex-basis:100%;gap:5px 8px}
+  .studio .topIdentity h1{font-size:20px;line-height:1.1;text-wrap:balance}
+  .studio .topIdentity .workspaceSwitch{grid-column:1/-1;min-width:0;margin:0;flex-wrap:nowrap;overflow-x:auto}
+  .studio .topIdentity .workspaceSwitch button{flex:1 0 auto;min-height:44px;padding:7px 5px;gap:4px;font-size:11px;white-space:nowrap}
+  .studio .topIdentity .workspaceSwitch button svg{width:13px}
+  .studio .topActions{width:100%;justify-content:flex-end}
+}

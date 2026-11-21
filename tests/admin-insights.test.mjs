@@ -2,6 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {creationTrend} from '../src/lib/admin/trends.ts';
 import {logLevel} from '../src/lib/admin/log-level.ts';
+import {readTrafficPeriod,responseSummary,trafficForPeriod} from '../src/lib/admin/traffic-period.ts';
+
+test('traffic periods distinguish missing coverage, no recorded errors and historical errors',()=>{
+  const today={requests:100,statuses:{'5xx':5},partial:true};
+  assert.equal(trafficForPeriod(today,'today'),today);
+  assert.equal(trafficForPeriod(today,'hour'),undefined);
+  assert.equal(responseSummary(today,'week'),null);
+  assert.equal(readTrafficPeriod('invalid'),'today');
+  const traffic={...today,windows:{hour:{requests:0,statuses:{},partial:true}}};
+  assert.deepEqual(responseSummary(traffic,'hour'),{errors:0,rate:null,partial:true});
+  assert.deepEqual(responseSummary(traffic,'today'),{errors:5,rate:5,partial:true});
+});
 
 test('weekly changes use retained creation dates and ignore invalid or future records',()=>{
   const now=Date.parse('2026-10-28T12:00:00Z');

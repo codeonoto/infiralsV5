@@ -1,9 +1,30 @@
 import "server-only";
 import {createClient} from "@supabase/supabase-js";
-import {studioRepository,studioResolveAccount} from "@/lib/esports/studio-server";
+import {studioMemberLabels,studioRepository,studioResolveAccount} from "@/lib/esports/studio-server";
 import {defaultProfileAvatar} from "@/lib/profile-avatar.mjs";
 
 export type AdminMember={id:string;name:string;username:string;email:string|null;avatar:string;role:string;gameIds:string[];eventIds:string[];joinedAt:string};
+export type AccessHistoryEntry={
+  id:string;actor:string;target:string;changedAt:string;
+  beforeRole:string|null;afterRole:string|null;
+  beforeGames:string[];afterGames:string[];beforeEvents:string[];afterEvents:string[];
+};
+type HistoryRow=Omit<AccessHistoryEntry,"actor"|"target"|"changedAt">&{actorId:string|null;targetId:string;changedAt:Date};
+
+export async function adminAccessHistory(actor:string,before:string|null){
+  const repo=studioRepository();
+  if(!repo)throw Error("Access history unavailable");
+  const rows=(await repo.memberAccessHistory(actor,before) as HistoryRow[]);
+  const page=rows.slice(0,25);
+  const ids=[...new Set(page.flatMap(row=>row.actorId?[row.actorId,row.targetId]:[row.targetId]))];
+  const people=await studioMemberLabels(ids.map(id=>({id})));
+  const labels=new Map(people.map(row=>[row.id,row.label&&row.label!==row.id?`@${row.label}`:"Account unavailable"]));
+  const entries:AccessHistoryEntry[]=page.map(({actorId,targetId,changedAt,...row})=>({
+    ...row,changedAt:changedAt.toISOString(),actor:actorId?labels.get(actorId)??"Account unavailable":"System",
+    target:labels.get(targetId)??"Account unavailable",
+  }));
+  return {entries,nextBefore:rows.length>page.length?page.at(-1)?.id??null:null};
+}
 
 export async function adminMembers(actor:string,candidate?:string,includeAssigned=false):Promise<AdminMember[]>{
   const repo=studioRepository();if(!repo)throw Error("Access registry unavailable");

@@ -22,11 +22,12 @@ async function responseWorkspace(response:Response):Promise<ArticleWorkspace>{
   if(body.version!==1||!Number.isSafeInteger(body.revision)||!Array.isArray(body.articles)||!Array.isArray(body.topics))throw Error("Invalid saved workspace.");
   return body;
 }
-export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[]){
-  const [workspace,setWorkspace]=useState<ArticleWorkspace>({version:1,revision:0,articles:[],topics:[]});
-  const [ready,setReady]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState("");
-  const revision=useRef(0),busy=useRef(false);
+export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[],initialWorkspace:ArticleWorkspace){
+  const [workspace,setWorkspace]=useState(initialWorkspace);
+  const [ready,setReady]=useState(initialWorkspace.revision>0),[saving,setSaving]=useState(false),[error,setError]=useState("");
+  const revision=useRef(initialWorkspace.revision),busy=useRef(false);
   useEffect(()=>{
+    if(initialWorkspace.revision>0)return;
     const controller=new AbortController();
     async function load(){
       try{
@@ -43,7 +44,7 @@ export function useArticleWorkspace(articles:RoomArticle[],catalog:EditorTopic[]
       }catch(error){if(!controller.signal.aborted)setError(error instanceof Error?error.message:"Saved articles could not be loaded.");}
     }
     void load();return()=>controller.abort();
-  },[]);
+  },[initialWorkspace.revision]);
   async function write(command:Command,silent=false){
     if(!ready||busy.current)throw Error("Wait for the current save to finish.");
     busy.current=true;setSaving(true);

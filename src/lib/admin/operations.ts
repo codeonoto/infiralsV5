@@ -3,7 +3,7 @@ import {readFile,stat} from "node:fs/promises";
 
 export type OperationLog={at:string;level:number;message:string};
 export type OperationService={id:string;name:string;kind:"service"|"container";state:string;detail:string;memoryBytes:number|null;cpuPercent?:number;cpuTotalNs?:number|null;uptime:number|null;restarts:number|null;logs:OperationLog[]};
-export type TrafficWindow={from:string;to:string;partial?:boolean;requests:number;uniqueClients:number;bytesSent:number;statuses:Record<string,number>;paths:{path:string;requests:number}[];hourly:{at:string;requests:number}[];devices:Record<string,number>;referrers:{host:string;requests:number}[];source:string;windowHours:number};
+export type TrafficWindow={from:string;to:string;partial?:boolean;requests:number;uniqueClients:number;bytesSent:number;statuses:Record<string,number>;paths:{path:string;requests:number}[];serverErrorPaths?:{path:string;errors:number}[];hourly:{at:string;requests:number}[];devices:Record<string,number>;referrers:{host:string;requests:number}[];source:string;windowHours:number};
 export type OperationsSnapshot={
   version:number;checkedAt:string;
   host:{memoryTotal:number;memoryUsed:number;diskTotal:number;diskFree:number;uptime:number;load:number;cores:number;cpuPercent:number|null;swapUsed:number};
@@ -16,7 +16,7 @@ export type OperationsSnapshot={
   media:{files:number;bytes:number};
 };
 
-function projectTraffic(t:TrafficWindow):TrafficWindow{return {from:t.from,to:t.to,partial:t.partial,requests:t.requests,uniqueClients:t.uniqueClients,bytesSent:t.bytesSent,statuses:Object.fromEntries(Object.entries(t.statuses).filter(([key])=>/^[1-5]xx$/.test(key))),paths:t.paths.slice(0,12).map(p=>({path:p.path,requests:p.requests})),hourly:t.hourly.slice(-170).map(p=>({at:p.at,requests:p.requests})),devices:Object.fromEntries(Object.entries(t.devices).filter(([key])=>["Bot","Mobile","Desktop / other"].includes(key))),referrers:t.referrers.slice(0,6).map(r=>({host:r.host,requests:r.requests})),source:t.source,windowHours:t.windowHours};}
+function projectTraffic(t:TrafficWindow):TrafficWindow{return {from:t.from,to:t.to,partial:t.partial,requests:t.requests,uniqueClients:t.uniqueClients,bytesSent:t.bytesSent,statuses:Object.fromEntries(Object.entries(t.statuses).filter(([key])=>/^[1-5]xx$/.test(key))),paths:t.paths.slice(0,12).map(p=>({path:p.path,requests:p.requests})),serverErrorPaths:t.serverErrorPaths?.slice(0,12).map(({path,errors})=>({path,errors})),hourly:t.hourly.slice(-170).map(p=>({at:p.at,requests:p.requests})),devices:Object.fromEntries(Object.entries(t.devices).filter(([key])=>["Bot","Mobile","Desktop / other"].includes(key))),referrers:t.referrers.slice(0,6).map(r=>({host:r.host,requests:r.requests})),source:t.source,windowHours:t.windowHours};}
 
 let cached:{at:number;value:OperationsSnapshot|null}|undefined;
 export function projectOperations(raw:OperationsSnapshot):OperationsSnapshot{

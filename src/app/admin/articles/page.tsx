@@ -21,5 +21,5 @@ export default async function ArticleRoomPage({searchParams}:{searchParams:Promi
   const articles=articleRoomRecords().filter(row=>managesAllGames(identity.role)||saved.owners?.[row.id]===identity.actor);
   const relatedArticles=projectArticleWorkspace(articleRoomRecords().filter(row=>row.path),articleEditorCatalog().topics,{articles:(publicSaved.published??[]).map(row=>row.article),published:publicSaved.published,topics:publicSaved.topics}).records;
   const [data,statistics]=await Promise.all([adminOverview(true),articleStatistics(projectArticleWorkspace(articles,articleEditorCatalog().topics,saved).records)]);
-  return <ArticleRoom initialSection={section==="creator"?"creator":"overview"} articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics} actor={identity.actor} relatedArticles={relatedArticles}/>;
+  return <ArticleRoom initialSection={section==="creator"?"creator":"overview"} initialWorkspace={saved} articles={articles} data={data} catalog={articleEditorCatalog()} statistics={statistics} actor={identity.actor} relatedArticles={relatedArticles}/>;
 }

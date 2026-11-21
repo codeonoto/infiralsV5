@@ -178,7 +178,7 @@ def traffic(now):
     pattern = re.compile(r'^(\S+) .*?\[([^\]]+)\] "([A-Z]+) ([^ ]+) [^"]+" (\d{3}) (\d+|-) "([^\"]*)" "([^\"]*)"')
     today = ((now + 19800) // 86400) * 86400 - 19800
     cutoffs = {'day': now - 86400, 'hour': now - 3600, 'today': today, 'week': now - 7 * 86400}
-    groups = {key: {'paths': Counter(), 'statuses': Counter(), 'devices': Counter(), 'referrers': Counter(), 'buckets': defaultdict(int), 'clients': set(), 'requests': 0, 'bytesSent': 0} for key in cutoffs}
+    groups = {key: {'paths': Counter(), 'serverErrors': Counter(), 'statuses': Counter(), 'devices': Counter(), 'referrers': Counter(), 'buckets': defaultdict(int), 'clients': set(), 'requests': 0, 'bytesSent': 0} for key in cutoffs}
     oldest = now
     limited = False
     files = ['/var/log/nginx/access.log', '/var/log/nginx/access.log.1'] + ['/var/log/nginx/access.log.' + str(index) + '.gz' for index in range(2, 8)]
@@ -221,6 +221,20 @@ def traffic(now):
                 path = '/_next/*'
             elif path.startswith('/supabase/'):
                 path = '/supabase/*'
+            path = clean(path)
+            top = path.split('/')[1]
+            if top == 'api':
+                section = path.split('/')[2] if path.count('/') > 1 else ''
+                error_path = ('/api/' + section if section in {
+                    'account', 'accounts', 'admin', 'content', 'content-feedback', 'creators',
+                    'dev', 'esports', 'mcp', 'member-profile', 'notifications', 'profile-media',
+                    'profile-music', 'profile-poster',
+                } else '/api/*')
+            elif top in {'_next', 'about', 'account', 'admin', 'auth', 'blog', 'creators',
+                          'esports', 'guides', 'news', 'realms', 'store', 'supabase', 'u', 'xskills', 'xstudios'}:
+                error_path = '/' + top
+            else:
+                error_path = '/' if path == '/' else '/*'
             device = 'Bot' if re.search('bot|crawler|spider|curl|wget', agent, re.I) else 'Mobile' if re.search('mobile|android|iphone', agent, re.I) else 'Desktop / other'
             for key, cutoff in cutoffs.items():
                 if at < cutoff:
@@ -230,7 +244,9 @@ def traffic(now):
                 group['bytesSent'] += int(length) if length.isdigit() else 0
                 group['statuses'][status[0] + 'xx'] += 1
                 group['clients'].add(ip)
-                group['paths'][clean(path)] += 1
+                group['paths'][path] += 1
+                if status.startswith('5'):
+                    group['serverErrors'][error_path] += 1
                 group['devices'][device] += 1
                 if host:
                     group['referrers'][clean(host, 90)] += 1
@@ -240,7 +256,7 @@ def traffic(now):
     def project(key):
         group = groups[key]
         start = max(cutoffs[key], oldest)
-        return {'from': iso(start), 'to': iso(now), 'partial': limited or oldest > cutoffs[key] + 60, 'requests': group['requests'], 'uniqueClients': len(group['clients']), 'bytesSent': group['bytesSent'], 'statuses': dict(group['statuses']), 'paths': [{'path': k, 'requests': v} for k, v in group['paths'].most_common(12)], 'hourly': [{'at': k, 'requests': v} for k, v in sorted(group['buckets'].items())], 'devices': dict(group['devices']), 'referrers': [{'host': k, 'requests': v} for k, v in group['referrers'].most_common(6)], 'source': 'Nginx access logs', 'windowHours': round((now-cutoffs[key])/3600, 2)}
+        return {'from': iso(start), 'to': iso(now), 'partial': limited or oldest > cutoffs[key] + 60, 'requests': group['requests'], 'uniqueClients': len(group['clients']), 'bytesSent': group['bytesSent'], 'statuses': dict(group['statuses']), 'paths': [{'path': k, 'requests': v} for k, v in group['paths'].most_common(12)], 'serverErrorPaths': [{'path': k, 'errors': v} for k, v in group['serverErrors'].most_common(12)], 'hourly': [{'at': k, 'requests': v} for k, v in sorted(group['buckets'].items())], 'devices': dict(group['devices']), 'referrers': [{'host': k, 'requests': v} for k, v in group['referrers'].most_common(6)], 'source': 'Nginx access logs', 'windowHours': round((now-cutoffs[key])/3600, 2)}
     result = project('day')
     result['windows'] = {key: project(key) for key in ['hour', 'today', 'week']}
     return result

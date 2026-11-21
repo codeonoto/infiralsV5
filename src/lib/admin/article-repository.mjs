@@ -28,10 +28,11 @@ export class ArticleRepository{
     const member=(await db.query('select role from esports_studio.members where user_id=$1',[actor])).rows[0];
     return scopeArticleWorkspace({actor,role:member?.role},await this.snapshot(db));
   },true);}
-  async write(actor,command){return this.transaction(async db=>{
+  async write(actor,command,options={draftConnection:false}){return this.transaction(async db=>{
     if(command.accountLink)await db.query("select pg_advisory_xact_lock(hashtext('esports-studio-members'))");
     const member=(await db.query('select role from esports_studio.members where user_id=$1 for share',[actor])).rows[0];
     if(!canEditArticles(member?.role))throw Error('FORBIDDEN');
+    if(options.draftConnection&&(member.role!=='article_editor'||command.action!=='article'))throw Error('FORBIDDEN');
     if(command.accountLink){
       if(member.role!=='owner'||command.action!=='author')throw Error('FORBIDDEN');
       // Lock the target before settings, matching contributor saves and revocation.
@@ -39,6 +40,7 @@ export class ArticleRepository{
     }
     await db.query("select set_config('article_room.actor',$1,true)",[actor]);
     const current=await this.snapshot(db,true),identity={actor,role:member.role};
+    if(options.draftConnection&&current.published?.some(row=>row.article.id===command.article.id))throw Error('FORBIDDEN');
     authorizeArticleCommand(identity,current,command);
     const next=applyWorkspaceCommand(current,command);
     const ids=command.action==='import'?next.articles.map(a=>a.id):['article','publish'].includes(command.action)?[command.article.id]:[];

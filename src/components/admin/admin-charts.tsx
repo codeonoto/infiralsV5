@@ -14,7 +14,8 @@ import {Area,Bar,BarChart,CartesianGrid,Cell,ComposedChart,Line,Pie,PieChart,Res
 
 import type {AdminTrend} from "@/lib/admin/trends";
 
-import type {OperationsSnapshot,TrafficWindow} from "@/lib/admin/operations";
+import type {OperationsSnapshot} from "@/lib/admin/operations";
+import {trafficForPeriod} from "@/lib/admin/traffic-period";
 
 import s from "./admin-charts.module.css";
 
@@ -124,7 +125,7 @@ export function AdminRequestsChart({traffic,period:controlled,onPeriod}:{traffic
 
   const [local,setPeriod]=useState<"hour"|"today"|"week">("today"),period=controlled??local;
 
-  const t:TrafficWindow|undefined=traffic.windows?.[period]??(period==="today"?traffic:undefined);
+  const t=trafficForPeriod(traffic,period);
 
   return <div><div className={s.requestHeader}><div><strong>{t?.requests.toLocaleString("en-IN")??"—"}</strong><span>HTTP requests</span></div><div className={s.segmented} role="group" aria-label="Request period">{([['hour','Last hour'],['today','Today'],['week','7 days']] as const).map(([value,label])=><button key={value} type="button" aria-pressed={period===value} onClick={()=>{setPeriod(value);onPeriod?.(value);}}>{label}</button>)}</div></div>{t?<><AdminLineChart rows={t.hourly.map(row=>({at:row.at,value:row.requests}))} label="Requests" unit="" max={Math.max(1,...t.hourly.map(row=>row.requests))}/><p className={s.coverage}>{t.partial?"Available logs":"Period"} · {timeLabel(t.from,true)} {timeLabel(t.from)} – {timeLabel(t.to,true)} {timeLabel(t.to)} IST</p></>:<div className={s.empty}>This period is not available in the latest observation. Refresh to retry.</div>}</div>;
 

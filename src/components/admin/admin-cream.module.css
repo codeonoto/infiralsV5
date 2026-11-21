@@ -18,12 +18,15 @@
 .workspaceSummary,.eventSummary{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:11px;color:var(--admin-muted);padding:0 0 19px;border-bottom:1px solid var(--admin-line);margin-bottom:18px}.workspaceSummary strong,.eventSummary strong{font-size:22px;color:var(--admin-ink);font-weight:800;margin-right:5px}.studioGrid{grid-template-columns:1fr 1fr;gap:15px}.workspace{position:relative;align-items:flex-start;flex-wrap:wrap;padding:20px;min-height:178px;background:linear-gradient(140deg,color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)),color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)) 80%);border-radius:19px}.workspace:nth-child(2){background:linear-gradient(140deg,light-dark(#fff0f4,#371f26),color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)) 80%)}.workspace>div{flex-basis:100%;order:2}.workspace>svg,.workspace>span:last-child:not(.workspaceIcon){margin-left:auto}.workspace h3{font-size:16px;margin:0 0 7px}.workspaceScope{font-size:10px;color:light-dark(color-mix(in srgb,var(--admin-accent) 65%,black),color-mix(in srgb,var(--admin-accent) 50%,white));display:block;margin-bottom:15px}.workspace p{font-size:10px}.eventList>a{padding:18px 0;position:relative;gap:13px}.eventMark{background:linear-gradient(135deg,color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)),color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)));width:39px;height:39px;border-radius:13px}.eventList strong{font-size:12px}.eventList small{font:9px/1.7 var(--font-admin-mono)}.hostHeadline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.hostHeadline>span{font-size:11px;color:var(--admin-muted)}.hostHeadline strong{font-size:25px;color:var(--admin-ink);font-weight:800}.hostStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0;margin:10px 0 13px;border-block:1px solid var(--admin-line)}.hostStats>div{display:grid;gap:6px}.hostStats span{font-size:9px;color:var(--admin-muted)}.hostStats strong{font-size:16px;font-weight:700}.healthRows{border-top:1px solid var(--admin-line);padding-top:20px}.healthRows>div{background:color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface));padding:9px 11px;border-radius:10px;font-size:11px}.inlineMetrics small{font-family:var(--font-admin-sans)}
 @media(max-width:600px){.studioGrid{grid-template-columns:1fr}.workspace{min-height:140px}.workspace>div{flex-basis:160px;order:0}.workspaceSummary,.eventSummary{font-size:10px}.eventList>a>div{min-width:120px}.eventList>a>span:last-child{margin-left:52px}.hostStats strong{font-size:14px}}
 
-@media(max-width:1000px){.topbar .mobileBrand>span.version{display:block;position:absolute;top:59px;right:17px;font-size:8px;padding:4px 7px}}
+@media(max-width:1000px){.topbar .mobileBrand>span.version{display:none}}
 
 /* The complete title card, including manual refresh, scrolls with the content. */
 .overviewGrid{display:grid;gap:24px;min-width:0}
 .pageTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;min-height:100px;margin-bottom:24px;padding:24px 27px;border:1px solid var(--admin-line);border-radius:24px;background:linear-gradient(110deg,color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)),color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface)))}
 .pageTitle h1{flex:1;min-width:180px;margin:0;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
+.pageHeading{display:grid;gap:8px}
+.observationStatus{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--admin-muted);font-size:11px}
+.observationStatus time{white-space:nowrap}
 .pageTitle .refreshButton{flex:none;min-height:38px;padding:9px 15px;font-size:12px}.refreshButton[aria-busy=true]>svg{animation:admin-refresh-spin 1s linear infinite}
 .visuallyHidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important}
 .topbar{border-bottom-color:transparent}
@@ -89,3 +92,29 @@
 /* Sidebar separators fade at both ends. */
 .sidebar>.brand{position:relative;border-bottom:0}.sidebar>.brand::after,.sidebarFoot::before{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--admin-line),transparent);pointer-events:none}.sidebar>.brand::after{bottom:0}.sidebarFoot{position:relative}.sidebarFoot::before{top:12px}
 
+.overviewLead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:20px}
+.overviewLead>section:only-child{grid-column:1/-1}
+.attentionActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.responseHealth{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-top:1px solid var(--admin-line);margin-top:14px;padding-top:14px}
+.responseHealth strong{font-size:13px}
+.responseHealth p{margin:2px 0;color:var(--admin-ink)}
+.responseHealth small{color:var(--admin-muted);font-size:11px}
+.findingList{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.findingList li+li{border-top:1px solid var(--admin-line)}
+.findingList button{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;width:100%;gap:10px;
+  min-height:54px;padding:9px 8px;border:0;border-radius:var(--admin-radius-control);
+  background:transparent;color:var(--admin-ink);font:inherit;text-align:left;cursor:pointer
+}
+.findingList button:hover{background:var(--admin-accent-soft)}
+.findingList button>span:first-child{display:grid;gap:3px;min-width:0}
+.findingList small{color:var(--admin-muted);font-size:11px}
+.findingList strong{font-size:13px;overflow-wrap:anywhere}
+.healthySummary{display:flex;align-items:center;gap:10px;font-size:13px}
+.healthySummary svg{flex:none;color:var(--admin-success)}
+.quickWorkspaces{display:grid;gap:8px}
+.quickWorkspaces .workspace{min-height:0;padding:12px;gap:12px}
+.quickWorkspaces .workspace>div{flex:1;min-width:0}
+.quickWorkspaces .workspaceIcon{width:36px;height:36px}
+.quickWorkspaces .workspace h3{font-size:14px}
+@media(max-width:740px){.overviewLead{grid-template-columns:1fr;gap:16px}}

@@ -36,6 +36,7 @@ import type {AdminOverview} from "@/lib/admin/overview";
 import {adminSans,adminMono} from "./admin-fonts";
 
 import {AdminTopbar} from "./admin-topbar";
+import type {ArticleWorkspace} from "@/lib/admin/article-workspace";
 
 import {useAdminAppearance,AdminAppearanceContext} from "./use-admin-appearance";
 
@@ -68,7 +69,7 @@ function ArticleCard({article,author,onEdit,onDelete,compact=false,statistics,hi
   </AdminSurface>;
 }
 
-export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview"}:{initialSection?:"overview"|"creator";articles:RoomArticle[];data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[]}){
+export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview"}:{initialSection?:"overview"|"creator";articles:RoomArticle[];initialWorkspace:ArticleWorkspace;data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[]}){
 
   const appearance=useAdminAppearance(true);
 
@@ -87,7 +88,7 @@ export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={aut
 
   const deferredQuery=useDeferredValue(query);
 
-  const workspace=useArticleWorkspace(articles,catalog.topics);
+  const workspace=useArticleWorkspace(articles,catalog.topics,initialWorkspace);
 
   const {records,topics,ready:restored}=workspace;
   const restricted=data.role==='article_editor';
@@ -133,13 +134,13 @@ export function ArticleRoom({articles,data,actor,relatedArticles=[],catalog={aut
 
   const brand=<><span className={`${shell.brandMark} ${a.articleBrandMark}`}><BrandLogo decorative/></span><span><strong>Infirals</strong><small>Article Room</small></span></>;
 
-  return <AdminAppearanceContext.Provider value={appearance}><div className={`${adminSans.variable} ${adminMono.variable} ${shell.shell} ${a.appearance} ${a.articleTheme}`} data-mode={appearance.mode} style={appearance.style}>
+  return <AdminAppearanceContext.Provider value={appearance}><div className={`${adminSans.variable} ${adminMono.variable} ${shell.shell} ${a.appearance} ${a.articleTheme} ${a.sectioned}`} data-mode={appearance.mode} style={appearance.style}>
 
-    <aside className={shell.sidebar} aria-label="Article Room navigation"><Link href="/admin/articles" className={shell.brand}>{brand}</Link><nav aria-label="Article Room sections">{sections.map(item=><button key={item.id} type="button" aria-current={section===item.id?"page":undefined} onClick={()=>navigate(item.id)}><item.icon size={19} aria-hidden="true"/><span>{item.label}</span></button>)}</nav><div className={shell.sidebarFoot}><Link href="/"><HouseIcon size={17} aria-hidden="true"/>Back to website<ArrowUpRightIcon size={14} aria-hidden="true"/></Link></div></aside>
+    <aside className={`${shell.sidebar} ${a.sectionSidebar}`} aria-label="Article Room navigation"><Link href="/admin/articles" className={shell.brand}>{brand}</Link><nav aria-label="Article Room sections">{sections.map(item=><button key={item.id} type="button" aria-current={section===item.id?"page":undefined} onClick={()=>navigate(item.id)}><item.icon size={19} aria-hidden="true"/><span>{item.label}</span></button>)}</nav><div className={shell.sidebarFoot}><Link href="/"><HouseIcon size={17} aria-hidden="true"/>Back to website<ArrowUpRightIcon size={14} aria-hidden="true"/></Link></div></aside>
 
-    <AdminTopbar data={data} brand={brand} article mode={appearance.mode} onModeChange={appearance.changeMode}><div className={`${shell.search} ${a.articleSearch}`}><MagnifyingGlassIcon size={17} aria-hidden="true"/><input type="search" aria-label="Search Article Room" placeholder="Search articles…" value={query} onChange={event=>{setQuery(event.target.value);setSection("library");}}/></div></AdminTopbar>
+    <AdminTopbar data={data} brand={brand} article mode={appearance.mode} theme={appearance.style} section={section} sections={[...sections]} onSectionChange={id=>navigate(id as RoomSection)} onModeChange={appearance.changeMode}><div className={`${shell.search} ${a.articleSearch}`}><MagnifyingGlassIcon size={17} aria-hidden="true"/><input type="search" aria-label="Search Article Room" placeholder="Search articles…" value={query} onChange={event=>{setQuery(event.target.value);setSection("library");}}/></div></AdminTopbar>
 
-    <main id="main" className={shell.main}><div className={s.room}><h1 className={s.sr}>{section==="overview"?"Article Room":sections.find(item=>item.id===section)?.label??"Search articles"}</h1><div className={s.workspaceHeader}><div><h2>{section==="overview"?"Article Room":section==="creator"?"Creator Room":section==="library"?"Search articles":kinds[section as ArticleKind]+(section==="news"?"":"s")}</h2></div><AdminButton icon={PlusIcon} onClick={()=>create()} disabled={!restored||restricted&&!fixedAuthor}>New article</AdminButton></div>{workspace.error&&<p role="alert" className={s.saveError}>{workspace.error}</p>}
+    <main id="main" className={`${shell.main} ${a.sectionMain}`}><div className={s.room}><h1 className={s.sr}>{section==="overview"?"Article Room":sections.find(item=>item.id===section)?.label??"Search articles"}</h1><div className={s.workspaceHeader}><div><h2>{section==="overview"?"Article Room":section==="creator"?"Creator Room":section==="library"?"Search articles":kinds[section as ArticleKind]+(section==="news"?"":"s")}</h2></div><AdminButton icon={PlusIcon} onClick={()=>create()} disabled={!restored||restricted&&!fixedAuthor}>New article</AdminButton></div>{workspace.error&&<p role="alert" className={s.saveError}>{workspace.error}</p>}
 
       
 

@@ -55,8 +55,14 @@ export async function POST(request:Request){
       const access=await repo.authorization(actor);if(access.role!=="owner")throw new StudioError("FORBIDDEN");
       const account=body.account??body.userId;
       if(typeof account!=="string"||account.length>254||![...studioRoles.filter(role=>role!=="owner"),"revoke"].includes(body.role)||!Array.isArray(body.gameIds)||body.gameIds.length>studioGameIds.length||body.gameIds.some((id:unknown)=>typeof id!=="string"||!studioGameIds.includes(id)))return reply({error:"Enter a valid account, role and game assignments."},400);
+      const expected=body.expected;
+      if(expected!==undefined&&(!expected||![...studioRoles,"editor","member"].includes(expected.role)||
+        !Array.isArray(expected.gameIds)||expected.gameIds.length>studioGameIds.length||
+        expected.gameIds.some((id:unknown)=>typeof id!=="string"||!studioGameIds.includes(id))||
+        !Array.isArray(expected.eventIds)||expected.eventIds.length>1000||
+        expected.eventIds.some((id:unknown)=>typeof id!=="string"||id.length>128)))return reply({error:"Reload the directory before changing access."},400);
       const userId=await studioResolveAccount(account);if(!userId)return reply({error:"That account could not be found."},400);
-      await repo.grant(actor,userId,body.role,body.gameIds);return reply({ok:true});
+      await repo.grant(actor,userId,body.role,body.gameIds,expected);return reply({ok:true});
     }
     if(!["save","publish","start","break","confirm-live","finalize"].includes(body.action)||!Number.isInteger(body.revision)||body.revision<0)return reply({error:"Invalid studio action."},400);
     const d=body.document as StudioDocument;
@@ -94,6 +100,7 @@ function failure(e:unknown){
   if(e instanceof SyntaxError)return reply({error:"Invalid JSON event data."},400);
   if(e instanceof StudioError){
     if(e.code==="CONFLICT")return reply({error:"Another editor saved this event. Reload the saved version before continuing."},409);
+    if(e.code==="STALE_ACCESS")return reply({error:"This account’s access changed. Reload the directory and review it again.",code:"STALE_ACCESS"},409);
     if(e.code==="EXPIRED")return reply({error:"The 28-day restore period has ended. This event can no longer be restored."},410);
     if(e.code==="PROTECTED_OWNER")return reply({error:"Owner access is reserved for the two designated accounts."},403);
     if(e.code==="INVALID_ROLE")return reply({error:"Choose a role and assign at least one game for a Game Editor."},400);
