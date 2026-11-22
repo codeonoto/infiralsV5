@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { authFieldError, authSubmissionErrors } from "../src/lib/accounts/field-validation.ts";
+import { under18AtRegistration } from "../src/lib/accounts/profile.ts";
 
 const field = (name, value, validity = {}, minLength = 1) => ({ name, value, minLength, validity: { valid: true, valueMissing: false, typeMismatch: false, patternMismatch: false, ...validity } });
 
@@ -8,6 +9,13 @@ test("date of birth errors identify missing and future dates", () => {
   assert.equal(authFieldError(field("dob", "", { valid: false, valueMissing: true })), "Enter your date of birth.");
   assert.match(authFieldError(field("dob", "2999-01-01", { valid: false, rangeOverflow: true })), /not in the future/);
   assert.equal(authFieldError(field("dob", "2000-02-29")), "");
+});
+
+test("signup recognises the 18th birthday and handles leap-day births", () => {
+  assert.equal(under18AtRegistration("2008-11-22", "2026-11-22"), false);
+  assert.equal(under18AtRegistration("2008-11-23", "2026-11-22"), true);
+  assert.equal(under18AtRegistration("2008-02-29", "2026-02-28"), true);
+  assert.equal(under18AtRegistration("2008-02-29", "2026-03-01"), false);
 });
 
 test("username errors explain unsafe and short handles", () => {

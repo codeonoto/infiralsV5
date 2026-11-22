@@ -1,0 +1,375 @@
+.panel {
+  --review-ink: var(--auth-ink, #171a16);
+  --review-muted: var(--auth-muted, #55584f);
+  --review-line: var(--auth-rule, #d7d6ce);
+  --review-surface: var(--auth-field, #f7f6f1);
+  --review-accent: var(--auth-link, #23543c);
+  --review-hover: var(--auth-active, #e1e0d8);
+  --review-tint: var(--auth-note, #e6ebdf);
+  --review-error: var(--auth-error, #793d32);
+  --review-error-surface: var(--auth-error-paper, #f5e7df);
+  color: var(--review-ink);
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  --form-sans: Arial, Helvetica, sans-serif;
+  font: 400 15px/1.5 var(--form-sans);
+}
+
+.panel p { margin: 0; }
+.intro { display: grid; gap: 10px; text-align: start; }
+:global(.accounts-page) :global(.accounts-form-wrap) .intro h1 {
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  font-size: var(--auth-heading-size, 42px);
+  line-height: 1.03;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-align: start;
+  color: var(--review-ink);
+}
+.intro h1:focus { outline: none; }
+.intro p { max-width: 52ch; color: var(--review-muted); font: 400 15px/1.55 var(--form-sans); text-wrap: pretty; }
+.panel form.birthdateCard {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--review-line);
+  border-radius: 15px;
+  background: var(--review-surface);
+}
+.birthdateHint { color: var(--review-muted); font: 400 13px/1.45 Arial, Helvetica, sans-serif; }
+.emailError {
+  color: var(--auth-error);
+  font: 400 13px/1.45 Arial, Helvetica, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.stepHint {
+  margin: 0 0 18px;
+  color: var(--auth-muted);
+  text-align: center;
+  font: 400 14px/1.5 Arial, Helvetica, sans-serif;
+}
+.codeMethod { display: flex; justify-content: flex-end; }
+.reviewRecovery {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--review-line);
+  border-radius: 14px;
+  background: var(--review-surface);
+  color: var(--review-ink);
+}
+.reviewRecovery p { margin: 0; color: var(--review-muted); font: 400 14px/1.5 Arial, Helvetica, sans-serif; }
+
+.choices, .panel .actions { display: grid; min-width: 0; }
+.panel .actions { gap: 10px; }
+.choices {
+  border: 1px solid var(--review-line);
+  border-radius: 15px;
+  background: var(--review-surface);
+}
+.choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 16px;
+  border: 0;
+  color: var(--review-ink);
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.choice:first-child { border-radius: 14px 14px 0 0; }
+.choice:last-child { border-radius: 0 0 14px 14px; }
+.choice + .choice { border-top: 1px solid var(--review-line); }
+.choices .choice:focus-visible { outline-offset: -3px; }
+.choice span { display: grid; gap: 4px; }
+.choice strong { font: 600 16px/1.2 var(--font-body), Arial, sans-serif; }
+.choice small { color: var(--review-muted); font-size: 13px; line-height: 1.4; }
+.choice:hover, .secondary:hover { background: var(--review-hover); }
+.choice > svg { color: var(--review-ink); }
+
+.back, .quiet, .secondary, .signin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--review-accent);
+  font: 600 14px/1.4 var(--form-sans);
+  cursor: pointer;
+}
+.back, .quiet, .signin button { background: transparent; border: 0; padding: 0 4px; }
+.back { justify-self: start; margin-block: -6px -10px; }
+.quiet { justify-self: center; text-align: center; }
+.quiet:hover, .back:hover, .signin button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.secondary { padding: 9px 14px; border: 1px solid var(--review-line); border-radius: 14px; background: var(--review-surface); text-decoration: none; }
+.signin { text-align: center; color: var(--review-muted); font-size: 15px; }
+.signin button { font-family: Arial, Helvetica, sans-serif; color: var(--review-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--auth-note, #e6ebdf);
+  color: var(--auth-link, #23543c);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notice svg { flex-shrink: 0; margin-top: 1px; }
+.signupNotice {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin-block: -4px 20px;
+  text-align: center;
+}
+.signupNotice p {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--auth-muted);
+  font: 400 14px/1.45 Arial, Helvetica, sans-serif;
+  text-wrap: pretty;
+}
+.signupNotice .signupStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--auth-link);
+  font-weight: 600;
+}
+.signupStatus svg { flex-shrink: 0; }
+.signupReviewNote {
+  margin: 8px 0;
+  color: var(--auth-muted);
+  text-align: center;
+  font: 400 13px/1.45 Arial, Helvetica, sans-serif;
+}
+.notice[data-error] { background: var(--review-error-surface); color: var(--review-error); }
+.footnote { display: flex; align-items: flex-start; gap: 7px; color: var(--review-muted); font-size: 12px; line-height: 1.5; }
+.footnote svg { flex-shrink: 0; margin-top: 1px; color: var(--review-accent); }
+.panel .check {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid var(--review-line);
+  border-radius: 14px;
+  background: var(--review-surface);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.panel .check input[type="checkbox"] { appearance: auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--review-accent); }
+.check a { color: var(--review-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.copyField { display: grid; gap: 6px; min-width: 0; }
+.panel .copyField label { color: var(--review-ink); font: 600 14px/1.25 var(--font-body), Arial, sans-serif; }
+.copyRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+.panel .copyRow input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 11px;
+  border: 1px solid var(--review-line);
+  border-radius: 14px;
+  background: var(--review-surface);
+  color: var(--review-ink);
+  font: 12px/1.4 var(--font-mono), monospace;
+}
+.copyRow button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--review-line);
+  border-radius: 12px;
+  background: var(--review-tint);
+  color: var(--review-accent);
+  font: 600 12px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.copyStatus { color: var(--review-accent); font-size: 12px; }
+.receipt { display: grid; gap: 8px; padding: 12px; border: 1px dashed var(--review-line); border-radius: 14px; }
+.reviewForm {
+  max-width: 460px;
+  margin: 20px 0 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--review-line);
+  border-radius: 20px;
+  background: var(--auth-paper, #f4f0e4);
+}
+.reviewFields { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.reviewFields label, .reviewSelect { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+.reviewFields label.check { gap: 10px; font-weight: 400; }
+.reviewFields :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--review-line);
+  border-radius: 12px;
+  background: var(--review-surface);
+  color: var(--review-ink);
+  font: 400 14px Arial, Helvetica, sans-serif;
+}
+.panel :is(button, a, input, select):focus-visible { outline: 2px solid var(--auth-focus, var(--review-accent)); outline-offset: 3px; }
+.panel :is(.back, .quiet, .secondary):disabled { opacity: .55; cursor: wait; }
+
+.kaiAttribution, .kaiStatus {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--review-line);
+  border-radius: 14px;
+  background: var(--review-surface);
+}
+.kaiFooter {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--review-line);
+  padding-top: 14px;
+}
+.kaiFooter .quiet { min-height: 44px; }
+.kaiAttribution strong, .kaiStatus strong { display: block; font: 700 14px/1.35 Arial, Helvetica, sans-serif; }
+.kaiAttribution p, .kaiStatus p { margin-top: 3px; font: 400 13px/1.45 Arial, Helvetica, sans-serif; }
+.kaiAttribution p { color: var(--review-muted); }
+.kaiAttribution a { display: inline-block; color: var(--review-accent); text-decoration: underline; text-underline-offset: 3px; }
+.kaiWordmark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 44px;
+  border-radius: 9px;
+  background: #f6f2fb;
+}
+.kaiWordmark img { width: 42px; height: auto; }
+.kaiStatus {
+  align-items: start;
+  padding: 14px;
+  color: var(--review-accent);
+  background: var(--review-tint);
+}
+.kaiStatus[data-tone="error"] { color: var(--review-error); background: var(--review-error-surface); }
+.kaiStatus > svg { margin-top: 1px; }
+.panel form.kaiForm {
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--review-line);
+  border-radius: 15px;
+  background: var(--review-surface);
+}
+.panel .kaiForm p { color: var(--review-muted); font-size: 14px; line-height: 1.45; }
+.panel .kaiForm .kaiInput {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  color-scheme: inherit;
+}
+
+.panel .kaiForm .kaiSubmit:disabled {
+  border: 1px solid var(--review-line);
+  background: var(--auth-paper, var(--review-surface));
+  color: var(--review-muted);
+  opacity: 1;
+}
+.panel .kaiForm [role="alert"] { color: var(--review-error); }
+.kaiLoading { color: var(--review-muted); text-align: center; font-size: 13px; }
+
+@media (max-width: 520px) {
+  .panel { gap: 16px; }
+  .choice { padding: 11px 13px; }
+}
+
+.panel .ageRoutes { display: grid; margin: 0; }
+.ageRoutes > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--review-line);
+}
+.ageRoutes dt, .approvalGuide strong { font: 600 15px/1.45 var(--form-sans); color: var(--review-ink); }
+.ageRoutes dd, .approvalGuide li p, .followUp { margin: 0; color: var(--review-muted); font: 400 14px/1.5 var(--form-sans); }
+.panel .approvalHelp {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--review-accent);
+  font: 600 14px/1.4 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.approvalHelp:hover { text-decoration: underline; text-underline-offset: 3px; }
+.approvalGuide { margin: 0; padding: 0; list-style: none; counter-reset: approval; --form-sans: Arial, Helvetica, sans-serif; --review-accent: var(--auth-link); --review-ink: var(--auth-ink); --review-muted: var(--auth-muted); --review-tint: var(--auth-note); --review-line: var(--auth-rule); }
+.approvalGuide li { position: relative; padding: 0 0 13px 36px; counter-increment: approval; }
+.approvalGuide li::before {
+  content: counter(approval);
+  position: absolute; left: 0; top: 0; z-index: 1;
+  display: grid; place-items: center; width: 24px; height: 24px;
+  background: var(--review-tint); border: 1px solid var(--review-line);
+  border-radius: 50%; color: var(--review-accent); font: 600 12px/1 var(--form-sans);
+}
+.approvalGuide li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 24px; bottom: 0; border-left: 1px solid var(--review-line); }
+.approvalGuide li:last-child { padding-bottom: 0; }
+.approvalGuide li p { margin-top: 2px; }
+.panel .localNote { color: var(--review-muted); font: 400 13px/1.5 var(--form-sans); }
+.localNote a, .notice a { text-decoration: underline; text-underline-offset: 3px; color: var(--review-accent); }
+.panel .parentField { display: grid; gap: 8px; }
+.panel .birthdateCard input[type="date"] { padding-inline-end: 48px; }
+.panel .actions { gap: 16px; }
+.panel .check { color: var(--review-ink); font: 400 14px/1.5 var(--form-sans); text-transform: none; letter-spacing: normal; }
+.panel .kaiStatusText { padding: 14px 16px; border: 1px solid var(--review-line); border-radius: 12px; background: var(--review-tint); }
+.panel .kaiAttribution { border: 0; padding: 0; background: transparent; }
+.panel .kaiFooter { gap: 12px; }
+.panel .kaiFooter .quiet { justify-self: start; padding: 0; min-height: 32px; }
+.verificationPanel { gap: 18px; }
+.verificationPanel .back { margin-block: 0; padding-inline: 0; }
+.verificationPanel .intro { gap: 0; justify-items: center; text-align: center; }
+:global(.accounts-page .accounts-form-wrap) .verificationPanel .intro h1 { line-height: 1.1; }
+.verificationPanel .intro p { font-size: 14px; }
+.verificationPanel form:is(.birthdateCard, .kaiForm, .parentForm) {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+.verificationPanel form.parentForm { gap: 20px; }
+.verificationPanel .check { border-radius: 10px; padding: 14px; }
+.verificationPanel form :global(.accounts-submit):disabled {
+  border: 1px solid var(--review-line);
+  background: var(--review-surface);
+  color: var(--review-muted);
+  opacity: 1;
+}
+.verificationPanel form.birthdateCard :global(.accounts-submit) { margin-top: 4px; }
+.verificationPanel .secondary { border-radius: 10px; }
+.verificationPanel .signin { border-top: 1px solid var(--review-line); padding-top: 8px; }
+.verificationPanel .ageRoutes { border-top: 1px solid var(--review-line); }
+.verificationPanel .ageRoutes > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.verificationPanel .localNote { font-size: 12px; }

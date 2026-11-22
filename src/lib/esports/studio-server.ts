@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { guardianIdentityActive } from "@/lib/accounts/guardian-registration";
 import { StudioRepository, StudioError } from "./studio-repository.mjs";
 import type { StudioDocument, StudioRecord } from "./studio-model";
 import { projectStudioEvent, studioFeed, studioScheduled } from "./studio-model";
@@ -18,8 +19,10 @@ export async function studioInitialTime(){return Date.now();}
 export async function studioActor(request?:Request){
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)return null;
   const bearer=request?.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
-  const {data,error}=await (await createClient()).auth.getUser(bearer);
-  return !error?data.user?.id??null:null;
+  const client=await createClient(bearer);
+  const {data,error}=await client.auth.getUser(bearer);
+  if(error||!data.user||!await guardianIdentityActive(client))return null;
+  return data.user.id;
 }
 export type StudioAccess={state:"ready"|"setup"|"sign-in"|"forbidden"|"unavailable";role?:"owner"|"coowner"|"admin"|"game_editor"|"article_editor"|"editor";records:StudioRecord[];gameIds?:string[];eventIds:string[];members:{id:string;role:string;eventIds:string[];gameIds?:string[];label?:string}[];deleted?:{id:string;name:string;game?:string;revision:number;at:string}[];deletedIds?:string[]};
 function accountAdmin(){

@@ -23,6 +23,26 @@ test("pending signup, email OTP and recovery resume without storing credentials"
   assert.equal(readAuthDraft(serializeAuthDraft(recovering, now), "reset", now).recovering, true);
 });
 
+test("adult signup restores its method without persisting verification claims", () => {
+  for (const method of ["email", "google", "discord"]) {
+    const raw = serializeAuthDraft({ ...draft("signup"), adultSignupMethod: method, ageVerified: true, guardianApproved: true }, now);
+    assert.equal(readAuthDraft(raw, "signup", now).adultSignupMethod, method);
+    assert.doesNotMatch(raw, /ageVerified|guardianApproved/);
+  }
+  assert.equal(readAuthDraft(serializeAuthDraft({ ...draft("signup"), adultSignupMethod: "teen" }, now), "signup", now).adultSignupMethod, undefined);
+});
+
+test("signup restores the right recovery screen after refresh", () => {
+  const pending = serializeAuthDraft({ ...draft("signup"), adultSignupMethod: "email", guardianRequestPending: true }, now);
+  assert.equal(readAuthDraft(pending, "signup", now).guardianRequestPending, true);
+  const review = serializeAuthDraft({ ...draft("signup"), adultSignupMethod: "discord", signupReview: "adult", guardianRequestPending: true }, now);
+  const result = readAuthDraft(review, "signup", now);
+  assert.equal(result.adultSignupMethod, "discord");
+  assert.equal(result.signupReview, "adult");
+  assert.equal(result.guardianRequestPending, undefined);
+  assert.equal(readAuthDraft(serializeAuthDraft({ ...draft("login"), signupReview: "teen" }, now), "login", now).signupReview, undefined);
+});
+
 test("stale, malformed, mismatched and impossible verification drafts are rejected", () => {
   const raw = serializeAuthDraft(draft("signup", "signup"), now);
   assert.equal(readAuthDraft(raw, "login", now), null);

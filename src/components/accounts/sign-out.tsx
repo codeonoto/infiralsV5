@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-export function SignOut() {
+export function SignOut({ className = "accounts-submit" }: { className?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  return <><button className="accounts-submit" disabled={busy} onClick={async () => {
+  return <><button className={className} type="button" disabled={busy} onClick={async () => {
     setBusy(true); setError("");
     try {
       const { error: authError } = await createClient().auth.signOut({ scope: "local" });

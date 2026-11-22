@@ -9,3 +9,13 @@ export function validBirthdate(value: string, today = new Date().toISOString().s
   const date = new Date(`${value}T00:00:00.000Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
+
+export function registrationDate() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+export function under18AtRegistration(value: string, today = registrationDate()) {
+  if (!validBirthdate(value, today)) return false;
+  const cutoff = `${Number(today.slice(0, 4)) - 18}${today.slice(4)}`;
+  return value > cutoff;
+}

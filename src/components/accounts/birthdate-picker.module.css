@@ -1,5 +1,5 @@
 .field { position:relative; width:100%; min-width:0; }
-.field input { padding-right:54px!important; color-scheme:light; }
+.field input { padding-right:54px!important; }
 .field input::-webkit-calendar-picker-indicator { display:none; }
 .trigger { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:40px; display:grid; place-items:center; border:0; border-radius:10px; background:transparent; color:#444c38; cursor:pointer; }
 .trigger:hover { background:#e8ebdb; }
@@ -50,7 +50,25 @@
 .actions button { display:flex; justify-content:center; align-items:center; gap:7px; min-height:46px; padding:10px 12px; border:1px solid #d9dccd; border-radius:12px; background:#fffdf5; color:inherit; cursor:pointer; font:500 14px/1.3 Arial,Helvetica,sans-serif; }
 .actions button:last-child { background:#2e362a; border-color:#2e362a; color:#fffdf2; }
 .actions button:disabled { opacity:.4; cursor:default; }
-.dialog :focus-visible,.trigger:focus-visible { outline:none; }
+.dialog :focus-visible,.trigger:focus-visible,.dropdownMenu :focus-visible { outline:2px solid var(--auth-focus,#60816a); outline-offset:2px; }
+:global(html[data-site-theme="dark"]) :is(.dialog,.dropdownMenu) { background:var(--auth-paper); color:var(--auth-ink); border-color:var(--auth-rule); }
+:global(html[data-site-theme="dark"]) .overlay { background:#10150fcc; }
+:global(html[data-site-theme="dark"]) :is(.trigger,.icon,.close,.dropdownTrigger,.actions button),
+:global(html[data-site-theme="dark"]) .calendar :is(:global(.rdp-button_previous),:global(.rdp-button_next)) {
+  background:var(--auth-field); border-color:var(--auth-rule); color:var(--auth-ink);
+}
+:global(html[data-site-theme="dark"]) :is(.trigger:hover,.dropdownTrigger:focus-visible,.dropdownOption[data-state=checked]),
+:global(html[data-site-theme="dark"]) .calendar :global(.rdp-day_button):hover:not(:disabled) {
+  background:var(--auth-active); color:var(--auth-ink);
+}
+:global(html[data-site-theme="dark"]) :is(.description,.selection > span,.dropdownScroll),
+:global(html[data-site-theme="dark"]) .calendar :global(.rdp-weekday) { color:var(--auth-muted); }
+:global(html[data-site-theme="dark"]) .calendar { --rdp-accent-color:var(--auth-link); --rdp-today-color:var(--auth-link); }
+:global(html[data-site-theme="dark"]) .calendar :global(.rdp-selected) :global(.rdp-day_button),
+:global(html[data-site-theme="dark"]) :is(.actions button:last-child,.dropdownOption[data-highlighted]) {
+  background:var(--auth-primary); border-color:var(--auth-primary); color:var(--auth-on-primary);
+}
+:global(html[data-site-theme="dark"]) .footer { border-color:var(--auth-rule); }
 @media(max-width:360px) { .dialog { padding:18px; border-radius:24px; }.calendar { --rdp-day_button-width:34px; --rdp-day_button-height:38px; }.calendar :global(.rdp-dropdowns) { gap:5px; }.calendar :global(.rdp-dropdown_root) { padding:8px 6px; font-size:13px; } }
 @media(prefers-reduced-motion:reduce) { .calendar :global(.rdp-day_button) { transition:none; } }
 @media(max-width:360px) { .dropdownTrigger { padding:8px 6px; font-size:13px; } }

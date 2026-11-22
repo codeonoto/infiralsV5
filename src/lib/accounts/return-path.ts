@@ -16,3 +16,8 @@ export function profileReturnPath(value: string | null | undefined) {
   if (/^\/article-preview\/[a-z0-9-]{1,80}$/.test(path)) return path;
   return "/account";
 }
+
+export function accountCompletionPath(value: string | null | undefined, guarded: boolean) {
+  const destination = profileReturnPath(value);
+  return guarded && destination !== "/account" ? `/account?returnTo=${encodeURIComponent(destination)}` : destination;
+}

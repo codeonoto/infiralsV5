@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@k-id/core-react": "1.0.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@paper-design/shaders": "^0.0.81",
     "@paper-design/shaders-react": "^0.0.81",

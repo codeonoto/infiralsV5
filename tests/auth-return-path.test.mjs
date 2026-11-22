@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { profileReturnPath } from '../src/lib/accounts/return-path.ts';
+import { accountCompletionPath, profileReturnPath } from '../src/lib/accounts/return-path.ts';
 
 test('sign-in return paths keep profiles and public articles on this site', () => {
   assert.equal(profileReturnPath('/u/sblock'), '/u/sblock');
@@ -9,6 +9,12 @@ test('sign-in return paths keep profiles and public articles on this site', () =
   assert.equal(profileReturnPath('/blog/creator-economy'), '/blog/creator-economy');
   assert.equal(profileReturnPath('/article-preview/sections-demo'), '/article-preview/sections-demo');
   assert.equal(profileReturnPath('/news/games/modern-warfare-4-launch?from=poll'), '/news/games/modern-warfare-4-launch?from=poll');
+});
+
+test('guarded sign-in checks the account before resuming an allowed public link', () => {
+  assert.equal(accountCompletionPath('/u/sblock', true), '/account?returnTo=%2Fu%2Fsblock');
+  assert.equal(accountCompletionPath('/u/sblock', false), '/u/sblock');
+  assert.equal(accountCompletionPath('//other.example/news/x', true), '/account');
 });
 
 test('sign-in return paths reject external and privileged destinations', () => {

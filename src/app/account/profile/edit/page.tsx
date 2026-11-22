@@ -7,6 +7,7 @@ import { cardFont } from "./profile-font";
 import { profileRequest, accountDeletions } from "@/lib/member-profile/server";
 import { errorMessage } from "@/lib/member-profile/client";
 import { PersistentOwnerDashboard } from "@/components/account/profile-design/persistent-owner-dashboard";
+import { guardianAccountState } from "@/lib/accounts/guardian-registration";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Edit your profile", robots: { index: false, follow: false } };
@@ -15,6 +16,7 @@ export default async function ProfileEditPage() {
   const client = await createClient();
   const { data: { user }, error } = await client.auth.getUser();
   if (error || !user) redirect("/auth");
+  if (await guardianAccountState(client) !== "ordinary") redirect("/account");
   const { data: account, error: accountError } = await client.from("account_profiles").select("username").eq("user_id", user.id).maybeSingle();
   if (accountError) throw new Error("Account details are temporarily unavailable.");
   if (!account) redirect("/account/onboarding");

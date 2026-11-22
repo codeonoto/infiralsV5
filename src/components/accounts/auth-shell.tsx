@@ -7,10 +7,14 @@ import { AuthForm } from "./auth-form";
 import { AccountArt } from "./account-art";
 import { notify } from "@/components/ui/site-toaster";
 import { setAuthView, type AuthMode } from "@/lib/accounts/auth-view";
+import type { KaiAdultView } from "./kai-adult-verification";
 
 const switchDuration = .34;
 
-export function AuthShell({ callbackError, initialMode = "login" }: { callbackError: boolean; initialMode?: AuthMode }) {
+export function AuthShell({ callbackError, accountRequired = false, oauthReady = false, initialMode = "login", guardedSignup = false, teenSignup = false, adultKai, liveKaiGuardian = false, initialTeenApproval = false }: {
+  callbackError?: string; initialMode?: AuthMode; guardedSignup?: boolean; teenSignup?: boolean; adultKai?: KaiAdultView;
+  liveKaiGuardian?: boolean; initialTeenApproval?: boolean; accountRequired?: boolean; oauthReady?: boolean;
+}) {
   const shell = useRef<HTMLElement>(null);
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const signup = mode === "signup";
@@ -23,7 +27,7 @@ export function AuthShell({ callbackError, initialMode = "login" }: { callbackEr
   const [mobile, setMobile] = useState(false);
   const form = useAnimationControls();
   useEffect(() => {
-    if (callbackError) notify.error("Sign-in wasn’t completed. Please try again.", { id: "auth-callback" });
+    if (callbackError) notify.error(callbackError, { id: "auth-callback" });
   }, [callbackError]);
   useEffect(() => {
     const query = window.matchMedia("(max-width:800px)");
@@ -52,7 +56,7 @@ export function AuthShell({ callbackError, initialMode = "login" }: { callbackEr
       form.stop();
       finishSlide.current?.();
       finishSlide.current = null;
-      void form.start({ opacity: 1, filter: "blur(0px)", transition: { duration: 0 } }).then(() => {
+      void form.start({ opacity: 1, filter: "none", transition: { duration: 0 } }).then(() => {
         if (sequence.current !== current) return;
         pending.current?.();
         pending.current = null;
@@ -91,11 +95,12 @@ export function AuthShell({ callbackError, initialMode = "login" }: { callbackEr
   }, [animate, signup, form, mobile]);
   const transition = animate ? { duration: switchDuration, ease: [.22, 1, .36, 1] as const } : { duration: 0 };
   // The shared preference sets every duration to zero when motion is off.
-  return <MotionConfig reducedMotion="never"><section ref={shell} className="accounts-card accounts-auth-shell" data-signup={signup} data-switching={switching} data-transition-phase={phase}>
+  return <MotionConfig reducedMotion="never"><section ref={shell} className="accounts-card accounts-auth-shell accounts-fixed-shell" data-signup={signup} data-switching={switching} data-transition-phase={phase}>
     <motion.div layout={mobile ? false : "position"} layoutDependency={signup} className="accounts-art-frame" transition={{ layout: transition }} onLayoutAnimationComplete={() => { finishSlide.current?.(); finishSlide.current = null; }}><div className="accounts-art-motion"><AccountArt fixedQuote /></div></motion.div>
     <motion.div layout={mobile ? false : "position"} layoutDependency={signup} className="accounts-form-wrap" transition={{ layout: transition }}><motion.div animate={form} inert={switching}>
-      {callbackError && <p className="accounts-error" role="alert">Sign-in wasn’t completed. Please try again.</p>}
-      <AuthForm initialMode={initialMode} onModeChange={changeMode} />
+      {callbackError && <p className="accounts-error" role="alert">{callbackError}</p>}
+      <AuthForm initialMode={initialMode} onModeChange={changeMode} accountRequired={accountRequired} oauthReady={oauthReady} guardedSignup={guardedSignup} teenSignup={teenSignup}
+        adultKai={adultKai} liveKaiGuardian={liveKaiGuardian} initialTeenApproval={initialTeenApproval} />
     </motion.div></motion.div>
   </section></MotionConfig>;
 }

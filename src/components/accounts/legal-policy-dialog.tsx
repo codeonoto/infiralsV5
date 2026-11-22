@@ -32,7 +32,7 @@ export function LegalPolicyDialog({ policy }: { policy: Policy }) {
           <Dialog.Close type="button" className="cookie-close privacy-dialog-close" aria-label="Close policy"><XIcon size={24} aria-hidden="true" /></Dialog.Close>
         </header>
         <div ref={readingArea} className="accounts-policy-reading" tabIndex={0} role="region" aria-label={`${title} content`}>
-          <p className="accounts-policy-date">Updated 10 October 2026</p>
+          {document.updatedAt && <p className="accounts-policy-date">Updated <time dateTime={document.updatedAt}>{new Date(`${document.updatedAt}T00:00:00Z`).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}</time></p>}
           {document.introduction.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           {document.sections.map((section, index) => <section key={`${current}-${section.id}`}>
             <h3>{index + 1}. {section.title}</h3>

@@ -15,6 +15,7 @@ export type LegalDocument = {
 
 export const termsDocument: LegalDocument = {
   "title": "Terms of service",
+  "updatedAt": "2026-11-22",
   "introduction": [
     "These Terms of Service govern your use of the INFIRALS website, member accounts, public profiles and related community features. Please read them together with our Privacy & Cookies notice.",
     "INFIRALS brings together gaming, creators and community experiences. Features described as planned, unavailable or historical are subject to the status shown on their pages. Creating an account does not provide access to a future product, paid service, event or role."
@@ -24,7 +25,7 @@ export const termsDocument: LegalDocument = {
       "id": "member-profiles",
       "title": "Accounts, profile creation and eligibility",
       "paragraphs": [
-        "You are responsible for providing accurate signup details, choosing a username you are entitled to use and protecting access to your account. Complete the required verification and signup steps, including your username and date of birth. Once signup is complete, your member profile and its initial public Overview are created automatically. You do not need to open the Public Profile editor or press Save to make the initial profile available.",
+        "You are responsible for providing accurate signup details, choosing a username you are entitled to use and protecting access to your account. Complete the required verification and signup steps, including your username and date of birth. Ordinarily, completing signup creates a public Overview automatically. Accounts created through guardian approval stay private and have no public Overview.",
         "Your username and public profile content may be viewed by people who are not signed in. Your email address, date of birth, optional private first and last names, session records and private account settings are excluded from the visitor profile. Information you place in a public bio, image or link is public even if the same information would otherwise be private.",
         "Use the service only where you are legally permitted to do so. Where applicable law requires a parent or guardian to authorise participation or personal-data processing, that requirement still applies. A self-reported date of birth is not verified proof of age. Staff applications, online events, LAN events and future services may have separate eligibility requirements.",
         "The profile editor currently permits up to two saved date-of-birth corrections. The original signup date and later profile corrections serve different account records; contact help@infirals.in if you need assistance after the available corrections are used. Do not include identity documents, passwords or verification codes in an initial support message."
@@ -144,6 +145,18 @@ export const termsDocument: LegalDocument = {
       ]
     },
     {
+      "id": "reporting",
+      "title": "Report a profile or content",
+      "paragraphs": [
+        "To report impersonation, harassment, exposed personal information or a child safety concern, email help@infirals.in with the INFIRALS page link and a brief description. Include the profile username if the link is unavailable. Avoid forwarding sensitive images, identity documents or account credentials.",
+        "If you own the copyright or represent the rights holder, identify the original work and the INFIRALS page or file you are reporting. Explain what use you believe is unauthorised, how you are authorised to act and how we can reach you."
+      ],
+      "links": [
+        { "label": "Email a safety report", "href": "mailto:help@infirals.in?subject=Safety%20report" },
+        { "label": "Email a copyright complaint", "href": "mailto:help@infirals.in?subject=Copyright%20complaint" }
+      ]
+    },
+    {
       "id": "external",
       "title": "External links and services",
       "paragraphs": [
@@ -186,7 +199,7 @@ export const termsDocument: LegalDocument = {
 
 export const privacyDocument: LegalDocument = {
   "title": "Privacy & cookies",
-  "updatedAt": "2026-11-04",
+  "updatedAt": "2026-11-22",
   "introduction": [
     "This notice explains how INFIRALS handles information when you browse the website, create an account, use a member profile, connect another service or request launch announcements. It also explains the choices available for cookies and browser storage.",
     "Some profile information is public, while account and security records are private. Read the visibility information below before adding content. For a privacy request, contact official@infirals.in; for account or profile assistance, contact help@infirals.in."
@@ -207,7 +220,7 @@ export const privacyDocument: LegalDocument = {
       "id": "member-profiles",
       "title": "Accounts, automatic profiles and visibility",
       "paragraphs": [
-        "Account services process your email address, authentication identity, verification information and sessions to create and secure your account. Signup requires a username and date of birth. After the required signup steps are complete, a member profile and its initial public Overview are created automatically. A first Save in the Public Profile editor is not required.",
+        "Account services process your email address, authentication identity, verification information and sessions to create and secure your account. Signup requires a username and date of birth. For accounts eligible for a public profile, completing signup creates an initial public Overview automatically.",
         "Public profile information can include your username, display name, bio, pronouns, selected region, profile images, chosen social and gaming links, selected games and the statistics made available in the visitor view. People who are not signed in may view a public profile. Search services and other visitors may retain or share information already made public.",
         "Your email address, date of birth, optional private first and last names, session details, security records, private preferences and internal operation records are excluded from the visitor profile. The date of birth in the profile can be corrected within the editor’s current two-correction limit. The original signup date remains in the private account record unless separately corrected through support.",
         "Only saved profile changes are published after initial account creation. Do not put sensitive information such as your birthday, home address, school or private contact details into a public field. Region search uses our regional catalog to offer city, state and country choices; it does not require a street address or send search text to an external geocoding service.",
@@ -218,6 +231,16 @@ export const privacyDocument: LegalDocument = {
           "label": "Member profile terms",
           "href": "/terms#member-profiles"
         }
+      ]
+    },
+    {
+      "id": "guardian-signup",
+      "title": "Age checks and guardian approval",
+      "paragraphs": [
+        "Where age checks are available, we ask applicants aged 18 or older for their date of birth and may require a further age check. Applicants under 18 can request a guardian approval link before entering their signup details. A browser cookie ties the request and approval to the browser where signup started.",
+        "A parent or legal guardian can submit permission and complete an online verification or contact support when help is needed. We record the decision, the notice accepted, the date and a verification reference. Please keep identity documents out of email. The INFIRALS consent form does not ask for or store document images or identification numbers.",
+        "During the review we confirm the email to be used for signup. We keep a hashed record of that address in the approval record and use it to match the address when signup resumes.",
+        "An account approved through this process remains private. Public profile features, marketing email opt-in and personalised ads are unavailable in this flow. Guardians can use their withdrawal link or contact support. Withdrawing permission blocks access. To ask about evidence retention, access or erasure, email official@infirals.in."
       ]
     },
     {
@@ -457,7 +480,7 @@ export const privacyDocument: LegalDocument = {
       "id": "third-parties",
       "title": "Analytics, advertising and third-party content",
       "paragraphs": [
-        "We use Google's Privacy & messaging service to manage advertising choices. Google receives technical information, such as your IP address and browser information, to deliver the service and determine which consent message applies. Consent records may be stored in cookies or browser storage. Advertising is currently disabled while our site is under review.",
+        "When Google's Privacy & messaging service is enabled, Google receives technical information, such as your IP address and browser information, to deliver the service and determine which consent message applies. Consent records may be stored in cookies or browser storage. Advertising is currently disabled while our site is under review.",
         "When advertising is enabled, Google AdSense and advertising partners may use cookies and similar technologies to deliver, measure and personalise ads based on visits to this and other websites. Google's consent message lists the relevant partners and data purposes. Where the European consent message applies, you can choose Consent, Do not consent or Manage options. Use Advertising choices in Cookie settings or below to review or withdraw your choice.",
         "The notification-memory preference is separate from Google's advertising choices. Accepting notification memory does not grant advertising consent. We do not load third-party analytics or performance trackers, or enable open and click tracking for notification emails.",
         "External social links and third-party media operate under the destination provider's own privacy practices. Visiting a creator channel, joining Discord or activating external media may involve that provider's cookies or account settings. The INFIRALS preference dialog does not control cookies saved by a separate website."
