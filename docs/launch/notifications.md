@@ -35,7 +35,7 @@ Production testing must additionally check a real confirmation email, its confir
 
 - Dashboard: Cloudflare → Workers & Pages → infirals-notifications → Settings → Variables and Secrets.
 - Subscriber database: Cloudflare → D1 → infirals-notifications. Future announcements must query confirmed subscribers only and must include unsubscribe support. No automatic launch broadcast is configured.
-- Before sending a promotional campaign, check the subscribed audience, add the approved business mailing address to the footer where applicable, and test the unsubscribe link with a controlled inbox. Keep account and confirmation email templates separate from campaigns.
+- Before sending launch announcements to the India audience, use confirmed subscribers with the current consent version, identify INFIRALS as the sender, and test the unsubscribe link with a controlled inbox. Keep account and confirmation emails separate from campaigns. Review local requirements before targeting recipients in another country.
 - Schema: workers/notifications/schema.sql. Worker source and non-secret configuration: workers/notifications/worker.mjs and wrangler.jsonc.
 - When deploying through the API, preserve existing secret_text bindings. Do not overwrite user-added sending credentials.
 - V5 sitemap: https://infirals.in/sitemap.xml. Google Search Console resubmission was accepted on 10 October 2026. Its old discovered-page count remains until Google reads the new sitemap.
