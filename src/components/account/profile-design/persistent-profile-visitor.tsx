@@ -9,6 +9,7 @@ import { useState, useEffect, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart, Check, ShareNetwork, UserPlus, UserCircleMinus, ArrowClockwise, X } from "@phosphor-icons/react";
 import { ProfileDownload } from "./profile-download";
+import { ProfileReport } from "./profile-report";
 import { ProfileSearch } from "./profile-search";
 import { ProfileText } from "@/components/ui/profile-text";
 import { SiteHeader } from "@/components/site-header";
@@ -127,6 +128,7 @@ export function PersistentProfileVisitor({ value:initialValue, relationship, fon
         </>}
         <button onClick={share}><ShareNetwork size={16} aria-hidden="true" />Share profile</button>
         <ProfileDownload value={value} />
+        <ProfileReport username={value.username} mode={value.appearance.mode} fontClass={fontClass} />
       </div></header>
       {fallback && <label className={styles.status}>Profile link <input aria-label="Profile link" value={fallback} readOnly onFocus={event => event.target.select()} /></label>}
       <div className={styles.overview}><ProfileGlassOverview progress={value.progress} quote={value.bio} displayName={value.displayName} completedWebsiteTasks={[]} records={statisticsRecords} character={value.characterURL ? { id: "custom", name: "Custom", category: "Custom", src: value.characterURL } : profileCharacters.find(item => item.id === value.character?.galleryId) ?? { id: "none", name: "No character", category: "Others", src: null }} socialConnections={connections(false)} spotify={musicURL(value.spotify)} visitor active onAdd={() => {}} />

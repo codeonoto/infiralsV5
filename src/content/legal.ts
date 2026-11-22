@@ -145,6 +145,19 @@ export const termsDocument: LegalDocument = {
       ]
     },
     {
+      "id": "profile-reports",
+      "title": "Report a profile or raise a grievance",
+      "paragraphs": [
+        "Use Report profile on a public INFIRALS profile or email help@infirals.in. Include the profile URL, what happened and how we can reply. You can report impersonation, harassment, exposed personal information, child safety concerns or other profile issues.",
+        "Include only what we need to locate the issue. Keep passwords, verification codes, identity documents and sensitive images out of your initial report. If we need more information, we will contact you using the reply address.",
+        "We review reports and may restrict access to the profile or material while we look into the issue. We will tell you what we can about the outcome by email."
+      ],
+      "links": [
+        { "label": "Email a profile report", "href": "mailto:help@infirals.in?subject=Profile%20report" },
+        { "label": "Privacy requests", "href": "mailto:official@infirals.in?subject=Privacy%20request" }
+      ]
+    },
+    {
       "id": "copyright-reports",
       "title": "Report a copyright concern",
       "paragraphs": [
