@@ -1,8 +1,10 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { EsportsWorkspace } from "@/components/esports/esports-workspace";
+import { serializeSchema } from "@/lib/seo";
 import { esportsPageData } from "./page-data";
-import { normalizeEventTab } from "./section-navigation";
+import { esportsHref, normalizeEventTab } from "./section-navigation";
+import { completedEventDescription, esportsEventJsonLd } from "./seo";
 import type { GameId } from "./types";
 import { publicStudioEvent } from "./studio-server";
 import { projectStudioEvent } from "./studio-model";
@@ -20,5 +22,17 @@ export async function completedEventRecord(slug: string, game?: GameId) {
 export async function completedEventPage(slug: string, tab?: string, game?: GameId) {
   const event = await completedEventRecord(slug,game);
   const page = await esportsPageData({ designPreview: true,game:event.game,view:"event" });
-  return <EsportsWorkspace view="event" {...page} initialGame={event.game} completedEvent={event} eventTab={normalizeEventTab(tab)} />;
+  const jsonLd = esportsEventJsonLd({
+    game: event.game,
+    path: esportsHref(event.game, `events/${event.slug}`),
+    name: event.name,
+    description: completedEventDescription(event),
+    startsOn: event.startsOn,
+    endsOn: event.endsOn,
+    status: "completed",
+    organizer: (event.archive?.organizers ?? event.organizers ?? [])[0] ?? null,
+    venue: event.checkpoint?.venue ?? null,
+    image: event.bannerSrc || event.cardBannerSrc || null,
+  });
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(jsonLd) }} /><EsportsWorkspace view="event" {...page} initialGame={event.game} completedEvent={event} eventTab={normalizeEventTab(tab)} /></>;
 }

@@ -16,7 +16,7 @@
   background:var(--es-accent);
   color:var(--es-print-text);
 }
-.panel.panel.panel .header h2 { margin:0; color:inherit; font:400 30px/1.2 var(--font-esports-default-display),sans-serif; letter-spacing:0; }
+.panel.panel.panel .header h1,.panel.panel.panel .header h2 { margin:0; color:inherit; font:400 30px/1.2 var(--font-esports-default-display),sans-serif; letter-spacing:0; }
 .header > span { font:400 12px/1.5 var(--font-esports-ui),sans-serif; }
 .panel [data-news-category="Records"] { --news-color:#ae821f; --news-ink:#70500e; --news-fill:#f1dea9; --news-hatch:#8f6716; }
 .panel [data-news-category="Watch parties"] { --news-color:#247f8c; --news-ink:#155c67; --news-fill:#bfe0e1; --news-hatch:#1b6976; }
@@ -135,7 +135,7 @@
 .newsImage { display:block; width:100%; height:auto; object-fit:contain; margin-top:22px; }
 /* News controls share the workspace chrome instead of a coloured hero. */
 .header { background:var(--es-bg); color:var(--es-ink); border-bottom:1px dashed var(--es-soft-line); padding:24px; }
-.panel.panel.panel .header h2 { font-size:32px; line-height:1.2; }
+.panel.panel.panel .header h1,.panel.panel.panel .header h2 { font-size:32px; line-height:1.2; }
 .header > span { color:var(--es-muted); }
 .newsTools { background:var(--es-bg); border-bottom:1px dashed var(--es-soft-line); }
 .newsTools[data-sticky="true"] { position:sticky; top:var(--es-topbar-height,82px); z-index:39; }

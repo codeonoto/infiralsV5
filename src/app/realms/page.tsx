@@ -13,6 +13,7 @@ import { SpiralsVideos } from "@/components/realms/spirals-videos";
 import { RealmsMarquee } from "@/components/realms/community-messages";
 import { RealmsMotion } from "@/components/realms/realms-motion";
 import { RealmsFooter } from "@/components/realms/realms-footer";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import { realmsFontClasses } from "./fonts";
 import "./realms.css";
 import "./page-refinements.css";
@@ -33,7 +34,8 @@ function CommunityLink() {
 }
 
 export default function RealmsPage() {
-  return <main id="main" className={`realms-page realms-refined-page ${realmsFontClasses}`}><RealmsMotion>
+  const schema = webPageSchema({ path: "/realms", name: String(metadata.title), description: String(metadata.description), breadcrumbs: [{ label: "Home", href: "/" }, { label: "Realms", href: "/realms" }] });
+  return <main id="main" className={`realms-page realms-refined-page ${realmsFontClasses}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><RealmsMotion>
     <section className="realms-front" aria-label="The community today">
       <article className="realms-front-community"><p className="realms-small-label">From 2021 to today</p><h2>OUR<br />JOURNEY.</h2><p>Trace our history from Winzestiers to INFIRALS through the servers and players that shaped the community.</p><a href="#journey" className="realms-text-link">Follow the timeline <ArrowDownRightIcon size={20} aria-hidden="true" /></a></article>
       <div className="realms-front-title"><h2>TOP<br />BUILDS!</h2><p>Nine builds by<br />the players who<br />made these worlds.</p><a href="#spirals-builds" className="realms-text-link">Explore the builds <ArrowDownRightIcon size={20} aria-hidden="true" /></a></div>

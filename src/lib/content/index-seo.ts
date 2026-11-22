@@ -12,6 +12,7 @@ const descriptions: Record<ContentKind, { all: string } & Partial<Record<Content
     all: "Read gaming updates and esports reports from INFIRALS, including tournament results, qualification explainers and game previews with source links.",
     esports: "Follow PUBG Mobile and BGMI tournament coverage from INFIRALS, with standings, qualification routes and event explainers backed by linked sources.",
     games: "Read INFIRALS game news and previews, including release details, gameplay features and PC requirements. Check the source links behind each report.",
+    minecraft: "Read Minecraft news from INFIRALS, covering official Java and Bedrock snapshots, game drops, server changes and community updates with source links.",
   },
 };
 

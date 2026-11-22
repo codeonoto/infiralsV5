@@ -6,32 +6,56 @@ import { readPublicAuthors } from "./author-profile-server";
 import { rupeshNewsSlots } from "@/components/content/rupesh-news-details";
 import "server-only";
 import { articleSchema, breadcrumbSchema, collectionSchema, serializeSchema } from "@/lib/seo";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { publicContent } from "./registry";
 import { contentMetadata } from "./metadata";
 import { contentIndexDescription } from "./index-seo";
 import { topicLabels, type ContentKind, type ContentTopic, type PublicArticle } from "./types";
 import { ContentArticle, ContentIndex } from "@/components/content/pages";
+import { CONTENT_PAGE_SIZE } from "@/components/content/paginated-collection";
 import { valorantBodySlots } from "@/components/content/valorant-body-details";
 import { mw4BodySlots } from "@/components/content/mw4-body-details";
 import { pmgoBodySlots } from "@/components/content/pmgo-body-details";
 import { publicNewsDetails } from "@/components/content/news-details";
 
+export type ContentSearchQuery = { page?: string | string[] };
 const rootPath = (kind: ContentKind) => kind === "guide" ? "/guides" : "/news";
-export async function indexMetadata(kind: ContentKind, topic?: string) {
-  const path = `${rootPath(kind)}${topic ? `/${topic}` : ""}`;
-  if (topic && !workspaceCards(await publicWorkspace(),kind,topic).length) notFound();
-  const title = `${topic ? `${(await publicWorkspace()).topics.find(row=>row.id===topic&&row.kind===kind)?.label??topicLabels[topic as ContentTopic]??topic} ` : ""}${kind === "guide" ? "Guides" : "News"}`;
-  return contentMetadata(path, title, contentIndexDescription(kind, topic as ContentTopic | undefined));
+function parsePageParam(raw?: string | string[]): { page: number; redirectToBase: boolean; invalid: boolean } {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (value === undefined || value === "") return { page: 1, redirectToBase: false, invalid: false };
+  if (!/^[1-9]\d*$/.test(value)) return { page: 1, redirectToBase: false, invalid: true };
+  const parsed = Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < 1) return { page: 1, redirectToBase: false, invalid: true };
+  return { page: parsed, redirectToBase: parsed === 1, invalid: false };
 }
-export async function indexPage(kind: ContentKind, topic?: string) {
-  const metadata = await indexMetadata(kind, topic);
+export async function indexMetadata(kind: ContentKind, topic?: string, query?: ContentSearchQuery) {
   const path = `${rootPath(kind)}${topic ? `/${topic}` : ""}`;
-  const cards = workspaceCards(await publicWorkspace(),kind,topic);
+  const saved = await publicWorkspace();
+  const cards = workspaceCards(saved, kind, topic);
+  if (topic && !cards.length) notFound();
+  const { page, invalid } = parsePageParam(query?.page);
+  const totalPages = Math.max(1, Math.ceil(cards.length / CONTENT_PAGE_SIZE));
+  if (invalid || page > totalPages) notFound();
+  const baseTitle = `${topic ? `${saved.topics.find(row => row.id === topic && row.kind === kind)?.label ?? topicLabels[topic as ContentTopic] ?? topic} ` : ""}${kind === "guide" ? "Guides" : "News"}`;
+  const title = page > 1 ? `${baseTitle} (Page ${page})` : baseTitle;
+  const canonicalPath = page > 1 ? `${path}?page=${page}` : path;
+  return contentMetadata(canonicalPath, title, contentIndexDescription(kind, topic as ContentTopic | undefined));
+}
+export async function indexPage(kind: ContentKind, topic?: string, query?: ContentSearchQuery) {
+  const path = `${rootPath(kind)}${topic ? `/${topic}` : ""}`;
+  const { page, redirectToBase, invalid } = parsePageParam(query?.page);
+  if (redirectToBase) permanentRedirect(path);
+  const saved = await publicWorkspace();
+  const cards = workspaceCards(saved, kind, topic);
+  if (topic && !cards.length) notFound();
+  const totalPages = Math.max(1, Math.ceil(cards.length / CONTENT_PAGE_SIZE));
+  if (invalid || page > totalPages) notFound();
+  const metadata = await indexMetadata(kind, topic, query);
   const label = kind === "guide" ? "Guides" : "News";
-  const breadcrumbs = [{ label: "Home", href: "/" }, { label, href: rootPath(kind) }, ...(topic ? [{ label: topicLabels[topic as ContentTopic], href: path }] : [])];
-  const collection = collectionSchema({ path, name: String(metadata.title), description: String(metadata.description), items: cards });
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema([collection, breadcrumbSchema(breadcrumbs)]) }} /><ContentIndex kind={kind} topic={topic as ContentTopic | undefined} cards={cards} newsAvailable={publicContent.navigation.news} /></>;
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label, href: rootPath(kind) }, ...(topic ? [{ label: topicLabels[topic as ContentTopic] ?? topic, href: path }] : [])];
+  const pageCards = cards.slice((page - 1) * CONTENT_PAGE_SIZE, page * CONTENT_PAGE_SIZE);
+  const collection = collectionSchema({ path: page > 1 ? `${path}?page=${page}` : path, name: String(metadata.title), description: String(metadata.description), items: pageCards });
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema([collection, breadcrumbSchema(breadcrumbs)]) }} /><ContentIndex kind={kind} topic={topic as ContentTopic | undefined} cards={cards} newsAvailable={publicContent.navigation.news} basePath={path} currentPage={page} /></>;
 }
 export async function articleMetadata(kind: ContentKind, topic: string, slug: string) {
   const path=`${rootPath(kind)}/${topic}/${slug}`,saved=await publicWorkspace(),published=saved.published?.find(row=>row.path===path);

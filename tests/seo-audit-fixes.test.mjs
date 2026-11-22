@@ -1,0 +1,146 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(import.meta.dirname, '..');
+
+function loadModule(entry, overrides = {}) {
+  const cache = new Map();
+  function load(name, parent = root) {
+    if (Object.hasOwn(overrides, name)) return overrides[name];
+    if (name === 'server-only') return {};
+    if (!name.startsWith('.') && !name.startsWith('@/') && !path.isAbsolute(name)) return require(name);
+    let file = name.startsWith('@/') ? path.join(root, 'src', name.slice(2)) : path.resolve(parent, name);
+    if (!existsSync(file)) file += existsSync(file + '.ts') ? '.ts' : '.tsx';
+    if (file.endsWith('.mjs')) return require(file);
+    if (cache.has(file)) return cache.get(file).exports;
+    const mod = { exports: {} }; cache.set(file, mod);
+    const compiled = ts.transpileModule(readFileSync(file, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, target: ts.ScriptTarget.ES2022 },
+    }).outputText;
+    vm.runInThisContext(`(function(require,module,exports,process){${compiled}\n})`, { filename: file })(
+      n => load(n, path.dirname(file)), mod, mod.exports, process
+    );
+    return mod.exports;
+  }
+  return load(entry);
+}
+
+test('projectCompetitionForTab strips multi-MB statistics and scorecards on overview while keeping match counts', () => {
+  const { projectCompetitionForTab } = loadModule('@/lib/esports/competition-tab-projection');
+  const event = {
+    version: 1,
+    id: 'bmps-2026',
+    game: 'bgmi',
+    format: 'battle-royale',
+    name: 'BMPS 2026',
+    startsOn: '2026-05-06',
+    endsOn: '2026-06-21',
+    status: 'completed',
+    organizer: 'KRAFTON India Esports',
+    venue: 'India',
+    prizePool: '₹4,00,00,000',
+    sources: [{ url: 'https://example.com', label: 'Source', checkedAt: '2026-06-22T00:00:00Z' }],
+    evidence: [{ field: 'name', quote: 'BMPS', sourceUrl: 'https://example.com' }],
+    teams: [{ id: 't1', name: 'Team 1', roster: [{ id: 'p1', name: 'Player 1', role: 'IGL' }] }],
+    stages: [{ id: 's1', name: 'Finals', format: 'BR', rules: [] }],
+    series: [],
+    brMatches: Array.from({ length: 174 }, (_, i) => ({
+      id: `m-${i}`, stageId: 's1', startsAt: null, map: 'Erangel', sourceUrl: 'https://example.com',
+      results: [{ teamId: 't1', placement: 1, eliminations: 10, points: 20 }],
+    })),
+    standings: [{ stageId: 's1', throughMatch: 174, sourceUrl: 'https://example.com', rows: [{ teamId: 't1', rank: 1, played: 18, points: 200, wins: 3, eliminations: 110 }] }],
+    statistics: Array.from({ length: 500 }, (_, i) => ({
+      id: `st-${i}`, teamId: 't1', playerId: 'p1', stageId: 's1', matchId: 'm-0', sourceUrl: 'https://example.com', metrics: { eliminations: 2 },
+    })),
+    awards: [{ title: 'MVP', recipient: 'Player 1', sourceUrl: 'https://example.com' }],
+    coverage: 'complete',
+    missing: [],
+  };
+
+  const overview = projectCompetitionForTab(event, undefined);
+  assert.equal(overview.recordedScorecardCount, 174);
+  assert.equal(overview.statistics.length, 0);
+  assert.equal(overview.brMatches.length, 0);
+  assert.equal(overview.evidence.length, 0);
+  assert.equal(overview.standings.length, 1);
+  assert.equal(overview.teams[0].roster.length, 1);
+
+  const statsTab = projectCompetitionForTab(event, 'statistics');
+  assert.equal(statsTab.statistics.length, 500);
+  assert.equal(statsTab.recordedScorecardCount, 174);
+
+  const matchesTab = projectCompetitionForTab(event, 'matches');
+  assert.equal(matchesTab.brMatches.length, 174);
+  assert.equal(matchesTab.statistics.length, 0);
+});
+
+test('contentIndexDescription provides a unique description for /news/minecraft', () => {
+  const { contentIndexDescription } = loadModule('@/lib/content/index-seo');
+  const allNews = contentIndexDescription('news');
+  const mcNews = contentIndexDescription('news', 'minecraft');
+  assert.notEqual(mcNews, allNews);
+  assert.match(mcNews, /Minecraft/i);
+  assert.ok(mcNews.length >= 100 && mcNews.length <= 160);
+});
+
+test('SEO helpers clamp titles and descriptions cleanly and generate SportsEvent and JobPosting JSON-LD', () => {
+  const { clampSeoTitle, clampSeoDescription, jobPostingSchema, webPageSchema } = loadModule('@/lib/seo');
+  const { esportsEventJsonLd, esportsSectionDescription } = loadModule('@/lib/esports/seo');
+
+  const longTitle = 'BMIC 2026 Complete Guide: Format, Past Champions, Hype, Teams, and Global Championship Stakes';
+  assert.ok(clampSeoTitle(longTitle).length <= 49);
+
+  const longDesc = 'A very long description that exceeds one hundred and sixty characters because it keeps listing extra tournament facts, team names, day-by-day scores, map results and broadcast links without stopping early.';
+  assert.ok(clampSeoDescription(longDesc).length <= 156);
+
+  const [job, jobBreadcrumbs] = jobPostingSchema({
+    slug: 'esport-managers',
+    title: 'Esports Managers',
+    description: 'Manage rosters and tournaments.',
+    datePosted: '2026-10-15',
+    employmentType: 'FULL_TIME',
+  });
+  assert.equal(job['@type'], 'JobPosting');
+  assert.equal(job.jobLocationType, 'TELECOMMUTE');
+  assert.equal(jobBreadcrumbs['@type'], 'BreadcrumbList');
+
+  const [webPage] = webPageSchema({
+    path: '/about',
+    name: 'About Us | INFIRALS',
+    description: 'About INFIRALS.',
+    breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about' }],
+  });
+  assert.equal(webPage['@type'], 'WebPage');
+  assert.equal(webPage.inLanguage, 'en-IN');
+
+  const [sportEvent, eventCrumbs] = esportsEventJsonLd({
+    game: 'bgmi',
+    path: '/esports/bgmi/events/bmps-2026',
+    name: 'BMPS 2026',
+    description: 'BMPS 2026 results.',
+    startsOn: '2026-05-06',
+    endsOn: '2026-06-21',
+    status: 'completed',
+    organizer: 'KRAFTON India Esports',
+    venue: 'India',
+  });
+  assert.equal(sportEvent['@type'], 'SportsEvent');
+  assert.equal(sportEvent.sport, 'BGMI Esports');
+  assert.equal(eventCrumbs['@type'], 'BreadcrumbList');
+  assert.ok(esportsSectionDescription('bgmi', 'rankings').length >= 90);
+});
+
+test('proxy retires V3 legacy routes with HTTP 410 Gone and caches anonymous esports requests', async () => {
+  const source = readFileSync(path.join(root, 'src', 'proxy.ts'), 'utf8');
+  for (const legacyPath of ['/vault', '/arcade', '/earn', '/events', '/contact', '/apply', '/studio', '/realms/spirals-mc', '/sign-in']) {
+    assert.ok(source.includes(`"${legacyPath}"`), `missing retired V3 prefix ${legacyPath}`);
+  }
+  assert.match(source, /status:\s*410/);
+  assert.match(source, /public, s-maxage=60, stale-while-revalidate=300/);
+});

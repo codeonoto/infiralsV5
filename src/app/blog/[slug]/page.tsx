@@ -8,8 +8,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogAuthor, blogPosts, getBlogPost } from "@/content/blog";
 import { siteUrl } from "@/lib/metadata";
-import { articleSchema, breadcrumbSchema, serializeSchema } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, clampSeoDescription, clampSeoTitle, serializeSchema } from "@/lib/seo";
 import { BlogArticle } from "@/components/blog/blog-pages";
+
+const blogSeoTitles: Record<string, string> = {
+  "gaming-stress-and-finding-balance": "Gaming and stress: how to reset and stay balanced",
+  "india-mobile-esports-and-the-pc-gap": "India's esports gap: mobile momentum vs PC access",
+  "esports-belongs-in-the-school-conversation": "Why esports belongs in the school conversation",
+};
 
 export function generateStaticParams() { return blogPosts.map(post => ({slug:post.slug})); }
 export const dynamicParams = true;
@@ -17,10 +23,16 @@ type Props = { params: Promise<{slug:string}> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const saved=await publicWorkspace(),published=saved.published?.find(row=>row.path===`/blog/${slug}`);
-  if(published)return publishedMetadata(published,saved);
+  if(published){
+    const meta=publishedMetadata(published,saved);
+    return blogSeoTitles[slug]?{...meta,title:blogSeoTitles[slug]}:meta;
+  }
   const post = getBlogPost(slug);
   if (!post) return {};
-  return { title:post.title, description:post.excerpt, authors:[{name:(await readPublicAuthors([post.author])).names[0]}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",type:"article",title:post.title,description:post.excerpt,publishedTime:post.published,authors:(await readPublicAuthors([post.author])).names,images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}?v=2`,width:1200,height:630,alt:post.title}]}, twitter:{card:"summary_large_image",title:post.title,description:post.excerpt,images:[`${siteUrl}/share/article/BLOG-${post.slug}?v=2`]} };
+  const seoTitle = blogSeoTitles[slug] ?? clampSeoTitle(post.title);
+  const seoDescription = clampSeoDescription(post.excerpt);
+  const authorNames = (await readPublicAuthors([post.author])).names;
+  return { title:seoTitle, description:seoDescription, authors:[{name:authorNames[0]}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",locale:"en_IN",type:"article",title:seoTitle,description:seoDescription,publishedTime:post.published,authors:authorNames,images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}?v=2`,width:1200,height:630,alt:seoTitle}]}, twitter:{card:"summary_large_image",title:seoTitle,description:seoDescription,images:[`${siteUrl}/share/article/BLOG-${post.slug}?v=2`]} };
 }
 
 export default async function BlogArticlePage({params}: Props) {

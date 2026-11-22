@@ -29,10 +29,11 @@ export function HomeHeroCopy() {
   }, []);
 
   return <div ref={root} className="home-hero-copy">
-    <h1 className="home-hero-title hero-morph-title" aria-label="Born to play. Driven to create. Built to belong.">
+    <h1 className="home-hero-title hero-morph-title">
+      <span className="sr-only">Born to play, create and belong.</span>
       <span className="home-title-line" aria-hidden="true"><span>BORN TO</span></span>
       <span className="hero-morph-word hero-morph-mobile" aria-hidden="true">PLAY.</span>
-      <MorphingText texts={heroWords} active={visible && desktop} holdDuration={2.4} morphDuration={.9} className="hero-morph-word hero-morph-desktop" />
+      <span aria-hidden="true"><MorphingText texts={heroWords} active={visible && desktop} holdDuration={2.4} morphDuration={.9} className="hero-morph-word hero-morph-desktop" /></span>
     </h1>
     <p className="hero-community-intro">
       <BubbleText className="hero-intro-desktop" text="INFIRALS started with Minecraft and the friendships built around it. Today, we bring players and creators together to share ideas, build projects and stay connected. Our next chapter includes practical learning and creative services, shaped by the people who make this community their own." underline={["Minecraft", "players and creators"]} />

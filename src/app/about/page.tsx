@@ -7,9 +7,11 @@ import { FuturePlatformCards } from "@/components/company/company-cards";
 import { AboutNavigation } from "@/components/company/about-navigation";
 import { TeamCards, TeamCareers } from "@/components/company/team-cards";
 import { KeywordText } from "@/components/keyword-text";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import styles from "@/components/company/company.module.css";
 
-export const metadata: Metadata = pageMetadata("About Us", "How INFIRALS began, the people behind it, and our plans for gaming, creative work and learning.", "/about");
+const aboutDescription = "How INFIRALS began, the people behind it, and our plans for gaming, creative work and learning.";
+export const metadata: Metadata = pageMetadata("About Us", aboutDescription, "/about");
 const principles = [
   ["COMMUNITY COMES FIRST.", "The people who spend time here should feel welcome. Treat members with respect and give them credit for what they contribute."],
   ["EVERY PATH HAS A PLACE.", "You can contribute as a player, creator, developer or organiser. There is room to learn here too."],
@@ -18,7 +20,8 @@ const principles = [
   ["AMBITION NEEDS HONESTY.", "Say when a product is still planned. Share launch details only when they are confirmed."],
 ];
 export default function AboutPage() {
-  return <main id="main" className={styles.page} data-company-page><CompanyMotion>
+  const schema = webPageSchema({ path: "/about", name: "About Us | INFIRALS", description: aboutDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }] });
+  return <main id="main" className={styles.page} data-company-page><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><CompanyMotion>
     <section className={styles.hero} data-nav-tone="dark" data-company-hero>
       <p className={styles.heroLead} data-company-reveal>BORN FROM A SHARED PASSION:</p>
       <h1 data-company-reveal>BRING EVERY<br/>GAMER, CREATOR,<br/>AND DREAMER<br/>INTO ONE WORLD.</h1>

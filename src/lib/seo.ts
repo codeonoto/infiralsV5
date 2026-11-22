@@ -1,4 +1,4 @@
-import { shareIcon, siteUrl } from "./metadata";
+import { shareIcon, siteUrl } from "@/lib/metadata";
 
 type Breadcrumb = { label: string; href: string };
 type ArticleInput = {
@@ -29,6 +29,82 @@ export function breadcrumbSchema(items: Breadcrumb[]) {
   };
 }
 
+export function clampSeoTitle(title: string, max = 49): string {
+  const clean = title.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > 24 ? cut.slice(0, space) : cut).replace(/[\s,;:–—-]+$/, "") + "…";
+}
+
+export function clampSeoDescription(text: string, max = 156): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > 80 ? cut.slice(0, space) : cut).replace(/[.,;:!?-]+$/, "") + ".";
+}
+
+export function webPageSchema(page: {
+  path: string;
+  name: string;
+  description: string;
+  breadcrumbs: Breadcrumb[];
+}) {
+  const url = absoluteSiteUrl(page.path);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: page.name,
+      description: page.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#organization` },
+    },
+    breadcrumbSchema(page.breadcrumbs),
+  ];
+}
+
+export function jobPostingSchema(job: {
+  slug: string;
+  title: string;
+  description: string;
+  datePosted: string;
+  employmentType: string;
+}) {
+  const path = `/careers/${job.slug}`;
+  const url = absoluteSiteUrl(path);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      "@id": `${url}#job`,
+      title: job.title,
+      description: job.description,
+      datePosted: job.datePosted,
+      employmentType: job.employmentType,
+      jobLocationType: "TELECOMMUTE",
+      applicantLocationRequirements: { "@type": "Country", name: "India" },
+      hiringOrganization: {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "INFIRALS",
+        sameAs: `${siteUrl}/`,
+        logo: absoluteSiteUrl(shareIcon),
+      },
+      url,
+    },
+    breadcrumbSchema([
+      { label: "Home", href: "/" },
+      { label: "Careers", href: "/careers" },
+      { label: job.title, href: path },
+    ]),
+  ];
+}
+
 export function collectionSchema(collection: {
   path: string;
   name: string;
@@ -43,7 +119,7 @@ export function collectionSchema(collection: {
     url,
     name: collection.name,
     description: collection.description,
-    inLanguage: "en",
+    inLanguage: "en-IN",
     isPartOf: { "@id": `${siteUrl}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -71,7 +147,7 @@ export function articleSchema(article: ArticleInput) {
     description: article.description,
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
-    inLanguage: "en",
+    inLanguage: "en-IN",
     author: article.authors.map(author => ({
       "@type": "Person",
       name: author.name,

@@ -13,7 +13,7 @@ const config: NextConfig = {
       {key:"Content-Security-Policy",value:"base-uri 'self'; object-src 'none'; frame-ancestors 'self'"},
     ]}];
   },
-  outputFileTracingExcludes: { "/*": ["./.local/**"], "/api/admin/logs": ["**/.ssh/**"] },
+  outputFileTracingExcludes: { "/*": ["./.local/**", "./output/**", "./.next-*/**"], "/api/admin/logs": ["**/.ssh/**"] },
   outputFileTracingIncludes: { "/api/admin/logs": ["./scripts/hosting/oracle-admin-live-logs.py", "./scripts/hosting/oracle-admin-observer.py"], "/share/article/*": ["./public/assets/content/articles/*.webp", "./public/assets/landing/blog/*.webp", "./public/assets/fonts/share/*.ttf", "./public/assets/team/beast.webp", "./public/assets/team/sblock-author-hands.webp", "./public/brand/infirals-mark.svg"] },
   // Only static artwork may enter the shared image cache. Profile media must
   // retain per-request viewer/attachment authorization, including after blocks.
@@ -24,13 +24,10 @@ const config: NextConfig = {
   experimental: { proxyClientMaxBodySize: "16mb", cssChunking: process.env.INFIRALS_BUILD_WEBPACK === "yes" ? true : "graph" },
   async redirects() {
     return [
-      { source: "/studio", destination: "/xstudios", permanent: true },
-      // Keep links to the closed Spirals server useful through its public archive.
-      { source: "/realms/spirals-mc", destination: "/realms#spirals", permanent: true },
-      { source: "/realms/spirals-mc/pvp", destination: "/realms#spirals-pvp", permanent: true },
-      { source: "/realms/spirals-mc/mc-store", destination: "/realms#spirals-world", permanent: true },
       { source: "/sign-up", destination: "/auth?view=signup", permanent: true },
       { source: "/privacy-statement", destination: "/privacy", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/terms-of-service", destination: "/terms", permanent: true },
       { source: "/vision", destination: "/about#vision", permanent: true },
       { source: "/future-platforms", destination: "/about#future-platforms", permanent: true },
     ];

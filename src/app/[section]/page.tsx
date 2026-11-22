@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { StoreComingSoon } from "@/components/store/store-coming-soon";
 import { XstudioDetails } from "@/components/xstudio/xstudio-details";
 import { CompanyMotion } from "@/components/company/company-motion";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import "../store/store.css";
 
 const platforms = {
@@ -42,10 +43,14 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
 }
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
-  const platform = platformFor((await params).section);
+  const { section } = await params;
+  const platform = platformFor(section);
   if (!platform) notFound();
+  const meta = searchPageMetadata(`/${section}`);
+  const schema = webPageSchema({ path: `/${section}`, name: String(meta.title), description: String(meta.description), breadcrumbs: [{ label: "Home", href: "/" }, { label: platform.name, href: `/${section}` }] });
   return (
     <main id="main" className="store-page platform-coming-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} />
       {platform.name === "xStudio" ? (
         <CompanyMotion forceMotion={false} chapterScroll={0.08} chapterScrub={true} pinUntilCovered>
           <div data-company-hero><StoreComingSoon key={platform.name} content={platform} coveredBy="[data-xstudio-chapter]" /></div>

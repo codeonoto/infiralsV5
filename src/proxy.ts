@@ -17,7 +17,40 @@ async function visitorStatus(request: NextRequest, response: NextResponse) {
   return unavailable ? new NextResponse(null, { status: 503, headers: response.headers }) : response;
 }
 
+const retiredV3Prefixes = [
+  "/vault",
+  "/arcade",
+  "/earn",
+  "/events",
+  "/contact",
+  "/apply",
+  "/studio",
+  "/realms/spirals-mc",
+  "/sign-in",
+  "/player",
+  "/dashboard",
+  "/profile",
+  "/social",
+  "/maintenance",
+];
+
+function isRetiredV3Path(pathname: string) {
+  const normalized = pathname.replace(/\/$/, "").toLowerCase();
+  return retiredV3Prefixes.some(prefix => normalized === prefix || normalized.startsWith(`${prefix}/`));
+}
+
 export async function proxy(request: NextRequest) {
+  if (isRetiredV3Path(request.nextUrl.pathname)) {
+    return new NextResponse("This legacy page has been permanently removed.", {
+      status: 410,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
   // Resolve before streaming so dormant/draft paths have a real status in HTML and RSC.
   const contentPath = request.nextUrl.pathname;
   if (/^\/(guides|news)(\/|$)/.test(contentPath)) {
@@ -54,6 +87,12 @@ export async function proxy(request: NextRequest) {
     if (!profileDesignAvailable(request.headers.get("host"))) return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
     return NextResponse.next();
   }
+  const hasSupabaseCookie = request.cookies.getAll().some(cookie => /^sb-/.test(cookie.name));
+  if ((contentPath === "/esports" || contentPath.startsWith("/esports/")) && !hasSupabaseCookie) {
+    const publicResponse = NextResponse.next();
+    publicResponse.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    return publicResponse;
+  }
   const profileApi = request.nextUrl.pathname.startsWith("/u/") || request.nextUrl.pathname.startsWith("/api/member-profile") || request.nextUrl.pathname.startsWith("/api/profile-media/") || request.nextUrl.pathname === "/account/profile/edit";
   if (profileApi && (process.env.MEMBER_PROFILE_ENABLED !== "true" || !process.env.MEMBER_PROFILE_AUTH_URL || !process.env.MEMBER_PROFILE_AUTH_KEY || request.headers.has("authorization"))) {
     const next = NextResponse.next();
@@ -80,4 +119,16 @@ export async function proxy(request: NextRequest) {
   return visitorStatus(request, response);
 }
 
-export const config = { matcher: ["/u/:path*", "/auth/:path*", "/account/:path*", "/admin/:path*", "/api/admin/:path*", "/esports/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*", "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*", "/guides/:path*", "/news/:path*"] };
+export const config = {
+  matcher: [
+    "/u/:path*", "/auth/:path*", "/account/:path*", "/admin/:path*", "/api/admin/:path*",
+    "/esports", "/esports/:path*", "/api/member-profile/:path*", "/api/profile-media/:path*",
+    "/dev/profile-design/:path*", "/api/dev/profile-regions", "/dev/content-c1/:path*",
+    "/guides/:path*", "/news/:path*",
+    "/vault", "/vault/:path*", "/arcade", "/arcade/:path*", "/earn", "/earn/:path*",
+    "/events", "/events/:path*", "/contact", "/contact/:path*", "/apply", "/apply/:path*",
+    "/studio", "/studio/:path*", "/realms/spirals-mc", "/realms/spirals-mc/:path*",
+    "/sign-in", "/sign-in/:path*", "/player/:path*", "/dashboard", "/dashboard/:path*",
+    "/profile", "/social", "/maintenance",
+  ],
+};

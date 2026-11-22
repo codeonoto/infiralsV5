@@ -32,6 +32,7 @@ export type Competition = {
   broadcasts?: { id:string; url:string; title:string; sourceUrl:string; stageId?:string|null; startsAt?:string|null; kind:"channel"|"live"|"recording" }[];
   media?: { logoSrc?:string; bannerSrc?:string; bannerCredit?:string; logoVariants?:{light:string;dark:string}; teamLogos?:Record<string,string> };
   awards: { title: string; recipient: string; sourceUrl: string }[];
+  recordedScorecardCount?: number;
   coverage: "calendar" | "partial" | "complete"; missing: string[];
 };
 export type CompetitionRecord = { id: string; game: GameId; revision: number; draft: Competition; published: Competition | null; checkedAt: string; publishedAt: string | null; locked: boolean; managed: boolean; reason: string | null; counts?: { teams: number; matches: number; statistics: number } };

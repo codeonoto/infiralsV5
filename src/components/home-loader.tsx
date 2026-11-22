@@ -6,53 +6,47 @@ import { useMotionPreference } from "@/lib/motion-preference";
 import { MorphingText } from "@/registry/magicui/morphing-text";
 
 const loaderWords = ["INFIRALS", "PLAY", "CREATE", "BELONG"];
+const MAX_WAIT_MS = 1000;
 
 export function HomeLoader() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotionPreference();
   useEffect(() => {
-    if (!root.current || !motion || document.documentElement.dataset.siteNavigated === "true" || performance.getEntriesByType("navigation").some(entry => (entry as PerformanceNavigationTiming).type === "reload")) return;
+    const el = root.current;
+    if (!el || !motion) return;
+    const navType = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slowConnection = Boolean(connection?.saveData || connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g");
+    if (document.documentElement.dataset.siteNavigated === "true" || navType?.type === "reload" || slowConnection) {
+      gsap.set(el, { autoAlpha: 0, visibility: "hidden", display: "none" });
+      return;
+    }
     let disposed = false;
-    let completed = 0;
-    const cleanups: (() => void)[] = [];
     const context = gsap.context(() => {
-      gsap.fromTo(".home-loader-brand",{y:24},{y:0,duration:1.2,ease:"power3.out"});
-    },root);
+      gsap.fromTo(".home-loader-brand", { y: 18 }, { y: 0, duration: 0.65, ease: "power3.out" });
+      gsap.to(".home-loader-line", { scaleX: 0.75, duration: 0.5, ease: "power2.out" });
+    }, root);
 
-    const waitFor = (target: EventTarget, event: string) => new Promise<void>(resolve => {
-      const done = () => { cleanup(); resolve(); };
-      const timeout = window.setTimeout(done, 8000);
-      const cleanup = () => { window.clearTimeout(timeout); target.removeEventListener(event, done); target.removeEventListener("error", done); };
-      target.addEventListener(event, done, { once:true });
-      target.addEventListener("error", done, { once:true });
-      cleanups.push(cleanup);
-    });
-    const video = document.querySelector<HTMLVideoElement>(".home-hero video");
-    const assets = [
-      document.fonts.ready,
-      document.readyState === "complete" ? Promise.resolve() : waitFor(window, "load"),
-      !video || video.readyState >= 2 || video.error ? Promise.resolve() : waitFor(video, "loadeddata"),
-    ];
-    const readiness = assets.map(asset => Promise.resolve(asset).catch(() => undefined).then(() => {
-      if (disposed) return;
-      completed += 1;
-      context.add(() => gsap.to(".home-loader-line",{scaleX:completed / assets.length * .85,duration:.6,ease:"power2.out",overwrite:true}));
-    }));
     let readinessTimeout = 0;
-    const deadline = new Promise<void>(resolve => { readinessTimeout = window.setTimeout(resolve, 8000); });
-    cleanups.push(() => window.clearTimeout(readinessTimeout));
-    Promise.race([Promise.all(readiness), deadline]).then(() => {
+    const deadline = new Promise<void>(resolve => { readinessTimeout = window.setTimeout(resolve, MAX_WAIT_MS); });
+    const fontsReady = Promise.resolve(document.fonts?.ready).catch(() => undefined);
+    Promise.race([fontsReady, deadline]).then(() => {
       if (disposed) return;
       window.clearTimeout(readinessTimeout);
       context.add(() => {
-          gsap.killTweensOf(".home-loader-line");
-          gsap.timeline().to(".home-loader-line",{scaleX:1,duration:.45,ease:"power2.out"})
-            .to(".home-loader-line",{scaleY:0,autoAlpha:0,duration:.18,ease:"power2.out"})
-            .to(root.current,{yPercent:-100,duration:.65,ease:"power3.inOut"})
-            .set(root.current,{visibility:"hidden"});
+        gsap.killTweensOf(".home-loader-line");
+        gsap.timeline()
+          .to(".home-loader-line", { scaleX: 1, duration: 0.28, ease: "power2.out" })
+          .to(".home-loader-line", { scaleY: 0, autoAlpha: 0, duration: 0.14, ease: "power2.out" })
+          .to(el, { yPercent: -100, duration: 0.5, ease: "power3.inOut" })
+          .set(el, { autoAlpha: 0, visibility: "hidden" });
       });
     });
-    return () => { disposed = true; cleanups.forEach(cleanup => cleanup()); context.revert(); };
-  },[motion]);
-  return <div ref={root} className="home-loader" style={{backdropFilter:"blur(26px) saturate(180%)",WebkitBackdropFilter:"blur(26px) saturate(180%)"}} aria-hidden="true"><div className="home-loader-window"><div className="home-loader-brand"><BrandLogo decorative/><span className="home-loader-name"><MorphingText texts={loaderWords} interval={.5} duration={.9} loop={false}/></span></div></div><div className="home-loader-line"/></div>;
+    return () => {
+      disposed = true;
+      window.clearTimeout(readinessTimeout);
+      context.revert();
+    };
+  }, [motion]);
+  return <div ref={root} className="home-loader" aria-hidden="true"><div className="home-loader-window"><div className="home-loader-brand"><BrandLogo decorative/><span className="home-loader-name"><MorphingText texts={loaderWords} interval={.4} duration={.6} loop={false}/></span></div></div><div className="home-loader-line"/></div>;
 }

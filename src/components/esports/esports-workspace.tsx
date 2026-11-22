@@ -23,9 +23,9 @@ export function EsportsWorkspace({view,data,completedEvent,scheduledEvent,ongoin
     : completedEvent
       ? <><CompletedEventBanner event={completedEvent}/><BgmiShowdown key={`${completedEvent.id}-${eventTab}`} data={completedEvent.checkpoint} view="event" completed eventTab={eventTab} eventRecord={completedEvent}/></>
       : view==="ongoing" ? <OngoingEventList key={game} game={game} events={data.scheduledEvents??[]} competitions={data.competitions??[]} initial={data.liveFeeds?.[game]??(game==="pubgm"?data.pubgmFeed:undefined)}/>
-      : view==="past" ? <CompletedEventList events={data.completedEvents??[]} scheduledEvents={data.scheduledEvents} game={game} competitions={data.competitions??[]}/>
+      : view==="past" ? <CompletedEventList events={data.completedEvents??[]} scheduledEvents={data.scheduledEvents} game={game} competitions={data.competitions??[]} primaryHeading/>
       : view==="lineups" ? <section className={liveStyles.lineupsComingSoon} aria-labelledby="lineups-title"><h1 id="lineups-title">Lineups</h1><p>Coming soon</p></section>
-      : view==="news" ? (data.news?.[game]?.length?<EventNews key={game} entries={data.news[game]!} title="News" stickyFilters/>:<EmptyEsportsSection kind="news"/>)
+      : view==="news" ? (data.news?.[game]?.length?<EventNews key={game} entries={data.news[game]!} title="News" stickyFilters primaryHeading/>:<EmptyEsportsSection kind="news" primaryHeading/>)
       : view==="rankings" ? <RankingBoard key={game} game={game} boards={data.rankings??[]}/>
       : game==="bgmi"&&data.bgmi ? <BgmiShowdown key={view} data={data.bgmi} view={view==="event"||view==="match"?"live":view}/>
       : game==="valorant"&&data.valorant ? <ValorantShowdown key={view} data={data.valorant} view={view}/>

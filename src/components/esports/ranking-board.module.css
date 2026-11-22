@@ -1,6 +1,6 @@
 .rankings { min-width:0; color:var(--es-ink); }
 .heading { display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px dashed var(--es-soft-line); padding:0 0 22px; }
-.rankings .heading h2 { margin:0; font:400 32px/1.2 var(--font-esports-default-display),sans-serif; }
+.rankings .heading h1,.rankings .heading h2 { margin:0; font:400 32px/1.2 var(--font-esports-default-display),sans-serif; }
 .heading nav { display:flex; border:1px dashed var(--es-soft-line); }
 .rankings button { min-height:42px; padding:10px 18px; border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-ink); font:400 13px/1.5 var(--font-esports-ui),Arial,sans-serif; cursor:pointer; }
 .heading nav button { border:0; }.heading nav button+button { border-left:1px dashed var(--es-soft-line); }.heading button[aria-pressed="true"] { background:var(--es-accent); color:var(--es-print-text); }

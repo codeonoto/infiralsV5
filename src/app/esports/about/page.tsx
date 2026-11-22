@@ -9,6 +9,7 @@ import { EsportsChapterMotion } from "@/components/esports/esports-chapter-motio
 import { AboutNavigation } from "@/components/company/about-navigation";
 import { KeywordText } from "@/components/keyword-text";
 import { Icon } from "@/components/icon";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import company from "@/components/company/company.module.css";
 import styles from "../esports.module.css";
 import { esportsDisplay } from "../fonts";
@@ -35,7 +36,9 @@ const rules = [
 const discord = "https://discord.gg/J2ZNqmz6Wa";
 
 export default function EsportsPage() {
+  const schema = webPageSchema({ path: "/esports/about", name: "About INFIRALS Esports | INFIRALS", description: String(metadata.description), breadcrumbs: [{ label: "Home", href: "/" }, { label: "Esports", href: "/esports" }, { label: "About INFIRALS Esports", href: "/esports/about" }] });
   return <main id="main" className={`${styles.page} ${esportsDisplay.variable}`} data-header-glass="true">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} />
     <EsportsHeaderBlend />
     <EsportsHero />
     <EsportsChapterMotion className={styles.chapter}>

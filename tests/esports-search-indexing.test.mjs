@@ -32,20 +32,44 @@ const studioRows = [
   { id:'finished', published:{ status:'completed', event:{ id:'finished', game:'bgmi', name:'Finished' } }, publishedAt:'2026-11-20' },
   { id:'published', published:{ status:'ongoing', event:{ id:'published', game:'bgmi', name:'Also in automation' } }, publishedAt:'2026-11-20' },
 ];
-const snapshot = { published:studioRows, catalog:[
-  { id:'archive', slug:'archive', game:'bgmi', name:'Archive' },
-  { id:'announced', slug:'announced', game:'bgmi', scheduled:{ id:'announced', name:'Announced', status:'Upcoming' } },
-  { id:'deleted', slug:'deleted', game:'bgmi', name:'Deleted' },
-], deleted:['deleted'] };
+const snapshot = {
+  rankings: [{ id: 'bgmi-teams', game: 'bgmi', kind: 'teams', rows: [{ id: 't1', rank: 1, name: 'Team One', team: 'Team One', points: 100, metrics: [] }] }],
+  newsroom: {
+    version: 1,
+    categories: [],
+    gallery: [],
+    posts: [{ id: 'bgmi-news-1', published: { game: 'bgmi', title: 'BGMI update' }, publishedAt: '2026-11-20T00:00:00Z' }],
+  },
+  published: studioRows,
+  catalog: [
+    { id: 'archive', slug: 'archive', game: 'bgmi', name: 'Archive' },
+    { id: 'announced', slug: 'announced', game: 'bgmi', scheduled: { id: 'announced', name: 'Announced', status: 'Upcoming' } },
+    { id: 'deleted', slug: 'deleted', game: 'bgmi', name: 'Deleted' },
+  ],
+  deleted: ['deleted'],
+};
 const competitions = [
-  { id:'published', game:'bgmi', published:{ name:'Published' } },
-  { id:'replaced', game:'bgmi', published:{ name:'Replaced', supersededBy:'published' } },
+  { id: 'published', game: 'bgmi', checkedAt: '2026-11-20T00:00:00Z', published: { game: 'bgmi', name: 'Published Cup', organizer: 'INFIRALS', status: 'completed', teams: [], stages: [], series: [], brMatches: [] } },
+  { id: 'replaced', game: 'bgmi', checkedAt: '2026-11-20T00:00:00Z', published: { game: 'bgmi', name: 'Replaced Cup', status: 'completed', supersededBy: 'published', teams: [], stages: [], series: [], brMatches: [] } },
 ];
 const mocks = {
   'next/navigation': { notFound(){ throw Error('NEXT_404'); }, permanentRedirect(){ throw Error('NEXT_REDIRECT'); } },
   '@/components/esports/esports-workspace': {},
   '@/components/esports/competition-record': {},
-  '@/lib/esports/page-data': {},
+  '@/lib/esports/page-data': {
+    esportsPageData: async ({ game }) => ({
+      preview: true,
+      data: {
+        events: [],
+        standings: [],
+        archive: [],
+        competitions: competitions.filter(row => row.game === game && !row.published.supersededBy),
+        rankings: snapshot.rankings.filter(board => board.game === game),
+        scheduledEvents: game === 'bgmi' ? [{ id: 'live', game: 'bgmi', name: 'Live', status: 'Ongoing' }] : [],
+        news: { bgmi: [{ id: 'bgmi-news-1', title: 'BGMI update' }] },
+      },
+    }),
+  },
   '@/lib/esports/completed-event-page': { completedEventRecord:async id => {
     const row = snapshot.catalog.find(event => event.slug === id && !event.scheduled);
     if (!row) throw Error('NEXT_404');
@@ -68,7 +92,7 @@ const mocks = {
     projectStudioEvent:document => document.event,
     studioScheduled:document => ({ ...document.event, status:document.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }),
   },
-  '@/lib/metadata': { siteUrl:'https://infirals.in', pageMetadata:(title,description,canonical) => ({ title,description,alternates:{canonical} }) },
+  '@/lib/metadata': { siteUrl:'https://infirals.in', shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical) => ({ title,description,alternates:{canonical} }) },
   '@/lib/content/published-workspace': { publicWorkspace:async () => ({ published:[] }) },
   '@/lib/content/published-metadata': {},
   '@/content/blog': { blogPosts:[] },
@@ -78,31 +102,38 @@ const mocks = {
   '@/lib/content/registry': { publicContent:{ paths:[] } },
 };
 
-test('public game and published event metadata permit indexing; previews do not', async () => {
+test('public game and published event metadata permit indexing; empty shells and previews do not', async () => {
   const { generateMetadata } = loadModule('@/app/esports/(workspace)/[game]/[[...segments]]/page', mocks);
   const metadata = (segments, game = 'bgmi') => generateMetadata({ params:Promise.resolve({ game,segments }) });
-  for (const segments of [[], ['events'], ['news'], ['events','published'], ['events','finished'], ['events','archive'], ['events','announced'], ['ongoing','live']]) {
+  for (const segments of [[], ['events'], ['ongoing'], ['rankings'], ['news'], ['events','published'], ['events','finished'], ['events','archive'], ['events','announced'], ['ongoing','live']]) {
     const result = await metadata(segments);
     assert.equal(result.robots.index, true, segments.join('/'));
     assert.equal(result.robots.follow, true, segments.join('/'));
     assert.equal(result.alternates.canonical, ['/esports/bgmi', ...segments].join('/'));
   }
+  const publishedMeta = await metadata(['events', 'published']);
+  assert.match(publishedMeta.description, /Published Cup/);
+  assert.match(publishedMeta.description, /INFIRALS/);
+  assert.equal((await metadata(['lineups'], 'bgmi')).robots.index, false);
+  assert.equal((await metadata(['lineups'], 'valorant')).robots.index, false);
+  assert.equal((await metadata(['news'], 'pubg-mobile')).robots.index, false);
+  assert.equal((await metadata(['rankings'], 'valorant')).robots.index, false);
+  assert.equal((await metadata(['ongoing'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['events','preview'])).robots.index, false);
   assert.equal((await metadata(['matches','preview'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['events','replaced'])).robots.index, false);
-  assert.equal((await metadata(['lineups'], 'valorant')).robots.index, false);
   assert.equal((await metadata([], 'invalid')).robots.index, false);
   await assert.rejects(metadata(['events','deleted']), /NEXT_404/);
   await assert.rejects(metadata(['events','missing']), /NEXT_404/);
 });
 
-test('sitemap includes canonical public sections and published event routes, excluding deleted records', async () => {
+test('sitemap includes populated public sections and published event routes, excluding empty shells and deleted records', async () => {
   const sitemap = await loadModule('@/app/sitemap', mocks).default();
   const urls = new Set(sitemap.map(item => item.url));
-  for (const path of ['/esports/bgmi','/esports/bgmi/lineups','/esports/pubg-mobile/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
+  for (const path of ['/esports/bgmi','/esports/bgmi/events','/esports/bgmi/ongoing','/esports/bgmi/rankings','/esports/bgmi/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
     assert.ok(urls.has(`https://infirals.in${path}`), path);
   }
-  for (const path of ['/esports/valorant/lineups','/esports/bgmi/events/deleted','/esports/bgmi/events/replaced','/esports/bgmi/events/preview','/esports/bgmi/ongoing/published']) {
+  for (const path of ['/esports/bgmi/lineups','/esports/valorant/lineups','/esports/pubg-mobile/news','/esports/valorant/rankings','/esports/valorant/ongoing','/esports/bgmi/events/deleted','/esports/bgmi/events/replaced','/esports/bgmi/events/preview','/esports/bgmi/ongoing/published']) {
     assert.ok(!urls.has(`https://infirals.in${path}`), path);
   }
   assert.equal(urls.size, sitemap.length);

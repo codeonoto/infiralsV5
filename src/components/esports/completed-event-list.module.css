@@ -10,7 +10,7 @@
 .noLiveReasons span { display:block; margin-top:8px; color:var(--es-muted); font:400 12px/1.65 var(--font-esports-ui); }
 @media(max-width:650px) { .noLiveReasons { grid-template-columns:minmax(0,1fr); }.noLiveReasons li { padding:16px; }.noLiveReasons li + li { border-left:0; border-top:1px dashed var(--es-soft-line); } }
 .heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:0 0 20px; }
-.heading h2 { color:var(--es-ink); font:400 32px/1.2 var(--font-esports-default-display),sans-serif; }
+.heading h1,.heading h2 { color:var(--es-ink); font:400 32px/1.2 var(--font-esports-default-display),sans-serif; }
 .heading > span { color:var(--es-muted); font-size:12px; }
 .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 .eventCard { display:block; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-ink); text-decoration:none; }

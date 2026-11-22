@@ -33,5 +33,5 @@ export function EsportsLiveDashboard({game,gameName,events,scheduledEvents,initi
 
 export function OngoingEventList({game,events,initial,competitions=[]}:{game:GameId;events:ScheduledEsportsEvent[];initial?:PubgmOfficialFeed;competitions?:PublishedCompetition[]}) {
   const {liveEventIds}=useOfficialMatchState(game,initial);
-  return <><ScheduledEventList game={game} status="Ongoing" competitions={competitions} events={events.map(event=>({...event,isLive:liveEventIds.includes(event.id)}))} /><hr className={live.sectionDivider}/><ScheduledEventList game={game} status="Upcoming" competitions={competitions} events={events}/></>;
+  return <><ScheduledEventList game={game} status="Ongoing" primaryHeading competitions={competitions} events={events.map(event=>({...event,isLive:liveEventIds.includes(event.id)}))} /><hr className={live.sectionDivider}/><ScheduledEventList game={game} status="Upcoming" competitions={competitions} events={events}/></>;
 }

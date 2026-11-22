@@ -18,12 +18,12 @@ export const searchPages = [
     description: "Follow esports tournaments on INFIRALS. Browse upcoming matches, ongoing events, results and coverage for BGMI, PUBG Mobile, Valorant and other games.",
   },
   {
-    label: "xStudio", href: "/xstudios", title: "xStudio: Creative & Technical Services Coming Soon",
+    label: "xStudio", href: "/xstudios", title: "xStudio: Creative & Technical Services",
     description: "xStudio is INFIRALS' planned marketplace for video editing, design, development and Minecraft services for creators and communities. Coming soon.",
   },
   {
     label: "xSkill", href: "/xskills", title: "xSkill: Digital Learning Coming Soon",
-    description: "xSkills is INFIRALS' planned learning platform for editing, design, development and other creative and digital skills. Courses and launch details are not yet confirmed.",
+    description: "xSkills is INFIRALS' planned learning platform for editing, design, development and digital skills. Courses and launch details are not yet confirmed.",
   },
   {
     label: "Blogs", href: "/blog", title: "Blogs: Gaming, Wellbeing & Esports",

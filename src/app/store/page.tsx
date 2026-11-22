@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { StoreComingSoon } from "@/components/store/store-coming-soon";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import "./store.css";
 
-export const metadata: Metadata = pageMetadata("Store", "The INFIRALS merchandise store is coming soon. Follow the community for product announcements and launch updates.", "/store");
+const storeDescription = "The INFIRALS merchandise store is coming soon. Follow the community for product announcements and launch updates.";
+export const metadata: Metadata = pageMetadata("Store", storeDescription, "/store");
 
 export default function StorePage() {
-  return <main id="main" className="store-page"><StoreComingSoon /></main>;
+  const schema = webPageSchema({ path: "/store", name: "Store | INFIRALS", description: storeDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "Store", href: "/store" }] });
+  return <main id="main" className="store-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><StoreComingSoon /></main>;
 }

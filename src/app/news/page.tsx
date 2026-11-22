@@ -1,4 +1,5 @@
-import { indexMetadata, indexPage } from "@/lib/content/routes";
+import { indexMetadata, indexPage, type ContentSearchQuery } from "@/lib/content/routes";
 export const dynamic = "force-dynamic";
-export function generateMetadata() { return indexMetadata("news"); }
-export default function Page() { return indexPage("news"); }
+type Props = { searchParams: Promise<ContentSearchQuery> };
+export async function generateMetadata({ searchParams }: Props) { return indexMetadata("news", undefined, await searchParams); }
+export default async function Page({ searchParams }: Props) { return indexPage("news", undefined, await searchParams); }

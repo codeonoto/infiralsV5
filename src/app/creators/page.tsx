@@ -8,6 +8,7 @@ import { KeywordText } from "@/components/keyword-text";
 import { CreatorRoster } from "@/components/creators/creator-roster";
 import { CreatorsReveal } from "@/components/creators/creators-ui-motion";
 import { AdmitOneTicket } from "@/components/ui/admit-one-ticket";
+import { serializeSchema, webPageSchema } from "@/lib/seo";
 import company from "@/components/company/company.module.css";
 import styles from "./creators.module.css";
 import "./header.css";
@@ -23,7 +24,8 @@ const principles = [
 ];
 
 export default function CreatorsPage() {
-  return <main id="main" className={`${company.page} ${styles.page}`}><CompanyMotion forceMotion={false}>
+  const schema = webPageSchema({ path: "/creators", name: String(metadata.title), description: String(metadata.description), breadcrumbs: [{ label: "Home", href: "/" }, { label: "Creators", href: "/creators" }] });
+  return <main id="main" className={`${company.page} ${styles.page}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><CompanyMotion forceMotion={false}>
     <CreatorsHero />
     <div className={company.whiteChapter} data-nav-tone="white" data-about-chapter><div className={company.chapterGrid}>
       <AboutNavigation sections={sections} label="Creators sections" />

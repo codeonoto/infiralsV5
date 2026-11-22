@@ -27,7 +27,7 @@ export function EventNewsChart({chart}:{chart:NonNullable<EventNewsEntry["chart"
     <div className={s.chartAxis} aria-hidden="true">{Array.from({length:intervals+1},(_,index)=><span key={index} style={{left:(100*index/intervals)+"%"}}>{axisNumber.format(step*index)}</span>)}</div>
   </figure>;
 }
-export function EventNews({entries,title="News",stickyFilters=false}:{entries:EventNewsEntry[];title?:string;stickyFilters?:boolean}) {
+export function EventNews({entries,title="News",stickyFilters=false,primaryHeading=false}:{entries:EventNewsEntry[];title?:string;stickyFilters?:boolean;primaryHeading?:boolean}) {
   const [category,setCategory]=useState("All"),[event,setEvent]=useState("all"),[query,setQuery]=useState(""),[sort,setSort]=useState("newest");
   const titleId=useId();
   const listRef=useRef<HTMLOListElement>(null);
@@ -63,7 +63,8 @@ export function EventNews({entries,title="News",stickyFilters=false}:{entries:Ev
       for(const card of cards)card.style.removeProperty("grid-row-end");
     };
   },[entries,category,event,query,sort]);
-  return <section className={s.panel} aria-labelledby={titleId}><header className={s.header}><h2 id={titleId}>{title}</h2><span>{entries.length} stories</span></header>
+  const Heading = primaryHeading ? "h1" : "h2";
+  return <section className={s.panel} aria-labelledby={titleId}><header className={s.header}><Heading id={titleId}>{title}</Heading><span>{entries.length} stories</span></header>
     <div className={s.newsTools} data-sticky={stickyFilters}>
       <div className={s.searchTools}><label>Search news<input type="search" value={query} placeholder="Title, team or event" onChange={event=>setQuery(event.target.value)}/></label><EsportsSelect label="Event" value={event} onValueChange={setEvent} options={[{value:"all",label:"All events"},{value:"none",label:"Game news only"},...events.map(([value,label])=>({value,label}))]}/><EsportsSelect label="Sort" value={sort} onValueChange={setSort} options={[{value:"newest",label:"Newest first"},{value:"oldest",label:"Oldest first"}]}/></div>
       <div className={s.filters}><div className={s.categoryTabs} role="group" aria-label="News category">{categories.map(value=><button className={s.categoryTab} key={value} type="button" aria-pressed={category===value} onClick={()=>setCategory(value)}><span>{value==="All"?"All categories":value==="__uncategorized__"?"No category":value}</span></button>)}</div><div className={s.filterActions}><span className={s.storyCount} aria-live="polite">{rows.length} {rows.length===1?"story":"stories"}</span><button className={s.clearFilters} type="button" disabled={category==="All"&&event==="all"&&!query&&sort==="newest"} onClick={()=>{setCategory("All");setEvent("all");setQuery("");setSort("newest");}}>Clear filters</button></div></div>
