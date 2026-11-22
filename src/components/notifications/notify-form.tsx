@@ -39,7 +39,7 @@ export function NotifyForm({ name }: { name: string }) {
     const data = new FormData(event.currentTarget);
     setBusy(true); setMessage("");
     try {
-      const response = await fetch("/api/notifications/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.get("email"), consent: data.get("consent") === "on", website: data.get("website"), turnstileToken: securityToken, remember: preferences.functional }), cache: "no-store" });
+      const response = await fetch("/api/notifications/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.get("email"), adult: data.get("adult") === "on", consent: data.get("consent") === "on", website: data.get("website"), turnstileToken: securityToken, remember: preferences.functional }), cache: "no-store" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Please try again");
       setNotification(result); setEditing(false);
@@ -62,6 +62,7 @@ export function NotifyForm({ name }: { name: string }) {
   return <>
     <form onSubmit={notify} aria-label={`${name} launch notifications`}>
       <div className="store-email"><label className="sr-only" htmlFor={`${id}-email`}>Your email address</label><input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="Enter your email address" required maxLength={254} aria-describedby={`${id}-status`} disabled={busy} /><button type="submit" disabled={busy || !config?.enabled || !securityToken} onPointerEnter={setRadialFillOrigin}><span>{busy ? "Sending…" : "Notify Me"}</span></button></div>
+      <label className="notify-consent"><input name="adult" type="checkbox" required disabled={busy} /><span>I am 18 or older.</span></label>
       <label className="notify-consent"><input name="consent" type="checkbox" required disabled={busy} /><span>Email me about INFIRALS launches, including Store, xStudio and xSkills. <Link href="/privacy">Privacy details</Link></span></label>
       <div className="notify-honeypot" aria-hidden="true"><label htmlFor={`${id}-website`}>Leave this empty</label><input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" /></div>
       {config?.enabled && <><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setMessage("The security check could not load. Please try again.")} /><div className="notify-security" ref={container} /></>}

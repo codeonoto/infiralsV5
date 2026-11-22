@@ -15,6 +15,7 @@ export type LegalDocument = {
 
 export const termsDocument: LegalDocument = {
   "title": "Terms of service",
+  "updatedAt": "2026-11-22",
   "introduction": [
     "These Terms of Service govern your use of the INFIRALS website, member accounts, public profiles and related community features. Please read them together with our Privacy & Cookies notice.",
     "INFIRALS brings together gaming, creators and community experiences. Features described as planned, unavailable or historical are subject to the status shown on their pages. Creating an account does not provide access to a future product, paid service, event or role."
@@ -113,7 +114,7 @@ export const termsDocument: LegalDocument = {
       "id": "updates",
       "title": "Launch notifications",
       "paragraphs": [
-        "The Notify Me feature allows you to request INFIRALS launch announcements, including updates about Store, xStudio and xSkills. Submitting the form starts a confirmation process. Your address is added to the confirmed announcement list only after you complete that process.",
+        "Notify Me is available to adults aged 18 or older. You can request announcements about INFIRALS Store, xStudio and xSkills. Confirm the request by email to join the announcement list.",
         "A notification signup does not create an INFIRALS platform account or commit you to a purchase. You can unsubscribe through an email link. Cookie preferences affect what a browser remembers and are separate from your email subscription."
       ],
       "bullets": [
@@ -141,6 +142,17 @@ export const termsDocument: LegalDocument = {
       "paragraphs": [
         "The website includes INFIRALS branding, editorial writing, illustrations, photographs, creator information and material associated with community archives. Some assets and linked content belong to their respective creators or other rights holders.",
         "Public availability of an image, logo or article should not be interpreted as permission to reuse it commercially or present it as your own work. If you would like to reuse INFIRALS material, request clarification about the specific item and intended use. Credit should accurately identify the source and should not imply an endorsement or affiliation that has not been agreed."
+      ]
+    },
+    {
+      "id": "copyright-reports",
+      "title": "Report a copyright concern",
+      "paragraphs": [
+        "If you own the rights to a work or represent the rights holder, email help@infirals.in with the URL of the material you are reporting. Identify the original work, explain why you believe the use is unauthorised, and tell us how to reach you.",
+        "If you are contacting us for a rights holder, explain your authority to act for them. We may ask for more details so we can locate the material and review your report."
+      ],
+      "links": [
+        { "label": "Email a copyright complaint", "href": "mailto:help@infirals.in?subject=Copyright%20complaint" }
       ]
     },
     {
@@ -186,7 +198,7 @@ export const termsDocument: LegalDocument = {
 
 export const privacyDocument: LegalDocument = {
   "title": "Privacy & cookies",
-  "updatedAt": "2026-11-04",
+  "updatedAt": "2026-11-22",
   "introduction": [
     "This notice explains how INFIRALS handles information when you browse the website, create an account, use a member profile, connect another service or request launch announcements. It also explains the choices available for cookies and browser storage.",
     "Some profile information is public, while account and security records are private. Read the visibility information below before adding content. For a privacy request, contact official@infirals.in; for account or profile assistance, contact help@infirals.in."
@@ -286,7 +298,7 @@ export const privacyDocument: LegalDocument = {
       "id": "information",
       "title": "Information collected through notification forms",
       "paragraphs": [
-        "When you request launch announcements, the notification service records the email address you submit, the time and version of your consent, and the status of your request. A request can be pending, confirmed or unsubscribed.",
+        "When you request launch announcements, we ask you to confirm that you are 18 or older. The form does not ask for your date of birth. The notification service records your email address, the time and version of your consent, and whether the request is pending, confirmed or unsubscribed.",
         "The service also maintains records needed to confirm your request, provide an unsubscribe option, remember an authorised browser session and limit repeated confirmation requests. Confirmation tokens and browser session identifiers are stored in hashed form in the subscriber database."
       ],
       "bullets": [

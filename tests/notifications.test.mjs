@@ -35,7 +35,7 @@ function fixture(t, options = {}) {
     const r = await worker.fetch(new Request(`https://notifications.infirals.in/api/notifications/${action}`, { method, headers, ...(method === 'GET' || method === 'DELETE' ? {} : { body: JSON.stringify(body) }) }), env);
     return { response: r, data: await r.json(), cookie: r.headers.get('set-cookie')?.split(';')[0] };
   };
-  const signup = (overrides = {}) => request('subscribe', { email: 'launchtester@example.com', consent: true, turnstileToken: crypto.randomUUID(), remember: true, ...overrides });
+  const signup = (overrides = {}) => request('subscribe', { email: 'launchtester@example.com', adult: true, consent: true, turnstileToken: crypto.randomUUID(), remember: true, ...overrides });
   const confirmation = () => sent.at(-1).html.match(/\/notifications\/confirm\?token=([a-f0-9]{64})/)[1];
   const unsubscribe = () => sent.at(-1).html.match(/\/notifications\/unsubscribe\?token=([a-f0-9]{64})/)[1];
   return { sqlite, env, sent, request, signup, confirmation, unsubscribe };
@@ -83,6 +83,24 @@ test('consent and security token validation happen before subscriber writes', as
   assert.equal((await f.signup({ email: 'broken' })).response.status, 400);
   assert.equal((await f.signup()).response.status, 403);
   assert.equal(f.sqlite.prepare('SELECT count(*) AS count FROM subscribers').get().count, 0);
+});
+
+test('the Worker rejects absent or non-adult declarations before saving or sending', async t => {
+  const f = fixture(t);
+  for (const adult of [undefined, false, "true"]) {
+    assert.equal((await f.signup({ adult })).response.status, 403);
+  }
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS count FROM subscribers').get().count, 0);
+  assert.equal(f.sent.length, 0);
+});
+
+test('resending does not relabel an existing confirmed subscriber as age-declared', async t => {
+  const f = fixture(t);
+  assert.equal((await f.signup()).response.status, 200);
+  assert.equal((await f.request('confirm', { token: f.confirmation() })).response.status, 200);
+  f.sqlite.exec("UPDATE subscribers SET consent_version='launch-updates-2026-10-10',last_send=0");
+  assert.equal((await f.signup()).response.status, 200);
+  assert.equal(f.sqlite.prepare('SELECT consent_version FROM subscribers').get().consent_version, 'launch-updates-2026-10-10');
 });
 
 test('duplicate and replayed requests cannot send repeated mail', async t => {

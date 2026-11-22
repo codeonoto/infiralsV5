@@ -6,11 +6,11 @@ The user has configured RESEND_API_KEY in the Worker. It is stored as an encrypt
 
 ## Flow
 
-1. A visitor gives explicit consent to INFIRALS launch updates, covering Store, xStudio and xSkills.
-2. The Worker validates the email, consent, origin and single-use Turnstile token (including hostname and action).
+1. A visitor confirms they are 18 or older and separately opts in to updates about Store, xStudio and xSkills. The form does not collect a birthdate.
+2. The website proxy checks the age declaration before forwarding the request. The Worker checks it again before accessing subscriber data. The Worker also validates the email, consent, origin and single-use Turnstile token (including hostname and action).
 3. D1 saves a pending request; Resend sends the themed confirmation email. Sending failure never reports a successful signup.
 4. The visitor opens the confirmation page and presses Confirm. Merely opening a link does not subscribe them, which avoids email scanners confirming it.
-5. Only confirmed records belong on the launch announcement list. Confirmation tokens are random, hashed in D1, expire after 24 hours, and are consumed once.
+5. Use confirmed records with the current adult consent version for future launch announcements. Earlier confirmed subscriptions retain their original consent version. A subscriber can unsubscribe and rejoin under the new form. Confirmation tokens are random, hashed in D1, expire after 24 hours, and are consumed once.
 6. A signed unsubscribe link and one-click POST endpoint stop announcements and invalidate remembered sessions. Resending preserves older unsubscribe links.
 
 The browser cookie contains an opaque random ID, not an email address. D1 keeps only its hash. The HttpOnly, Secure, SameSite=Lax cookie expires after 90 days and is only stored with functional-cookie permission. Without that permission, the current mounted site can display success in memory, but a reload forgets it. Changing or forgetting the remembered address does not unsubscribe the server record.
@@ -25,7 +25,7 @@ Pending requests older than seven days past expiry, expired sessions and old dai
 
 ## Verification
 
-Run `node --test tests/notifications.test.mjs` for SQL-backed workflow tests. Tests use an in-memory SQLite database and mock only outbound provider/Turnstile requests; they send no real email. Run `npm run lint`, `npm run typecheck` and `npm run build` for the site.
+Run `node --test tests/notifications.test.mjs tests/notifications-age-proxy.test.mjs` for the Worker and website proxy tests. The Worker tests use an in-memory SQLite database and mock outbound provider and Turnstile requests. Run `npm run lint`, `npm run typecheck` and `npm run build` for the site.
 
 Production testing must additionally check a real confirmation email, its confirmation button, reload persistence, cross-page masked status, Essential only, and unsubscribe. A real managed challenge needs a human if Cloudflare asks for interaction; never bypass it. Test delivery and inbox placement are separate from API acceptance.
 
@@ -35,6 +35,7 @@ Production testing must additionally check a real confirmation email, its confir
 
 - Dashboard: Cloudflare → Workers & Pages → infirals-notifications → Settings → Variables and Secrets.
 - Subscriber database: Cloudflare → D1 → infirals-notifications. Future announcements must query confirmed subscribers only and must include unsubscribe support. No automatic launch broadcast is configured.
+- Before sending a promotional campaign, check the subscribed audience, add the approved business mailing address to the footer where applicable, and test the unsubscribe link with a controlled inbox. Keep account and confirmation email templates separate from campaigns.
 - Schema: workers/notifications/schema.sql. Worker source and non-secret configuration: workers/notifications/worker.mjs and wrangler.jsonc.
 - When deploying through the API, preserve existing secret_text bindings. Do not overwrite user-added sending credentials.
 - V5 sitemap: https://infirals.in/sitemap.xml. Google Search Console resubmission was accepted on 10 October 2026. Its old discovered-page count remains until Google reads the new sitemap.

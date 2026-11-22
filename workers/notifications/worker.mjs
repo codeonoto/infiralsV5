@@ -2,7 +2,7 @@ import { confirmationEmail } from './confirmation-email.mjs';
 import { emailIcons } from './email-icons.mjs';
 
 const cookieName = 'infirals_notify';
-const consentVersion = 'launch-updates-2026-10-10';
+const consentVersion = 'launch-updates-2026-11-22';
 const day = 86400;
 
 export function maskEmail(email) {
@@ -125,6 +125,7 @@ const worker = {
         return json(summary({ ...found, verified: 1 }), 200, await makeSession(env, found.id, true, data.remember === true, now));
       }
       if (path !== '/subscribe') return json({ error: 'Not found' }, 404);
+      if (data.adult !== true) return json({ error: 'Launch updates are available to adults aged 18 or older.' }, 403);
       if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET) return json({ error: 'Notifications are temporarily unavailable. Please try again later.' }, 503);
       const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
       if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || email.length > 254 || email.split('@')[0].length > 64 || data.consent !== true) return json({ error: 'Enter a valid email and agree to receive launch updates' }, 400);
@@ -140,7 +141,7 @@ const worker = {
       const id = crypto.randomUUID();
       await env.DB.prepare('INSERT OR IGNORE INTO subscribers(id,email,consent_at,consent_version) VALUES(?,?,?,?)').bind(id, email, now, consentVersion).run();
       const confirmation = token(), unsubscribe = token(), digest = await hash(confirmation);
-      const claimed = await env.DB.prepare("UPDATE subscribers SET status=CASE WHEN status='unsubscribed' THEN 'pending' ELSE status END,attempts=CASE WHEN attempt_window<? THEN 1 ELSE attempts+1 END,attempt_window=CASE WHEN attempt_window<? THEN ? ELSE attempt_window END,last_send=?,confirm_hash=?,confirm_expires=?,unsubscribe_hash=COALESCE(unsubscribe_hash,?),consent_at=?,consent_version=? WHERE email=? AND last_send<=? AND (attempt_window<? OR attempts<3) RETURNING id,email,status").bind(now - 3600, now - 3600, now, now, digest, now + day, await hash(unsubscribe), now, consentVersion, email, now - 60, now - 3600).first();
+      const claimed = await env.DB.prepare("UPDATE subscribers SET status=CASE WHEN status='unsubscribed' THEN 'pending' ELSE status END,attempts=CASE WHEN attempt_window<? THEN 1 ELSE attempts+1 END,attempt_window=CASE WHEN attempt_window<? THEN ? ELSE attempt_window END,last_send=?,confirm_hash=?,confirm_expires=?,unsubscribe_hash=COALESCE(unsubscribe_hash,?),consent_at=CASE WHEN status='confirmed' THEN consent_at ELSE ? END,consent_version=CASE WHEN status='confirmed' THEN consent_version ELSE ? END WHERE email=? AND last_send<=? AND (attempt_window<? OR attempts<3) RETURNING id,email,status").bind(now - 3600, now - 3600, now, now, digest, now + day, await hash(unsubscribe), now, consentVersion, email, now - 60, now - 3600).first();
       if (!claimed) return json({ error: 'Please wait a minute before requesting another email. Maximum three requests per hour.' }, 429);
       await env.DB.prepare('INSERT INTO unsubscribe_tokens(hash,subscriber_id) VALUES(?,?)').bind(await hash(unsubscribe), claimed.id).run();
       const budget = await env.DB.prepare('INSERT INTO send_budget(day,count) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET count=count+1 WHERE count<80 RETURNING count').bind(new Date(now * 1000).toISOString().slice(0, 10)).first();
