@@ -148,7 +148,7 @@ export const termsDocument: LegalDocument = {
       "id": "profile-reports",
       "title": "Report a profile or raise a grievance",
       "paragraphs": [
-        "Use Report profile on a public INFIRALS profile or email help@infirals.in. Include the profile URL, what happened and how we can reply. You can report impersonation, harassment, exposed personal information, child safety concerns or other profile issues.",
+        "Use Report profile on a public INFIRALS profile to send your report to our support inbox. Enter your full name, reply email, reason and a short description. The form includes the profile URL. If you contact help@infirals.in directly, include the profile URL in your email.",
         "Include only what we need to locate the issue. Keep passwords, verification codes, identity documents and sensitive images out of your initial report. If we need more information, we will contact you using the reply address.",
         "We review reports and may restrict access to the profile or material while we look into the issue. We will tell you what we can about the outcome by email."
       ],
@@ -290,6 +290,7 @@ export const privacyDocument: LegalDocument = {
         "Supabase supports account authentication and database records. Oracle Cloud stores uploaded profile images privately. The image-moderation adapter uses OpenAI to assess normalized uploaded image content before it is accepted; it does not send your date of birth, email or account identity with that image request. Provider processing terms and any international transfers must be reviewed before activating this release.",
         "Operational access is limited to the people and service credentials needed to operate the service and review requests. The current INFIRALS owner handles support, moderation and incidents. Planned event or staff reviewers should receive an eligibility result where possible rather than unrestricted access to your full date of birth.",
         "Request a date-of-birth correction or report unsafe profile content at help@infirals.in. Privacy access, correction, deletion and consent-withdrawal requests can be sent to official@infirals.in. We may need to confirm that you control the relevant account. Do not send passwords, verification codes or identity documents with an initial request.",
+        "When you use Report profile, we send your name, reply email, report details and the profile URL to our support inbox through Resend. We use that information to review your report and contact you about it.",
         "Saved profile data, normalized media and retry receipts are retained to operate the profile and recover interrupted changes. A production retention and deletion schedule, including protected recovery copies and any required records, is still being reviewed before release. We do not promise immediate erasure from every backup. Required guardian consent and other applicable age safeguards are separate from agreeing to this notice; a public launch remains subject to that review."
       ],
       "links": [

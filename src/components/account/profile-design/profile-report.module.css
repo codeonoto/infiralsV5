@@ -2,9 +2,11 @@
 .heading { display: flex; justify-content: space-between; }
 .heading h2 { overflow-wrap: anywhere; }
 .form { display: grid; gap: 12px; }
-.form label { display: grid; gap: 5px; font-weight: 600; }
-.form label small { font: inherit; font-weight: 400; }
-.form select,
+.form label, .field { display: grid; gap: 5px; font-weight: 600; }
+.field > label { display: block; }
+.field button { min-height: 44px; }
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form input,
 .form textarea {
   width: 100%;
   min-height: 44px;
@@ -17,7 +19,9 @@
   font-size: 16px;
 }
 .form textarea { resize: vertical; }
-.form p { margin: -5px 0 0; }
+.form p { margin: 0; }
+.error { color: #8c2932; }
+.dialog[data-profile-theme=dark] .error { color: #ffacb4; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .actions a, .fallback a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .actions button {
@@ -30,3 +34,7 @@
   font-weight: 600;
 }
 .dialog.dialog .fallback { margin: 16px 0 0; overflow-wrap: anywhere; }
+.receipt { display: flex; align-items: flex-start; gap: 10px; }
+.receipt svg { flex-shrink: 0; }
+.receipt strong { display: block; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .contact { grid-template-columns: minmax(0, 1fr); } }

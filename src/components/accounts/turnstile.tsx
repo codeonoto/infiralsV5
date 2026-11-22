@@ -2,7 +2,12 @@
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export function Turnstile({ onToken, attempt }: { onToken: (token: string) => void; attempt: number }) {
+export function Turnstile({ onToken, attempt, action, theme = "light" }: {
+  onToken: (token: string) => void;
+  attempt: number;
+  action?: string;
+  theme?: "light" | "dark";
+}) {
   const root = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -17,14 +22,15 @@ export function Turnstile({ onToken, attempt }: { onToken: (token: string) => vo
   useEffect(() => {
     if (!ready || !root.current || !window.turnstile) return;
     const api = window.turnstile;
+    if (action) onToken("");
     const widget = api.render(root.current, {
       sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-      theme: "light", size: compact ? "compact" : "flexible",
+      theme, size: compact ? "compact" : "flexible", ...(action && { action }),
       callback: (token: string) => { setFailed(false); onToken(token); },
       "expired-callback": () => onToken(""),
       "error-callback": () => { onToken(""); setFailed(true); },
     });
     return () => { api.remove(widget); };
-  }, [ready, onToken, attempt, compact]);
+  }, [ready, onToken, attempt, compact, action, theme]);
   return <div className="accounts-captcha"><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={loaded} onError={() => setFailed(true)} strategy="afterInteractive" /><div ref={root} />{failed && <p role="alert">Security check couldn’t load. Reload this page or check your connection.</p>}</div>;
 }

@@ -17,3 +17,5 @@
 :global(body:has(main[data-reduce-effects=true])) :is(.wrapper,.background,.checkIcon,.checkIcon path,.slider,.slider::before) { animation:none; transition:none; }
 .options :global([data-radix-select-viewport]) { scrollbar-width:thin; scrollbar-color:#8c956a45 transparent; }.options :global([data-radix-select-viewport]):hover { scrollbar-color:#8c956a transparent; }.options :global([data-radix-select-viewport])::-webkit-scrollbar { width:4px; }.options :global([data-radix-select-viewport])::-webkit-scrollbar-thumb { background:#8c956a45; border-radius:10px; }.options :global([data-radix-select-viewport]):hover::-webkit-scrollbar-thumb { background:#8c956a; }.options :global([data-radix-select-viewport])::-webkit-scrollbar-track { background:transparent; }
 .select.select[data-bold=true],.options[data-bold=true] .option { font-weight:700; }
+.options[data-profile-theme=dark] { color:#fff9e8; background:#30372a; border-color:#ffffff35; }
+.options[data-profile-theme=dark] .highlight { background:#526044; }

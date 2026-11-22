@@ -17,16 +17,19 @@ export function ProfileCheckbox({ label, checked, onChange, toggle = false, disa
 
 export type SelectOption = { value: string; label: string; icon?: ReactNode };
 export const ProfileMotionContext = createContext(false);
-export function ProfileSelect({ label, value, onChange, options, id, bold = false }: { label: string; value: string; onChange: (value: string) => void; options: SelectOption[]; id?: string; bold?: boolean }) {
+export function ProfileSelect({ label, value, onChange, options, id, bold = false, placeholder, disabled, theme, fontClass }: {
+  label: string; value: string; onChange: (value: string) => void; options: SelectOption[]; id?: string;
+  bold?: boolean; placeholder?: string; disabled?: boolean; theme?: "light" | "dark"; fontClass?: string;
+}) {
   const uid = useId();
   const systemReduced = useReducedMotion();
   const forceReduced = useContext(ProfileMotionContext);
   const reduced = systemReduced || forceReduced;
   const [highlighted, setHighlighted] = useState(value);
   const [open, setOpen] = useState(false);
-  return <Select.Root value={value} onValueChange={onChange} open={open} onOpenChange={next => { setOpen(next); if (next) setHighlighted(value); }}>
-    <Select.Trigger id={id} className={styles.select} data-bold={bold || undefined} aria-label={label}><Select.Value /><Select.Icon><motion.span style={{ display: "flex" }} animate={{ rotate: open ? 180 : 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 46, mass: .5 }}><CaretDown size={15} aria-hidden="true" /></motion.span></Select.Icon></Select.Trigger>
-    <Select.Portal><Select.Content asChild position="popper" sideOffset={6} collisionPadding={12}><motion.div className={styles.options} data-bold={bold || undefined} initial={reduced ? false : { opacity: 0, scale: .94, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 620, damping: 38, mass: .6, opacity: { duration: .12, ease: [.23, 1, .32, 1] } }}>
+  return <Select.Root value={value} onValueChange={onChange} open={open} disabled={disabled} onOpenChange={next => { setOpen(next); if (next) setHighlighted(value); }}>
+    <Select.Trigger id={id} className={styles.select} data-bold={bold || undefined} aria-label={label}><Select.Value placeholder={placeholder} /><Select.Icon><motion.span style={{ display: "flex" }} animate={{ rotate: open ? 180 : 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 46, mass: .5 }}><CaretDown size={15} aria-hidden="true" /></motion.span></Select.Icon></Select.Trigger>
+    <Select.Portal><Select.Content asChild position="popper" sideOffset={6} collisionPadding={12}><motion.div className={fontClass ? `${fontClass} ${styles.options}` : styles.options} data-profile-theme={theme} data-bold={bold || undefined} initial={reduced ? false : { opacity: 0, scale: .94, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 620, damping: 38, mass: .6, opacity: { duration: .12, ease: [.23, 1, .32, 1] } }}>
       <Select.ScrollUpButton className={styles.scrollButton}>Scroll up</Select.ScrollUpButton>
       <Select.Viewport>{options.map(option => <Select.Item key={option.value} value={option.value} className={styles.option} onFocus={() => setHighlighted(option.value)} onPointerMove={() => setHighlighted(option.value)}>
         {highlighted === option.value && <motion.span className={styles.highlight} layoutId={`select-${uid}`} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 46, mass: .5 }} />}
