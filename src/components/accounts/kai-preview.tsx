@@ -3,7 +3,7 @@
 import {
   KidAgeGate, KidAgeGateError, KidAgeGateFail, KidAgeGatePass, KidAgeGatePending, KidAgeGateProhibited,
   KidAskAnAdult, KidCoreProvider, KidSessionProvider, KidVerifyAge,
-  useKidAgeGate, type Appearance, type KidLocalization,
+  useKidAgeGate, type Appearance, type KidDeclare, type KidLocalization,
 } from "@k-id/core-react";
 import { ArrowLeft, ArrowRight, CheckCircle, EnvelopeSimple, Info, ShieldCheck } from "@phosphor-icons/react";
 import { clearKaiProgress, readKaiProgress, saveKaiProgress, type KaiProgress } from "@/lib/accounts/kai-progress";
@@ -17,6 +17,14 @@ import styles from "./guardian-registration.module.css";
 const sandboxUrl = "https://kai-api.test.k-id.com/fapi/v1";
 const liveUrl = "https://kai-api.k-id.com/fapi/v1";
 const signupPath = "/auth?view=signup";
+export const kaiDeclaration: KidDeclare = {
+  permissions: [],
+  privacyPolicyUrl: "https://infirals.in/privacy",
+  termsOfServiceUrl: "https://infirals.in/terms",
+  iconUrl: "https://infirals.in/assets/brand/infirals-icon.png",
+  supportEmail: "help@infirals.in",
+};
+
 export const kaiAppearance: Appearance = {
   variables: {
     colorPrimary: "var(--auth-primary)", colorOnPrimary: "var(--auth-on-primary)",
@@ -238,7 +246,7 @@ export function KaiPreview({ publishableKey, serverCheck, canResume = false, liv
       </Link>
     </> : !resume ? <p className={styles.kaiLoading} role="status">Opening signup…</p>
       : providerProgress && publishableKey ? <KidCoreProvider publishableKey={publishableKey} baseUrl={live ? liveUrl : sandboxUrl}
-      appearance={kaiAppearance} localization={localization}>
+      appearance={kaiAppearance} localization={localization} declare={live ? undefined : kaiDeclaration}>
       <KidSessionProvider key={run} jurisdiction="IN" age={resume.age !== undefined ? { age: resume.age } : undefined}
         challengeId={resume.challengeId} onChallenge={challengeId => saveKaiProgress({ challengeId })}
         onClaim={serverCheck ? claim : undefined}>

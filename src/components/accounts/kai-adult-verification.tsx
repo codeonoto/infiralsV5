@@ -8,7 +8,7 @@ import {
 import { ArrowLeft, ArrowRight, ShieldCheck } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { registrationDate } from "@/lib/accounts/profile";
-import { KaiAttribution, kaiAppearance } from "./kai-preview";
+import { KaiAttribution, kaiAppearance, kaiDeclaration } from "./kai-preview";
 import { Turnstile } from "./turnstile";
 import { AccountDialog } from "./account-dialog";
 import styles from "./guardian-registration.module.css";
@@ -120,6 +120,7 @@ export function KaiAdultVerification({ dob, config, onBack, onApproved }: {
         </button>
       </div> : null}
     {showWidget && <KidCoreProvider publishableKey={config.publishableKey!} appearance={kaiAppearance} localization={adultLocalization}
+      declare={config.reviewOnly ? kaiDeclaration : undefined}
       baseUrl={config.reviewOnly ? "https://kai-api.test.k-id.com/fapi/v1" : "https://kai-api.k-id.com/fapi/v1"}>
       <KidSessionProvider key={run} jurisdiction="IN" age={{ age }} sessionId={progress.sessionId} challengeId={progress.challengeId} onClaim={claim}>
         <KidAgeGate>
