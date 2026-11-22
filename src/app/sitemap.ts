@@ -8,6 +8,12 @@ import { siteUrl } from "@/lib/metadata";
 import { searchPages } from "@/content/search";
 import { primaryNavigation } from "@/content/site";
 import { publicContent } from "@/lib/content/registry";
+import { publishedCompetitions } from "@/lib/esports/automation-server";
+import { eventDetailSection } from "@/lib/esports/live-status";
+import { esportsHref } from "@/lib/esports/section-navigation";
+import { publicStudioSnapshot } from "@/lib/esports/studio-server";
+import { studioScheduled } from "@/lib/esports/studio-model";
+import { esportsGames } from "@/lib/esports/types";
 
 function sitemapImage(src?: string): string[] | undefined {
   if (!src) return;
@@ -21,7 +27,17 @@ function sitemapImage(src?: string): string[] | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const saved=await publicWorkspace();
+  const [saved, studio, competitions] = await Promise.all([
+    publicWorkspace(),
+    publicStudioSnapshot(true).catch(error => {
+      console.error("Unable to include published Studio events in sitemap", error);
+      return null;
+    }),
+    publishedCompetitions().catch(error => {
+      console.error("Unable to include published automated competitions in sitemap", error);
+      return [];
+    }),
+  ]);
   const paths = new Set(["/", ...primaryNavigation.map(page => page.href), ...searchPages.map(page => page.href),
     "/esports/about", "/store", "/about", "/careers", "/privacy", "/terms"]);
   const baseline:MetadataRoute.Sitemap = [
@@ -31,6 +47,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...careerRoles.map(role => ({ url: `${siteUrl}/careers/${role.slug}` })),
   ];
   const unique=new Map(baseline.map(entry=>[entry.url,entry]));
+  for (const { id: game } of esportsGames) {
+    for (const section of ["", "ongoing", "events", "rankings", "news", ...(game === "bgmi" ? ["lineups"] : [])]) {
+      const url = siteUrl + esportsHref(game, section);
+      unique.set(url, { url });
+    }
+  }
+
+  // The detail route resolves automated records first, then Studio publications and catalog entries.
+  const automated = new Set(competitions.map(event => esportsHref(event.game, `events/${event.id}`)));
+  const managed = new Set(studio?.published.map(record => record.id));
+  const deleted = new Set(studio?.deleted);
+  for (const event of competitions) {
+    if (event.published.supersededBy || deleted.has(event.id)) continue;
+    const url = siteUrl + esportsHref(event.game, `events/${event.id}`);
+    unique.set(url, { url });
+  }
+  for (const { id, published, publishedAt } of studio?.published ?? []) {
+    const game = published.event.game;
+    if (deleted.has(id) || automated.has(esportsHref(game, `events/${id}`))) continue;
+    const section = published.status === "completed"
+      ? `events/${published.event.id}`
+      : eventDetailSection(studioScheduled(published, publishedAt));
+    const url = siteUrl + esportsHref(game, section);
+    unique.set(url, { url });
+  }
+  for (const event of studio?.catalog ?? []) {
+    if (managed.has(event.id) || deleted.has(event.id) ||
+      automated.has(esportsHref(event.game, `events/${event.scheduled?.id ?? event.slug}`))) continue;
+    const section = event.scheduled ? eventDetailSection(event.scheduled) : `events/${event.slug}`;
+    const url = siteUrl + esportsHref(event.game, section);
+    unique.set(url, { url });
+  }
   for(const row of saved.published??[]){
     const dates=publicationDates(row);
     const images=sitemapImage(row.article.banner?.src);

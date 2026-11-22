@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(import.meta.dirname, '..');
+
+function loadModule(entry, overrides) {
+  const cache = new Map();
+  function load(name, parent = root) {
+    if (Object.hasOwn(overrides, name)) return overrides[name];
+    if (name === 'server-only') return {};
+    if (!name.startsWith('.') && !name.startsWith('@/') && !path.isAbsolute(name)) return require(name);
+    let file = name.startsWith('@/') ? path.join(root, 'src', name.slice(2)) : path.resolve(parent, name);
+    if (!existsSync(file)) file += existsSync(file + '.ts') ? '.ts' : '.tsx';
+    if (file.endsWith('.mjs')) return require(file);
+    if (cache.has(file)) return cache.get(file).exports;
+    const mod = { exports: {} }; cache.set(file, mod);
+    const compiled = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, target: ts.ScriptTarget.ES2022 } }).outputText;
+    vm.runInThisContext(`(function(require,module,exports,process){${compiled}\n})`, { filename: file })(n => load(n, path.dirname(file)), mod, mod.exports, process);
+    return mod.exports;
+  }
+  return load(entry);
+}
+
+const studioRows = [
+  { id:'live', published:{ status:'ongoing', event:{ id:'live', game:'bgmi', name:'Live' } }, publishedAt:'2026-11-20' },
+  { id:'finished', published:{ status:'completed', event:{ id:'finished', game:'bgmi', name:'Finished' } }, publishedAt:'2026-11-20' },
+  { id:'published', published:{ status:'ongoing', event:{ id:'published', game:'bgmi', name:'Also in automation' } }, publishedAt:'2026-11-20' },
+];
+const snapshot = { published:studioRows, catalog:[
+  { id:'archive', slug:'archive', game:'bgmi', name:'Archive' },
+  { id:'announced', slug:'announced', game:'bgmi', scheduled:{ id:'announced', name:'Announced', status:'Upcoming' } },
+  { id:'deleted', slug:'deleted', game:'bgmi', name:'Deleted' },
+], deleted:['deleted'] };
+const competitions = [
+  { id:'published', game:'bgmi', published:{ name:'Published' } },
+  { id:'replaced', game:'bgmi', published:{ name:'Replaced', supersededBy:'published' } },
+];
+const mocks = {
+  'next/navigation': { notFound(){ throw Error('NEXT_404'); }, permanentRedirect(){ throw Error('NEXT_REDIRECT'); } },
+  '@/components/esports/esports-workspace': {},
+  '@/components/esports/competition-record': {},
+  '@/lib/esports/page-data': {},
+  '@/lib/esports/completed-event-page': { completedEventRecord:async id => {
+    const row = snapshot.catalog.find(event => event.slug === id && !event.scheduled);
+    if (!row) throw Error('NEXT_404');
+    return row;
+  } },
+  '@/lib/esports/live-status': { eventDetailSection:event => `${event.status === 'Ongoing' ? 'ongoing' : 'events'}/${event.id}` },
+  '@/lib/esports/automation-server': {
+    publishedCompetitions:async () => competitions,
+    competitionRecordWithMedia:async (id, game) => competitions.find(row => row.id === id && row.game === game) ?? null,
+  },
+  '@/lib/esports/studio-server': {
+    publicStudioSnapshot:async () => snapshot,
+    publicStudioEvent:async id => ({
+      catalog:snapshot.catalog.find(row => row.id === id),
+      published:studioRows.find(row => row.id === id),
+      deleted:snapshot.deleted.includes(id),
+    }),
+  },
+  '@/lib/esports/studio-model': {
+    projectStudioEvent:document => document.event,
+    studioScheduled:document => ({ ...document.event, status:document.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }),
+  },
+  '@/lib/metadata': { siteUrl:'https://infirals.in', pageMetadata:(title,description,canonical) => ({ title,description,alternates:{canonical} }) },
+  '@/lib/content/published-workspace': { publicWorkspace:async () => ({ published:[] }) },
+  '@/lib/content/published-metadata': {},
+  '@/content/blog': { blogPosts:[] },
+  '@/content/careers': { careerRoles:[] },
+  '@/content/search': { searchPages:[] },
+  '@/content/site': { primaryNavigation:[] },
+  '@/lib/content/registry': { publicContent:{ paths:[] } },
+};
+
+test('public game and published event metadata permit indexing; previews do not', async () => {
+  const { generateMetadata } = loadModule('@/app/esports/(workspace)/[game]/[[...segments]]/page', mocks);
+  const metadata = (segments, game = 'bgmi') => generateMetadata({ params:Promise.resolve({ game,segments }) });
+  for (const segments of [[], ['events'], ['news'], ['events','published'], ['events','finished'], ['events','archive'], ['events','announced'], ['ongoing','live']]) {
+    const result = await metadata(segments);
+    assert.equal(result.robots.index, true, segments.join('/'));
+    assert.equal(result.robots.follow, true, segments.join('/'));
+    assert.equal(result.alternates.canonical, ['/esports/bgmi', ...segments].join('/'));
+  }
+  assert.equal((await metadata(['events','preview'])).robots.index, false);
+  assert.equal((await metadata(['matches','preview'], 'valorant')).robots.index, false);
+  assert.equal((await metadata(['events','replaced'])).robots.index, false);
+  assert.equal((await metadata(['lineups'], 'valorant')).robots.index, false);
+  assert.equal((await metadata([], 'invalid')).robots.index, false);
+  await assert.rejects(metadata(['events','deleted']), /NEXT_404/);
+  await assert.rejects(metadata(['events','missing']), /NEXT_404/);
+});
+
+test('sitemap includes canonical public sections and published event routes, excluding deleted records', async () => {
+  const sitemap = await loadModule('@/app/sitemap', mocks).default();
+  const urls = new Set(sitemap.map(item => item.url));
+  for (const path of ['/esports/bgmi','/esports/bgmi/lineups','/esports/pubg-mobile/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
+    assert.ok(urls.has(`https://infirals.in${path}`), path);
+  }
+  for (const path of ['/esports/valorant/lineups','/esports/bgmi/events/deleted','/esports/bgmi/events/replaced','/esports/bgmi/events/preview','/esports/bgmi/ongoing/published']) {
+    assert.ok(!urls.has(`https://infirals.in${path}`), path);
+  }
+  assert.equal(urls.size, sitemap.length);
+});

@@ -34,17 +34,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if(!game || !section)return {robots:{index:false,follow:false}};
   if(section.eventSlug) {
     const competition=await publishedCompetition(section.eventSlug,game);
-    if(competition?.published)return {...pageMetadata(competition.published.name,"Event dates, source-backed results and coverage status.",esportsHref(game,`events/${competition.id}`)),robots:{index:false,follow:false}};
+    if(competition?.published)return {...pageMetadata(competition.published.name,"Event dates, source-backed results and coverage status.",esportsHref(game,`events/${competition.id}`)),robots:{index:!competition.published.supersededBy,follow:true}};
     const { completed, event, scheduled } = await studioEvent(section.eventSlug, game);
-    if(completed && event)return {...pageMetadata(`${event.name} · Completed event`,"Event results and standings.",esportsHref(game,`events/${event.id}`)),robots:{index:false,follow:false}};
+    if(completed && event)return {...pageMetadata(`${event.name} · Completed event`,"Event results and standings.",esportsHref(game,`events/${event.id}`)),robots:{index:true,follow:true}};
     if(section.ongoing&&scheduled?.status!=="Ongoing")notFound();
-    if(scheduled)return {...pageMetadata(`${scheduled.name} · ${scheduled.status} event`,"Event schedule, participants and published results.",esportsHref(game,eventDetailSection(scheduled))),robots:{index:false,follow:false}};
+    if(scheduled)return {...pageMetadata(`${scheduled.name} · ${scheduled.status} event`,"Event schedule, participants and published results.",esportsHref(game,eventDetailSection(scheduled))),robots:{index:true,follow:true}};
     const completedEvent=await completedEventRecord(section.eventSlug,game);
-    return {...pageMetadata(`${completedEvent.name} · Completed event`,"Event results, standings, match recordings and qualification paths.",esportsHref(game,`events/${completedEvent.slug}`)),robots:{index:false,follow:false}};
+    return {...pageMetadata(`${completedEvent.name} · Completed event`,"Event results, standings, match recordings and qualification paths.",esportsHref(game,`events/${completedEvent.slug}`)),robots:{index:true,follow:true}};
   }
   const label=esportsGames.find(item=>item.id===game)!.label;
   const title=({live:"Live Feed",ongoing:"Ongoing Events",past:"Past Events",rankings:"Rankings",news:"News Feed",lineups:"Lineups",event:"Event Record",match:"Match Preview"} as const)[section.view];
-  return {...pageMetadata(`${label} ${title}`,`INFIRALS ${label} esports ${title.toLowerCase()}.`,esportsHref(game,route.segments?.join("/"))),robots:{index:false,follow:!["event","match"].includes(section.view)}};
+  const preview = section.view === "event" || section.view === "match";
+  const index = !preview && (section.view !== "lineups" || game === "bgmi");
+  return {...pageMetadata(`${label} ${title}`,`INFIRALS ${label} esports ${title.toLowerCase()}.`,esportsHref(game,route.segments?.join("/"))),robots:{index,follow:!preview}};
 }
 
 export default async function GameEsportsPage({ params, searchParams }: Props) {
