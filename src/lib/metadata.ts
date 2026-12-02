@@ -29,6 +29,7 @@ export function searchPageMetadata(path: string): Metadata {
 export const homeMetadata: Metadata = {
   ...pageMetadata(homeSearch.title, homeSearch.description, "/"),
   title: { absolute: `INFIRALS | ${homeSearch.title}` },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     ...pageMetadata(homeSearch.title, homeSearch.description, "/").openGraph,
     title: `INFIRALS | ${homeSearch.title}`,

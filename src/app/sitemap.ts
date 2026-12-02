@@ -43,7 +43,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/esports/about", "/store", "/about", "/careers", "/privacy", "/terms"]);
   const baseline:MetadataRoute.Sitemap = [
     ...Array.from(paths, path => ({ url: `${siteUrl}${path}` })),
-    ...publicContent.paths.map(path => ({ url: `${siteUrl}${path}`, ...(publicContent.find(path) ? { lastModified: publicContent.find(path)!.updatedAt ?? publicContent.find(path)!.publishedAt } : {}) })),
+    ...publicContent.paths.map(path => {
+      const article = publicContent.find(path);
+      const images = sitemapImage(article?.hero?.src);
+      return {
+        url: `${siteUrl}${path}`,
+        ...(article ? { lastModified: article.updatedAt ?? article.publishedAt } : {}),
+        ...(images ? { images } : {}),
+      };
+    }),
     ...blogPosts.map(post => {
       const images = sitemapImage(post.image);
       return { url: `${siteUrl}/blog/${post.slug}`, lastModified: post.published, ...(images ? { images } : {}) };
@@ -103,7 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const event of activeCompetitions) {
     const url = siteUrl + esportsHref(event.game, `events/${event.id}`);
-    const lastModified = event.checkedAt || event.published.endsOn || event.published.startsOn || undefined;
+    const lastModified = event.publishedAt || undefined;
     unique.set(url, { url, ...(lastModified ? { lastModified } : {}) });
   }
   for (const { id, published, publishedAt } of studio?.published ?? []) {

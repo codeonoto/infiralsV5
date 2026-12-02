@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "seo:indexnow": "node scripts/seo/submit-indexnow.mjs",
     "test:profile:p2": "node tests/profile-p2-database.test.mjs",
     "test:profile:p2:services": "node scripts/run-profile-p2-services.mjs",
     "test:profile:p3": "node --conditions=react-server --test tests/profile-p3-boundary.test.mjs",

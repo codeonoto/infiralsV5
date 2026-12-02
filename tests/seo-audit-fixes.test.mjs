@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { indexNowKeyLocation, indexNowUrls, submitIndexNow } from '../src/lib/indexnow.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, '..');
@@ -143,4 +144,38 @@ test('proxy retires V3 legacy routes with HTTP 410 Gone and caches anonymous esp
   }
   assert.match(source, /status:\s*410/);
   assert.match(source, /public, s-maxage=60, stale-while-revalidate=300/);
+});
+
+test('the published Free Fire duplicate redirects to the complete tournament record', async () => {
+  const { default: config } = loadModule(path.join(root, 'next.config.ts'));
+  const { isEsportsEventAlias } = loadModule('@/lib/esports/section-navigation');
+  const id = 'ffmax-free-fire-max-india-cup-2026-fall-cf60b63c';
+  assert.equal(isEsportsEventAlias('ffmax', id), true);
+  assert.equal(isEsportsEventAlias('bgmi', id), false);
+  const redirect = (await config.redirects()).find(entry => entry.source.endsWith(`/${id}`));
+  assert.deepEqual(redirect, {
+    source: `/esports/free-fire-max/events/${id}`,
+    destination: '/esports/free-fire-max/events/ffmic-2026-fall',
+    permanent: true,
+  });
+});
+
+test('IndexNow sends each changed INFIRALS URL once and reports rejection', async t => {
+  const keyFile = new URL(indexNowKeyLocation).pathname.slice(1);
+  const key = readFileSync(path.join(root, 'public', keyFile), 'utf8').trim();
+  assert.equal(keyFile, `${key}.txt`);
+  assert.throws(() => indexNowUrls(['https://example.com/events']));
+  assert.throws(() => indexNowUrls(['/sign-in?redirect_url=example']));
+  const request = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://api.indexnow.org/indexnow');
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(JSON.parse(options.body), {
+      host: 'infirals.in', key, keyLocation: indexNowKeyLocation, urlList: ['https://infirals.in/events'],
+    });
+    return new Response(null, { status: 202 });
+  });
+  assert.equal(await submitIndexNow(['/events', 'https://infirals.in/events']), 202);
+  assert.equal(request.mock.callCount(), 1);
+  request.mock.mockImplementation(async () => new Response(null, { status: 429 }));
+  await assert.rejects(submitIndexNow(['/events']), /HTTP 429/);
 });

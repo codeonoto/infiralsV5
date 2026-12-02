@@ -6,6 +6,8 @@ import {canEditArticles} from "@/lib/esports/studio-permissions.mjs";
 import {readArticleWorkspace,writeArticleWorkspace,validWorkspaceCommand,articlePublishErrors} from "@/lib/admin/article-workspace";
 import {articleRoomRecords,articleEditorCatalog} from "@/lib/admin/article-room";
 import {validPreviewArticle} from "@/lib/admin/article-preview-store";
+import {indexNowOrigin,submitIndexNow} from "@/lib/indexnow.mjs";
+import {after} from "next/server";
 
 import {readArticleWorkspaceFor} from '@/lib/admin/article-access';
 import {authorizeArticleCommand} from '@/lib/admin/article-permissions.mjs';
@@ -32,12 +34,16 @@ export async function POST(request:Request){
     value=JSON.parse(body+decoder.decode());
   }catch{return reply({error:"Invalid save request."},400);}
   if(!value||typeof value!=="object")return reply({error:"Invalid save request."},400);
-  try{authorizeArticleCommand(identity,await readArticleWorkspace(),value);}
+  let current:Awaited<ReturnType<typeof readArticleWorkspace>>;
+  try{
+    current=await readArticleWorkspace();
+    authorizeArticleCommand(identity,current,value);
+  }
   catch(error){return reply({error:error instanceof Error&&error.message==='AUTHOR_FORBIDDEN'?"Use the author linked to your account.":"This account cannot make that change."},403);}
   const command=value as {action?:string;article?:import("@/lib/admin/article-editor-model").EditorArticle;path?:string;force?:boolean};
   if(command?.action==="publish"&&validPreviewArticle(command.article)){
     try{
-      const saved=await readArticleWorkspace(),base=articleRoomRecords(),original=base.find(row=>row.id===command.article!.id),previous=saved.published?.find(row=>row.article.id===command.article!.id);
+      const saved=current,base=articleRoomRecords(),original=base.find(row=>row.id===command.article!.id),previous=saved.published?.find(row=>row.article.id===command.article!.id);
       if(original&&original.kind!==command.article!.kind)return reply({error:"Keep the type of an existing published article. Create a new article to use another type.",errors:[{message:"Keep the type of an existing published article.",tab:"details"}]},400);
       const errors=articlePublishErrors(command.article,command.force===true);
       if(errors.length)return reply({error:errors[0].message,errors},400);
@@ -50,7 +56,17 @@ export async function POST(request:Request){
     }catch{return reply({error:"The publication could not be prepared. Check persistent article storage."},503);}
   }
   if(!validWorkspaceCommand(value))return reply({error:"Check the article fields before saving."},400);
-  try{return reply(await writeArticleWorkspace(await copyArticleTeamLogos(await normalizeArticleUploads(value)),undefined,identity.actor));}catch(error){
+  try{
+    const saved=await writeArticleWorkspace(await copyArticleTeamLogos(await normalizeArticleUploads(value)),undefined,identity.actor);
+    const changedPath=value.action==="publish"?value.path:value.action==="delete"?current.published?.find(row=>row.article.id===value.id)?.path:undefined;
+    if(changedPath&&process.env.NODE_ENV==="production"&&request.headers.get("origin")===indexNowOrigin){
+      after(async()=>{
+        try{await submitIndexNow([changedPath]);}
+        catch(error){console.warn("IndexNow article notification failed",changedPath,error);}
+      });
+    }
+    return reply(saved);
+  }catch(error){
     if(error instanceof Error&&['FORBIDDEN','AUTHOR_FORBIDDEN'].includes(error.message))return reply({error:"This account cannot make that change."},403);
     if(error instanceof Error&&["ACCOUNT_ALREADY_LINKED","AUTHOR_ALREADY_LINKED"].includes(error.message))return reply({error:"This account or author is already linked. Edit the existing linked author instead."},409);
     if(error instanceof Error&&error.message==="ACCOUNT_NOT_CONFIRMED")return reply({error:"Choose an existing account with a verified email."},400);

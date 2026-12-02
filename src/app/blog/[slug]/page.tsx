@@ -1,5 +1,6 @@
 import {articleRoomRecords} from "@/lib/admin/article-room";
 import {publishedMetadata} from "@/lib/content/published-metadata";
+import {publicArticleRobots} from "@/lib/content/metadata";
 import {publicWorkspace} from "@/lib/content/published-workspace";
 import {PublishedArticlePage} from "@/components/content/published-article-page";
 export const dynamic="force-dynamic";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seoTitle = blogSeoTitles[slug] ?? clampSeoTitle(post.title);
   const seoDescription = clampSeoDescription(post.excerpt);
   const authorNames = (await readPublicAuthors([post.author])).names;
-  return { title:seoTitle, description:seoDescription, authors:[{name:authorNames[0]}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",locale:"en_IN",type:"article",title:seoTitle,description:seoDescription,publishedTime:post.published,authors:authorNames,images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}?v=2`,width:1200,height:630,alt:seoTitle}]}, twitter:{card:"summary_large_image",title:seoTitle,description:seoDescription,images:[`${siteUrl}/share/article/BLOG-${post.slug}?v=2`]} };
+  return { title:seoTitle, description:seoDescription, robots:publicArticleRobots, authors:[{name:authorNames[0]}], alternates:{canonical:`/blog/${post.slug}`}, openGraph:{url:`/blog/${post.slug}`,siteName:"INFIRALS",locale:"en_IN",type:"article",title:seoTitle,description:seoDescription,publishedTime:post.published,authors:authorNames,images:[{url:`${siteUrl}/share/article/BLOG-${post.slug}?v=2`,width:1200,height:630,alt:seoTitle}]}, twitter:{card:"summary_large_image",title:seoTitle,description:seoDescription,images:[`${siteUrl}/share/article/BLOG-${post.slug}?v=2`]} };
 }
 
 export default async function BlogArticlePage({params}: Props) {

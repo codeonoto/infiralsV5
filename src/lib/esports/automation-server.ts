@@ -3,7 +3,7 @@ import { cache } from "react";
 import type { AutomationStore } from "./automation-store.mjs";
 import type { PublishedCompetition } from "./competition";
 import type { GameId } from "./types";
-import { esportsGame, esportsHref } from "./section-navigation";
+import { esportsGame, esportsHref, isEsportsEventAlias } from "./section-navigation";
 import { pubgmWinnerPhotos } from "./event-photos";
 
 export async function withAutomationStore<T>(read: (store: AutomationStore) => T): Promise<T> {
@@ -23,14 +23,15 @@ export const publishedOngoingCompetitionPaths = cache(async (): Promise<string[]
   `).all() as { id: string; game: string }[]);
   return rows.flatMap(({ id, game }) => {
     const gameId = esportsGame(game);
-    return gameId ? [esportsHref(gameId, `events/${id}`)] : [];
+    return gameId && !isEsportsEventAlias(gameId, id) ? [esportsHref(gameId, `events/${id}`)] : [];
   });
 });
 
 // Opt in only after the persistent database and worker have been installed.
 export const publishedCompetitions = cache(async (): Promise<PublishedCompetition[]> => {
   if (process.env.ESPORTS_AUTOMATION_ENABLED !== "true") return [];
-  const records = await withAutomationStore(store => store.published(true)) as PublishedCompetition[];
+  const records = (await withAutomationStore(store => store.published(true)) as PublishedCompetition[])
+    .filter(record => !isEsportsEventAlias(record.game, record.id));
   if (!records.some(r => r.published.legacyId)) return records;
   const deleted = (await (await import("./studio-server")).publicStudioSnapshot(true)).deleted;
   return manualMedia(records.filter(r => !r.published.legacyId || !deleted.includes(r.published.legacyId)));
@@ -58,7 +59,7 @@ async function manualMedia(records:PublishedCompetition[]):Promise<PublishedComp
 export const competitionLiveState=cache(async(game:GameId)=>{
   if(process.env.ESPORTS_AUTOMATION_ENABLED!=='true')return {feeds:[] as PublishedCompetition[],managedIds:[] as string[],publication:''};
   const state=await withAutomationStore(store=>({feeds:store.publishedFeeds(game) as PublishedCompetition[],records:store.published(true).filter(r=>r.game===game),publication:store.publicationSignature(game)}));
-  const feeds=await manualMedia(state.feeds);
+  const feeds=await manualMedia(state.feeds.filter(record => !isEsportsEventAlias(game, record.id)));
   return {feeds,managedIds:state.records.map(r=>r.id),publication:state.publication};
 });
 export const competitionRecordWithMedia=cache(async(id:string,game:string)=>{

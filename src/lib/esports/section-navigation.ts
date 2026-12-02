@@ -4,6 +4,14 @@ import { eventSection } from "./event-sections";
 export type EsportsPageView = "empty" | "data";
 export type EsportsQuery = Record<string, string | string[] | undefined>;
 const gameSlugs: Record<GameId, string> = { bgmi:"bgmi", pubgm:"pubg-mobile", ffmax:"free-fire-max", codm:"call-of-duty-mobile", valorant:"valorant", cs2:"cs2", pubg:"pubg-pc" };
+export const esportsEventAliases = [
+  { game: "ffmax", source: "ffmax-free-fire-max-india-cup-2026-fall-cf60b63c", destination: "ffmic-2026-fall" },
+] as const;
+
+export function isEsportsEventAlias(game: GameId, id: string) {
+  return esportsEventAliases.some(alias => alias.game === game && alias.source === id);
+}
+
 export const queryValue = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
 export function esportsGame(value?: string): GameId | undefined {
   return (Object.keys(gameSlugs) as GameId[]).find(game => game === value || gameSlugs[game] === value);

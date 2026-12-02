@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { esportsEventAliases, esportsHref } from "./src/lib/esports/section-navigation";
 const config: NextConfig = {
   output: "standalone",
   // Separate local P4 compiler/cache; never share the running website's dev output.
@@ -30,6 +31,11 @@ const config: NextConfig = {
       { source: "/terms-of-service", destination: "/terms", permanent: true },
       { source: "/vision", destination: "/about#vision", permanent: true },
       { source: "/future-platforms", destination: "/about#future-platforms", permanent: true },
+      ...esportsEventAliases.map(({ game, source, destination }) => ({
+        source: esportsHref(game, `events/${source}`),
+        destination: esportsHref(game, `events/${destination}`),
+        permanent: true,
+      })),
     ];
   },
 };

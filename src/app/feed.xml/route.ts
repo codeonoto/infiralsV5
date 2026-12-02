@@ -1,5 +1,4 @@
 import {publicWorkspace, workspaceBlogs, workspaceCards} from "@/lib/content/published-workspace";
-import {blogPosts} from "@/content/blog";
 import {siteUrl} from "@/lib/metadata";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +10,7 @@ type Item = { title: string; path: string; summary: string; date: string; kind: 
 function latest(items: Item[]) {
   return [...items]
     .filter(item => item.title && item.path && Number.isFinite(Date.parse(item.date)))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-    .slice(0, 60);
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
 export async function GET() {
@@ -21,11 +19,10 @@ export async function GET() {
     ...workspaceCards(saved, "news").map(card => ({ title: card.title, path: card.path, summary: card.summary, date: card.publishedAt, kind: "News", topic: card.topicLabel ?? card.topic })),
     ...workspaceCards(saved, "guide").map(card => ({ title: card.title, path: card.path, summary: card.summary, date: card.publishedAt, kind: "Guide", topic: card.topicLabel ?? card.topic })),
     ...workspaceBlogs(saved).map(post => ({ title: post.title, path: `/blog/${post.slug}`, summary: post.excerpt, date: post.published, kind: "Blog", topic: post.topic })),
-    ...blogPosts.map(post => ({ title: post.title, path: `/blog/${post.slug}`, summary: post.excerpt, date: post.published, kind: "Blog", topic: post.topic })),
   ];
   const unique = new Map<string, Item>();
   for (const item of latest(items)) if (!unique.has(item.path)) unique.set(item.path, item);
-  const feedItems = [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const feedItems = [...unique.values()].slice(0, 60);
   const updated = feedItems[0]?.date ?? new Date().toISOString();
   const self = `${siteUrl}/feed.xml`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

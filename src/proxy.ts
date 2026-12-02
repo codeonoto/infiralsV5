@@ -27,6 +27,8 @@ const retiredV3Prefixes = [
   "/studio",
   "/realms/spirals-mc",
   "/sign-in",
+  "/sign-up/continue",
+  "/sign-up/sso-callback",
   "/player",
   "/dashboard",
   "/profile",
@@ -36,7 +38,8 @@ const retiredV3Prefixes = [
 
 function isRetiredV3Path(pathname: string) {
   const normalized = pathname.replace(/\/$/, "").toLowerCase();
-  return retiredV3Prefixes.some(prefix => normalized === prefix || normalized.startsWith(`${prefix}/`));
+  return /^\/creators\/[^/]+$/.test(normalized) ||
+    retiredV3Prefixes.some(prefix => normalized === prefix || normalized.startsWith(`${prefix}/`));
 }
 
 export async function proxy(request: NextRequest) {
@@ -129,6 +132,7 @@ export const config = {
     "/events", "/events/:path*", "/contact", "/contact/:path*", "/apply", "/apply/:path*",
     "/studio", "/studio/:path*", "/realms/spirals-mc", "/realms/spirals-mc/:path*",
     "/sign-in", "/sign-in/:path*", "/player/:path*", "/dashboard", "/dashboard/:path*",
+    "/sign-up/continue/:path*", "/sign-up/sso-callback/:path*", "/creators/:legacyId",
     "/profile", "/social", "/maintenance",
   ],
 };
