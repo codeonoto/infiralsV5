@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
+import { organizationId, pageMetadata } from "@/lib/metadata";
 
 
 import { CompanyMotion } from "@/components/company/company-motion";
@@ -20,7 +20,8 @@ const principles = [
   ["AMBITION NEEDS HONESTY.", "Say when a product is still planned. Share launch details only when they are confirmed."],
 ];
 export default function AboutPage() {
-  const schema = webPageSchema({ path: "/about", name: "About Us | INFIRALS", description: aboutDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }] });
+  const [page, breadcrumbs] = webPageSchema({ path: "/about", name: "About Us | INFIRALS", description: aboutDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }] });
+  const schema = [{ ...page, "@type": "AboutPage", mainEntity: { "@id": organizationId } }, breadcrumbs];
   return <main id="main" className={styles.page} data-company-page><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><CompanyMotion>
     <section className={styles.hero} data-nav-tone="dark" data-company-hero>
       <p className={styles.heroLead} data-company-reveal>BORN FROM A SHARED PASSION:</p>

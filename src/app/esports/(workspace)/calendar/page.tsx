@@ -4,7 +4,13 @@ import { pageMetadata } from "@/lib/metadata";
 import { esportsCalendarPageData } from "@/lib/esports/calendar-page-data";
 import { esportsGame, esportsHref, queryValue, type EsportsQuery } from "@/lib/esports/section-navigation";
 
-export const metadata = pageMetadata("Esports Match Calendar", "Upcoming match times and event dates across INFIRALS Esports.", "/esports/calendar");
+export async function generateMetadata() {
+  const { entries } = await esportsCalendarPageData();
+  return {
+    ...pageMetadata("Esports Match Calendar", "Find announced esports tournament dates and match start times, with links to each event on INFIRALS.", "/esports/calendar"),
+    robots: { index: entries.length > 0, follow: true },
+  };
+}
 export const dynamic = "force-dynamic";
 export default async function CalendarPage({ searchParams }: { searchParams: Promise<EsportsQuery> }) {
   const query = await searchParams;

@@ -17,7 +17,7 @@ const config: NextConfig = {
     ]}];
   },
   outputFileTracingExcludes: { "/*": ["./.local/**", "./output/**", "./.next-*/**"], "/api/admin/logs": ["**/.ssh/**"] },
-  outputFileTracingIncludes: { "/api/admin/logs": ["./scripts/hosting/oracle-admin-live-logs.py", "./scripts/hosting/oracle-admin-observer.py"], "/share/article/*": ["./public/assets/content/articles/*.webp", "./public/assets/landing/blog/*.webp", "./public/assets/fonts/share/*.ttf", "./public/assets/team/beast.webp", "./public/assets/team/sblock-author-hands.webp", "./public/brand/infirals-mark.svg"] },
+  outputFileTracingIncludes: { "/share/esports/*": ["./public/assets/fonts/share/ArchivoNarrow-Bold.ttf", "./public/assets/brand/infirals-icon.png"], "/api/admin/logs": ["./scripts/hosting/oracle-admin-live-logs.py", "./scripts/hosting/oracle-admin-observer.py"], "/share/article/*": ["./public/assets/content/articles/*.webp", "./public/assets/landing/blog/*.webp", "./public/assets/fonts/share/*.ttf", "./public/assets/team/beast.webp", "./public/assets/team/sblock-author-hands.webp", "./public/brand/infirals-mark.svg"] },
   // Only static artwork may enter the shared image cache. Profile media must
   // retain per-request viewer/attachment authorization, including after blocks.
   images: { localPatterns: ["/assets/**", "/brand/**", "/images/**", "/previews/**", "/_next/static/media/**"].map(pathname => ({ pathname, search: "" })) },

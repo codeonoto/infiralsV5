@@ -1,4 +1,9 @@
 export const discordUrl = "https://discord.gg/J2ZNqmz6Wa";
+export const officialProfiles = {
+  youtube: "https://www.youtube.com/@infirals",
+  instagram: "https://www.instagram.com/infirals/",
+  linkedin: "https://www.linkedin.com/company/infirals/",
+} as const;
 export const esportsInstagramUrl = "https://www.instagram.com/esports_infirals_/";
 export const primaryNavigation = [
   { label: "Realms", href: "/realms" },

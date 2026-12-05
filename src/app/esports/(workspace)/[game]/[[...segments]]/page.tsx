@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { EsportsWorkspace } from "@/components/esports/esports-workspace";
 import { esportsPageData } from "@/lib/esports/page-data";
-import { completedEventPage, completedEventRecord } from "@/lib/esports/completed-event-page";
+import { completedEventPage } from "@/lib/esports/completed-event-page";
 import { esportsGame, esportsHref, esportsRequestState, esportsRoute, normalizeEventTab, queryValue, type EsportsQuery } from "@/lib/esports/section-navigation";
 import { esportsGames, type EsportsView, type GameId } from "@/lib/esports/types";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,10 +11,11 @@ import { eventDetailSection } from "@/lib/esports/live-status";
 import { competitionRecordWithMedia as publishedCompetition, publishedCompetitions } from "@/lib/esports/automation-server";
 import { competitionEventHref, competitionListingRecords } from "@/lib/esports/competition-listing";
 import { projectCompetitionForTab } from "@/lib/esports/competition-tab-projection";
-import { clampSeoTitle, competitionDescription, completedEventDescription, esportsEventJsonLd, esportsSectionDescription, esportsSectionJsonLd, scheduledEventDescription } from "@/lib/esports/seo";
+import { competitionDescription, esportsEventJsonLd, esportsSectionDescription, esportsSectionJsonLd, scheduledEventDescription } from "@/lib/esports/seo";
+import { CompetitionArchiveSummary } from "@/components/esports/competition-archive-summary";
 import { CompetitionRecordView } from "@/components/esports/competition-record";
 import { publicStudioEvent, studioInitialTime } from "@/lib/esports/studio-server";
-import { projectStudioEvent, studioScheduled } from "@/lib/esports/studio-model";
+import { projectStudioEvent } from "@/lib/esports/studio-model";
 import { publishedNews, withEventNews } from "@/lib/esports/newsroom-server";
 import { projectArticleCoverage } from "@/lib/esports/article-coverage";
 import { stagedEvent, stagedEventHref } from "@/lib/esports/staged-event-server";
@@ -24,6 +25,7 @@ import { esportsViewerLocation } from "@/lib/esports/viewer-location";
 import { EsportsLineups } from "@/components/esports/esports-lineups";
 import { EsportsMatchCalendar } from "@/components/esports/esports-match-calendar";
 import { esportsCalendarPageData } from "@/lib/esports/calendar-page-data";
+import { esportsEventMetadata, publicEsportsEventShare, studioEvent } from "@/lib/esports/event-search";
 import { archivedSmashEventId, withArchivedSmashFinish } from "@/lib/esports/event-podium";
 
 type Props = { params: Promise<{ game: string; segments?: string[] }>; searchParams: Promise<EsportsQuery> };
@@ -61,64 +63,16 @@ async function sectionHasPublicContent(game: GameId, view: EsportsView): Promise
   }
 }
 
-async function studioEvent(id: string, game: NonNullable<ReturnType<typeof esportsGame>>) {
-  const record = await publicStudioEvent(id);
-  if (record.deleted) notFound();
-  const document = record.published?.published;
-  if (document?.event.game === game && record.published) {
-    const at = new Date(record.published.publishedAt).toISOString();
-    return { completed: document.status === "completed", event: projectStudioEvent(document, at),
-      scheduled: document.status === "completed" ? undefined : studioScheduled(document, at) };
-  }
-  const catalog = record.catalog?.game === game ? record.catalog : null;
-  return { completed: false, event: catalog ?? undefined, scheduled: catalog?.scheduled };
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const route=await params;
   const game=esportsGame(route.game);
   const section=esportsRoute(route.segments);
   if(!game || !section)return {robots:{index:false,follow:false}};
-  if(section.eventSlug) {
-    const staged = await stagedEvent(esportsHref(game, route.segments?.join("/")), false);
-    if (staged?.kind === "hidden") notFound();
-    if (staged?.kind === "redirect") return { robots: { index: false, follow: true } };
-    const competition = staged?.competition ?? await publishedCompetition(section.eventSlug, game);
-    if(competition?.published)return {
-      ...pageMetadata(
-        clampSeoTitle(competition.published.name),
-        competitionDescription(competition.published, game),
-        staged?.path ?? esportsHref(game,`events/${competition.id}`),
-      ),
-      robots:{index:!competition.published.supersededBy,follow:true},
-    };
-    const { completed, event, scheduled } = await studioEvent(section.eventSlug, game);
-    if(completed && event)return {
-      ...pageMetadata(
-        clampSeoTitle(event.name),
-        completedEventDescription(event, game),
-        esportsHref(game,`events/${event.id}`),
-      ),
-      robots:{index:true,follow:true},
-    };
-    if(section.ongoing&&scheduled?.status!=="Ongoing")notFound();
-    if(scheduled)return {
-      ...pageMetadata(
-        clampSeoTitle(scheduled.name),
-        scheduledEventDescription(scheduled, game),
-        esportsHref(game,eventDetailSection(scheduled)),
-      ),
-      robots:{index:true,follow:true},
-    };
-    const completedEvent=await completedEventRecord(section.eventSlug,game);
-    return {
-      ...pageMetadata(
-        clampSeoTitle(completedEvent.name),
-        completedEventDescription(completedEvent, game),
-        esportsHref(game,`events/${completedEvent.slug}`),
-      ),
-      robots:{index:true,follow:true},
-    };
+  if (section.eventSlug) {
+    const share = await publicEsportsEventShare(game, section.eventSlug, route.segments?.join("/"));
+    if (!share) notFound();
+    if (share === "redirect") return { robots: { index: false, follow: true } };
+    return esportsEventMetadata(share);
   }
   const label=esportsGames.find(item=>item.id===game)!.label;
   const title=sectionTitles[section.view];
@@ -126,9 +80,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const index = !preview && await sectionHasPublicContent(game, section.view);
   return {
     ...pageMetadata(
-      clampSeoTitle(`${label} ${title}`),
+      `${label} ${title}`,
       esportsSectionDescription(game, section.view),
       esportsHref(game,route.segments?.join("/")),
+      { url: "/assets/esports/game-identities/" + game + "-esports.webp", alt: label + " esports" },
     ),
     robots:{index,follow:!preview},
   };
@@ -154,7 +109,7 @@ export default async function GameEsportsPage({ params, searchParams }: Props) {
   if(`/esports/${route.game}${segments.length ? "/"+segments.join("/") : ""}` !== canonical || query.game !== undefined || query.canvas !== undefined)permanentRedirect(esportsHref(game,segments.join("/"),query));
   if(section.eventSlug){
     const requestedTab = normalizeEventTab(queryValue(query.tab));
-    const staged = await stagedEvent(canonical, requestedTab === "news");
+    const staged = await stagedEvent(canonical, requestedTab === "news" || requestedTab === "overview");
     if (staged?.kind === "hidden") notFound();
     if (staged?.kind === "redirect") permanentRedirect(stagedEventHref(staged.path, query));
     const competition = staged?.competition ?? await publishedCompetition(section.eventSlug, game);
@@ -164,7 +119,7 @@ export default async function GameEsportsPage({ params, searchParams }: Props) {
         ...(await publishedNews())
           .filter(post => post.game === game && (post.eventId === competition.id || post.eventId === competition.published.legacyId))
           .map(post => ({ ...post.entry, eventName: competition.published.name })),
-        ...(requestedTab === "news" ? await projectArticleCoverage(competition.published) : []),
+        ...(["overview", "news"].includes(requestedTab) ? await projectArticleCoverage(competition.published) : []),
       ];
       const [display, now] = await Promise.all([gameDisplaySettings(game), studioInitialTime()]);
       const sections = competitionSections(competition.published, Boolean(staged?.hasNews || news.length ||
@@ -196,7 +151,10 @@ export default async function GameEsportsPage({ params, searchParams }: Props) {
       });
       return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(jsonLd) }} /><CompetitionRecordView
         key={[initialMatchId,viewerLocation.stage,viewerLocation.day,viewerLocation.team].join(":")} event={projected} checkedAt={competition.checkedAt} activeTab={activeTab} initialMatchId={initialMatchId}
-        news={activeTab === "news" ? news : []} sharedLayout sections={sections} display={display} viewerLocation={viewerLocation} now={now}/></>;
+        news={activeTab === "news" ? news : []}
+        overviewContent={activeTab === "overview" ? <CompetitionArchiveSummary event={viewerEvent}
+          path={staged?.path ?? esportsHref(game, "events/" + competition.id)} sections={sections} news={news} /> : undefined}
+        sharedLayout sections={sections} display={display} viewerLocation={viewerLocation} now={now}/></>;
     }
     const {completed,event,scheduled}=await studioEvent(section.eventSlug,game);
     if(completed&&event&&section.ongoing)permanentRedirect(esportsHref(game,`events/${event.id}`,query));

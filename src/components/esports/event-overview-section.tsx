@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, type ReactNode } from "react";
 import { ArrowUpRightIcon, CaretDownIcon, ShieldCheckIcon } from "@phosphor-icons/react";
 import s from "./event-overview-section.module.css";

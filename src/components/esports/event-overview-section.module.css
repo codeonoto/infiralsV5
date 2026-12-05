@@ -32,3 +32,8 @@
 .sourceLinks a { display:flex; justify-content:space-between; align-items:center; gap:8px; height:100%; font-weight:700; overflow-wrap:anywhere; }
 .sourceLinks a svg { flex:none; color:var(--es-accent-ink); }
 .sources > p { margin:4px clamp(12px,1.65vw,24px); color:var(--es-muted); }
+
+.recordCopy { padding:12px clamp(12px,1.65vw,24px); }
+.recordCopy p { margin:0 0 8px; }
+.recordCopy p:last-child { margin-bottom:0; }
+.recordCopy a { color:var(--es-accent-ink); text-decoration:underline; text-underline-offset:3px; }

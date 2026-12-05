@@ -59,7 +59,7 @@ function PagedTable({ caption, columns, rows }: { caption: string; columns: stri
   return <><CompetitionTable caption={caption} columns={columns} rows={rows.slice(active * 40, active * 40 + 40)}/>{count > 1 && <div className={archive.pagination}><button type="button" aria-label="Previous rows" disabled={!active} onClick={() => setPage(active - 1)}><CaretLeftIcon size={16}/></button><span aria-live="polite">Page {active + 1} of {count}</span><button type="button" aria-label="Next rows" disabled={active + 1 === count} onClick={() => setPage(active + 1)}><CaretRightIcon size={16}/></button></div>}</>;
 }
 
-export function CompetitionRecordView({ event, checkedAt, now, preview = false, activeTab = 'overview', initialMatchId, news = [], sharedLayout = false, sections, display, viewerLocation }: { event: Competition; checkedAt: string; now?: number; preview?: boolean; activeTab?: string; initialMatchId?: string; news?: EventNewsEntry[]; sharedLayout?: boolean; sections?: EventSection[]; display?: GameDisplaySettings; viewerLocation?: EsportsViewerLocation }) {
+export function CompetitionRecordView({ event, checkedAt, now, preview = false, activeTab = 'overview', initialMatchId, news = [], sharedLayout = false, sections, display, viewerLocation, overviewContent }: { event: Competition; checkedAt: string; now?: number; preview?: boolean; activeTab?: string; initialMatchId?: string; news?: EventNewsEntry[]; sharedLayout?: boolean; sections?: EventSection[]; display?: GameDisplaySettings; viewerLocation?: EsportsViewerLocation; overviewContent?: ReactNode }) {
   const category = competitionListingCategory({ published: event, checkedAt });
   const pastEvent = sharedLayout && !preview && category === 'past';
   const matchdayTab = sharedLayout && !preview && activeTab === 'matches' && (pastEvent || category === 'ongoing');
@@ -282,6 +282,7 @@ export function CompetitionRecordView({ event, checkedAt, now, preview = false, 
           onInspect={inspect} onInspectMatch={inspectEntity && reportMatch} hideScores={spoilers === 'on'}/>}
         <CompetitionEventScoring stages={event.stages}/>
         {trailers && trailers.length > 0 && <EventTrailers event={{ name:event.name, trailers }}/>}
+        {!preview && overviewContent}
         <CompetitionSources event={event} checkedAt={checkedAt}/>
       </div>}
       {matchdayTab ? <CompetitionReplayFeed event={event} pathname={pathname} initialMatchId={initialMatchId} viewerLocation={viewerLocation}

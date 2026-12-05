@@ -40,6 +40,11 @@ export function esportsSectionDescription(game: GameId, view: EsportsView): stri
   }
 }
 
+export function competitionIndexable(event: Competition) {
+  return !event.supersededBy && (event.status !== "unverified" ||
+    Boolean(event.startsOn && event.sources?.some(source => source.url)));
+}
+
 export function competitionDescription(event: Competition, fallbackGame?: GameId): string {
   const label = gameLabelFor(event.game ?? fallbackGame);
   const phase = event.lifecycle?.phase ?? event.status;
@@ -49,19 +54,24 @@ export function competitionDescription(event: Competition, fallbackGame?: GameId
   const parts: string[] = [];
   const head = datePart ? `${event.name} (${label}, ${datePart})` : `${event.name} (${label})`;
   parts.push(event.organizer ? `${head}, organized by ${event.organizer}.` : `${head}.`);
+  const champion = event.status === "completed"
+    ? event.teams?.find(team => team.id === (event.smashChampionTeamId ?? event.podium?.find(place => place.rank === 1)?.teamId))
+    : undefined;
+  if (champion) parts.push(champion.name + " won the tournament.");
   const details: string[] = [];
-  if (event.prizePool) details.push(`Prize pool ${event.prizePool}`);
-  if (event.teams?.length > 0) details.push(`${event.teams.length} teams`);
-  if (event.stages?.length > 0) details.push(`${event.stages.length} stages`);
-  const scorecards = event.recordedScorecardCount ?? ((event.series?.length ?? 0) + (event.brMatches?.length ?? 0) + (event.matchStandings?.length ?? 0));
-  if (scorecards > 0) details.push(`${scorecards} recorded matches`);
-  if (details.length) parts.push(`${details.join(", ")}.`);
-  const tail = phase === "completed" || phase === "schedule-ended"
-    ? "Check final standings, results and sources on INFIRALS."
-    : phase === "ongoing"
-      ? "Follow live standings, match results and schedules on INFIRALS."
-      : "View tournament dates, teams and schedule updates on INFIRALS.";
-  parts.push(tail);
+  if (event.teams?.length > 0) details.push(event.teams.length + " teams");
+  if (event.prizePool && !/pending|to be confirmed|^tbd$|^—$/i.test(event.prizePool)) details.push("prize pool " + event.prizePool);
+  if (details.length) parts.push(details.join(" · "));
+  if (!champion) {
+    const scored = event.brMatches?.some(match => match.results.length > 0)
+      || event.series?.some(series => series.status === "completed")
+      || event.matchStandings?.some(board => board.rows.length > 0);
+    if (phase === "cancelled") parts.push("The tournament was cancelled.");
+    else if (event.standings?.some(board => board.rows.length > 0)) parts.push("See the published standings.");
+    else if (scored) parts.push("See the recorded match results.");
+    else if (event.fixtures?.length) parts.push("See the published match schedule.");
+    else if (event.overview) parts.push(event.overview.trim());
+  }
   return clampSeoDescription(parts.join(" "));
 }
 
@@ -76,7 +86,8 @@ export function completedEventDescription(event: CompletedEsportsEvent, fallback
   if (teams > 0) details.push(`${teams} teams`);
   if (event.checkpoint?.venue && event.checkpoint.venue !== "To be confirmed") details.push(event.checkpoint.venue);
   if (details.length) parts.push(`${details.join(", ")}.`);
-  parts.push("View standings, match scorecards, winners and qualification paths on INFIRALS.");
+  if (event.archive?.stages.some(stage => (stage.matchCount ?? 0) > 0)) parts.push("See the archived stages.");
+  if (event.checkpoint?.teams.length) parts.push("See the published standings.");
   return clampSeoDescription(parts.join(" "));
 }
 
@@ -89,7 +100,6 @@ export function scheduledEventDescription(event: ScheduledEsportsEvent, fallback
   if (event.prizePool) details.push(`Prize pool ${event.prizePool}`);
   if (event.venue && event.venue !== "To be confirmed") details.push(event.venue);
   if (details.length) parts.push(`${details.join(", ")}.`);
-  parts.push("Follow schedules, participating teams and results on INFIRALS.");
   return clampSeoDescription(parts.join(" "));
 }
 
@@ -107,6 +117,9 @@ export function esportsEventJsonLd(input: {
 }) {
   const label = gameLabelFor(input.game);
   const url = absoluteSiteUrl(input.path);
+  const venue = input.venue?.trim();
+  const hasPlace = venue && !/^(?:tbd|to be confirmed|unknown|n\/a|—)$/i.test(venue);
+  const online = venue && /^(?:online|remote|virtual)(?: only)?$/i.test(venue);
   const sportEvent = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
@@ -116,13 +129,13 @@ export function esportsEventJsonLd(input: {
     description: input.description,
     sport: `${label} Esports`,
     inLanguage: "en-IN",
-    eventStatus: input.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
+    ...(input.status === "cancelled" ? { eventStatus: "https://schema.org/EventCancelled" } :
+      ["upcoming", "ongoing"].includes(input.status) ? { eventStatus: "https://schema.org/EventScheduled" } : {}),
     ...(input.startsOn ? { startDate: input.startsOn } : {}),
     ...(input.endsOn ? { endDate: input.endsOn } : {}),
     ...(input.organizer ? { organizer: { "@type": "Organization", name: input.organizer } } : {}),
-    location: input.venue && input.venue !== "To be confirmed"
-      ? { "@type": "Place", name: input.venue }
-      : { "@type": "VirtualLocation", url },
+    ...(online ? { eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode" } :
+      hasPlace ? { location: { "@type": "Place", name: venue } } : {}),
     image: [absoluteSiteUrl(input.image || shareImage)],
     isPartOf: { "@id": `${siteUrl}/#website` },
   };

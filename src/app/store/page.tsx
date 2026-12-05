@@ -5,7 +5,9 @@ import { serializeSchema, webPageSchema } from "@/lib/seo";
 import "./store.css";
 
 const storeDescription = "The INFIRALS merchandise store is coming soon. Follow the community for product announcements and launch updates.";
-export const metadata: Metadata = pageMetadata("Store", storeDescription, "/store");
+export const metadata: Metadata = pageMetadata("Store", storeDescription, "/store", {
+  url: "/assets/store/saluting-teddy-logo-flipped.webp", alt: "INFIRALS teddy wearing the brand logo",
+});
 
 export default function StorePage() {
   const schema = webPageSchema({ path: "/store", name: "Store | INFIRALS", description: storeDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "Store", href: "/store" }] });

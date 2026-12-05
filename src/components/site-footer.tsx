@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { DiscordLogoIcon, YoutubeLogoIcon, LinkedinLogoIcon, InstagramLogoIcon } from "@/components/brand-icons";
-import { discordUrl, primaryNavigation } from "@/content/site";
+import { discordUrl, officialProfiles, primaryNavigation } from "@/content/site";
 import type { ContentNavigation } from "@/lib/content/types";
 import type { FooterArticleSection } from "@/lib/content/footer-articles";
 import { footerTitleLabel } from "@/lib/content/footer-title";
@@ -14,9 +14,9 @@ import { isAdminWorkspacePath, isPublicEsportsWorkspacePath } from "@/lib/esport
 import s from "./site-footer.module.css";
 
 const socials = [
-  { label: "YouTube", href: "https://www.youtube.com/@infirals", Icon: YoutubeLogoIcon },
-  { label: "Instagram", href: "https://www.instagram.com/infirals/", Icon: InstagramLogoIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/infirals/", Icon: LinkedinLogoIcon },
+  { label: "YouTube", href: officialProfiles.youtube, Icon: YoutubeLogoIcon },
+  { label: "Instagram", href: officialProfiles.instagram, Icon: InstagramLogoIcon },
+  { label: "LinkedIn", href: officialProfiles.linkedin, Icon: LinkedinLogoIcon },
   { label: "Discord", href: discordUrl, Icon: DiscordLogoIcon },
 ];
 export function SiteFooter({ profilePreview = false, contentNavigation = { guides: false, news: false }, latest = [] }: {

@@ -14,9 +14,11 @@ import company from "@/components/company/company.module.css";
 import styles from "../esports.module.css";
 import { esportsDisplay } from "../fonts";
 
-export const metadata: Metadata = pageMetadata("About INFIRALS Esports", "Our plans for competitive gaming teams, target games and community rules. No active rosters are announced.", "/esports/about");
+export const metadata: Metadata = pageMetadata("About INFIRALS Esports", "How INFIRALS covers tournaments, where to find published match records and what we plan for our own competitive teams.", "/esports/about", {
+  url: "/assets/landing/blog/esports-victory.webp", alt: "Illustration of an esports team celebrating on stage",
+});
 
-const chapters = [["team-search", "The next team"], ["arenas", "The games"], ["team-rules", "Our rules"]];
+const chapters = [["tournament-coverage", "Tournament coverage"], ["team-search", "The next team"], ["arenas", "The games"], ["team-rules", "Our rules"]];
 const arenas = [
   { platform: "FOR PC GAMERS", games: [
     ["Minecraft", "minecraft.svg"], ["Valorant", "valorant.webp"], ["Counter-Strike 2", "counter-strike.webp"],
@@ -45,12 +47,20 @@ export default function EsportsPage() {
       <div className={company.chapterGrid}>
         <AboutNavigation sections={chapters} label="Esports chapters" />
         <div className={company.chapterCopy}>
+          <section id="tournament-coverage" className={company.storySection} aria-labelledby="tournament-coverage-title">
+            <h2 id="tournament-coverage-title">HOW WE COVER TOURNAMENTS.</h2>
+            <div className={company.prose}>
+              <p>Use the <Link href="/esports/calendar">match calendar</Link> to find announced fixtures. Each event keeps its schedule, match results and team information together, so you can return to the same link as the tournament progresses.</p>
+              <p>The <Link href="/esports/bgmi/events/bmic-2026">BGMI International Cup 2026</Link> record includes match scorecards and standings. The <Link href="/esports/pubg-mobile/events/pmgc-2026">PUBG Mobile Global Championship 2026</Link> record also links available broadcasts and replays.</p>
+              <p>Open Sources &amp; event record on an event page to see where the data came from. When results are still pending, the event can show the published schedule and teams while its scorecards are being confirmed.</p>
+            </div>
+          </section>
           <section id="team-search" className={company.storySection} aria-labelledby="team-search-title">
             <p className={company.label}>LOOKING FOR OUR NEXT TEAM</p>
             <h2 id="team-search-title" data-company-reveal>YOUR GAME.<br />OUR NEXT TEAM.</h2>
             <div className={company.prose} data-company-reveal>
               <p>If you play on PC or mobile and want to represent INFIRALS, we would like to hear from you. We are still planning our competitive teams.</p>
-              <p>Teams are still in planning. Tell our <KeywordText>community</KeywordText> what you play and the kind of team you want to join.</p>
+              <p>Tell our <KeywordText>community</KeywordText> what you play and the kind of team you want to join.</p>
               <Link href={discord} className={styles.communityLink}><span>I want to play</span><Icon name="arrow" size={24} /></Link>
             </div>
           </section>

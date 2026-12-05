@@ -49,13 +49,14 @@ const snapshot = {
   deleted: ['deleted'],
 };
 const competitions = [
-  { id: 'published', game: 'bgmi', checkedAt: '2026-11-20T00:00:00Z', published: { game: 'bgmi', name: 'Published Cup', organizer: 'INFIRALS', status: 'completed', teams: [], stages: [], series: [], brMatches: [] } },
+  { id: 'published', game: 'bgmi', publishedAt: '2026-11-20T05:30:00Z', checkedAt: '2026-11-20T00:00:00Z', published: { game: 'bgmi', name: 'Published Cup', organizer: 'INFIRALS', status: 'completed', teams: [], stages: [], series: [], brMatches: [] } },
   { id: 'replaced', game: 'bgmi', checkedAt: '2026-11-20T00:00:00Z', published: { game: 'bgmi', name: 'Replaced Cup', status: 'completed', supersededBy: 'published', teams: [], stages: [], series: [], brMatches: [] } },
 ];
 const mocks = {
   'next/navigation': { notFound(){ throw Error('NEXT_404'); }, permanentRedirect(){ throw Error('NEXT_REDIRECT'); } },
   '@/components/esports/esports-workspace': {},
   '@/components/esports/competition-record': {},
+  '@/components/esports/competition-archive-summary': {},
   '@/lib/esports/page-data': {
     esportsPageData: async ({ game }) => ({
       preview: true,
@@ -97,12 +98,12 @@ const mocks = {
     projectStudioEvent:document => document.event,
     studioScheduled:document => ({ ...document.event, status:document.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }),
   },
-  '@/lib/metadata': { siteUrl:'https://infirals.in', shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical) => ({ title,description,alternates:{canonical} }) },
+  '@/lib/metadata': { siteUrl:'https://infirals.in', shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical,image) => ({ title,description,alternates:{canonical},openGraph:{images:[image]} }) },
   '@/lib/content/published-workspace': { publicWorkspace:async () => ({ published:[] }) },
   '@/lib/content/published-metadata': {},
   '@/components/esports/esports-lineups': { EsportsLineups:() => null },
   '@/components/esports/esports-match-calendar': { EsportsMatchCalendar:() => null },
-  '@/lib/esports/calendar-page-data': { esportsCalendarPageData:async game => ({ entries:game === 'bgmi' ? [{}] : [] }) },
+  '@/lib/esports/calendar-page-data': { esportsCalendarPageData:async game => ({ entries:!game || game === 'bgmi' ? [{game:'bgmi'}] : [] }) },
   '@/content/blog': { blogPosts:[] },
   '@/content/careers': { careerRoles:[] },
   '@/content/search': { searchPages:[] },
@@ -122,6 +123,8 @@ test('public game and published event metadata permit indexing; empty shells and
   const publishedMeta = await metadata(['events', 'published']);
   assert.match(publishedMeta.description, /Published Cup/);
   assert.match(publishedMeta.description, /INFIRALS/);
+  assert.match(publishedMeta.openGraph.images[0].url, /^\/share\/esports\/bgmi\/published\?v=/);
+  assert.match((await metadata(['events','archive'])).openGraph.images[0].url, /^\/share\/esports\/bgmi\/archive$/);
   assert.equal((await metadata(['lineups'], 'bgmi')).robots.index, false);
   assert.equal((await metadata(['lineups'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['news'], 'pubg-mobile')).robots.index, false);
@@ -139,10 +142,10 @@ test('public game and published event metadata permit indexing; empty shells and
 test('sitemap includes populated public sections and published event routes, excluding empty shells and deleted records', async () => {
   const sitemap = await loadModule('@/app/sitemap', mocks).default();
   const urls = new Set(sitemap.map(item => item.url));
-  for (const path of ['/esports/bgmi','/esports/bgmi/events','/esports/bgmi/ongoing','/esports/bgmi/rankings','/esports/bgmi/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
+  for (const path of ['/esports/calendar','/esports/bgmi/calendar','/esports/bgmi','/esports/bgmi/events','/esports/bgmi/ongoing','/esports/bgmi/rankings','/esports/bgmi/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
     assert.ok(urls.has(`https://infirals.in${path}`), path);
   }
-  for (const path of ['/esports/bgmi/lineups','/esports/valorant/lineups','/esports/pubg-mobile/news','/esports/valorant/rankings','/esports/valorant/ongoing','/esports/bgmi/events/deleted','/esports/bgmi/events/replaced','/esports/bgmi/events/preview','/esports/bgmi/ongoing/published']) {
+  for (const path of ['/esports/valorant/calendar','/esports/bgmi/lineups','/esports/valorant/lineups','/esports/pubg-mobile/news','/esports/valorant/rankings','/esports/valorant/ongoing','/esports/bgmi/events/deleted','/esports/bgmi/events/replaced','/esports/bgmi/events/preview','/esports/bgmi/ongoing/published']) {
     assert.ok(!urls.has(`https://infirals.in${path}`), path);
   }
   assert.equal(urls.size, sitemap.length);
@@ -172,4 +175,26 @@ test('sitemap keeps public pages available when the shared registry cannot verif
   assert.ok(urls.has('https://infirals.in/about'));
   assert.ok(!urls.has('https://infirals.in/esports/bgmi/events/archive'));
   assert.ok(!urls.has('https://infirals.in/esports/bgmi/ongoing/live'));
+});
+
+test('the sitemap discovers shared publications when the legacy listing fails', async () => {
+  const record = { ...competitions[0], canonicalPath: '/esports/bgmi/events/shared-cup' };
+  const { default: sitemap } = loadModule('@/app/sitemap', {
+    ...mocks,
+    '@/lib/esports/automation-server': { publishedCompetitions:async () => [] },
+    '@/lib/esports/staged-event-server': {
+      localPilotPublications:async () => ({ids:new Set(['published']),records:[record]}),
+    },
+  });
+  const pages = await sitemap();
+  assert.equal(pages.find(entry => entry.url.endsWith('/shared-cup'))?.lastModified, record.publishedAt);
+  assert.ok(!pages.some(entry => entry.url.endsWith('/events/published')));
+});
+
+test('a dated tournament with sources stays eligible while its result is unverified', () => {
+  const { competitionIndexable } = loadModule('@/lib/esports/seo', mocks);
+  const archive = { status: 'unverified', startsOn: '2026-02-20', sources: [{ url: 'https://example.com/tournament' }] };
+  assert.equal(competitionIndexable(archive), true);
+  assert.equal(competitionIndexable({ ...archive, sources: [] }), false);
+  assert.equal(competitionIndexable({ ...archive, supersededBy: 'replacement' }), false);
 });

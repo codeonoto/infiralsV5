@@ -5,7 +5,7 @@ import {esportsRouteData} from "./page-projection";
 import type { GameId,EsportsView, PreviewData } from "./types";
 import { archivedSmashEventId, withArchivedSmashFinish } from "./event-podium";
 import { combineStudioFeeds } from "./studio-live-feed";
-import { localPilotPublications } from "./staged-event-server";
+import { localPilotPublications, localPilotRepository } from "./staged-event-server";
 
 const loadEsportsPageData=cache(async (designPreview:boolean,game?:GameId,includePodium=false):Promise<{preview:boolean;data:PreviewData}>=>{
   if (designPreview && (process.env.NODE_ENV === "development"||process.env.ESPORTS_STUDIO_ENABLED==="true")) {
@@ -44,7 +44,7 @@ const loadEsportsPageData=cache(async (designPreview:boolean,game?:GameId,includ
 
 export async function esportsPageData({designPreview=false,game,view="live"}:{designPreview?:boolean;game?:GameId;view?:EsportsView}={}) {
   const result=await loadEsportsPageData(designPreview,game,Boolean(game && (view === "past" || view === "live")));
-  if(game&&['live','ongoing','event'].includes(view)&&process.env.ESPORTS_AUTOMATION_ENABLED==='true'){
+  if(game&&['live','ongoing','event'].includes(view)&&(process.env.ESPORTS_AUTOMATION_ENABLED==='true'||localPilotRepository())){
     const automation=await(await import('./automation-server')).competitionLiveState(game);
     const initial=result.data.liveFeeds?.[game]??{state:'connected' as const,checkedAt:new Date().toISOString(),message:'Published event data.'};
     return {...result,data:esportsRouteData({...result.data,liveFeeds:{...result.data.liveFeeds,[game]:{...initial,competitionFeeds:automation.feeds,publication:(initial.publication??'')+'|automation:'+automation.publication}}},game,view)};
