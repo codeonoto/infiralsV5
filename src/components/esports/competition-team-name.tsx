@@ -13,7 +13,7 @@ export function CompetitionTeamName({ event,id,onInspect }: {
   const logo = id ? event.media?.teamLogos?.[id] : undefined;
   const content = <>
     <TeamNationalityFlag countryCode={team?.countryCode} visible={competitionShowsTeamFlags(event)}/>
-    <span className={s.logo} data-team-logo>{logo ? <EventLogo src={logo} width={36} height={36}/>
+    <span className={s.logo} data-team-logo style={logo && team?.logoBackground ? { background: team.logoBackground } : undefined}>{logo ? <EventLogo src={logo} width={36} height={36}/>
       : <UsersThreeIcon size={20} aria-hidden="true"/>}</span>
     <span>{team?.name ?? "TBD"}</span>
   </>;

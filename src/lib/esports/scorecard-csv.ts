@@ -1,6 +1,7 @@
 export const scorecardCsvColumns = ["matchId", "teamId", "place", "eliminations", "points"];
+export const csvCell = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 
-export function parseCsvRows(text: string) {
+export function parseCsvRows(text: string, delimiter = ",") {
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = "";
@@ -12,7 +13,7 @@ export function parseCsvRows(text: string) {
         cell += '"';
         index++;
       } else quoted = !quoted;
-    } else if (char === "," && !quoted) {
+    } else if (char === delimiter && !quoted) {
       row.push(cell);
       cell = "";
     } else if ((char === "\n" || char === "\r") && !quoted) {

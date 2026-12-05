@@ -237,7 +237,25 @@ function validateDocument(d, historicalSources) {
   for (const b of d.standings) if (!stages.has(b.stageId) || b.throughMatch !== null && !integer(b.throughMatch, 1) || !sources.has(b.sourceUrl) || !Array.isArray(b.rows) || new Set(b.rows.map(r => r.teamId)).size !== b.rows.length || new Set(b.rows.map(r => r.rank)).size !== b.rows.length || b.rows.some(r => !teams.has(r.teamId) || !integer(r.rank, 1) || r.played !== null && !integer(r.played, 0, b.throughMatch ?? 1000000) || !integer(r.points) || r.wins !== null && !integer(r.wins, 0, r.played ?? 1000000) || r.eliminations !== null && !integer(r.eliminations))) errors.push('Check the cumulative standings and checkpoint.');
   const metrics = d.format === 'battle-royale' ? ['kills', 'eliminations', 'damage', 'knocks', 'assists', 'survivalSeconds', 'averageSurvivalSeconds', 'matches', 'mostEliminations', 'zeroEliminationMatches', 'fivePlusEliminationMatches'] : ['kills', 'deaths', 'assists', 'damage', 'headshots', 'adr', 'acs', 'rating', 'matches', 'plants', 'defuses'];
   const statMatchStages = new Map([...(d.matchStandings ?? []), ...d.brMatches, ...d.series].map(match => [match.id, match.stageId]));
-  for (const stat of d.statistics ?? []) { const team = d.teams.find(t => t.id === stat.teamId); if (!text(stat.id, 100) || !team?.roster.some(p => p.id === stat.playerId) || !stages.has(stat.stageId) || !sources.has(stat.sourceUrl) || stat.matchId !== null && statMatchStages.get(stat.matchId) !== stat.stageId || !stat.metrics || Object.entries(stat.metrics).some(([k, v]) => !metrics.includes(k) || v !== null && (typeof v !== 'number' || !Number.isFinite(v) || v < 0))) errors.push('Check player statistics and their source scope.'); }
+  const editablePlayerMetrics = ['eliminations', 'damage', 'knocks', 'assists', 'survivalSeconds'];
+  const scorecards = new Map(d.brMatches.map(match => [match.id, match]));
+  for (const stat of d.statistics ?? []) {
+    const player = d.teams.find(t => t.id === stat.teamId)?.roster.find(p => p.id === stat.playerId);
+    if (!text(stat.id, 100) || !player || !stages.has(stat.stageId) || !sources.has(stat.sourceUrl) ||
+      stat.matchId !== null && statMatchStages.get(stat.matchId) !== stat.stageId || !stat.metrics ||
+      Object.entries(stat.metrics).some(([k, v]) => !metrics.includes(k) || v !== null && (typeof v !== 'number' || !Number.isFinite(v) || v < 0))) {
+      errors.push('Check player statistics and their source scope.');
+      continue;
+    }
+    if (stat.editedMetrics !== undefined && (d.format !== 'battle-royale' || player.isStaff ||
+      !scorecards.get(stat.matchId)?.results.some(result => result.teamId === stat.teamId) ||
+      !Array.isArray(stat.editedMetrics) || stat.editedMetrics.length === 0 ||
+      new Set(stat.editedMetrics).size !== stat.editedMetrics.length ||
+      stat.editedMetrics.some(key => !editablePlayerMetrics.includes(key) ||
+        stat.metrics[key] !== null && !Number.isSafeInteger(stat.metrics[key])) || stat.metrics.matches !== 1)) {
+      errors.push('Check the edited player stats against this match roster.');
+    }
+  }
   for (const stat of d.teamStatistics ?? []) if (!text(stat.id, 100) || !teams.has(stat.teamId) || !stages.has(stat.stageId) || !sources.has(stat.sourceUrl) || !stat.metrics || Object.entries(stat.metrics).some(([k, v]) => !metrics.includes(k) || v !== null && (typeof v !== 'number' || !Number.isFinite(v) || v < 0))) errors.push('Check team statistics and their source scope.');
   for (const board of d.matchStandings ?? []) if (!text(board.id, 100) || !stages.has(board.stageId) || !sources.has(board.sourceUrl) || !text(board.map) || !Array.isArray(board.rows) || !board.rows.length || new Set(board.rows.map(r => r.teamId)).size !== board.rows.length || new Set(board.rows.map(r => r.scoreboardRank)).size !== board.rows.length || board.rows.some(r => !teams.has(r.teamId) || !integer(r.scoreboardRank, 1) || !integer(r.placementPoints) || !integer(r.eliminations) || !integer(r.points) || r.placementPoints + r.eliminations !== r.points)) errors.push('Check per-match scoreboard rows; scoreboard rank is not finishing placement.');
   if (d.matchStandings?.some(board => board.winnerTeamId !== undefined && !board.rows?.some(row => row.teamId === board.winnerTeamId))) errors.push('The confirmed match winner must be on the points table.');

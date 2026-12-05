@@ -8,6 +8,8 @@ import { competitionAwardRecipient, competitionRoster, namedAwardPlayer } from "
 import { competitionDayBoards, competitionStageBoards, scorecardStandings } from "../src/lib/esports/competition-standings.ts";
 import { prepareCompetitionResultsImport } from "../src/lib/esports/competition-results-import.ts";
 import { competitionCombinedStageStatistics, competitionPlayerStageTotals, competitionPlayerStatistics } from "../src/lib/esports/competition-overview.ts";
+import { applyScorecardPlayerEdits, scorecardPlayerKey, scorecardPlayerRows } from "../src/lib/esports/competition-player-scorecard.ts";
+import { playerScorecardTemplate, readPlayerScorecardCsv } from "../src/lib/esports/player-scorecard-csv.ts";
 import { competitionPublishIssues } from "../src/lib/esports/competition-publication.mjs";
 import { competitionLifecycle, setCompetitionStatus } from "../src/lib/esports/automation-lifecycle.mjs";
 import { projectCompetitionForTab } from "../src/lib/esports/competition-tab-projection.ts";
@@ -22,6 +24,59 @@ import { esportsLiveViewHref, esportsViewerLocation } from "../src/lib/esports/v
 import { competitionSwissRecord } from "../src/lib/esports/competition-swiss.ts";
 import { competitionStagePaths, progressionPaths } from "../src/lib/esports/competition-progression.ts";
 import { competitionPublicDocument } from "../src/lib/esports/competition-public-document.ts";
+
+test("player CSV accepts partial match rows, keeps zero, and rejects staff and duplicate IDs", () => {
+  const teams = [{ id: "alpha", name: "Team, Alpha", roster: [
+    { id: "ace", name: "=Ace" }, { id: "reserve", name: "Reserve" }, { id: "coach", name: "Coach", isStaff: true },
+  ] }];
+  const matchId = "match-one";
+  const [header, blankRow] = playerScorecardTemplate(matchId, teams).split("\r\n");
+  assert.match(blankRow, /"Team, Alpha","'=Ace"/);
+  assert.doesNotMatch(playerScorecardTemplate(matchId, teams), /coach/i);
+  assert.throws(() => readPlayerScorecardCsv([header, blankRow].join("\n"), matchId, teams), /at least one player stat/);
+  const row = ["match-one", "alpha", "ace", "Alpha", "Ace", "0", "", "2", "", "620"];
+  const spreadsheetHeader = header.replaceAll('"', "").replaceAll(",", "\t");
+  const pasted = spreadsheetHeader + "\n" + row.join("\t");
+  const edits = readPlayerScorecardCsv(pasted, matchId, teams);
+  assert.deepEqual(edits.get(scorecardPlayerKey("alpha", "ace")).metrics, { eliminations:"0", knocks:"2", survivalSeconds:"620" });
+  assert.throws(() => readPlayerScorecardCsv(pasted + "\n" + row.join("\t"), matchId, teams), /each team and player pair once/);
+  assert.throws(() => readPlayerScorecardCsv(pasted, "match-two", teams), /this match/);
+  assert.throws(() => readPlayerScorecardCsv(pasted.replace("\tace\t", "\tcoach\t"), matchId, teams), /rostered player/);
+  assert.throws(() => readPlayerScorecardCsv(pasted.replace("\t620", "\t-1"), matchId, teams), /whole numbers/);
+});
+
+test("scorecard edits preserve other matches, keep zero, and update complete stage totals", () => {
+  const sourceUrl = "https://pubgesports.com/en/news/1234";
+  const match = { id: "match-one", stageId: "final", sourceUrl, results: [{ teamId: "alpha" }] };
+  const player = { teamId: "alpha", playerId: "ace", stageId: "final", sourceUrl };
+  const first = { ...player, id: "recorded-one", matchId: match.id, metrics: { kills: 3, damage: 200, assists: 2 } };
+  const second = { ...player, id: "recorded-two", matchId: "match-two", metrics: { eliminations: 2, damage: 100, assists: 1 } };
+  const totals = { ...player, id: "official-stage", matchId: null, metrics: { eliminations: 5, damage: 300, matches: 2, assists: 3 } };
+  const event = { format: "battle-royale", teams: [{ id: "alpha", roster: [
+    { id: "ace" }, { id: "reserve" }, { id: "coach", isStaff: true },
+  ] }], statistics: [first, second, totals] };
+  const key = scorecardPlayerKey("alpha", "ace");
+  const edits = new Map([[key, { teamId: "alpha", playerId: "ace", metrics: { eliminations: "0", damage: "", survivalSeconds: "620" } }],
+    [scorecardPlayerKey("alpha", "reserve"), { teamId: "alpha", playerId: "reserve", metrics: { damage: "" } }]]);
+  const statistics = applyScorecardPlayerEdits(event, match, edits);
+  assert.equal(statistics.length, 3);
+  assert.equal(statistics[1], second);
+  assert.equal(statistics[2], totals);
+  const updated = { ...event, statistics };
+  assert.deepEqual(scorecardPlayerRows(updated, match).get(key).metrics,
+    { eliminations: 0, damage: null, assists: 2, survivalSeconds: 620, matches: 1 });
+  assert.equal(scorecardPlayerRows(updated, match).get(key).id, "recorded-one");
+  assert.equal(applyScorecardPlayerEdits(updated, match, edits), statistics);
+  const [stage] = competitionPlayerStageTotals(updated);
+  assert.deepEqual([stage.metrics.eliminations, stage.metrics.damage, stage.metrics.mostEliminations, stage.metrics.zeroEliminationMatches,
+    stage.metrics.fivePlusEliminationMatches], [2, null, 2, 1, 0]);
+  const partial = { ...updated, statistics: statistics.filter(row => row.id !== second.id) };
+  assert.equal(competitionPlayerStageTotals(partial)[0].metrics.eliminations, 5);
+  assert.throws(() => applyScorecardPlayerEdits(event, match, new Map([[key, { ...edits.get(key), metrics: { damage: "-1" } }]])),
+    /whole numbers/);
+  assert.throws(() => applyScorecardPlayerEdits(event, match,
+    new Map([[scorecardPlayerKey("alpha", "coach"), { teamId: "alpha", playerId: "coach", metrics: { damage: "9" } }]])), /rostered player/);
+});
 
 test("past events expose their published stages in Road to Final while respecting hidden tabs", () => {
   const event = { ...emptyCompetition("bgmi", "past-stage-test"), status:"completed", stages:[

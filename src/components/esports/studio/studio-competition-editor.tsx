@@ -40,11 +40,10 @@ const time = (value: string | null) => value ? new Intl.DateTimeFormat("en-IN", 
 const endpoint = "/api/admin/esports/imported-events";
 type DeferredStatistics = Pick<Competition, "statistics" | "teamStatistics">;
 
-function changedSections(before: Competition, draft: Competition, deferStatistics: boolean) {
+function changedSections(before: Competition, draft: Competition) {
   return studioEventSections.filter(section => {
     const fields = studioChangeFields[section.id as keyof typeof studioChangeFields];
-    return fields && !(deferStatistics && section.id === "statistics") && fields.some(key =>
-      before[key] !== draft[key] && JSON.stringify(before[key]) !== JSON.stringify(draft[key]));
+    return fields && fields.some(key => before[key] !== draft[key] && JSON.stringify(before[key]) !== JSON.stringify(draft[key]));
   });
 }
 function hasIncompleteNumbers(document: Competition) {
@@ -82,6 +81,7 @@ export function StudioCompetitionEditor({ event, onBack, onDirty, onUpdated, rea
   const [articleAttempt, setArticleAttempt] = useState(0);
   const [statisticsRead, setStatisticsRead] = useState<{ revision: number; data?: DeferredStatistics; error?: string } | null>(null);
   const [statisticsRetry, setStatisticsRetry] = useState(0);
+  const [loadScorecardStats, setLoadScorecardStats] = useState(false);
   const [selectedPane, setPane] = useState<StudioEventSection | null>(null);
   const pane = selectedPane ?? (editing?.shared ? "matches" : "event");
   const [liveClock, setLiveClock] = useState(now);
@@ -144,7 +144,8 @@ export function StudioCompetitionEditor({ event, onBack, onDirty, onUpdated, rea
     return () => controller.abort();
   }, [pane, articles, articleAttempt]);
   const deferredRevision = editing?.statisticsDeferred ? editing.revision : null;
-  const needStatistics = pane === "statistics" || showPreview || !!compare || pane === "event" && sourceReferences;
+  const needStatistics = pane === "statistics" || showPreview || !!compare ||
+    pane === "event" && sourceReferences || pane === "matches" && loadScorecardStats;
   const statisticsCached = statisticsRead?.revision === deferredRevision && !!statisticsRead.data;
   useEffect(() => {
     if (!needStatistics || deferredRevision === null || statisticsCached) return;
@@ -176,6 +177,7 @@ export function StudioCompetitionEditor({ event, onBack, onDirty, onUpdated, rea
   function applyDraft(next: Competition) { setDocument(next); setDirty(true); setError(""); }
   function open(record: ImportedEventRecord) {
     recovery.clear();
+    setLoadScorecardStats(false);
     setEditing(record); setDocument(record.draft); setDirty(false); setError("");
   }
   async function action(body: object, success: string) {
@@ -282,7 +284,9 @@ export function StudioCompetitionEditor({ event, onBack, onDirty, onUpdated, rea
     if (!draft.broadcasts?.some(row => row.kind !== "trailer")) coverageChecks.push({section:"broadcasts",message:"No streams or replays have been added."});
     if (!draft.articleLinks?.length) coverageChecks.push({section:"coverage",message:"No Article Room coverage is linked."});
   }
-  const changed = useMemo(() => dirty && editing && draft ? changedSections(editing.draft, draft, Boolean(editing.statisticsDeferred)) : [], [dirty, editing, draft]);
+  const changed = useMemo(() => dirty && editing && draft ? changedSections(
+    { ...deferredData, ...editing.draft }, { ...deferredData, ...draft },
+  ) : [], [dirty, editing, draft, deferredData]);
   const sectionIds = studioEventSections.filter(item => (editing?.shared || item.id === "event" || item.id === "broadcasts" || item.id === "history" || item.id === "access")
     && (item.id !== "points" || draft?.format === "battle-royale")
     && (item.id !== "access" || owner)).map(item => item.id);
@@ -363,8 +367,14 @@ export function StudioCompetitionEditor({ event, onBack, onDirty, onUpdated, rea
         </>}><p>{editing.publishedRevision ? `Published revision ${editing.publishedRevision}` : "Public event available."}</p></StudioEditorCard>}
       />}
       {draft && pane === "matches" && <>
-        <PilotMatchScores event={draft} change={patch} busy={controlsLocked} container={container} gamePresets={editing.shared}
-          onImport={editing.shared ? applyDraft : undefined}/>
+        <PilotMatchScores event={analyticsDraft ?? draft} change={patch} busy={controlsLocked} container={container} gamePresets={editing.shared}
+          onImport={editing.shared ? applyDraft : undefined}
+          playerStats={editing.shared && draft.format === "battle-royale" ? {
+            ready: statisticsReady || draft.statistics !== undefined,
+            feedback: analyticsFeedback,
+            load: () => setLoadScorecardStats(true),
+            apply: next => applyDraft(applyCompetitionScoring({ ...draft, brMatches: next.brMatches, statistics: next.statistics })),
+          } : undefined}/>
         {Boolean(draft.importReceipts?.length) && <StudioEditorDetails title="Imported source reports">
           {draft.importReceipts?.toReversed().map(item => <div key={`${item.sourceUrl}:${item.reference}`} className={a.sourceRow}>
             <div><strong>{item.reference}</strong><small>{time(item.checkedAt)} · {item.matches} {item.matches === 1 ? "match" : "matches"}</small></div>

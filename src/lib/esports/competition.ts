@@ -90,7 +90,8 @@ export type Competition = {
   liveMatchResults?: CompetitionLiveMatchResult[];
   standings: CompetitionStanding[];
   fixtures?: CompetitionFixture[];
-  statistics?: { id: string; teamId: string; playerId: string; stageId: string; matchId: string | null; sourceUrl: string; metrics: Record<string, number | null> }[];
+  statistics?: { id: string; teamId: string; playerId: string; stageId: string; matchId: string | null; sourceUrl: string;
+    metrics: Record<string, number | null>; editedMetrics?: string[] }[];
   matchStandings?: { id: string; stageId: string; map: string; sourceUrl: string; winnerTeamId?: string;
     rows: { teamId: string; scoreboardRank: number; placementPoints: number; eliminations: number; points: number }[] }[];
   teamStatistics?: { id: string; teamId: string; stageId: string; sourceUrl: string; metrics: Record<string, number | null> }[];

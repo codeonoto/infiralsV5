@@ -355,7 +355,7 @@ export function EsportsStudio({access,seeds,initialEventId,initialNow,initialGam
               className={s.editorColumn} title={sectionInfo.label} tone={sectionInfo.tone}
               actions={section !== "points" && section !== "access" && <>
                   {["matches","broadcasts","teams","awards","event"].includes(section) &&
-                    <StudioImportButton document={d} kinds={section==="matches"?["matches","players"]:section==="broadcasts"?["broadcasts"]:section==="teams"?["teams"]:section==="awards"?["awards"]:["event"]} container={portalContainer} edit={editor.edit}/>}
+                    <StudioImportButton document={d} kinds={section==="matches"?["matches"]:section==="broadcasts"?["broadcasts"]:section==="teams"?["teams"]:section==="awards"?["awards"]:["event"]} container={portalContainer} edit={editor.edit}/>}
                 <StudioEditorButton disabled={!editor.dirty || Boolean(editor.busy)} onClick={cancelSection}>Discard changes</StudioEditorButton>
               </>}>
               {section==="points"&&<StudioPointsTable document={d} now={effectiveNow} container={portalContainer} archiveStandings={archiveStandings[d.event.id]} onEditMatches={()=>navigate("matches")}/>}

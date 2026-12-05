@@ -50,7 +50,7 @@ th[aria-sort="descending"] .sortDirections [data-sort-direction="desc"] { opacit
 .tableScroll small { display:block; margin-top:5px; color:var(--es-muted); font-size:10px; font-weight:400; }
 .panel .teamName,.teamName { display:flex; align-items:center; gap:10px; min-width:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--es-ink); font:500 12px/1.5 var(--font-esports-ui),sans-serif; text-align:left; }
 button.teamName { cursor:pointer; }button.teamName:hover { color:var(--es-accent-ink); }.teamName > span:last-child { overflow-wrap:anywhere; }
-.logo { composes:frame from "./team-logo-frame.module.css"; width:36px; height:36px; padding:4px; border:1px dashed var(--es-soft-line); background:#28292e; }
+.logo { composes:frame from "./team-logo-frame.module.css"; width:36px; height:36px; padding:4px; border:1px dashed var(--es-soft-line); background:transparent; }
 .wwcd { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .pagination { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:18px 20px; border-top:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:11px; }
 .pagination button { display:grid; place-items:center; width:34px; height:34px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); }.pagination button:disabled { opacity:.35; cursor:default; }

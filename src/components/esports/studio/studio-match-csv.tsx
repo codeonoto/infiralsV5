@@ -59,7 +59,7 @@ export function StudioMatchCsv({ document, edit, container }: {
           }
         }}/>
       }>
-        <p>Keep the IDs in the exported file. Match corrections update totals and public statistics when you publish.</p>
+        <p>Keep the match and team IDs from the exported CSV. Team score corrections update standings when you publish.</p>
         <StudioEditorField label="CSV"><textarea rows={10} value={text} onChange={event => {
           setText(event.target.value);
           setReview(null);

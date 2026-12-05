@@ -93,6 +93,7 @@ function matchTotals(rows: PlayerStatistic[], battleRoyale: boolean): PlayerStat
     metrics.zeroEliminationMatches = eliminations.filter(value => value === 0).length;
     metrics.fivePlusEliminationMatches = eliminations.filter(value => value >= 5).length;
   }
+  if (battleRoyale && metrics.survivalSeconds != null) metrics.averageSurvivalSeconds = metrics.survivalSeconds / rows.length;
   return metrics;
 }
 
@@ -117,8 +118,18 @@ export function competitionPlayerStageTotals(event: Competition, stageId?: strin
     if (!stage) published.set(key, { ...rows[0], id: key, matchId: null, metrics: totals });
     else {
       const metrics = { ...stage.metrics };
-      if (additiveMetrics.some(field => metrics[field] != null && totals[field] != null && metrics[field] !== totals[field])) continue;
-      for (const [field, value] of Object.entries(totals)) if (metrics[field] == null && value != null) metrics[field] = value;
+      const edited = new Set(rows.flatMap(row => row.editedMetrics ?? []));
+      if (edited.has("eliminations")) {
+        for (const field of ["mostEliminations", "zeroEliminationMatches", "fivePlusEliminationMatches"]) edited.add(field);
+        delete metrics.kills;
+      }
+      if (edited.has("survivalSeconds")) {
+        edited.add("averageSurvivalSeconds");
+      }
+      for (const field of edited) metrics[field] = totals[field] ?? null;
+      if (!additiveMetrics.some(field => metrics[field] != null && totals[field] != null && metrics[field] !== totals[field])) {
+        for (const [field, value] of Object.entries(totals)) if (metrics[field] == null && value != null) metrics[field] = value;
+      }
       published.set(key, { ...stage, metrics });
     }
   }

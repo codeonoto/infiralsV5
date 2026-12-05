@@ -63,6 +63,30 @@
 .liveControls h5 { margin:0; font:600 12px/1.5 var(--font-esports-ui),sans-serif; color:var(--es-ink); }
 .broadcastMeta { margin-top:12px; }
 .scoreSheet input { font-size: 16px; }
+.scorecardTabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:10px clamp(12px,2vw,24px); border-bottom:1px dashed var(--es-soft-line); }
+.scorecardTabs button { justify-content:center; min-width:0; }
+.scorecardContext { display:block; color:var(--es-muted); margin-top:6px; font:600 12px/1.4 var(--font-esports-ui),sans-serif; letter-spacing:0; }
+.scorecardPane:not([hidden]) { display:grid; gap:12px; min-width:0; }
+.scorecardFilters { display:flex; flex-wrap:wrap; align-items:end; gap:10px; }
+.scorecardFilters > :first-child { flex:1 1 190px; min-width:0; max-width:520px; }
+.scorecardActions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:40px; }
+.scorecardActions > span { min-width:48px; text-align:center; color:var(--es-muted); font-variant-numeric:tabular-nums; }
+.scorecardSearch { position:relative; }
+.scorecardSearch svg { position:absolute; inset-inline-start:10px; bottom:12px; pointer-events:none; }
+.scorecardSearch input { padding-inline-start:34px; }
+.scorecardPoints { display:block; color:var(--es-accent-ink); font-weight:700; font-variant-numeric:tabular-nums; }
+.matchScoreSheet thead th:not(:first-child) { width:15%; min-width:52px; }
+.matchScoreSheet tr[data-incomplete] > th { box-shadow:inset 2px 0 var(--es-danger, #aa3624); }
+.playerFields { display:grid; gap:10px; min-width:0; }
+.playerRow { min-width:0; margin:0; padding:8px 12px 12px; background:var(--es-surface); border:1px dashed var(--es-soft-line); }
+.playerRow legend { padding:0 7px; color:var(--es-ink); font-weight:700; overflow-wrap:anywhere; }
+.playerRow > div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.playerRow label { display:grid; gap:4px; min-width:0; font:600 12px/1.3 var(--font-esports-ui),sans-serif; }
+.playerRow label span { color:var(--es-muted); }
+.playerRow input { width:100%; min-width:0; min-height:38px; font-size:16px; font-variant-numeric:tabular-nums; }
+.playerRow input[aria-invalid="true"] { border-color:var(--es-danger, #aa3624); }
+.importPreview { max-height:270px; }
+.importPreview thead { position:sticky; top:0; z-index:1; background:var(--es-surface); }
 .sectionHeading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .sectionHeading h4 { margin: 0; font: 400 24px/1.1 var(--font-esports-default-display), sans-serif; }
 .sectionHeading span { color: var(--es-muted); font-size: 12px; }
@@ -77,6 +101,7 @@
 .sourceRow strong,.sourceRow small { display:block; overflow-wrap:anywhere; }
 .sourceRow small { margin-top:4px; color:var(--es-muted); }
 @media (max-width: 540px) {
+  .playerRow > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .matchScoreSheet :is(th, td) { padding-inline: 6px; }
   .matchScoreSheet tbody th { min-width: 92px; }
   .matchScoreSheet.matchScoreSheet input { min-width: 41px; padding-inline: 6px; }

@@ -21,7 +21,7 @@
 }
 .control.control.control svg { flex: none; color: var(--es-accent-ink); }
 .control.control.control:not(:disabled):hover { border-color: var(--es-accent-ink); background: var(--es-accent-soft); }
-.control.control.control:is([aria-pressed="true"],[aria-current="page"],[data-emphasis="primary"]) {
+.control.control.control:is([aria-pressed="true"],[aria-current="page"],[role="tab"][aria-selected="true"],[data-emphasis="primary"]) {
   border-color: var(--es-accent-ink);
   background: var(--es-accent-soft);
   color: var(--es-accent-ink);

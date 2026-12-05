@@ -1,11 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { DownloadSimpleIcon, PencilSimpleIcon, PlusIcon, SlidersHorizontalIcon, TreeStructureIcon } from "@phosphor-icons/react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { DownloadSimpleIcon, MagnifyingGlassIcon, PencilSimpleIcon, PlusIcon, SlidersHorizontalIcon, TreeStructureIcon, UploadSimpleIcon, UserIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import type { Competition, CompetitionFixture, CompetitionSeries, CompetitionStage } from "@/lib/esports/competition";
+import { applyScorecardPlayerEdits, scorecardPlayerKey, scorecardPlayerRows, scorecardPlayerValue,
+  type ScorecardPlayerEdits, type ScorecardPlayerMetric,
+} from "@/lib/esports/competition-player-scorecard";
 import { csvScoreRows, scorecardCsvColumns } from "@/lib/esports/scorecard-csv";
 import { csvCell } from "@/lib/esports/studio-match-csv";
 import { competitionStageBoards, scorecardStandings } from "@/lib/esports/competition-standings";
+import { formatEsportsDate } from "@/lib/esports/date-time";
 import { downloadStudioFile } from "./studio-match-editor";
 import { EsportsSelect } from "../esports-select";
 import { StudioQualificationSetup } from "./studio-qualification-setup";
@@ -14,11 +18,18 @@ import { StudioDialog } from "./studio-dialog";
 import { StudioCompetitionMatch, StudioCompetitionStage, StudioSeriesResult } from "./studio-competition-setup";
 import { StudioStageStandingsSettings } from "./studio-outcome-colors";
 import { StudioResultsImport } from "./studio-results-import";
-import { StudioEditorButton, StudioEditorCard, StudioEditorDetails, StudioEditorField, StudioEditorFields, StudioEditorNotice, StudioEditorTable, StudioFilePicker } from "./studio-editor-ui";
+import { StudioEditorButton, StudioEditorCard, StudioEditorDetails, StudioEditorField, StudioEditorNotice, StudioEditorTable, StudioEditorToggle, StudioFilePicker } from "./studio-editor-ui";
 import { StudioMatchGrid, StudioStageOverview, type StudioMatchEntry } from "./studio-match-cards";
+import { StudioPlayerScorecard } from "./studio-player-scorecard";
 import styles from "./studio-competition-editor.module.css";
+import navigation from "./studio-navigation-control.module.css";
 
 type Score = Competition["brMatches"][number]["results"][number];
+type ScorecardTab = "teams" | "players";
+const scorecardTabs = [
+  { id: "teams", label: "Team results", Icon: UsersThreeIcon },
+  { id: "players", label: "Player stats", Icon: UserIcon },
+] as const;
 
 type Fields = <K extends keyof Competition>(field: K, value: Competition[K]) => void;
 
@@ -39,11 +50,23 @@ function scoreError(row: Score, rows: Score[]) {
   return "";
 }
 
-export function PilotMatchScores({ event, change, busy, container, gamePresets, onImport }: {
+export function PilotMatchScores({ event, change, busy, container, gamePresets, onImport, playerStats }: {
   event: Competition; change: Fields; busy: boolean; container: HTMLElement | null; gamePresets?: boolean; onImport?: (document: Competition) => void;
+  playerStats?: { ready: boolean; feedback: ReactNode; load: () => void; apply: (document: Competition) => void };
 }) {
+  const tabsId = useId();
   const [stageId, setStageId] = useState("");
   const [selected, setSelected] = useState<{ id: string; rows: Score[] } | null>(null);
+  const [scorecardTab, setScorecardTab] = useState<ScorecardTab>("teams");
+  const [playerTabOpened, setPlayerTabOpened] = useState(false);
+  const [playerEdits, setPlayerEdits] = useState<ScorecardPlayerEdits>(new Map());
+  const [applyError, setApplyError] = useState("");
+  const [teamSearch, setTeamSearch] = useState("");
+  const [incompleteOnly, setIncompleteOnly] = useState(false);
+  const [teamImportOpen, setTeamImportOpen] = useState(false);
+  const [teamImportApplied, setTeamImportApplied] = useState(false);
+  const [teamCsvReading, setTeamCsvReading] = useState(false);
+  const teamFileRequest = useRef(0);
   const [stageDialog, setStageDialog] = useState<{ stage?: CompetitionStage } | null>(null);
   const [showProgression,setShowProgression] = useState(false);
   const [newMatch, setNewMatch] = useState(false);
@@ -62,12 +85,13 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
   const pointsBoards = new Map(event.matchStandings?.filter(board => board.stageId === stage?.id).map(board => [board.id, board]));
   const fixtures = event.fixtures?.filter(fixture => fixture.stageId === stage?.id && fixture.match && !matches.some(match => match.id === fixture.id)) ?? [];
   const scheduled = selected && fixtures.find(fixture => fixture.id === selected.id);
-  const draftScorecard = scheduled?.match ? {
+  const draftScorecard: Competition["brMatches"][number] | null = scheduled?.match ? {
     id: scheduled.id, stageId: scheduled.stageId, startsAt: scheduled.startsAt, sourceUrl: scheduled.sourceUrl,
     map: scheduled.match.map, number: scheduled.match.number, expectedTeams: scheduled.match.teamIds.length,
     results: [],
   } : null;
   const match = selected && (matches.find(item => item.id === selected.id) ?? draftScorecard);
+  const scorecardDate = match && (match.playedOn || match.startsAt);
   const previousScores = new Map(match?.results.map(row => [row.teamId, row]));
   const validateRow = (row: Score, rows: Score[]) => {
     const previous = previousScores.get(row.teamId);
@@ -82,12 +106,62 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
   const mapCounts = new Map<string, number>();
   for (const card of matches) mapCounts.set(card.map, (mapCounts.get(card.map) ?? 0) + 1);
   const matchLabel = (item: Competition["brMatches"][number]) => `Match ${item.number ?? matches.indexOf(item) + 1} · ${item.map}`;
-  const invalidRows = selected?.rows.some(row => validateRow(row, selected.rows));
+  const teamRows = selected?.rows.map(row => ({
+    row, label: teams.get(row.teamId)?.name ?? row.teamId, error: validateRow(row, selected.rows),
+  })) ?? [];
+  const incomplete = teamRows.filter(item => item.error).length;
+  const invalidRows = incomplete > 0;
+  const shownTeams = teamRows.filter(({ row, label, error }) => (!incompleteOnly || error) &&
+    (label + " " + (teams.get(row.teamId)?.code ?? "")).toLowerCase().includes(teamSearch.trim().toLowerCase()));
   const correctedRows = selected?.rows.filter(row => {
     const previous = previousScores.get(row.teamId);
     return previous && (previous.placement !== row.placement || previous.eliminations !== row.eliminations || previous.points !== row.points);
   }) ?? [];
-  function close() { setSelected(null); setPaste(""); setPasteError(""); setScoreFile(""); }
+  const invalidPlayers = [...playerEdits.values()].some(row =>
+    Object.values(row.metrics).some(value => Number.isNaN(scorecardPlayerValue(value))));
+  function close() {
+    teamFileRequest.current++;
+    setSelected(null); setPaste(""); setPasteError(""); setScoreFile("");
+    setScorecardTab("teams"); setPlayerTabOpened(false); setPlayerEdits(new Map()); setApplyError("");
+    setTeamSearch(""); setIncompleteOnly(false); setTeamImportOpen(false); setTeamImportApplied(false); setTeamCsvReading(false);
+  }
+  function selectTab(tab: ScorecardTab) {
+    setScorecardTab(tab);
+    if (tab === "players") {
+      setPlayerTabOpened(true);
+      playerStats?.load();
+    }
+  }
+  function editPlayer(teamId: string, playerId: string, field: ScorecardPlayerMetric, value: string) {
+    const key = scorecardPlayerKey(teamId, playerId);
+    setApplyError("");
+    setPlayerEdits(previous => {
+      const pending = new Map(previous);
+      pending.set(key, { teamId, playerId, metrics: { ...previous.get(key)?.metrics, [field]: value } });
+      return pending;
+    });
+  }
+  function importPlayers(batch: ScorecardPlayerEdits) {
+    setApplyError("");
+    setPlayerEdits(previous => {
+      const pending = new Map(previous);
+      for (const [key, row] of batch) pending.set(key, { ...row, metrics: { ...pending.get(key)?.metrics, ...row.metrics } });
+      return pending;
+    });
+  }
+  function applyScorecard() {
+    if (!match || !selected || invalidRows || invalidPlayers || playerEdits.size > 0 && !playerStats?.ready) return;
+    const next = { ...match, results: selected.rows };
+    const brMatches = draftScorecard ? [...event.brMatches, next] : event.brMatches.map(item => item.id === match.id ? next : item);
+    try {
+      const statistics = playerEdits.size ? applyScorecardPlayerEdits(event, next, playerEdits) : event.statistics;
+      if (statistics !== event.statistics) playerStats?.apply({ ...event, brMatches, statistics });
+      else if (selected.rows !== match.results) change("brMatches", brMatches);
+      close();
+    } catch (error) {
+      setApplyError(error instanceof Error ? error.message : "Could not apply the scorecard.");
+    }
+  }
   function addMatch(entry: CompetitionFixture | CompetitionSeries) {
     if ("label" in entry) change("fixtures", schedule ? event.fixtures?.map(row => row.id === entry.id ? entry : row) : [...(event.fixtures ?? []), entry]);
     else change("series", schedule ? event.series.map(row => row.id === entry.id ? entry : row) : [...event.series, entry]);
@@ -110,9 +184,10 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
       const placement = readNumber(parsed[index][0])!;
       const eliminations = readNumber(parsed[index][1])!;
       const changed = placement !== team.placement || eliminations !== team.eliminations;
-      const preservePoints = stage?.scoring || !changed;
+      const points = stage?.scoring ? team.points : parsed[index].length === 3
+        ? readNumber(parsed[index][2], true) : changed ? null : team.points;
       return { ...team, placement, eliminations,
-        points: parsed[index].length === 2 ? preservePoints ? team.points : null : readNumber(parsed[index][2], true) };
+        points };
     });
     for (const [index, row] of rows.entries()) {
       const error = validateRow(row, rows);
@@ -122,6 +197,8 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
     setPaste("");
     setPasteError("");
     setScoreFile("");
+    setTeamImportOpen(false);
+    setTeamImportApplied(true);
   }
   return <>
     <StudioStageOverview picker={stage && <EsportsSelect menuAppearance="profile" label="Stage" value={stage.id}
@@ -216,39 +293,76 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
     {series && <StudioSeriesResult event={event} series={series} container={container} onClose={() => setSeries(null)} onApply={next => {
       change("series", event.series.map(item => item.id === next.id ? next : item)); setSeries(null);
     }}/>}
-    {match && selected && <StudioDialog title={matchLabel(match)} container={container} onClose={close}
-      applyLabel="Apply scores to draft" disabled={busy || !!invalidRows || selected.rows === match.results} onApply={() => {
-        const next = { ...match, results: selected.rows };
-        change("brMatches", draftScorecard ? [...event.brMatches, next] : event.brMatches.map(item => item.id === match.id ? next : item));
-        close();
-      }}>
-    <StudioEditorDetails title="Import scores">
-      <StudioEditorCard title="Scorecard CSV" actions={<>
-        <StudioEditorButton onClick={() => downloadStudioFile(match.id + "-scores.csv",
+    {match && selected && <StudioDialog title={<>{matchLabel(match)}
+        <span className={styles.scorecardContext}>{[
+          stage?.name, match.dayNumber && "Day " + match.dayNumber,
+          scorecardDate && formatEsportsDate(scorecardDate),
+        ].filter(Boolean).join(" · ")}</span>
+      </>} wide={Boolean(playerStats)} container={container} onClose={close} closeLabel="Close scorecard"
+      applyLabel="Apply scorecard to draft"
+      disabled={busy || invalidRows || invalidPlayers || (playerEdits.size ? !playerStats?.ready : !draftScorecard && !correctedRows.length)}
+      onApply={applyScorecard}
+      toolbar={playerStats && <div className={styles.scorecardTabs} role="tablist" aria-label="Scorecard entry">
+      {scorecardTabs.map(({ id, label, Icon }) => <button type="button" className={navigation.control} role="tab" key={id} id={tabsId + "-" + id}
+        aria-controls={tabsId + "-panel-" + id} aria-selected={scorecardTab === id} tabIndex={scorecardTab === id ? 0 : -1}
+        onClick={() => selectTab(id)} onKeyDown={event => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? "teams" : event.key === "End" ? "players" : id === "teams" ? "players" : "teams";
+          selectTab(next);
+          event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next === "teams" ? 0 : 1]?.focus();
+        }}><Icon size={16} aria-hidden="true"/>{label}</button>)}
+    </div>}>
+    {applyError && <StudioEditorNotice error>{applyError}</StudioEditorNotice>}
+    {invalidPlayers && <StudioEditorNotice error>Enter player stats as whole numbers of zero or more.</StudioEditorNotice>}
+    {playerStats && scorecardTab === "players" && invalidRows &&
+      <StudioEditorNotice>Complete the placements and eliminations under Team results before applying the scorecard.</StudioEditorNotice>}
+    <div hidden={scorecardTab !== "teams"} className={styles.scorecardPane} role={playerStats ? "tabpanel" : undefined}
+      id={tabsId + "-panel-teams"} aria-labelledby={playerStats ? tabsId + "-teams" : undefined}>
+    <StudioEditorCard title="Team entry" actions={<StudioEditorButton disabled={busy} aria-expanded={teamImportOpen}
+      onClick={() => { setTeamImportOpen(!teamImportOpen); setTeamImportApplied(false); }}>
+      <UploadSimpleIcon size={16} aria-hidden="true"/>Import team scores
+    </StudioEditorButton>}>
+      <div className={styles.scorecardFilters}>
+        <div className={styles.scorecardSearch}>
+          <StudioEditorField label="Find a team">
+            <input type="search" value={teamSearch} onChange={input => setTeamSearch(input.target.value)}/>
+          </StudioEditorField>
+          <MagnifyingGlassIcon size={16} aria-hidden="true"/>
+        </div>
+        <StudioEditorToggle label="Incomplete only" checked={incompleteOnly} onChange={setIncompleteOnly}/>
+      </div>
+      <p role="status">{teamRows.length - incomplete} of {teamRows.length} teams complete.{stage?.scoring && " Points use the stage’s scoring rules."}</p>
+      {teamImportApplied && <p role="status">Team scores added to the scorecard.</p>}
+    </StudioEditorCard>
+    {teamImportOpen && <StudioEditorCard title="Import team scores" actions={<>
+        <StudioEditorButton disabled={busy || teamCsvReading} onClick={() => downloadStudioFile(match.id + "-scores.csv",
           [scorecardCsvColumns, ...selected.rows.map(row => [match.id, row.teamId, numberText(row.placement), numberText(row.eliminations), numberText(row.points)])]
             .map(row => row.map(csvCell).join(",")).join("\r\n"), "text/csv")}>
-          <DownloadSimpleIcon size={16} aria-hidden="true"/>Download CSV
+          <DownloadSimpleIcon size={16} aria-hidden="true"/>Download team CSV
         </StudioEditorButton>
-        <StudioFilePicker label="Choose CSV" accept=".csv,text/csv" disabled={busy} onFile={async file => {
+        <StudioFilePicker label="Upload team CSV" accept=".csv,text/csv" disabled={busy || teamCsvReading} onFile={async file => {
+          const request = ++teamFileRequest.current;
+          setPaste(""); setScoreFile(""); setPasteError("");
           if (file.size > 1024 * 1024) { setPasteError("Choose a CSV smaller than 1 MB."); return; }
+          setTeamCsvReading(true);
           try {
-            setPaste(await file.text());
+            const text = await file.text();
+            if (request !== teamFileRequest.current) return;
+            setPaste(text);
             setScoreFile(file.name);
-            setPasteError("");
           } catch {
-            setPasteError("Could not read the CSV.");
-          }
+            if (request === teamFileRequest.current) setPasteError("Could not read the CSV.");
+          } finally { if (request === teamFileRequest.current) setTeamCsvReading(false); }
         }}/>
       </>}>
-        <p>Use the downloaded CSV to keep match and team IDs attached to your scores. Limit 1 MB.</p>
         {scoreFile && <p role="status">{scoreFile} loaded.</p>}
-      </StudioEditorCard>
-      <StudioEditorFields><StudioEditorField label="Score rows" wide hint="You can also paste Place, Eliminations and optional Points from a spreadsheet in team order.">
-        <textarea value={paste} onChange={event => { setPaste(event.target.value); setPasteError(""); setScoreFile(""); }} rows={4} disabled={busy}/>
-      </StudioEditorField></StudioEditorFields>
+      <StudioEditorField label="Paste team rows" hint="Keep the IDs in the CSV template. For spreadsheet rows without IDs, paste Place, Eliminations and optional Points in scorecard order.">
+        <textarea value={paste} onChange={event => { setPaste(event.target.value); setPasteError(""); setScoreFile(""); }} rows={4} disabled={busy || teamCsvReading}/>
+      </StudioEditorField>
       {pasteError && <p className={styles.rowError} role="alert">{pasteError}</p>}
-      <div><StudioEditorButton disabled={busy || !paste.trim()} onClick={applyPaste}>Apply scores to table</StudioEditorButton></div>
-    </StudioEditorDetails>
+      <div><StudioEditorButton disabled={busy || teamCsvReading || !paste.trim()} onClick={applyPaste}>Apply team rows</StudioEditorButton></div>
+    </StudioEditorCard>}
     {!invalidRows && correctedRows.length > 0 && <StudioEditorDetails title={`Score changes · ${correctedRows.length}`}>
       <StudioEditorTable label="Scorecard changes"><table>
         <thead><tr><th scope="col">Team</th><th scope="col">Place</th><th scope="col">Eliminations</th>{!stage?.scoring && <th scope="col">Points</th>}</tr></thead>
@@ -268,23 +382,37 @@ export function PilotMatchScores({ event, change, busy, container, gamePresets, 
     <StudioEditorTable className={`${styles.scoreSheet} ${styles.matchScoreSheet}`} label="Editable match scorecard, horizontally scrollable">
       <table>
         <thead><tr><th scope="col">Team</th><th scope="col">Place</th><th scope="col"><abbr title="Eliminations">Elims</abbr></th><th scope="col">Points</th></tr></thead>
-        <tbody>{selected.rows.map((row, index) => {
-          const label = teams.get(row.teamId)?.name ?? row.teamId;
-          const error = validateRow(row, selected.rows);
-          return <tr key={row.teamId}><th scope="row">{label}{error && <small id={`score-error-${index}`} className={styles.rowError}>{error}</small>}</th>
-            {(["placement", "eliminations", "points"] as const).map((field, i) =>
+        <tbody>{shownTeams.map(({ row, label, error }, index) => {
+          const errorId = tabsId + "-score-error-" + index;
+          const points = stage?.scoring ? (stage.scoring.placementPoints[row.placement - 1] ?? Number.NaN) +
+            row.eliminations * stage.scoring.eliminationPoints + (row.bonusPoints ?? 0) : row.points;
+          return <tr key={row.teamId} data-incomplete={Boolean(error) || undefined}>
+            <th scope="row"><CompetitionTeamName event={event} id={row.teamId}/>
+              {error && <small id={errorId} className={styles.rowError}>{error}</small>}</th>
+            {(["placement", "eliminations", "points"] as const).map((field, i) => field === "points" && stage?.scoring
+              ? <td key={field}><strong className={styles.scorecardPoints}>{Number.isFinite(points) ? points : "—"}</strong></td> :
               <td key={field}><input aria-label={`${label} ${["place", "eliminations", "points"][i]}`} inputMode="numeric" disabled={busy || (field === "points" && !!stage?.scoring)}
-                aria-invalid={Boolean(error)} aria-describedby={error ? `score-error-${index}` : undefined} value={numberText(row[field])}
+                aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} value={numberText(row[field])}
                 onChange={input => {
                   const next = { ...row, [field]: readNumber(input.target.value, field === "points") };
-                  if (!stage?.scoring && field !== "points" && next[field] !== row[field]) next.points = null;
+                  if (!stage?.scoring && field !== "points" && next[field] !== row[field]) {
+                    next.points = next.placement === previousScores.get(row.teamId)?.placement &&
+                      next.eliminations === previousScores.get(row.teamId)?.eliminations ? previousScores.get(row.teamId)!.points : null;
+                  }
                   setSelected({ ...selected, rows: selected.rows.map(item => item.teamId === row.teamId ? next : item) });
                 }}/></td>)}
           </tr>;
-        })}</tbody>
+        })}{!shownTeams.length && <tr><td colSpan={4}>{incompleteOnly && !incomplete ? "All team results are complete." : "No teams match these filters."}</td></tr>}</tbody>
       </table>
     </StudioEditorTable>
     </StudioEditorCard>
+    </div>
+    {playerStats && <div hidden={scorecardTab !== "players"} role="tabpanel" id={tabsId + "-panel-players"} aria-labelledby={tabsId + "-players"}>
+      {playerTabOpened && (playerStats.ready
+        ? <StudioPlayerScorecard matchId={match.id} teams={selected.rows.flatMap(row => teams.get(row.teamId) ?? [])}
+            rows={scorecardPlayerRows(event, match)} edits={playerEdits} onEdit={editPlayer} onImport={importPlayers} disabled={busy}/>
+        : playerStats.feedback)}
+    </div>}
     </StudioDialog>}
   </>;
 }
