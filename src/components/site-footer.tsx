@@ -10,7 +10,7 @@ import type { FooterArticleSection } from "@/lib/content/footer-articles";
 import { footerTitleLabel } from "@/lib/content/footer-title";
 import { contentNavigationLinks } from "@/lib/content/discovery";
 import { BrandLogo } from "./brand-logo";
-import { isEsportsWorkspacePath } from "@/lib/esports/shell";
+import { isAdminWorkspacePath, isPublicEsportsWorkspacePath } from "@/lib/esports/shell";
 import s from "./site-footer.module.css";
 
 const socials = [
@@ -24,10 +24,10 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
   latest?: readonly FooterArticleSection[];
 } = {}) {
   const pathname = usePathname();
-  const esportsHome = pathname === "/esports";
+  const esportsFooter = isPublicEsportsWorkspacePath(pathname);
   const [publishedLatest, setPublishedLatest] = useState<readonly FooterArticleSection[]>();
   useEffect(() => {
-    if (esportsHome) return;
+    if (esportsFooter) return;
     const controller = new AbortController();
     void fetch("/api/content/latest", { signal: controller.signal, cache: "no-store" })
       .then(response => response.ok ? response.json() : null)
@@ -36,11 +36,11 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [pathname, esportsHome]);
+  }, [pathname, esportsFooter]);
   const articleSections = publishedLatest ?? latest;
   const footer = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (esportsHome) return;
+    if (esportsFooter) return;
     const element = footer.current;
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!element || !header) return;
@@ -50,8 +50,8 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
     observer.observe(header);
     window.addEventListener("resize", measure);
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
-  }, [pathname, esportsHome]);
-  if ((!esportsHome && isEsportsWorkspacePath(pathname)) || pathname.startsWith("/u/") || pathname === "/account/profile/edit" || pathname === "/realms" || pathname === "/auth" || (pathname === "/dev/profile-design" && !profilePreview)) return null;
+  }, [pathname, esportsFooter]);
+  if (isAdminWorkspacePath(pathname) || pathname.startsWith("/u/") || pathname === "/account/profile/edit" || pathname === "/realms" || pathname === "/auth" || (pathname === "/dev/profile-design" && !profilePreview)) return null;
   const groups = [
     { title: "Explore", links: primaryNavigation },
     { title: "Discover", links: [...contentNavigationLinks(contentNavigation), { label: "Blog", href: "/blog" }] },
@@ -76,8 +76,8 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
       </li>)}</ol>
     </nav>)}
   </section>;
-  return <footer id="site-footer" ref={footer} className={"reference-footer " + s.footer} data-nav-tone="dark" data-esports-footer={esportsHome || undefined}><div className={s.inner}>
-    {!esportsHome && <>
+  return <footer id="site-footer" ref={footer} className={"reference-footer " + s.footer} data-nav-tone="dark" data-esports-footer={esportsFooter || undefined}><div className={s.inner}>
+    {!esportsFooter && <>
       <div className={s.heading}><h2>Keep in touch.</h2><div className={s.actions}>
         <a className={s.primary} href={discordUrl} target="_blank" rel="noopener noreferrer">Join Discord<ArrowUpRightIcon size={18} aria-hidden="true" /></a>
         <Link href="/about">About INFIRALS<ArrowUpRightIcon size={18} aria-hidden="true" /></Link>

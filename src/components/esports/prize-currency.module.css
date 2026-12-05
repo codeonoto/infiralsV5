@@ -4,3 +4,11 @@
 .controls button:hover { border-color:var(--es-accent-ink); }
 .controls button:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:3px; }
 .controls button svg { flex:none; }
+.note { color:var(--es-muted); font:500 12px/1.4 var(--font-esports-ui),sans-serif; }
+.compact.compact {
+  display:inline-flex; align-items:center; gap:4px; min-height:29px; padding:3px 6px;
+  border:1px dashed currentColor; background:var(--es-bg); color:var(--es-accent-ink);
+  font:750 11px/1.2 var(--font-esports-ui),sans-serif; cursor:pointer;
+}
+.compact:hover { background:var(--es-topbar); }
+.compact:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:2px; }

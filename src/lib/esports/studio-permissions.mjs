@@ -9,6 +9,10 @@ export function canOpenEsports(role) {
   return managesAllGames(role) || role === 'game_editor' || role === 'editor';
 }
 
+export function canPublishEsports(role) {
+  return managesAllGames(role) || role === 'game_editor';
+}
+
 export function canEditArticles(role) {
   return managesAllGames(role) || role === 'article_editor';
 }

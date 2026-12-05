@@ -14,12 +14,23 @@
   width:var(--es-hub-frame-width); margin-inline:auto;
   border-inline:1px dashed var(--desk-rule);
 }
-.frameDivider {
+.frameDivider,.frameStack > * + *::before {
   --divider-dot:radial-gradient(circle,color-mix(in srgb,var(--desk-rule) 70%,transparent) .75px,transparent 1px);
-  position:relative; height:34px;
+  height:var(--desk-divider-height,34px);
   background:var(--divider-dot) center calc(50% - 8px) / 8px 8px repeat-x,
     var(--divider-dot) center / 8px 8px repeat-x,
     var(--divider-dot) center calc(50% + 8px) / 8px 8px repeat-x;
+}
+.frameDivider { position:relative; }
+.frameStack { --desk-divider-height:34px; }
+.frameStack > * + * { position:relative; }
+.frameStack > * + *::before {
+  content:""; position:absolute; inset-block-end:100%;
+  inset-inline:calc(-1 * var(--desk-divider-bleed,0px));
+  box-sizing:border-box; border-block:1px dashed var(--desk-rule);
+  padding-inline:var(--desk-divider-bleed,0px);
+  background-origin:content-box; background-clip:content-box;
+  pointer-events:none;
 }
 .inner :where(.sectionHeader:has(> h2),.frameDivider)::before,
 .inner :where(.sectionHeader:has(> h2),.frameDivider)::after {
@@ -69,7 +80,7 @@
 .newsGrid[data-has-featured="false"] { grid-template-columns:minmax(0,1fr); }
 .featureStack { display:grid; grid-auto-rows:1fr; gap:var(--desk-gap); }
 .lead,.featureCard,.watchList li,.eventCard { min-width:0; border:1px dashed var(--desk-rule); background:var(--es-bg); }
-.lead > a,.featureCard > a,.eventCard > a { display:flex; flex-direction:column; height:100%; color:var(--es-ink); }
+.lead > a,.featureCard > a,.eventCard > :is(a,.eventCardAction) { display:flex; flex-direction:column; height:100%; color:var(--es-ink); }
 .lead[data-hero] { --es-credit-inset:9px 9px auto auto; }
 .lead[data-hero] > a {
   position:relative; isolation:isolate; justify-content:flex-end;
@@ -96,6 +107,7 @@
   position:relative; aspect-ratio:16/9; overflow:hidden; isolation:isolate; background:var(--es-surface);
   border-bottom:1px dashed var(--desk-rule);
 }
+.media { display:block; }
 .media img { object-fit:cover; }
 .page[data-esports-home] [data-esports-image-credit] { display:none; }
 .media[data-contain] img { object-fit:contain; padding:8px; }
@@ -130,7 +142,7 @@
 }
 .watchCopy { padding:10px; gap:6px 7px; align-content:center; min-height:96px; }
 .leadCopy,.eventCopy { flex:1; }
-.page :is(.leadCopy,.watchList,.eventCopy) h3 {
+.page :is(.leadCopy,.watchList,.eventCopy) :is(h3,.eventTitle) {
   grid-column:1; grid-row:2; margin:0;
   font:500 clamp(16px,1.9vw,22px)/1.24 var(--font-esports-ui);
   text-transform:none; letter-spacing:-.025em; overflow-wrap:anywhere;
@@ -150,8 +162,8 @@
   padding:3px 6px; border:1px dashed var(--desk-rule);
   background:var(--es-surface); color:var(--es-ink);
 }
-.page :is(.lead,.featureCard,.watchList li,.eventCard):has(a:hover) { border-color:var(--es-accent-ink); }
-.page :is(.lead:not([data-hero]),.featureCard) > a:hover .leadCopy,.watchList a:hover .watchCopy,.eventCard > a:hover .eventCopy {
+.page :is(.lead,.featureCard,.watchList li,.eventCard):has(a:hover,.eventCardAction:enabled:hover) { border-color:var(--es-accent-ink); }
+.page :is(.lead:not([data-hero]),.featureCard) > a:hover .leadCopy,.watchList a:hover .watchCopy,.eventCard > :is(a,.eventCardAction:enabled):hover .eventCopy {
   background:var(--es-accent-soft);
 }
 .instagramPromo {
@@ -220,7 +232,7 @@
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px 8px; padding:8px 12px;
   border-bottom:1px dashed var(--desk-rule); background:color-mix(in srgb,var(--event-mark) 7%,var(--es-bg));
 }
-.eventCard .eventCopy h3,.eventCard .cardArrow { grid-row:1; }
+.eventCard .eventCopy :is(h3,.eventTitle),.eventCard .cardArrow { grid-row:1; }
 .eventCard .cardArrow { box-sizing:content-box; padding:5px; border:1px dashed var(--desk-rule); }
 .eventGrid,.skeletonGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--desk-gap); }
 .eventGrid:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }

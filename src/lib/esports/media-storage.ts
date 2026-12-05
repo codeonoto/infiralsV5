@@ -2,8 +2,10 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { localEsportsPreviewDatabase } from "./local-preview";
 
 export const esportsMediaName = /^[a-f0-9]{64}\.(webp|png|jpg|svg)$/;
+const localPreviewDirectory = path.join(process.cwd(), ".local/esports-writable-preview/media");
 export function oracleEsportsMediaConfigured() {
   return Boolean(process.env.ESPORTS_MEDIA_ORIGIN || process.env.ESPORTS_MEDIA_TOKEN);
 }
@@ -20,11 +22,12 @@ export async function oracleEsportsMedia(name: string, body?: Buffer) {
 }
 export async function storeEsportsImage(body: Buffer) {
   const name = createHash("sha256").update(body).digest("hex") + ".webp";
-  if (oracleEsportsMediaConfigured()) {
+  const localPreview = Boolean(localEsportsPreviewDatabase());
+  if (!localPreview && oracleEsportsMediaConfigured()) {
     const response = await oracleEsportsMedia(name, body);
     if (!response.ok) throw Error("ESPORTS_MEDIA_WRITE_FAILED");
   } else {
-    const directory = path.join(process.cwd(), "output/esports-studio/media");
+    const directory = localPreview ? localPreviewDirectory : path.join(process.cwd(), "output/esports-studio/media");
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, name), body, { flag: "wx" }).catch(error => { if (error.code !== "EEXIST") throw error; });
   }
@@ -33,6 +36,10 @@ export async function storeEsportsImage(body: Buffer) {
 const imageCache=new Map<string,Buffer>();let imageCacheBytes=0;
 export async function readEsportsImage(name: string) {
   if (!esportsMediaName.test(name)) return null;
+  if (localEsportsPreviewDatabase()) {
+    const local = await readFile(path.join(localPreviewDirectory, name)).catch(() => null);
+    if (local) return local;
+  }
   if (oracleEsportsMediaConfigured()) {
     const cached=imageCache.get(name);if(cached){imageCache.delete(name);imageCache.set(name,cached);return cached;}
     const response = await oracleEsportsMedia(name);

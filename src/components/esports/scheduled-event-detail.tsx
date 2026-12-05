@@ -1,35 +1,47 @@
 "use client";
 
-import Link from "next/link";
-import {useLayoutEffect,useRef} from "react";
-import { ArrowLeftIcon } from "@phosphor-icons/react";
 import type { CompletedEsportsEvent, PubgmOfficialFeed, ScheduledEsportsEvent } from "@/lib/esports/types";
+import { scheduledEventSections } from "@/lib/esports/event-sections";
 
 import { useOfficialMatchState } from "./use-official-match-state";
-import { esportsHref } from "@/lib/esports/section-navigation";
 import { BgmiShowdown } from "./bgmi-showdown";
-import { CompletedEventBanner } from "./completed-event-list";
+import { CatalogEventMasthead } from "./competition-event-masthead";
+import { EventOverviewPanel, EventSources } from "./event-overview-section";
+import { EsportsEmptyState } from "./esports-empty-state";
 import {officialGameWebsite} from "@/lib/esports/official-sites";
 import { UpcomingEventOverview } from "./upcoming-event-overview";
-import s from "./completed-event-list.module.css";
-import archive from "./event-archive.module.css";
 import { EsportsEventNavigation } from "./esports-event-navigation";
-import { EventNews } from "./event-news";
+import { PrizeCurrencyToggle, usePrizeCurrency } from "./prize-currency";
 import live from "./bgmi-live-feed.module.css";
-import { ScheduledEventCard } from "./scheduled-event-card";
+import layout from "./competition-event-layout.module.css";
 
 export function ScheduledEventDetail({event,record,tab,initialFeed}:{event:ScheduledEsportsEvent;record?:CompletedEsportsEvent;tab:string;initialFeed?:PubgmOfficialFeed}) {
-  const root=useRef<HTMLDivElement>(null),title=useRef<HTMLElement>(null);
-  useLayoutEffect(()=>{if(record||!title.current)return;const measure=()=>root.current?.style.setProperty("--event-title-height",`${title.current!.getBoundingClientRect().height}px`);measure();const observer=new ResizeObserver(measure);observer.observe(title.current);return()=>observer.disconnect();},[record,event.name]);
   const {liveEventIds}=useOfficialMatchState(event.game,initialFeed);
-  if(record)return <>{liveEventIds.includes(event.id)&&<span className={s.liveBadge}>LIVE</span>}<CompletedEventBanner event={record} status={event.status}/><BgmiShowdown key={`${record.id}-${tab}`} data={record.checkpoint} view="event" completed eventTab={tab} eventRecord={record} eventStatus={event.status==="Upcoming"?"upcoming":"ongoing"} /></>;
-  return <div ref={root} className={live.page} data-detail="true" data-event-detail-root>
-    <Link className={s.back} href={esportsHref(event.game,"events")}><ArrowLeftIcon size={17} aria-hidden="true" />Events</Link>
-    <ScheduledEventCard event={event} detail />
-    <header data-event-heading ref={title} className={live.heading}><h1>{event.name}</h1></header>
-    <EsportsEventNavigation event={{game:event.game,slug:event.id}} activeTab={tab} mode="upcoming"/>
-    {tab==="teams"?<section className={archive.panel}><header className={archive.panelHeader}><h2>Teams & rosters</h2></header><p>Participants have not been announced.</p></section>:tab==="news"?<EventNews entries={[]}/>:<>
-    <UpcomingEventOverview event={event}/></>}
-    <details className={live.sourceRecord}><summary>Sources &amp; event record</summary><div className={live.sourceBody}><a href={officialGameWebsite[event.game]} target="_blank" rel="noreferrer">Official game website</a></div></details>
+  const mode = event.status === "Upcoming" ? "upcoming" : "ongoing";
+  const liveNow = liveEventIds.includes(event.id);
+  const status = liveNow ? "Live now" : event.status;
+  const sections = scheduledEventSections(event, record);
+  const {showInr,formatPrize} = usePrizeCurrency();
+  const canConvert = Boolean(event.prizeCurrency && event.prizeCurrency !== "INR" && event.prizeAmount !== undefined);
+  const prize = showInr && canConvert ? formatPrize(event.prizeAmount!,event.prizeCurrency) : event.prizePool;
+  const masthead = <CatalogEventMasthead event={record ?? event} status={status}/>;
+  if(record && (tab !== "prizes" || record.archive)) {
+    return <BgmiShowdown key={record.id} data={record.checkpoint} view="event" completed eventTab={tab} eventRecord={record}
+      eventStatus={mode} liveBadge={liveNow} masthead={masthead} sections={sections}/>;
+  }
+  return <div className={live.page} data-detail="true" data-event-detail-root data-shared-event-layout>
+    <EsportsEventNavigation event={{game:event.game,slug:event.id}} activeTab={tab} mode={mode} sections={sections}
+      identity={{game:event.game,name:event.name,status,logo:event.logoSrc,logoVariants:event.logoVariants,primaryHeading:tab!=="overview"}}/>
+    {tab==="teams" && <div className={layout.framedSections}><EventOverviewPanel title="Teams & rosters">
+      <EsportsEmptyState title="Teams pending" description="Participants have not been announced."/>
+    </EventOverviewPanel></div>}
+    {tab==="prizes" && <div className={layout.framedSections}><EventOverviewPanel title="Prize pool"
+      action={canConvert && <PrizeCurrencyToggle compactCurrency={event.prizeCurrency}/>}>
+      {prize ? <dl className={layout.prizeCards}><div data-total><dt>Total prize pool</dt><dd>{prize}</dd></div></dl>
+        : <EsportsEmptyState title="Prize pool pending"/>}
+    </EventOverviewPanel></div>}
+    {tab==="overview" && <div className={layout.framedSections}>{masthead}<UpcomingEventOverview event={event}/>
+      <EventSources sources={event.sources.length ? event.sources : [{label:"Official game website",url:officialGameWebsite[event.game]}]}
+        facts={[["Event dates",event.dates],["Event status",status]]}/></div>}
   </div>;
 }

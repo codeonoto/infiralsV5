@@ -76,11 +76,36 @@
   --es-hub-frame-width:min(1440px, calc(100% - 2 * var(--es-content-inset)));
   --es-topbar-height:124px;
 }
+@media (max-width:740px) {
+  .page.page.page[data-esports-top-navigation] { --es-topbar-height:146px; }
+}
 .page.page.page[data-esports-top-navigation] > div {
   padding:0 var(--es-content-inset) 48px;
 }
 .page.page.page[data-esports-top-navigation] > div:has([data-esports-home]) {
   padding-bottom:0;
+}
+:global(body):has(> .page[data-esports-workspace]) {
+  display:flex;
+  flex-direction:column;
+  min-height:100svh;
+}
+.page.page.page[data-esports-workspace],
+.page.page.page[data-esports-workspace] > div {
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  min-height:0;
+}
+.page.page.page[data-esports-workspace] > div { padding-bottom:0; }
+.page[data-esports-workspace] main { flex:1 0 auto; }
+.page[data-esports-workspace] [data-esports-frame] {
+  display:flex;
+  flex-direction:column;
+  border-inline:1px dashed var(--es-soft-line);
+}
+.page[data-esports-workspace] [data-esports-frame]:not(:has(> [data-esports-section-frame])) {
+  padding-bottom:clamp(14px,1.4vw,22px);
 }
 .page[data-esports-top-navigation] .ambient { left:0; }
 .page[data-esports-top-navigation] main a:hover,

@@ -1,0 +1,11 @@
+.coverage {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto 32px;
+  padding: 22px 0;
+  border-block: 1px solid var(--site-line-e1e1e1);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.coverage h2 { margin: 0; font: 700 24px/1.2 var(--font-editorial), Arial, sans-serif; }
+.coverage ul { padding-inline-start: 18px; margin-bottom: 0; }
+.coverage li + li { margin-top: 8px; }
+.coverage a { text-decoration: underline; text-underline-offset: 3px; }

@@ -5,6 +5,7 @@ import { profileDesignAvailable } from "@/lib/dev/profile-design-access.mjs";
 import { publicContent } from "@/lib/content/registry";
 import {publicWorkspace} from "@/lib/content/published-workspace";
 import { localContentAvailable, localContentPath } from "@/lib/dev/content-local-access";
+import { localEsportsPreviewDatabase } from "@/lib/esports/local-preview";
 
 async function visitorStatus(request: NextRequest, response: NextResponse) {
   if (!request.nextUrl.pathname.startsWith("/u/")) return response;
@@ -43,6 +44,16 @@ function isRetiredV3Path(pathname: string) {
 }
 
 export async function proxy(request: NextRequest) {
+  const localAdminProtection = process.env.NODE_ENV === "development" &&
+    (process.env.INFIRALS_LOCAL_ESPORTS_READ_ONLY === "true" || process.env.INFIRALS_LOCAL_ESPORTS_WRITABLE_PREVIEW === "true");
+  const localEsportsWrite = /^\/api\/admin\/esports(?:\/|$)/.test(request.nextUrl.pathname) && localEsportsPreviewDatabase();
+  if (localAdminProtection && !localEsportsWrite &&
+      /^\/api\/admin(?:\/|$)/.test(request.nextUrl.pathname) && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+    return NextResponse.json({ error: "Admin saves are disabled in this live-data preview." }, {
+      status: 403,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
   if (isRetiredV3Path(request.nextUrl.pathname)) {
     return new NextResponse("This legacy page has been permanently removed.", {
       status: 410,

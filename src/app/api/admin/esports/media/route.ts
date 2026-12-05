@@ -9,6 +9,7 @@ import { StudioError } from "@/lib/esports/studio-repository.mjs";
 import { studioImageViews,validStudioImageSettings,type StudioImageKind } from "@/lib/esports/studio-artwork";
 import {withAutomationStore} from '@/lib/esports/automation-server';
 import { renderStudioImage } from "@/lib/esports/studio-image-render";
+import { localPilotRepository } from "@/lib/esports/staged-event-server";
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"};
 const reply=(value:unknown,status=200)=>Response.json(value,{status,headers});
 export async function POST(request:Request){
@@ -19,8 +20,10 @@ export async function POST(request:Request){
     const event=new URL(request.url).searchParams.get("event")??"";
     const shared=["newsroom","rankings"].includes(event),game=new URL(request.url).searchParams.get("game")??"";
     if(!/^[a-z0-9-]{3,96}$/.test(event))return reply({error:"Event access required."},403);
-    const canonical=shared?null:await withAutomationStore(store=>store.record(event));
-    const access=await repo.authorization(actor,shared?undefined:event,canonical?.game);
+    const publication=shared?null:await localPilotRepository()?.registeredEvent(event);
+    if(publication?.deleted_at)return reply({error:"Event access required."},403);
+    const canonical=shared||publication?null:await withAutomationStore(store=>store.record(event));
+    const access=await repo.authorization(actor,shared?undefined:event,publication?.game??canonical?.game);
     if(shared&&!managesAllGames(access.role)&&!canManageGame({role:access.role,game_ids:access.gameIds},game))return reply({error:"Event access required."},403);
     if(Number(request.headers.get("content-length")??0)>9*1024*1024)return reply({error:"Choose an image under 8 MB."},413);
     const bytes=await readRequestBytes(request,9*1024*1024);

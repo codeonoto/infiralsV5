@@ -3,6 +3,11 @@ export type StudioImageSettings={x:number;y:number;zoom:number;fit:"contain"|"co
 export type StudioArtwork={source:string;views:Record<string,StudioImageSettings>};
 export type StudioImageView={id:string;label:string;width:number;height:number};
 export function setStudioArtwork(d:{artwork?:Record<string,StudioArtwork>},key:string,value?:StudioArtwork){if(value){d.artwork??={};d.artwork[key]=value;}else if(d.artwork)delete d.artwork[key];}
+export function replaceStudioArtwork(artwork: Record<string, StudioArtwork> | undefined, key: string, value?: StudioArtwork) {
+  const draft = { artwork: { ...artwork } };
+  setStudioArtwork(draft, key, value);
+  return Object.keys(draft.artwork).length ? draft.artwork : undefined;
+}
 export const studioImageViews:Record<StudioImageKind,StudioImageView[]>={
   banner:[{id:"detail",label:"Event page",width:2000,height:525},{id:"card",label:"Event card",width:960,height:540}],
   logo:[{id:"logo",label:"Logo",width:512,height:512}],

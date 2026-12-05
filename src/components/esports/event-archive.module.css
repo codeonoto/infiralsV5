@@ -11,6 +11,14 @@
 .filters input:focus,.teamToolbar input:focus { outline:0; box-shadow:none; }
 .filters select:focus-visible,.teamToolbar select:focus-visible { outline:2px solid var(--es-accent); outline-offset:3px; }
 .tableScroll { min-width:0; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--es-muted) var(--es-bg); }
+.panel:is([id="match-scorecard"],[id="match-schedule"]) { scroll-margin-top:calc(var(--event-chrome-top,var(--es-topbar-height,124px)) + var(--event-chrome-height,0px) + 12px); }
+:global([data-shared-event-layout]) .panel .panelHeader {
+  position:relative; isolation:isolate;
+  padding:clamp(12px,2vw,22px); border-bottom:1px dashed var(--es-soft-line);
+  background:var(--es-chrome); color:var(--es-ink);
+}
+:global([data-shared-event-layout]) .panel.panel .panelHeader h2 { text-transform:uppercase; }
+:global([data-shared-event-layout]) .panelHeader > span { color:var(--es-muted); }
 .tableScroll:focus-visible { outline:2px solid var(--es-accent); outline-offset:-3px; }
 .tableScroll table { width:100%; border-collapse:collapse; font:400 12px/1.5 var(--font-esports-ui),sans-serif; font-variant-numeric:tabular-nums; }
 .tableScroll .statisticsTable { table-layout:fixed; min-width:1160px; }
@@ -24,6 +32,10 @@
 .tableScroll .sortButton { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:45px; padding:15px 12px; border:0; border-radius:0; background:transparent; color:inherit; font:inherit; white-space:nowrap; cursor:pointer; }
 .sortButton svg { flex:none; color:var(--es-muted); }.tableScroll th[aria-sort="ascending"] .sortButton,.tableScroll th[aria-sort="descending"] .sortButton,.sortButton:hover,.sortButton:hover svg { color:var(--es-accent-ink); }
 .tableScroll th[aria-sort="ascending"] svg,.tableScroll th[aria-sort="descending"] svg { color:inherit; }.sortButton:focus-visible { outline:2px solid var(--es-accent); outline-offset:-3px; }
+.sortDirections { display:grid; flex:none; justify-items:center; }
+.sortDirections svg { opacity:.48; }
+th[aria-sort="ascending"] .sortDirections [data-sort-direction="asc"],
+th[aria-sort="descending"] .sortDirections [data-sort-direction="desc"] { opacity:1; }
 .tableScroll .total { background:color-mix(in srgb,var(--es-accent) 12%,transparent); color:var(--es-accent-ink); font-size:16px; font-weight:600; }
 .tableScroll .statisticsTable[data-stat-column="1"] tr > :nth-child(1),
 .tableScroll .statisticsTable[data-stat-column="2"] tr > :nth-child(2),
@@ -38,8 +50,8 @@
 .tableScroll small { display:block; margin-top:5px; color:var(--es-muted); font-size:10px; font-weight:400; }
 .panel .teamName,.teamName { display:flex; align-items:center; gap:10px; min-width:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--es-ink); font:500 12px/1.5 var(--font-esports-ui),sans-serif; text-align:left; }
 button.teamName { cursor:pointer; }button.teamName:hover { color:var(--es-accent-ink); }.teamName > span:last-child { overflow-wrap:anywhere; }
-.logo { box-sizing:border-box; display:inline-grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; flex:none; width:36px; height:36px; padding:4px; overflow:hidden; border:1px dashed var(--es-soft-line); background:#28292e; }
-.panel .logo > img { display:block; min-width:0; min-height:0; max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; }.wwcd { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.logo { composes:frame from "./team-logo-frame.module.css"; width:36px; height:36px; padding:4px; border:1px dashed var(--es-soft-line); background:#28292e; }
+.wwcd { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .pagination { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:18px 20px; border-top:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:11px; }
 .pagination button { display:grid; place-items:center; width:34px; height:34px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); }.pagination button:disabled { opacity:.35; cursor:default; }
 .matchList { padding:20px; }.match { border:1px dashed var(--es-soft-line); }.match + .match { border-top:0; }

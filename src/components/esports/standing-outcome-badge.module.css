@@ -1,0 +1,15 @@
+.badge {
+  display:inline-flex; align-items:center; gap:4px; min-inline-size:0; max-inline-size:100%; min-block-size:24px;
+  padding:3px 5px; border:1px dashed color-mix(in srgb,var(--standing-outcome) 73%,var(--es-soft-line));
+  border-inline-start:2px solid var(--standing-outcome);
+  background:linear-gradient(105deg,color-mix(in srgb,var(--standing-outcome) 19%,var(--es-surface-raised)),var(--es-surface-raised));
+  color:var(--es-ink); font:750 10px/1.12 var(--font-esports-ui),sans-serif;
+  letter-spacing:.025em; text-transform:uppercase;
+}
+.badge svg { flex:none; color:color-mix(in srgb,var(--standing-outcome) 64%,var(--es-ink)); }
+.badge > span { min-width:0; overflow-wrap:anywhere; }
+
+@media(max-width:575px) {
+  .badge { gap:2px; padding:3px; font-size:8px; letter-spacing:0; }
+  .badge svg { width:10px; height:10px; }
+}

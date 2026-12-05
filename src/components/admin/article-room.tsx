@@ -12,7 +12,7 @@ import {ArticleIcon,ArrowUpRightIcon,ArrowRightIcon,MagnifyingGlassIcon,PencilSi
 
 import type {ArticleStatistic,ArticleStatistics} from "@/lib/admin/article-statistics";
 
-import {type ArticleKind,type EditorArticle,type EditorCatalog,type EditorAuthor,normalizeEditorArticle} from "@/lib/admin/article-editor-model";
+import {type ArticleKind,type EditorArticle,type EditorCatalog,type EditorAuthor,normalizeEditorArticle,newEditorArticle} from "@/lib/admin/article-editor-model";
 
 import type {RoomArticle} from "@/lib/admin/article-room";
 
@@ -70,7 +70,7 @@ function ArticleCard({article,author,onEdit,onDelete,compact=false,statistics,hi
   </AdminSurface>;
 }
 
-export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview",showMcpConnection=false}:{initialSection?:"overview"|"creator";articles:RoomArticle[];initialWorkspace:ArticleWorkspace;data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[];showMcpConnection?:boolean}){
+export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticles=[],catalog={authors:[],media:[],topics:[]},statistics,initialSection="overview",showMcpConnection=false,recap}:{initialSection?:"overview"|"creator";articles:RoomArticle[];initialWorkspace:ArticleWorkspace;data:AdminOverview;catalog?:EditorCatalog;statistics?:ArticleStatistics;actor:string;relatedArticles?:RoomArticle[];showMcpConnection?:boolean;recap?:{name:string;url:string}}){
 
   const appearance=useAdminAppearance(true);
 
@@ -95,6 +95,11 @@ export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticle
   const restricted=data.role==='article_editor';
   const linkedAuthor=workspace.authors.find(author=>author.accountId===actor);
   const fixedAuthor=linkedAuthor?authorLabel(linkedAuthor):undefined;
+  function startRecap() {
+    if (!recap) return;
+    setEditing({...newEditorArticle("news"), title: `${recap.name} recap`, topic: topics.find(topic=>topic.kind==="news"&&topic.id==="esports")?.id??"",
+      author:fixedAuthor??"", sources:[{id:crypto.randomUUID(),title:recap.name,url:recap.url,publisher:"INFIRALS"}]});
+  }
 
   const states=Array.from(new Set(records.map(record=>record.state))).sort();
 
@@ -145,7 +150,10 @@ export function ArticleRoom({articles,data,actor,initialWorkspace,relatedArticle
 
       
 
-      {section==="creator"&&<>{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted} canManageAccess={data.role==="owner"}/>{showMcpConnection&&<ArticleMcpConnection/>}</>}
+      {section==="creator"&&<>{recap&&<AdminPanel title={recap.name} icon={ArticleIcon}
+        action={<AdminButton icon={PencilSimpleIcon} disabled={!restored||restricted&&!fixedAuthor} onClick={startRecap}>Start event recap</AdminButton>}>
+        <p>The news draft opens with the event page in its sources.</p>
+      </AdminPanel>}{!restricted&&<ArticleTopics topics={topics} articles={records} disabled={!restored||workspace.saving} onSave={workspace.saveTopic} onCreate={create}/>}<ArticleAuthors authors={restricted?workspace.authors.filter(author=>author.accountId===actor):workspace.authors} media={catalog.media} disabled={!restored||workspace.saving} onSave={workspace.saveAuthor} canAdd={!restricted} canManageAccess={data.role==="owner"}/>{showMcpConnection&&<ArticleMcpConnection/>}</>}
 
       {section==="overview"?<>
 

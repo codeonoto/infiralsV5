@@ -1,0 +1,148 @@
+.filter { min-width:min(230px,65vw); }
+.stages { display:grid; gap:18px; padding:clamp(12px,1.65vw,24px); background:var(--es-bg); }
+.stage {
+  position:relative; min-width:0; border:1px dashed var(--es-soft-line);
+  background:var(--es-surface-raised); color:var(--es-ink);
+}
+.stage + .stage::before {
+  position:absolute; inset:-19px -1px auto; height:18px; content:"";
+  background:radial-gradient(circle,var(--es-soft-line) .8px,transparent 1.3px) center / 7px 6px;
+  border-inline:1px dashed var(--es-soft-line); pointer-events:none;
+}
+.stageHeader,.routeHeader,.routeNotes,.destinations li {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; min-width:0;
+}
+.stageHeader {
+  justify-content:space-between; padding:12px clamp(12px,1.5vw,20px);
+  background:var(--es-topbar); border-inline-start:3px solid var(--es-accent);
+}
+.stageHeader.stageHeader h3,.routeHeader.routeHeader h4 {
+  min-width:0; margin:0; font:400 clamp(23px,2.2vw,33px)/1.1 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase; overflow-wrap:anywhere;
+}
+.stageHeader h3 a,.routeHeader a,.destinations a {
+  display:inline-flex; align-items:center; gap:6px; color:inherit; overflow-wrap:anywhere;
+}
+.stageHeader h3 :is(a,button),.routeHeader h4 :is(a,button) { font:inherit; text-transform:inherit; }
+.stageHeader svg,.routeHeader svg,.stageMeta svg,.destinations svg { flex:none; color:var(--es-accent-ink); }
+.stageMeta { display:flex; flex-wrap:wrap; gap:6px; }
+.stageMeta span,.routeBadge,.routeNotes > span {
+  display:inline-flex; align-items:center; gap:6px; padding:5px 8px;
+  border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-ink);
+  font:700 11px/1.35 var(--font-esports-ui),sans-serif; text-transform:uppercase;
+}
+.routeGrid,.groupGrid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:12px;
+  padding:12px;
+}
+.routeGrid,.groups,.swiss,.rules { border-block-start:1px dashed var(--es-soft-line); }
+.route {
+  display:flex; flex-direction:column; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.routeHeader {
+  padding:10px 12px; background:var(--es-chrome); border-bottom:1px dashed var(--es-soft-line);
+}
+.routeHeader.routeHeader h4 { flex:1 1 120px; font-size:clamp(18px,1.65vw,25px); }
+.routeBadge { margin-inline-start:auto; background:var(--es-accent-soft); color:var(--es-accent-ink); }
+.routeNotes { justify-content:space-between; padding:10px 12px; }
+.routeNotes p { margin:0; font:600 13px/1.5 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere; }
+.qualifiers { flex:1; border-block-start:1px dashed var(--es-soft-line); padding:10px 12px 12px; }
+.qualifiers h5,.groupGrid h4,.swiss h4 {
+  display:flex; align-items:center; gap:7px; margin:0 0 8px; color:var(--es-ink);
+  font:750 11px/1.3 var(--font-esports-ui),sans-serif; letter-spacing:.045em; text-transform:uppercase;
+}
+.qualifiers h5 > span { color:var(--es-accent-ink); font-variant-numeric:tabular-nums; }
+.teams {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:6px;
+  margin:0; padding:0; list-style:none;
+}
+.teams li { display:flex; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.teams li > :is(button,span) { width:100%; padding:5px 7px; font-weight:650; }
+.teams [data-team-logo] { background:transparent; }
+.teams li:has(button:hover) { background:var(--es-accent-soft); }
+.groups summary {
+  display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer; list-style:none;
+  padding:10px 14px; color:var(--es-ink); font:750 12px/1.35 var(--font-esports-ui),sans-serif; text-transform:uppercase;
+}
+.groups summary::-webkit-details-marker { display:none; }
+.groups summary svg { color:var(--es-accent-ink); }
+.groups[open] summary svg { rotate:180deg; }
+.groupGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.groupGrid > section { min-width:0; }
+.destinations,.rules { margin:0; padding:10px 12px; list-style:none; }
+.destinations li { font-size:13px; }
+.destinations li + li,.rules li + li { margin-top:6px; }
+.destinations li > span { color:var(--es-muted); font-weight:700; }
+.swiss { padding:12px; }
+.swiss > div { border:1px dashed var(--es-soft-line); }
+.stages :is(a,button,summary):focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:-2px; }
+
+.qualification { min-width:0; margin:clamp(12px,1.65vw,24px); border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.canvasTools { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:9px 12px; background:var(--es-topbar); }
+.canvasTools { border-block-end:1px dashed var(--es-soft-line); }
+.canvasTools > div { display:flex; flex-wrap:wrap; gap:5px; }
+.canvasTools span { display:flex; align-items:center; gap:8px; font:700 12px/1.4 var(--font-esports-ui),sans-serif; }
+.canvasTools span svg,.diagramCard header > svg { color:var(--es-accent-ink); flex:none; }
+.canvasTools button,.routeReadout button {
+  padding:6px 10px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+  color:var(--es-ink); font:700 11px/1.35 var(--font-esports-ui),sans-serif; cursor:pointer;
+}
+.qualification .viewport {
+  position:relative; width:100%; height:clamp(360px,68vh,710px); overflow:hidden; overscroll-behavior:contain;
+  cursor:grab; touch-action:none; background:var(--es-bg);
+}
+.viewport:active { cursor:grabbing; }
+.viewport:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:-2px; }
+.canvas {
+  position:relative; background:radial-gradient(circle,color-mix(in srgb,var(--es-soft-line) 55%,transparent) .75px,transparent 1.1px) top left / 16px 16px;
+}
+.wires { position:absolute; inset:0; pointer-events:none; color:var(--es-accent-ink); }
+.routeStroke { fill:none; stroke:var(--es-accent); stroke-width:1.5; opacity:.65; }
+.wires g[data-highlight] .routeStroke,.wires g:has(.routeTarget:is(:hover,:focus-visible)) .routeStroke { opacity:1; stroke-width:3; }
+.diagramCard {
+  position:absolute; display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0;
+  border:1px dashed var(--es-soft-line); border-inline-start:3px solid var(--es-accent);
+  background:var(--es-surface-raised); color:var(--es-ink); user-select:none;
+}
+.diagramCard[data-selected],.diagramCard[data-final] { border-color:var(--es-accent-ink); }
+.diagramCard > header { display:flex; align-items:center; gap:8px; padding:8px 10px; border-block-end:1px dashed var(--es-soft-line); background:var(--es-topbar); }
+.diagramCard[data-selected] > header,.diagramCard[data-final] > header { background:color-mix(in srgb,var(--es-accent-soft) 75%,var(--es-topbar)); }
+.diagramCard > header h3 {
+  min-width:0; margin:0; overflow-wrap:anywhere; color:var(--es-ink);
+  font:400 22px/1.12 var(--font-esports-default-display),sans-serif;
+}
+.diagramCard h3 > :is(a,button) { color:inherit; font:inherit; }
+.diagramCard h3 button > span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.entryCount { display:grid; align-content:center; justify-items:start; gap:3px; margin:0; padding:10px 14px; }
+.entryCount strong { color:var(--es-accent-ink); font:400 54px/.95 var(--font-esports-default-display),sans-serif; }
+.entryCount span { font:750 11px/1.3 var(--font-esports-ui),sans-serif; text-transform:uppercase; }
+.nodeBody { min-height:0; overflow:hidden; padding:5px 8px; }
+.nodeTeams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+.nodeTeams > div { display:flex; min-width:0; min-height:40px; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.nodeTeams > div > :is(button,span) { gap:5px; width:100%; min-width:0; padding:3px 5px; font-weight:750; font-size:11px; line-height:1.15; }
+.nodeTeams > div > :is(button,span) > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.nodeTeams [data-team-logo] { width:24px; height:24px; padding:2px; background:transparent; }
+.nodeTeams > div button:hover { background:var(--es-accent-soft); }
+.nodeTeams small,.nodeNote { padding:1px 3px; color:var(--es-muted); font-size:10px; font-weight:700; }
+
+.progressionTabs { display:flex; flex-wrap:wrap; gap:6px; padding:10px clamp(12px,1.65vw,24px); border-bottom:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.progressionTabs button { min-height:38px; }
+.scaledCanvas { position:relative; overflow:clip; }
+.canvas { transform-origin:top left; }
+.canvasTools .zoomControls { display:flex; align-items:center; gap:3px; }
+.zoomControls button { display:inline-flex; align-items:center; gap:4px; min-height:32px; padding-inline:7px; font-variant-numeric:tabular-nums; }
+.zoomControls button:disabled { opacity:.5; cursor:default; }
+
+.routeTarget { fill:none; stroke:transparent; stroke-width:16px; pointer-events:stroke; cursor:pointer; outline:none; }
+.wires g[data-muted]:not(:has(.routeTarget:is(:hover,:focus-visible))) .routeStroke { opacity:.2; }
+.routeReadout {
+  display:flex; align-items:center; gap:8px; height:36px; padding:3px 9px;
+  border-bottom:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+  color:var(--es-muted); font:600 11px/1.3 var(--font-esports-ui),sans-serif; white-space:nowrap;
+}
+.routeReadout > :is(span,strong) { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.routeReadout strong { color:var(--es-accent-ink); flex-shrink:0; max-width:60%; }
+.routeReadout button { margin-inline-start:auto; padding-block:3px; white-space:nowrap; }
+.nodeTeams > div[data-team-highlight] { border-color:var(--es-accent-ink); background:var(--es-accent-soft); }
+.nodeTeams > div[data-team-highlight] > :is(button,span) { color:var(--es-accent-ink); }
+.nodeFooter { padding:7px 8px; border-top:1px dashed var(--es-soft-line); color:var(--es-muted); font:700 11px/1.2 var(--font-esports-ui),sans-serif; text-transform:uppercase; }

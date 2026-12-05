@@ -1,0 +1,87 @@
+.rules {
+  display:grid; gap:clamp(10px,1.1vw,16px); padding:clamp(10px,1.65vw,24px);
+  container-type:inline-size;
+}
+.rule { min-width:0; }
+.summary {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 12px; margin-bottom:8px;
+  border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.summary h3,.tag {
+  margin:0; color:var(--es-ink); font:750 12px/1.4 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere;
+}
+.tag { color:var(--es-accent-ink); }
+.scoreGrid { display:flex; gap:clamp(8px,1.05vw,16px); }
+.scoreGrid > div {
+  display:flex; flex-direction:column; min-width:0;
+  border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.elimination { flex:1 0 142px; }
+.placement { flex:6 1 365px; container-type:inline-size; }
+.tieBreakers { flex:2 0 226px; }
+.strip {
+  display:flex; align-items:center; gap:7px; margin:0; min-height:44px; padding:8px 12px;
+  border-bottom:1px dashed var(--es-soft-line); background:var(--es-topbar);
+  color:var(--es-ink); font:400 clamp(17px,1.42vw,21px)/1.2 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase; letter-spacing:.018em;
+}
+.strip svg { flex:none; color:var(--es-accent-ink); }
+.eliminationValue {
+  display:grid; flex:1; place-content:center; justify-items:center; gap:9px;
+  margin:0; min-height:110px; padding:12px 10px;
+  border-inline-start:3px solid var(--es-accent-ink);
+  background:
+    repeating-linear-gradient(120deg,color-mix(in srgb,var(--es-accent-ink) 13%,transparent) 0 2px,transparent 2px 9px) bottom / 100% 12px no-repeat,
+    linear-gradient(135deg,color-mix(in srgb,var(--es-accent-ink) 12%,var(--es-surface-raised)),var(--es-surface-raised) 90%);
+  text-align:center;
+}
+.eliminationValue strong {
+  color:var(--es-accent-ink); font:400 clamp(38px,4vw,66px)/.95 var(--font-esports-default-display),sans-serif;
+}
+.eliminationValue span {
+  color:var(--es-ink); font:750 11px/1.35 var(--font-esports-ui),sans-serif; text-transform:uppercase;
+}
+.points {
+  display:grid; flex:1;
+  grid-template-columns:repeat(auto-fit,minmax(max(43px,calc((100% - 35px) / 8)),1fr)); gap:5px;
+  margin:0; padding:8px; text-align:center;
+}
+.points > div {
+  display:grid; place-content:center; gap:4px; min-width:0; min-height:62px; padding:7px 3px;
+  border:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+}
+.points dt { color:var(--es-muted); font:750 11px/1.15 var(--font-esports-ui),sans-serif; }
+.points dd { margin:0; color:var(--es-ink); font:400 clamp(23px,2.1vw,32px)/1 var(--font-esports-default-display),sans-serif; }
+.points [data-zero] dd { color:var(--es-muted); }
+.ties { display:grid; flex:1; margin:0; padding:0; list-style:none; }
+.ties li {
+  display:grid; grid-template-columns:38px minmax(0,1fr); align-items:stretch;
+  color:var(--es-ink); font:750 13px/1.35 var(--font-esports-ui),sans-serif;
+}
+.ties li + li { border-top:1px dashed var(--es-soft-line); }
+.ties li > span:first-child {
+  display:grid; place-items:center; padding:5px 3px; border-inline-end:1px dashed var(--es-soft-line);
+  background:color-mix(in srgb,var(--es-accent-ink) 7%,var(--es-bg)); color:var(--es-accent-ink);
+  font:400 20px/1 var(--font-esports-default-display),sans-serif;
+}
+.ties li > span:last-child { align-self:center; padding:6px 9px; overflow-wrap:anywhere; }
+.notes {
+  margin:8px 0 0; padding:9px 14px 9px 30px; border:1px dashed var(--es-soft-line);
+  color:var(--es-muted); font-size:13px; line-height:1.5;
+}
+
+@container (max-width:760px) {
+  .scoreGrid { flex-direction:column; }
+  .scoreGrid > div { flex-basis:auto; }
+  .eliminationValue {
+    display:flex; align-items:center; justify-content:space-between; min-height:0;
+    padding:8px 12px; background-size:28px 100%,100% 100%; background-position:right center;
+  }
+  .eliminationValue span { margin-inline-end:26px; }
+  .ties li { min-height:36px; }
+}
+@container (max-width:396px) {
+  .points { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .points > div { min-height:48px; }
+}

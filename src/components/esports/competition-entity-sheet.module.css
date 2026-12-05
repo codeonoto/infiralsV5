@@ -1,0 +1,129 @@
+.sections { display:grid; gap:14px; min-width:0; }
+.inset { padding:12px; }
+.metrics.metrics { margin:0; padding:10px; }
+.metrics dd,.ranking dd { overflow-wrap:anywhere; }
+.ranking { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+.ranking[data-photo] { grid-template-columns:minmax(0,1fr) minmax(120px,30%); align-items:start; }
+.rankingPhoto { margin:0; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.rankingPhoto img { width:100%; aspect-ratio:1; height:auto; object-fit:contain; }
+.rankingPhoto figcaption { padding:8px; border-block-start:1px dashed var(--es-soft-line); color:var(--es-muted); font-size:11px; overflow-wrap:anywhere; }
+.rows { list-style:none; display:grid; padding:0; margin:0; }
+.rows > li { min-width:0; padding:9px 12px; display:grid; gap:6px; }
+.rows > li + li { border-block-start:1px dashed var(--es-soft-line); }
+.rowHeader { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; justify-content:space-between; }
+.rowHeader > span { color:var(--es-muted); font-size:11px; }
+.groups { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)); padding:10px; }
+.group { min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.team { display:flex; align-items:center; gap:8px; }
+.logo { composes:frame from "./team-logo-frame.module.css"; width:29px; height:29px; padding:2px; border:1px dashed var(--es-soft-line); }
+.score { color:var(--es-accent-ink); font-weight:750; font-variant-numeric:tabular-nums; }
+.picks { display:flex; flex-wrap:wrap; gap:6px 12px; color:var(--es-muted); font-size:12px; }
+.more { padding:8px 12px; border-block-start:1px dashed var(--es-soft-line); }
+.playerStageTools {
+  display:flex; align-items:end; flex-wrap:wrap; gap:10px 16px; padding:12px;
+  border-block-end:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.playerStageTools > div { flex:1 1 180px; min-width:0; max-width:270px; }
+.playerStageTools > button { min-height:40px; font-weight:700; }
+.singleStage { display:grid; gap:5px; }
+.singleStage > span { color:var(--es-muted); font-size:11px; font-weight:750; text-transform:uppercase; }
+.singleStage > strong {
+  padding:9px 11px; border:1px dashed var(--es-soft-line);
+  background:var(--es-surface-raised); color:var(--es-ink); font-size:14px; overflow-wrap:anywhere;
+}
+.playerStageTotals:has(.playerRadar) {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(235px,.92fr); align-items:stretch;
+}
+.playerStageTotals .metrics { align-content:center; }
+.playerRadar {
+  display:grid; align-content:center; min-width:0; margin:0; padding:8px 12px 11px;
+  border-inline-start:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+}
+.playerRadar figcaption { color:var(--es-muted); font-size:11px; line-height:1.4; text-align:center; }
+.playerMatches { display:grid; list-style:none; margin:0; padding:0; }
+.playerMatches > li + li { border-block-start:1px dashed var(--es-soft-line); }
+.playerMatchHeading {
+  position:relative; isolation:isolate; display:flex; align-items:center; min-height:44px; overflow:hidden;
+  padding:7px 12px; border-block-end:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+}
+.playerMatchHeading h4 { margin:0; color:var(--es-ink); font:700 14px/1.25 var(--font-esports-ui),sans-serif; }
+.playerMatchHeading h4 button { min-height:30px; }
+.playerMatchArt {
+  composes:mapArt from "./battle-royale-live-feed.module.css";
+  inset-inline-start:37%; opacity:.66; --map-tint-strength:34%;
+}
+@media (max-width:620px) {
+  .playerStageTotals:has(.playerRadar) { grid-template-columns:minmax(0,1fr); }
+  .playerRadar { border-inline-start:0; border-block-start:1px dashed var(--es-soft-line); }
+}
+@media (max-width:480px) {
+  .ranking[data-photo] { grid-template-columns:minmax(0,1fr); }
+  .rankingPhoto { width:min(185px,100%); }
+}
+
+.stageTabs.stageTabs { display:flex; flex-wrap:wrap; }
+.stageTabs.stageTabs button { flex:1 1 auto; }
+.stageMatches,.seriesMaps { display:grid; margin:0; padding:9px; gap:7px; list-style:none; }
+.stageMatches { container-type:inline-size; }
+.stageMatches > li { min-width:0; }
+.seriesMaps > li {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:8px 14px;
+  border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.stageMatchArt {
+  composes:mapArt from "./battle-royale-live-feed.module.css";
+  inset-inline-start:30%; opacity:.52; --map-tint-strength:34%;
+}
+.seriesMaps { padding:6px 0 0; gap:4px; }
+.seriesMaps > li { min-height:38px; padding:6px 10px; font-size:12px; }
+.seriesMaps > li > span:not([aria-hidden]) { font-size:11px; }
+@media (max-width:500px) {
+  .stageMatches { padding:6px; }
+}
+
+.stageSchedule,.stageRoutes,.stageRules,.stageTeamGrid { display:grid; gap:7px; margin:0; padding:10px; list-style:none; }
+.stageSchedule { grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); }
+.stageSchedule > li { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px; }
+.stageSchedule > li,.stageRoutes > li,.stageRules > li,.stageTeamGrid > li {
+  min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.stageSchedule > li > svg,.stageRoutes header > svg { flex:none; color:var(--es-accent-ink); }
+.stageSchedule > li > div { display:grid; gap:4px; flex:1; }
+.stageSchedule strong,.stageRoutes h4,.group header h4 {
+  margin:0; color:var(--es-ink); font:400 22px/1.1 var(--font-esports-default-display),sans-serif;
+}
+.stageSchedule time,.stageSchedule > li > div > span { font-size:12px; font-weight:700; }
+.stageSchedule > li > span,.stageRoutes header > span,.group header > span,.stageRoutes p small {
+  padding:4px 6px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised);
+  color:var(--es-ink); font:750 10px/1.3 var(--font-esports-ui),sans-serif; text-transform:uppercase;
+}
+.stageSchedule b { color:var(--es-accent-ink); }
+.group > header,.stageRoutes header {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 10px;
+  border-block-end:1px dashed var(--es-soft-line); background:var(--es-topbar);
+}
+.group header h4,.stageRoutes h4 { flex:1; min-width:0; overflow-wrap:anywhere; }
+.group header h4 button,.stageRoutes h4 button { font:inherit; }
+.stageTeamGrid { grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); }
+.stageTeamGrid li > button { width:100%; min-height:38px; padding:4px 7px; font-size:12px; font-weight:700; }
+.stageTeamGrid li > button:hover { background:var(--es-accent-soft); }
+.stageTeamGrid .team { text-align:start; overflow-wrap:anywhere; flex-wrap:wrap; gap:5px; }
+.stageRoutes > li { border-inline-start:3px solid var(--es-accent); }
+.stageRoutes p { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:0; padding:9px 10px; font-size:13px; font-weight:650; }
+.stageRoutes .stageTeamGrid { border-block-start:1px dashed var(--es-soft-line); }
+.stageRules li { display:grid; grid-template-columns:6px minmax(0,1fr); gap:10px; padding:10px; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.stageRules li > span { width:5px; height:5px; margin-block-start:7px; background:var(--es-accent); }
+
+.stageSchedule > li:has(.scheduleDay) { padding:0; }
+.scheduleDay {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%; min-height:68px; padding:10px;
+  color:var(--es-ink); background:transparent; border:0; cursor:pointer; text-align:start;
+}
+.scheduleDay:hover { background:var(--es-accent-soft); }
+.scheduleDay:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:-2px; }
+.scheduleDay > svg { color:var(--es-accent-ink); flex:none; }
+.scheduleDay > div { display:grid; flex:1; gap:3px; min-width:0; }
+.scheduleDay > span { padding:3px 5px; border:1px dashed var(--es-soft-line); font-weight:750; font-size:10px; text-transform:uppercase; }
+.stageMatchTools { display:flex; flex-wrap:wrap; align-items:end; gap:8px 12px; padding:9px 10px; border-bottom:1px dashed var(--es-soft-line); }
+.stageMatchTools > div { flex:0 1 240px; min-width:160px; }

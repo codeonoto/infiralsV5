@@ -1,14 +1,125 @@
-.field { display:grid; flex:1 1 130px; align-content:end; gap:8px; min-width:0; color:var(--es-muted); font:400 11px/1.4 var(--font-esports-ui),sans-serif; }
-.control { min-width:0; }
-.control .trigger { display:flex; box-sizing:border-box; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:42px; padding:9px 11px; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-surface-raised); color:var(--es-ink); font:400 12px/1.5 var(--font-esports-ui),sans-serif; text-align:left; cursor:pointer; }
-.trigger > span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.trigger > span:last-child { display:flex; flex:none; color:var(--es-accent-ink); }
-.control .trigger[data-state="open"] { border-color:var(--es-accent-ink); }.control .trigger:focus-visible { outline:2px solid var(--es-accent); outline-offset:3px; }
-.menu { z-index:90; box-sizing:border-box; min-width:var(--radix-select-trigger-width); max-width:min(400px,calc(100vw - 32px)); max-height:min(340px,var(--radix-select-content-available-height)); overflow:hidden; border:1px dashed var(--es-soft-line); border-radius:0; background:var(--es-surface-raised); color:var(--es-ink); font:400 12px/1.5 var(--font-esports-ui),sans-serif; }
-.viewport { padding:5px; scrollbar-width:thin; scrollbar-color:var(--es-accent-ink) var(--es-bg); }
-.menu .option { position:relative; display:flex; align-items:center; gap:16px; min-height:38px; padding:8px 33px 8px 11px; border:0; border-bottom:1px dashed var(--es-soft-line); border-radius:0; color:var(--es-ink); font:400 12px/1.5 var(--font-esports-ui),sans-serif; cursor:pointer; user-select:none; outline:0; }
-.option:last-child { border-bottom:0; }.option[data-highlighted] { background:var(--es-accent-soft); color:var(--es-accent-ink); }.option[data-state="checked"] { background:var(--es-accent-soft); color:var(--es-accent-ink); font-weight:500; }
-.check { position:absolute; right:10px; display:flex; color:var(--es-accent-ink); }
-.scroll { display:flex; justify-content:center; align-items:center; height:24px; background:var(--es-bg); color:var(--es-accent-ink); }
-@media(max-width:600px) { .field { flex-basis:40%; } }
-.menu { z-index:160; box-shadow:0 14px 32px #0003; }
-.menu .option[data-disabled] { opacity:.45; cursor:not-allowed; }
+.field {
+  display: grid;
+  flex: 1 1 130px;
+  align-content: end;
+  gap: 7px;
+  min-width: 0;
+  color: var(--es-ink);
+  font: 600 12px/1.35 var(--font-esports-ui, Arial), sans-serif;
+}
+.control { min-width: 0; }
+.field[data-wide="true"] { grid-column: 1 / -1; }
+.control .trigger {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 43px;
+  padding: 7px 8px 7px 11px;
+  border: 1px dashed var(--studio-rule, var(--es-soft-line));
+  border-radius: 0;
+  background: var(--es-surface-raised);
+  color: var(--es-ink);
+  font: 500 14px/1.35 var(--font-esports-ui, Arial), sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+.field[data-profile-select] > span {
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.field[data-profile-select] .trigger { font-weight:700; }
+.field[data-profile-select] .trigger[data-state="open"] {
+  background:var(--es-accent-soft);
+  box-shadow:inset 2px 0 var(--es-accent-ink);
+}
+.trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trigger > span:last-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px dashed var(--studio-rule, var(--es-soft-line));
+  background: var(--es-accent-soft);
+  color: var(--es-accent-ink);
+}
+.control .trigger[data-placeholder] { color: var(--es-muted); }
+.control .trigger:enabled:is(:hover, [data-state="open"]) { border-color: var(--es-accent-ink); }
+.control .trigger[data-state="open"] > span:last-child svg { rotate: 180deg; }
+.control .trigger:focus-visible { outline: 2px solid var(--es-accent-ink); outline-offset: 2px; }
+.control .trigger:disabled { opacity: .55; cursor: not-allowed; }
+.menu {
+  z-index: 160;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(var(--radix-select-trigger-width), var(--radix-select-content-available-width, calc(100vw - 24px)));
+  max-width: min(420px, var(--radix-select-content-available-width, calc(100vw - 24px)));
+  max-height: min(340px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  border: 1px dashed var(--es-soft-line);
+  border-top: 2px solid var(--es-accent-ink);
+  background: var(--es-surface-raised);
+  color: var(--es-ink);
+  box-shadow: 0 14px 32px #0004;
+}
+.viewport { padding: 5px; scrollbar-width: thin; scrollbar-color: var(--es-accent-ink) var(--es-bg); }
+.menu .option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 34px 8px 10px;
+  border-bottom: 1px dashed var(--es-soft-line);
+  color: var(--es-ink);
+  font: 500 13px/1.35 var(--font-esports-ui, Arial), sans-serif;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+  outline: 0;
+}
+.option:last-child { border-bottom: 0; }
+.menu .option[data-highlighted] { background: var(--es-accent-soft); color: var(--es-accent-ink); outline: 1px solid var(--es-accent-ink); outline-offset: -1px; }
+.menu .option[data-state="checked"] { color: var(--es-accent-ink); font-weight: 700; }
+.menu .option[data-disabled] { opacity: .45; cursor: not-allowed; }
+.check { position: absolute; right: 10px; display: flex; color: var(--es-accent-ink); }
+.scroll { display: flex; justify-content: center; align-items: center; height: 24px; background: var(--es-bg); color: var(--es-accent-ink); }
+.menu[data-esports-picker="profile"] { max-height: min(420px, var(--radix-select-content-available-height)); }
+.menu[data-esports-picker="profile"] .viewport { padding: 0; }
+.menu[data-esports-picker="profile"] .check { position: static; margin-inline-start: auto; flex-shrink: 0; }
+.menu[data-esports-picker="profile"] .option:first-child { margin-top: 0; }
+.menu[data-esports-picker="profile"] .option[data-highlighted]:not(:focus-visible) { outline: 0; }
+.menu[data-studio-select] {
+  min-width: min(420px, var(--radix-select-trigger-width), var(--radix-select-content-available-width, calc(100vw - 24px)));
+  max-height: min(260px, var(--radix-select-content-available-height));
+}
+.menu[data-esports-select] .viewport {
+  padding-inline-end: 6px;
+  overscroll-behavior: contain;
+}
+.menu[data-esports-select] .viewport::-webkit-scrollbar { display: block; }
+.countryMenu {
+  z-index:160; display:grid; grid-template-rows:auto minmax(0,1fr); gap:6px; width:min(400px,var(--radix-popover-trigger-width));
+  max-width:var(--radix-popover-content-available-width); max-height:min(325px,var(--radix-popover-content-available-height));
+  padding:6px; border:1px dashed var(--es-soft-line); border-top:2px solid var(--es-accent-ink);
+  background:var(--es-surface-raised); color:var(--es-ink); box-shadow:0 14px 32px #0004;
+}
+.countryMenu input[type="search"] {
+  width:100%; min-width:0; min-height:38px; padding:6px 9px; border:1px dashed var(--es-soft-line);
+  background:var(--es-bg); color:var(--es-ink); font:650 13px/1.3 var(--font-esports-ui),sans-serif;
+}
+.countryMenu input:focus-visible { outline:1px solid var(--es-accent-ink); outline-offset:-2px; }
+.countryMenu .countryOptions { overflow:auto; overscroll-behavior:contain; padding-inline-end:6px; scrollbar-width:thin; scrollbar-color:var(--es-accent-ink) var(--es-bg); }
+.countryChoice,.trigger > .countryChoice:first-child { display:flex; align-items:center; gap:6px; }
+.countryOptions > button { width:100%; min-height:37px; border-bottom:1px dashed var(--es-soft-line); padding:6px 8px; text-align:start; }
+.countryOptions > button:is(:hover,:focus-visible,[aria-pressed="true"]) { background:var(--es-accent-soft); color:var(--es-accent-ink); }
+.countryOptions > button svg { margin-inline-start:auto; }
+.countryOptions p { margin:5px; }
+@media (max-width: 600px) {
+  .field { flex-basis: 40%; }
+  .control .trigger { min-height: 44px; }
+}

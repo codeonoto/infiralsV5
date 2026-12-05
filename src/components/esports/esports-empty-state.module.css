@@ -1,0 +1,27 @@
+.state {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:clamp(12px,1.5vw,20px);
+  min-width:0; margin:clamp(10px,1.55vw,22px); padding:clamp(11px,1.55vw,20px);
+  border:1px dashed var(--es-soft-line); border-inline-start:3px solid var(--es-accent-ink);
+  background:linear-gradient(105deg,color-mix(in srgb,var(--es-accent-ink) 9%,var(--es-bg)),var(--es-bg) 60%);
+  color:var(--es-ink);
+}
+.mark {
+  display:grid; place-items:center; align-self:start; width:clamp(40px,4vw,55px); aspect-ratio:1;
+  border:1px dashed var(--es-soft-line); color:var(--es-accent-ink);
+  background:repeating-linear-gradient(120deg,color-mix(in srgb,var(--es-accent-ink) 12%,transparent) 0 2px,transparent 2px 8px),var(--es-surface-raised);
+}
+.content { min-width:0; }
+.content strong {
+  display:block; color:var(--es-ink); overflow-wrap:anywhere;
+  font:400 clamp(19px,2.05vw,27px)/1.12 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase; letter-spacing:.015em;
+}
+.content p {
+  margin:5px 0 0; color:var(--es-muted);
+  font:500 13px/1.5 var(--font-esports-ui),sans-serif;
+}
+.actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.state[data-compact] { margin:0; padding:10px; gap:9px; }
+.state[data-compact] .mark { width:32px; }
+.state[data-compact] .mark svg { width:18px; height:18px; }
+.state[data-compact] .content strong { font-size:17px; }

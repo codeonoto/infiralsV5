@@ -10,5 +10,5 @@ export function PubgmOfficialFeedCard({feed,preview=false}:{feed:PubgmOfficialFe
   if((!preview&&!visibleFeedEventId(feed))||!feed.checkpoint)return null;
   const liveMatch=feedLiveBadgeEventId(feed);
   const checkpoint=feedCheckpointForDisplay(feed)!;
-  return <section className={live.page} aria-label={preview?"Live Feed preview":"Live Feed"}>{preview&&!visibleFeedEventId(feed)&&<p>Draft hidden</p>}<BgmiShowdown key={`${checkpoint.id}:${checkpoint.provider?.stageId}`} data={checkpoint} view="live" liveBadge={Boolean(liveMatch)}/></section>;
+  return <section className={live.page} aria-label={preview?"Live Feed preview":"Live Feed"}>{preview&&!visibleFeedEventId(feed)&&<p>Draft hidden</p>}<BgmiShowdown key={`${checkpoint.id}:${checkpoint.provider?.stageId}`} data={checkpoint} game="pubgm" view="live" liveBadge={Boolean(liveMatch)}/></section>;
 }

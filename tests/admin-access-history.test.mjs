@@ -25,7 +25,10 @@ test('operational findings prioritize critical alerts and point to the related d
 });
 
 test('membership changes record actor and scope atomically, including Creator Room grants',async()=>{
-  const folder=await fs.mkdtemp(path.join(os.tmpdir(),'infirals-admin-access-db-'));
+  // Embedded PostgreSQL drops privileges on Windows and needs a writable workspace path.
+  const testRoot=process.platform==='win32'?path.resolve('output/qa'):os.tmpdir();
+  await fs.mkdir(testRoot,{recursive:true});
+  const folder=await fs.mkdtemp(path.join(testRoot,'infirals-admin-access-db-'));
   const server=net.createServer();
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const port=server.address().port;
@@ -33,7 +36,7 @@ test('membership changes record actor and scope atomically, including Creator Ro
   const password=randomUUID();
   const url=`postgresql://postgres:${password}@127.0.0.1:${port}/postgres`;
   const runtime=new EmbeddedPostgres({
-    databaseDir:folder,user:'postgres',password,port,persistent:false,
+    databaseDir:folder,user:'postgres',password,port,persistent:true,
     initdbFlags:['--encoding=UTF8'],postgresFlags:['-c','listen_addresses=127.0.0.1'],
     onLog:()=>{},onError:()=>{},
   });
@@ -100,6 +103,7 @@ test('membership changes record actor and scope atomically, including Creator Ro
     await repo?.close();
     await db.end().catch(()=>{});
     if(started)await runtime.stop();
-    await fs.rm(folder,{recursive:true,force:true});
+    assert.ok(path.resolve(folder).startsWith(path.resolve(testRoot)+path.sep));
+    await fs.rm(folder,{recursive:true,force:true,maxRetries:8,retryDelay:150});
   }
 });

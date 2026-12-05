@@ -41,6 +41,9 @@ export function validateStudioDocument(input:unknown,publishing=false):string[] 
   const d=input as StudioDocument;
   if(d.version!==1||!d.event||!["bgmi","pubgm","ffmax"].includes(d.event.game)||!Array.isArray(d.matches)||!d.event.archive)return ["Unsupported event data."];
   const a=d.event.archive;
+  if(d.event.showTeamFlags!==undefined&&typeof d.event.showTeamFlags!=="boolean")errors.push("Choose whether to show team flags.");
+  const links=d.event.articleLinks;
+  if(links!==undefined&&(!Array.isArray(links)||links.length>25||new Set(links.map(link=>link?.id)).size!==links.length||links.some(link=>typeof link?.id!=="string"||!link.id.trim()||link.id.length>150||(link.verifiedOn!==null&&!validDate(link.verifiedOn)))))errors.push("Choose distinct articles with valid verification dates.");
   if(d.playerStatistics){const stats=d.playerStatistics;const totals=stats.totals;if(!/^https:\/\//.test(stats.sourceUrl)||!Number.isFinite(Date.parse(stats.checkedAt))||!totals||!a.stages.some(stage=>stage.id===totals.stageId)||typeof totals.complete!=="boolean"||!Array.isArray(totals.rows)||totals.rows.length>200||new Set(totals.rows.map(row=>row.id)).size!==totals.rows.length||totals.rows.some(row=>!a.teams.some(team=>team.id===row.teamId&&team.roster.some(player=>player.id===row.id&&!player.isStaff))||!integer(row.played,1000)||!integer(row.finish,10000)||!integer(row.rank,200)||[row.max,row.zero,row.fivePlus].some(value=>value!=null&&!integer(value,1000))||[row.damage,row.knocks,row.assists].some(value=>value!==null&&!integer(value,10000000))))errors.push("Check imported player totals, identities and source.");}
 
   if(d.event.trailerUrl&&(typeof d.event.trailerUrl!=="string"||d.event.trailerUrl.length>2048||!youtubeVideoId(d.event.trailerUrl)))errors.push("Enter a valid YouTube trailer link or video ID.");

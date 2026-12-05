@@ -1,22 +1,53 @@
 "use client";
+
 import { useMemo, useState } from "react";
-import { TeamNationalityFlag } from "../team-nationality-flag";
-import { showTeamFlags } from "@/lib/esports/team-nationality";
-import {StudioDialog} from "./studio-dialog";
-import {EventRoster} from "../event-archive";
-import type {EventArchiveTeam} from "@/lib/esports/types";
-import { EventArchivePanel } from "../event-archive";
-import { projectStudioEvent } from "@/lib/esports/studio-model";
-import {downloadStudioFile} from "./studio-match-editor";
-import {csvCell,matchCsv} from "@/lib/esports/studio-match-csv";
-import type { StudioDocument } from "@/lib/esports/studio-model";
-import type { StudioTeamSource } from "@/lib/esports/studio-team-import";
+import { archivePlayerStats, initialArchiveFilters, selectArchiveMatches } from "@/lib/esports/event-archive";
+import { projectStudioEvent, studioStandings, type StudioDocument } from "@/lib/esports/studio-model";
 import { studioGlobalStatistics } from "@/lib/esports/studio-statistics";
-import s from "./studio.module.css";
-export function StudioStatistics({documents,sources,game,document:d,onEditMatches}:{document:StudioDocument;onEditMatches:()=>void;documents:StudioDocument[];sources:StudioTeamSource[];game:string}){
-  const [selectedTeam,setSelectedTeam]=useState<EventArchiveTeam|null>(null),[query,setQuery]=useState(""),[scope,setScope]=useState("event"),[kind,setKind]=useState("teams");const stats=useMemo(()=>studioGlobalStatistics(documents,sources,game),[documents,sources,game]),match=(name:string)=>name.toLowerCase().includes(query.toLowerCase());
-  const event=useMemo(()=>projectStudioEvent(d,new Date().toISOString()),[d]);
-  function exportEvent(){downloadStudioFile(d.event.id+"-matches.csv",matchCsv(d),"text/csv");}
-  function exportStatistics(){const rows=kind==="teams"?stats.teams:stats.players,keys=Object.keys(rows[0]??{id:"",name:"",played:0,eliminations:0});downloadStudioFile(game+"-"+kind+"-statistics.csv",[keys,...rows.map(row=>keys.map(k=>(row as unknown as Record<string,unknown>)[k]))].map(row=>row.map(csvCell).join(",")).join("\r\n"),"text/csv");}
-  return <section className={s.panel}><header className={s.panelHeader}><h2>Team & player statistics</h2><button type="button" onClick={onEditMatches}>Edit match data / CSV</button></header><div className={s.actions}><button type="button" aria-pressed={scope==="event"} onClick={()=>setScope("event")}>Selected event</button><button type="button" aria-pressed={scope==="global"} onClick={()=>setScope("global")}>Across events</button><button type="button" onClick={exportEvent}>Export match data CSV</button></div>{scope==="event"?<EventArchivePanel event={event} view="statistics" onTeamClick={setSelectedTeam}/>:<><p>Totals use recorded coverage across events in this game. They are not an official ranking. Event copies count once; linked global identities combine across roster snapshots.</p><label className={s.searchField}>Search<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label><div className={s.actions}><button type="button" aria-pressed={kind==="teams"} onClick={()=>setKind("teams")}>Teams</button><button type="button" aria-pressed={kind==="players"} onClick={()=>setKind("players")}>Players</button><button type="button" onClick={exportStatistics}>Export statistics CSV</button></div><div hidden={kind!=="teams"}><h3>Teams</h3><div className={s.tableWrap}><table><thead><tr><th>Team</th><th>Events</th><th>Matches</th><th>Wins</th><th>Eliminations</th><th>Points</th></tr></thead><tbody>{stats.teams.filter(t=>match(t.name)).map(t=><tr key={t.id}><th><TeamNationalityFlag countryCode={t.countryCode} visible={showTeamFlags(stats.teams)}/>{t.name}</th><td>{t.events}</td><td>{t.played}</td><td>{t.wins}</td><td>{t.eliminations}</td><td>{t.points}</td></tr>)}</tbody></table></div></div><div hidden={kind!=="players"}><h3>Players</h3><div className={s.tableWrap}><table><thead><tr><th>Player</th><th>Team</th><th>Events</th><th>Reported matches</th><th>Eliminations</th></tr></thead><tbody>{stats.players.filter(p=>match(p.name)||match(p.team)).map(p=><tr key={p.id}><th>{p.name}</th><td>{p.team}</td><td>{p.events}</td><td>{p.played}</td><td>{p.eliminations}</td></tr>)}</tbody></table></div>{!stats.players.length&&<p>Player statistics appear when player results are entered or imported.</p>}</div></>}{selectedTeam&&<StudioDialog title={selectedTeam.name} container={typeof document!=="undefined"?document.querySelector<HTMLElement>("[data-studio-body]"):null} onClose={()=>setSelectedTeam(null)}><EventRoster players={selectedTeam.roster}/><button type="button" onClick={onEditMatches}>Edit match data</button></StudioDialog>}</section>;
+import type { StudioTeamSource } from "@/lib/esports/studio-team-import";
+import { StudioEditorButton } from "./studio-editor-ui";
+import { StudioStatsExplorer, type StudioStatRow } from "./studio-stats-explorer";
+import css from "./studio-competition-editor.module.css";
+
+export function StudioStatistics({ documents, sources, game, document: draft, onEditMatches }: {
+  document: StudioDocument; onEditMatches: () => void; documents: StudioDocument[]; sources: StudioTeamSource[]; game: string;
+}) {
+  const [scope, setScope] = useState<"event" | "game">("event");
+  const current = useMemo(() => {
+    const archive = projectStudioEvent(draft, new Date().toISOString()).archive!;
+    const players: StudioStatRow[] = archive.stages.flatMap(stage => {
+      const filters = { ...initialArchiveFilters(archive), stageId: stage.id };
+      return archivePlayerStats(archive, selectArchiveMatches(archive,filters),filters).map(player => ({
+        id:player.id, teamId:player.teamId, name:player.name, team:player.team?.name, stageId:stage.id,
+        metrics:{ "Matches":player.played, "Eliminations":player.finish, "Average":player.average },
+      }));
+    });
+    const teams: StudioStatRow[] = archive.stages.flatMap(stage => studioStandings(draft, stage.id).map(row => ({
+      id:row.id, teamId:row.id, name:row.team, stageId:stage.id,
+      metrics:{ "Matches":row.played, "Wins":row.wins, "Eliminations":row.eliminations, "Placement points":row.placement, "Total points":row.points },
+    })));
+    return { players, teams, stages: archive.stages.map(stage => ({value:stage.id,label:stage.name})),
+      teamOptions: archive.teams.map(team => ({value:team.id,label:team.name})) };
+  }, [draft]);
+  const across = useMemo(() => {
+    if (scope !== "game") return null;
+    const summary = studioGlobalStatistics(documents,sources,game);
+    return {
+      teams: summary.teams.map(row => ({ id:row.id, name:row.name, metrics:{
+        "Events":row.events, "Matches":row.played, "Wins":row.wins, "Eliminations":row.eliminations, "Total points":row.points,
+      } })),
+      players: summary.players.map(row => ({ id:row.id, name:row.name, team:row.team, metrics:{
+        "Events":row.events, "Reported matches":row.played, "Eliminations":row.eliminations,
+      } })),
+    };
+  }, [scope, documents, sources, game]);
+  return <StudioStatsExplorer key={scope} name={across ? game : draft.event.id} onEditMatches={onEditMatches}
+      players={across?.players ?? current.players} teams={across?.teams ?? current.teams}
+      stages={across ? [] : current.stages} teamOptions={across ? [] : current.teamOptions}
+      scopeNote={across ? "Totals include recorded results across this game. Linked player and team identities combine across events." : undefined}
+      scopeActions={
+      <div className={css.statsActions} role="group" aria-label="Statistics scope">
+        <StudioEditorButton aria-pressed={scope === "event"} onClick={() => setScope("event")}>This event</StudioEditorButton>
+        <StudioEditorButton aria-pressed={scope === "game"} onClick={() => setScope("game")}>Across events</StudioEditorButton>
+      </div>}/>;
 }

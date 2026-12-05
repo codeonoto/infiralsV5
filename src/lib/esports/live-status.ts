@@ -1,4 +1,4 @@
-import { formatEsportsDateTime } from "@/lib/esports/date-time";
+import { formatEsportsDateTime } from "./date-time";
 import type { BmsdMatch,PubgmOfficialFeed, ScheduledEsportsEvent } from "./types";
 
 export const liveEvidenceMaxAge=90000;

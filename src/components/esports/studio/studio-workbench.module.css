@@ -1,0 +1,187 @@
+.workbench[data-ui-theme="default"][data-esports-top-navigation] {
+  --es-rail-width: 0px;
+}
+.header {
+  position: relative;
+  z-index: 76;
+  --es-control-radius: 12px;
+  background: var(--es-topbar);
+  color: var(--es-ink);
+}
+.header .masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 8px;
+}
+.masthead .studioWord { display: block; }
+.headActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.headActions .account { display: block; }
+.previewMode {
+  padding: 4px 6px;
+  border: 1px dashed var(--es-soft-line);
+  color: var(--es-muted);
+  font: 500 11px/1.3 var(--font-esports-ui);
+}
+.header .navigation { padding-block: 5px; }
+.navigation .games { min-width: 0; }
+.navigation .areas { flex: 0 1 auto; min-width: 0; overflow-x: auto; }
+.workbench.workbench .games button {
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--es-muted);
+  font: 400 18px/1.15 var(--font-esports-default-display), sans-serif;
+  white-space: nowrap;
+}
+.workbench.workbench .games button:hover {
+  border-color: var(--es-accent-ink);
+  background: var(--es-accent-soft);
+}
+.workbench.workbench .games button[aria-pressed="true"] {
+  border-color: var(--es-accent-ink);
+  background: var(--es-accent-soft);
+  color: var(--es-accent-ink);
+  box-shadow: inset 0 -2px var(--es-accent-ink);
+}
+.header :is(.games,.areas) :focus-visible { outline-offset: -3px; }
+
+.workbench .main { padding: 0 var(--es-content-inset) 40px; }
+.workbench .main:has(.library) { padding-bottom: 0; }
+.librarySection { padding: 0 var(--desk-inset) clamp(24px, 4vw, 55px); }
+.librarySection .libraryHeader { min-height: 70px; margin-bottom: 0; }
+.libraryHeader h2 {
+  font-family: var(--font-esports-default-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.filters {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 0 16px;
+}
+.workbench label.search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 390px;
+  min-width: 0;
+  padding-inline: 10px;
+  border: 1px dashed var(--es-soft-line);
+  background: var(--es-bg);
+  color: var(--es-muted);
+}
+.search:focus-within { outline: 2px solid var(--es-accent-ink); outline-offset: 2px; }
+.workbench.workbench label.search input { min-height: 42px; padding-inline: 0; border: 0; font-size: 16px; }
+.filterControl { margin-inline-start: auto; min-width: 145px; }
+.resultCount { color: var(--es-muted); font-size: 12px; white-space: nowrap; }
+.workbench .eventGrid:has(> :only-child) { max-width: none; }
+@media (min-width: 561px) {
+  .workbench .eventGrid:has(> :only-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 881px) {
+  .workbench .eventGrid:has(> :only-child), .workbench .eventGrid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.workbench.workbench button.eventAction {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.workbench.workbench button.eventAction:hover { background: var(--es-bg); }
+.lastSaved { grid-column: 1 / -1; }
+.command.command {
+  margin: 0;
+  padding: 0 var(--es-content-inset);
+  border-bottom: 1px dashed var(--es-soft-line);
+  background: var(--es-topbar);
+}
+.commandRow { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; }
+.commandIdentity { display: flex; align-items: center; flex: 1; gap: 12px; min-width: 0; }
+.command.command .commandRow h2 {
+  margin: 0;
+  font: 400 clamp(23px, 2.6vw, 37px)/1.1 var(--font-esports-default-display), sans-serif;
+  overflow-wrap: anywhere;
+}
+.commandIdentity > h2:focus { outline: none; }
+.commandGame {
+  flex: none;
+  padding: 4px 7px;
+  border: 1px dashed var(--es-accent-ink);
+  background: var(--es-accent-soft);
+  color: var(--es-accent-ink);
+  font: 600 11px/1.25 var(--font-esports-ui, Arial), sans-serif;
+  white-space: nowrap;
+}
+.commandActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; }
+.commandStatus {
+  display: inline-flex; align-items: center; gap: 6px; width: max-content; max-width: 100%;
+  min-height: 32px; padding: 4px 9px; border: 1px dashed var(--es-soft-line);
+  background: var(--es-bg); color: var(--es-muted);
+  font: 600 11px/1.2 var(--font-esports-ui, Arial), sans-serif; letter-spacing: .04em; text-transform: uppercase;
+}
+.commandStatus::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--es-accent-ink); }
+.commandStatus[data-attention="true"]::before { background: #bf8029; }
+.editorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-inline: var(--es-content-inset, 14px);
+  border-bottom: 1px dashed var(--es-soft-line);
+  background: var(--es-chrome);
+}
+.editorMenu.editorMenu {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 0;
+  overscroll-behavior-x: contain;
+}
+.workbench :is(.commandRow h2, .library [id], .editor :is([id="studio-editor-section"], button, input, select, a)) {
+  scroll-margin-top: calc(var(--studio-pinned-height) + 12px);
+}
+.workbench .editor { padding-top: 14px; }
+
+@media (min-width: 901px) {
+  .editorMenu.editorMenu { --studio-nav-button-inset: 7px; gap: 4px; }
+}
+@media (max-width: 900px) {
+  .header .navigation { align-items: stretch; flex-direction: column; gap: 5px; }
+  .navigation .areas { padding: 4px 0 0; border: 0; border-top: 1px dashed var(--es-soft-line); }
+}
+@media (max-width: 760px) {
+  .commandRow { align-items: stretch; flex-direction: column; gap: 8px; }
+  .commandIdentity { gap: 8px; }
+  .commandActions { justify-content: flex-start; }
+}
+@media (max-width: 620px) {
+  .clock { display: none; }
+  .header .masthead { gap: 6px; }
+  .headActions { justify-content: flex-end; }
+  .previewMode { font-size: 10px; }
+  .header .workspaceControl button > span { display: none; }
+  .workbench.workbench .games button { font-size: 16px; }
+  .filters { flex-wrap: wrap; }
+  .workbench label.search { max-width: none; flex-basis: 100%; }
+  .filterControl { margin-inline-start: 0; }
+  .resultCount { margin-inline-start: auto; }
+}

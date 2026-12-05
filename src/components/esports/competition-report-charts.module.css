@@ -1,0 +1,36 @@
+.teamCharts,.playerPanel { padding:12px; }
+.teamCharts { display:grid; gap:10px; }
+.teamCharts[data-two-charts="true"] { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
+.card { display:flex; flex-direction:column; min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.heading { padding:11px 12px; border-bottom:1px dashed var(--es-soft-line); background:var(--es-chrome); }
+.card .heading .chartTitle { margin:0; color:var(--es-ink); font:400 23px/1.1 var(--font-esports-default-display),sans-serif; letter-spacing:normal; text-transform:uppercase; overflow-wrap:anywhere; }
+.heading p { margin:4px 0 0; color:var(--es-muted); font:650 11px/1.35 var(--font-esports-ui),sans-serif; }
+.trend { min-width:0; margin:7px 10px 4px 4px; }
+.tooltip { display:grid; grid-template-columns:minmax(0,1fr) auto; min-width:164px; max-width:198px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); color:var(--es-ink); box-shadow:0 4px 12px rgb(0 0 0 / 15%); }
+.tooltipMatch,.tooltipScore { display:grid; align-content:center; gap:3px; padding:8px 10px; }
+.tooltipMatch { min-width:0; }
+.tooltipMatch > span,.tooltipScore > span { font:750 9px/1.2 var(--font-esports-ui),sans-serif; letter-spacing:.02em; text-transform:uppercase; }
+.tooltipMatch > span,.tooltipMatch time { color:var(--es-muted); }
+.tooltipMatch strong { font:400 19px/1.06 var(--font-esports-default-display),sans-serif; text-transform:uppercase; overflow-wrap:anywhere; }
+.tooltipMatch time { font:650 10px/1.2 var(--font-esports-ui),sans-serif; white-space:nowrap; }
+.tooltipScore { justify-items:center; max-width:78px; border-inline-start:1px dashed var(--es-soft-line); background:var(--es-accent-soft); color:var(--es-accent-ink); text-align:center; }
+.tooltipScore strong { font:400 26px/1 var(--font-esports-default-display),sans-serif; font-variant-numeric:tabular-nums; }
+.radar { flex:1; display:grid; place-items:center; min-height:0; padding:5px 3px; }
+.radar svg { display:block; width:min(100%,340px); height:auto; overflow:visible; }
+.radarGrid { fill:none; stroke:var(--es-soft-line); stroke-dasharray:3 4; }
+.radarShape { fill:var(--es-accent-ink); fill-opacity:.17; stroke:var(--es-accent-ink); stroke-width:2; stroke-linejoin:round; }
+.radarPoint { fill:var(--es-accent-ink); stroke:var(--es-bg); stroke-width:1.25; }
+.radarLabel { fill:var(--es-ink); font:700 11px var(--font-esports-ui),sans-serif; }
+.chartStats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr)); gap:6px; margin:auto 0 0; padding:8px; border-top:1px dashed var(--es-soft-line); }
+.teamCharts .chartStats { min-block-size:88px; }
+.chartStats > div { min-width:0; padding:7px 8px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.chartStats dt { color:var(--es-muted); font:700 10px/1.15 var(--font-esports-ui),sans-serif; text-transform:uppercase; overflow-wrap:anywhere; }
+.chartStats dd { margin:4px 0 0; color:var(--es-accent-ink); font:400 25px/1 var(--font-esports-default-display),sans-serif; overflow-wrap:anywhere; }
+.chartStats small { display:block; margin-block-start:4px; color:var(--es-muted); font:600 10px/1.15 var(--font-esports-ui),sans-serif; }
+.playerPanel > .scaleNote { margin:0 0 9px; color:var(--es-muted); font:650 11px/1.4 var(--font-esports-ui),sans-serif; }
+.playerCards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.playerCards .chartStats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:620px) {
+  .teamCharts[data-two-charts="true"],.playerCards { grid-template-columns:minmax(0,1fr); }
+  .teamCharts,.playerPanel { padding:8px; }
+}

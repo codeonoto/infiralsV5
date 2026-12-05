@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 import { esportsEventAliases, esportsHref } from "./src/lib/esports/section-navigation";
+const stagedEvents = process.env.NODE_ENV === "development" && Boolean(process.env.ESPORTS_EVENT_STAGING_DATABASE_URL);
 const config: NextConfig = {
   output: "standalone",
   // Separate local P4 compiler/cache; never share the running website's dev output.
   ...(process.env.MEMBER_PROFILE_ISOLATED_TEST === "yes" && ["yes", "p5", "p6", "p7"].includes(process.env.MEMBER_PROFILE_TEST_DIST ?? "") ? { distDir: process.env.MEMBER_PROFILE_TEST_DIST === "p7" ? ".next-profile-p7" : process.env.MEMBER_PROFILE_TEST_DIST === "p6" ? ".next-profile-p6" : process.env.MEMBER_PROFILE_TEST_DIST === "p5" ? ".next-profile-p5" : ".next-profile-p4" } : {}),
+  ...(stagedEvents ? { distDir: ".local/esports-event-staging-next", typescript: { tsconfigPath: ".local/esports-event-staging-tsconfig.json" } } : {}),
   poweredByHeader: false,
   async headers() {
     return [{source:"/:path*",headers:[

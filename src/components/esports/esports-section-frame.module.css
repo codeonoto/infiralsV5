@@ -1,0 +1,121 @@
+.frame {
+  --desk-rule:var(--es-soft-line);
+  --section-inset:clamp(12px,1.4vw,22px);
+  --feed-rule-bleed:0px;
+  min-width:0;
+  border:1px dashed var(--desk-rule);
+  background:var(--es-bg);
+  color:var(--es-ink);
+  container-type:inline-size;
+}
+:global([data-esports-top-navigation]) .frame {
+  --feed-rule-bleed:var(--es-content-inset);
+}
+:global([data-esports-top-navigation]) .frame:first-child { border-block-start:0; }
+:global([data-esports-frame]) > .frame { flex:1 0 auto; border:0; }
+.divider { composes:divider from "./battle-royale-live-feed.module.css"; }
+.frame .header {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  padding:calc(var(--section-inset) + 14px) var(--section-inset) var(--section-inset);
+}
+.frame.frame .header h1 {
+  margin:0;
+  color:var(--es-ink);
+  font:400 clamp(32px,5vw,56px)/1.08 var(--font-esports-default-display),sans-serif;
+  letter-spacing:normal;
+  text-transform:uppercase;
+}
+.controls {
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:var(--section-inset);
+  background:var(--es-surface-raised);
+}
+.controls > div { flex:1 1 145px; min-width:0; }
+.controls > .search,.search {
+  display:grid;
+  flex:2 1 200px;
+  gap:7px;
+  min-width:0;
+}
+.search label {
+  font:750 11px/1.35 var(--font-esports-ui),sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.searchControl {
+  display:flex;
+  align-items:center;
+  min-height:43px;
+  padding-inline:10px 6px;
+  gap:8px;
+  border:1px dashed var(--desk-rule,var(--es-soft-line));
+  background:var(--es-bg);
+}
+.searchControl > svg { flex:none; color:var(--es-accent-ink); }
+.searchControl:focus-within { border-color:var(--es-accent-ink); }
+.search .searchControl input {
+  flex:1 1 auto;
+  min-width:0;
+  min-height:41px;
+  padding:4px 0;
+  border:0;
+  background:transparent;
+  color:var(--es-ink);
+  font:650 13px/1.35 var(--font-esports-ui),sans-serif;
+}
+.searchControl input::-webkit-search-cancel-button { display:none; }
+.searchControl > button {
+  display:grid; place-items:center; flex:none;
+  width:28px; height:28px; padding:0;
+  border:1px dashed var(--es-soft-line); color:var(--es-accent-ink); background:var(--es-accent-soft);
+}
+.controls button.reset {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:43px; padding:7px 11px; border:1px dashed var(--es-soft-line);
+  background:var(--es-bg); color:var(--es-ink);
+  font:750 11px/1.3 var(--font-esports-ui),sans-serif; text-transform:uppercase; letter-spacing:.035em;
+}
+.controls button.reset:not(:disabled):hover {
+  border-color:var(--es-accent-ink); background:var(--es-accent-soft); color:var(--es-accent-ink);
+}
+.controls button.reset:disabled { opacity:.45; cursor:not-allowed; }
+.filterCount {
+  display:flex; align-items:center; min-height:43px; padding-inline:11px;
+  border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-muted);
+  font:750 11px/1.3 var(--font-esports-ui),sans-serif; white-space:nowrap;
+}
+.empty {
+  margin:var(--section-inset);
+  padding:24px 18px;
+  border:1px dashed var(--desk-rule);
+  color:var(--es-muted);
+  font:500 14px/1.5 var(--font-esports-ui),sans-serif;
+}
+.frame .lineups { padding:var(--section-inset); gap:var(--section-inset); }
+.lineups > section > header { border-bottom:0; padding-bottom:0; }
+.lineups header [data-team-logo] {
+  width:40px;
+  height:40px;
+}
+.lineups header [data-team-logo]:has(> img) { background:transparent; }
+.lineups header [data-team-logo] + span {
+  color:var(--es-ink);
+  font:400 clamp(17px,2.2vw,24px)/1.1 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase;
+}
+.lineups li > strong { font-weight:700; }
+.lineups li[data-igl] {
+  background:linear-gradient(90deg,var(--es-accent-soft),var(--es-bg) 86%);
+  box-shadow:inset 3px 0 var(--es-accent-ink);
+}
+.lineups li[data-igl] > span {
+  border:1px dashed var(--es-accent-ink);
+  text-transform:uppercase;
+}

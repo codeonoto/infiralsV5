@@ -8,8 +8,12 @@ import type { NewsroomDocument } from "./newsroom";
 import { cache } from "react";
 import { readFileSync } from "node:fs";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
+import { isLocalEsportsReadOnly, localEsportsPreviewDatabase } from "./local-preview";
 
 export function studioRepository():StudioRepository|null {
+  const previewDatabase=localEsportsPreviewDatabase();
+  if(previewDatabase)return new StudioRepository(previewDatabase);
+  if(isLocalEsportsReadOnly()&&process.env.INFIRALS_LOCAL_ESPORTS_WRITABLE_PREVIEW==="true")return null;
   if(process.env.ESPORTS_STUDIO_ENABLED!=="true"||!process.env.ESPORTS_STUDIO_DATABASE_URL)return null;
   const ca=process.env.ESPORTS_STUDIO_DATABASE_CA_PEM?.replaceAll("\\n","\n")??(process.env.ESPORTS_STUDIO_DATABASE_CA_FILE?readFileSync(process.env.ESPORTS_STUDIO_DATABASE_CA_FILE,"utf8"):undefined);
   return new StudioRepository(process.env.ESPORTS_STUDIO_DATABASE_URL,ca);
@@ -21,7 +25,8 @@ export async function studioActor(request?:Request){
   const {data,error}=await (await createClient()).auth.getUser(bearer);
   return !error?data.user?.id??null:null;
 }
-export type StudioAccess={state:"ready"|"setup"|"sign-in"|"forbidden"|"unavailable";role?:"owner"|"coowner"|"admin"|"game_editor"|"article_editor"|"editor";records:StudioRecord[];gameIds?:string[];eventIds:string[];members:{id:string;role:string;eventIds:string[];gameIds?:string[];label?:string}[];deleted?:{id:string;name:string;game?:string;revision:number;at:string}[];deletedIds?:string[]};
+export type StudioDeletedEvent={id:string;name:string;game?:string;revision:number;at:string;shared?:boolean};
+export type StudioAccess={state:"ready"|"setup"|"sign-in"|"forbidden"|"unavailable";role?:"owner"|"coowner"|"admin"|"game_editor"|"article_editor"|"editor";records:StudioRecord[];gameIds?:string[];eventIds:string[];members:{id:string;role:string;eventIds:string[];gameIds?:string[];label?:string}[];deleted?:StudioDeletedEvent[];deletedIds?:string[]};
 function accountAdmin(){
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.SUPABASE_SECRET_KEY)return null;
   return createAdminClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,signal:AbortSignal.timeout(12000)})}});

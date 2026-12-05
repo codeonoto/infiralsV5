@@ -1,30 +1,32 @@
 "use client";
 
-import Link from 'next/link';
-import { ArrowUpRightIcon } from '@phosphor-icons/react';
+import { CrownIcon } from '@phosphor-icons/react';
 import type { PublishedCompetition } from '@/lib/esports/competition';
 import { eventLogoArtwork } from '@/lib/esports/event-logo';
-import { esportsHref } from '@/lib/esports/section-navigation';
 import { competitionSchedule } from '@/lib/esports/competition-schedule';
-import { EsportsImageCredit } from './esports-image-credit';
-import { EventLogo } from './event-logo';
 import { CompetitionChampionArtwork } from './competition-champion-artwork';
-import { CompetitionTags, competitionDates } from './competition-presentation';
-import {competitionPrizeLabel} from '@/lib/esports/competition-listing';
+import { EventCardPodium } from './event-card-podium';
+import { competitionDates } from './competition-presentation';
+import { competitionCardStatus, competitionEventHref, competitionPrizeLabel } from '@/lib/esports/competition-listing';
+import { EventCardFrame } from './event-card-frame';
+import { EventStatusBadge } from './event-status-badge';
 import s from './completed-event-list.module.css';
 
 export function CompetitionEventCard({ record }: { record: PublishedCompetition }) {
   const event = record.published, artwork = eventLogoArtwork({ game: event.game, id: event.id, ...event.media });
   const card = competitionSchedule(event);
-  return <Link prefetch={false} className={s.eventCard} href={esportsHref(event.game, `events/${event.id}`)}>
-    <div className={s.banner} data-image-kind={card.championArtwork ? "result" : card.bannerKind ?? "logo"} data-contain={card.bannerFit === "contain" || undefined} style={{ background: card.bannerBackground ?? artwork.logoBackground }}>
-      {card.championArtwork ? <CompetitionChampionArtwork eventName={event.name} result={card.championArtwork} />
-        : <EventLogo src={card.bannerSrc ?? card.logoSrc ?? artwork.logoSrc} variants={card.bannerSrc ? undefined : artwork.logoVariants} alt="" width={800} height={450} sizes="(max-width: 680px) 94vw, 48vw" />}
-      {card.bannerSrc && card.bannerCredit && <EsportsImageCredit credit={card.bannerCredit} />}
-    </div>
-    <CompetitionTags event={event} checkedAt={record.checkedAt}/>
-    <div className={s.cardHeading}><div><h3>{event.name}</h3><p>{competitionDates(event)}</p></div><ArrowUpRightIcon size={22} aria-hidden="true"/></div>
-    <dl className={s.facts}><div><dt>Venue</dt><dd>{event.venue ?? 'To be confirmed'}</dd></div><div><dt>Participating teams</dt><dd>{event.teams?.length ? `${event.teams.length} teams` : 'To be confirmed'}</dd></div><div><dt>Prize pool</dt><dd>{competitionPrizeLabel(event.prizePool)}</dd></div></dl>
-    <span className={s.cardFooter}>View event<ArrowUpRightIcon size={17} aria-hidden="true"/></span>
-  </Link>;
+  const status = competitionCardStatus(record);
+  const banner = event.media?.bannerCardSrc ?? event.media?.bannerSrc ?? card.bannerSrc;
+  const logo = event.media?.logoSrc ?? card.logoSrc ?? artwork.logoSrc;
+  return <EventCardFrame id={record.id} href={competitionEventHref(record)} game={event.game} name={event.name}
+    dates={competitionDates(event)} organizer={event.organizer} venue={event.venue} teams={event.teams?.length || record.teamCount}
+    prize={competitionPrizeLabel(event.prizePool)} prizeData={event}
+    tags={<div className={s.cardTags}><EventStatusBadge status={status}/>
+      {event.tier && <span data-tag="tier"><CrownIcon size={13} aria-hidden="true"/>{event.tier}</span>}</div>}
+    artwork={banner ? {src:banner,kind:"photo",credit:event.media?.bannerSrc ? event.media.bannerCredit : card.bannerCredit,
+      creditSource:banner === card.bannerSrc ? card.bannerSource : undefined,background:card.bannerBackground}
+      : {src:logo,kind:"logo",background:artwork.logoBackground,variants:event.media?.logoVariants ?? artwork.logoVariants}}
+    customArtwork={!banner && card.championArtwork ? <CompetitionChampionArtwork eventName={event.name} result={card.championArtwork}/> : undefined}>
+    {!!record.cardPodium?.length && <EventCardPodium rows={record.cardPodium}/>}
+  </EventCardFrame>;
 }

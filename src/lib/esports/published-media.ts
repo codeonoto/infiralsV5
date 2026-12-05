@@ -1,28 +1,54 @@
 import 'server-only';
 import {withAutomationStore} from './automation-server';
 import {publicStudioSnapshot} from './studio-server';
+import {competitionPublicAwards} from './competition-roster';
 
 const indexes=new WeakMap<object,Set<string>>();
 const mediaPath=/^\/dev\/esports-studio-media\/([a-f0-9]{64}\.(?:webp|png|jpg|svg))$/;
-type CompetitionMediaRow={id:string;legacyId:string|null;media:string};
+type CompetitionMediaRow={id:string;legacyId:string|null;media:string|null;awards:string|null};
 type CompetitionMediaOwner={id:string;legacyId:string|null};
 let competitionMedia:{expiresAt:number;index:Promise<Map<string,CompetitionMediaOwner[]>>}|undefined;
+let sharedMedia:{expiresAt:number;names:Promise<Set<string>>}|undefined;
+
+export async function isPublishedSharedEsportsMedia(asset:string){
+ const {localPilotRepository}=await import('./staged-event-server');
+ const repo=localPilotRepository();
+ if(!repo)return false;
+ if(!sharedMedia||sharedMedia.expiresAt<=Date.now()){
+  const names=repo.publishedMediaDocuments().then(rows=>{
+   const index=new Set<string>();
+   for(const row of rows){
+    const media=row.media;
+    const urls=[media?.logoSrc,media?.bannerSrc,media?.bannerCardSrc,media?.logoVariants?.light,media?.logoVariants?.dark,
+      ...Object.values(media?.teamLogos??{}),...competitionPublicAwards(row).map(award=>award.photoSrc),
+      ...(row.podium??[]).flatMap(place=>[place.photoSrc,...(place.playerPhotos??[]).map(photo=>photo.src)])];
+    for(const url of urls){const name=url&&mediaPath.exec(url)?.[1];if(name)index.add(name);}
+   }
+   return index;
+  });
+  const entry={expiresAt:Date.now()+5000,names};
+  sharedMedia=entry;
+  void names.catch(()=>{if(sharedMedia===entry)sharedMedia=undefined;});
+ }
+ return (await sharedMedia.names).has(asset);
+}
 
 function publishedCompetitionMedia(){
  if(competitionMedia&&competitionMedia.expiresAt>Date.now())return competitionMedia.index;
  const index=withAutomationStore(store=>{
   const rows=store.db.prepare(`
    SELECT id, json_extract(published, '$.legacyId') AS legacyId,
-     json_extract(published, '$.media') AS media
+     json_extract(published, '$.media') AS media, json_extract(published, '$.awards') AS awards
    FROM events
    WHERE published IS NOT NULL
      AND json_extract(published, '$.supersededBy') IS NULL
-     AND json_type(published, '$.media') = 'object'
+     AND (json_type(published, '$.media') = 'object' OR json_array_length(published, '$.awards') > 0)
   `).all() as CompetitionMediaRow[];
   const owners=new Map<string,CompetitionMediaOwner[]>();
-  for(const {id,legacyId,media:raw} of rows){
-   const media=JSON.parse(raw);
-   const images=[media.logoSrc,media.bannerSrc,media.logoVariants?.light,media.logoVariants?.dark,...Object.values(media.teamLogos??{})];
+  for(const {id,legacyId,media:raw,awards} of rows){
+   const media=raw?JSON.parse(raw):{};
+   const photos=awards?(JSON.parse(awards) as {photoSrc?:string}[]).map(award=>award.photoSrc):[];
+   const images=[media.logoSrc,media.bannerSrc,media.bannerCardSrc,media.logoVariants?.light,media.logoVariants?.dark,...Object.values(media.teamLogos??{}),...photos];
    for(const src of images){
     const name=typeof src==='string'?mediaPath.exec(src)?.[1]:undefined;
     if(!name)continue;

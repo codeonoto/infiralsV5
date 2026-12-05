@@ -1,0 +1,21 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  border: 1px dashed var(--es-soft-line);
+  background: var(--es-topbar);
+}
+
+.tabs.tabs [data-studio-action][data-state="active"][role="tab"] {
+  border-color: var(--es-accent);
+  color: var(--es-accent-ink);
+  background: var(--es-accent-soft);
+  box-shadow: inset 0 -2px var(--es-accent);
+}
+
+.panel:not([hidden]) {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}

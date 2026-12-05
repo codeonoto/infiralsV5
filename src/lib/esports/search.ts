@@ -4,6 +4,7 @@ import {eventLogoArtwork,gameLogoArtwork} from "./event-logo";
 import {eventPodiumRows} from "./event-podium";
 import {eventDetailSection} from "./live-status";
 import {esportsHref} from "./section-navigation";
+import {competitionEventHref} from "./competition-listing";
 
 export type EsportsSearchTag={kind:"status"|"game"|"series"|"tier";label:string};
 export type EsportsSearchEntry={kind:"game"|"event";label:string;detail:string;keywords:string;href:string;logoSrc:string;logoBackground:string;logoTone?:"light"|"dark";logoVariants?:{light:string;dark:string};winnerPhotoSrc?:string;winnerPhotoPosition?:string;winnerName?:string;tags:EsportsSearchTag[]};
@@ -31,7 +32,7 @@ export function esportsSearchEntries(data:PreviewData):EsportsSearchEntry[]{
   }
   for(const record of data.competitions??[]){
     const event=record.published;if(!event||!claim(event.game,event.id))continue;
-      entries.push({kind:"event",label:event.name,detail:(event.startsOn??"2026 · Dates pending")+(event.endsOn?" to "+event.endsOn:""),keywords:`${gameKeywords(event.game)} ${event.id}`,href:esportsHref(event.game,`events/${event.id}`),...gameLogoArtwork(event.game),tags:eventTags(event.game,event.coverage==="calendar"?"Calendar":event.status)});
+      entries.push({kind:"event",label:event.name,detail:(event.startsOn??"2026 · Dates pending")+(event.endsOn?" to "+event.endsOn:""),keywords:`${gameKeywords(event.game)} ${event.id}`,href:competitionEventHref(record),...gameLogoArtwork(event.game),tags:eventTags(event.game,event.coverage==="calendar"?"Calendar":event.status)});
   }
   if(data.bgmi&&!(data.completedEvents??[]).some(event=>event.game==="bgmi"&&(data.bgmi!.id===event.id||data.bgmi!.id.startsWith(`${event.id}-`)))&&!eventIds.has(`bgmi:${data.bgmi.id}`)){
     claim("bgmi",data.bgmi.id);

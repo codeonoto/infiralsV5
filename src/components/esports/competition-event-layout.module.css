@@ -1,0 +1,180 @@
+.overview { min-width:0; margin-bottom:16px; border:1px dashed var(--es-soft-line); background:var(--es-surface-raised); }
+.copy { display:grid; gap:clamp(10px,1.25vw,18px); padding:clamp(14px,2.1vw,32px); min-width:0; }
+.copy .title {
+  margin:0; color:var(--es-ink);
+  font:400 clamp(35px,5.4vw,76px)/1.02 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase; overflow-wrap:anywhere; text-wrap:balance;
+}
+.overview[data-studio-overview] { margin:0; }
+.overview[data-studio-overview] .title { font-size:clamp(30px,3.5vw,52px); }
+.identity,.mastheadActions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.identity { justify-content:space-between; }
+.organizer {
+  display:flex; align-items:center; gap:12px; padding:10px 13px;
+  border:1px dashed var(--es-soft-line); background:var(--es-topbar);
+}
+.organizer > div { display:grid; gap:3px; min-width:0; }
+.organizer > svg,.facts dt > svg { flex:none; color:var(--es-accent-ink); }
+.organizer span,.facts dt {
+  color:var(--es-muted); font:750 11px/1.3 var(--font-esports-ui),sans-serif;
+  text-transform:uppercase; letter-spacing:.04em;
+}
+.organizer strong { color:var(--es-ink); font:750 clamp(15px,1.45vw,21px)/1.2 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere; }
+.artwork { position:relative; min-width:0; isolation:isolate; overflow:hidden; border-bottom:1px dashed var(--es-soft-line); }
+.artwork:not([data-contain],[data-custom]) img {
+  display:block; width:100%; height:auto; max-height:clamp(220px,40vw,560px); object-fit:cover;
+}
+.artwork[data-contain]:not([data-custom]) { height:clamp(160px,25vw,350px); background:var(--es-surface); }
+.artwork[data-contain]:not([data-custom]) img { display:block; width:100%; height:100%; object-fit:contain; padding:18px; }
+.description {
+  max-width:72ch; margin:2px 0; padding-inline-start:clamp(10px,1.5vw,22px);
+  border-inline-start:2px dashed var(--es-accent-ink); color:var(--es-ink);
+  font:600 clamp(16px,1.35vw,20px)/1.55 var(--font-esports-ui),sans-serif;
+  white-space:pre-line; overflow-wrap:anywhere;
+}
+.facts {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:8px; margin:0;
+}
+.facts > div { min-width:0; padding:clamp(10px,1.3vw,18px); border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.facts dt { display:flex; align-items:center; gap:7px; }
+.facts dd { margin:7px 0 0; color:var(--es-ink); font:750 clamp(16px,1.75vw,24px)/1.15 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere; }
+.facts [data-number] dd,.facts .prize dd {
+  font:400 clamp(27px,3.2vw,45px)/1 var(--font-esports-default-display),sans-serif; font-variant-numeric:tabular-nums;
+}
+.facts .prize { background:var(--es-accent-soft); }
+.facts .prize dd { color:var(--es-accent-ink); }
+.currency { display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-inline-start:auto; }
+.currency > span { padding:3px 6px; border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-ink); }
+@media(max-width:540px) {
+  .facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .facts > :last-child:nth-child(odd),.facts .prize { grid-column:1 / -1; }
+  .identity { align-items:flex-start; }
+}
+.previewNav { display: flex; flex-wrap: wrap; gap: 5px; padding: 7px; margin-bottom: 12px; border: 1px dashed var(--es-soft-line); background: var(--es-chrome); }
+.previewNav button[aria-pressed="true"] { color: var(--es-accent-ink); border-color: var(--es-accent-ink); background: var(--es-accent-soft); }
+.filters {
+  display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:10px 14px;
+  border:1px dashed var(--es-soft-line); background:var(--es-chrome);
+}
+.filters > * { width:min(100%,320px); }
+.filters { flex-wrap:wrap; }
+.filters > button,.filters > a {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; min-height:36px;
+  padding:6px 10px; border:1px dashed var(--es-soft-line); color:var(--es-ink); background:var(--es-bg); cursor:pointer;
+}
+.filters > button[aria-pressed="true"] { color:var(--es-accent-ink); border-color:var(--es-accent-ink); background:var(--es-accent-soft); }
+.sections { display:grid; min-width:0; gap:clamp(16px,2.1vw,28px); }
+.framedSections {
+  composes:frameStack from "./esports-front-page.module.css";
+  --desk-rule:var(--es-soft-line);
+  display:grid; min-width:0; gap:var(--desk-divider-height);
+}
+.framedSections > * { margin-block:0; border-block:1px dashed var(--desk-rule); }
+/* The divider supplies both horizontal rules between adjacent panels. */
+.framedSections.framedSections > :not(:first-child) { border-block-start:0; }
+.framedSections.framedSections > :not(:last-child) { border-block-end:0; }
+:global([data-esports-frame]) .framedSections { --desk-divider-bleed:calc(1px + var(--es-content-inset,0px)); }
+:global([data-esports-frame]) .framedSections.framedSections > *,
+:global([data-esports-frame]) .matchFilters.matchFilters { border-inline:0; }
+.framedSections > .matchWatch { padding:clamp(12px,1.4vw,22px); background:var(--es-bg); }
+:is(.sections,.framedSections)[id] { scroll-margin-top:calc(var(--event-chrome-top,var(--es-topbar-height,124px)) + var(--event-chrome-height,0px) + 12px); }
+.fixtureLinks { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.fixtureLinks a { padding:5px 8px; border:1px dashed var(--es-soft-line); color:var(--es-accent-ink); white-space:nowrap; }
+.matchOverlay {
+  position:absolute; inset:0 0 0 38%; z-index:-1; pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,rgb(0 0 0 / 22%) 30%,rgb(0 0 0 / 56%) 100%);
+}
+.matchOverlay img { width:100%; height:100%; object-fit:cover; }
+.rosterCards {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+  gap:clamp(10px,1.4vw,20px); padding:clamp(12px,1.65vw,24px);
+}
+.rosterCard { min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.rosterCard > header {
+  display:flex; align-items:center; gap:10px; justify-content:space-between;
+  padding:12px; min-height:72px; border-bottom:1px dashed var(--es-soft-line);
+  background:var(--es-topbar); border-inline-start:3px solid var(--es-accent-ink);
+}
+.rosterCard > header > button {
+  min-height:44px; font:400 clamp(19px,2vw,28px)/1.08 var(--font-esports-default-display),sans-serif;
+  text-transform:uppercase;
+}
+.rosterCard > header > span {
+  flex:none; padding:4px 6px; border:1px dashed var(--es-soft-line); color:var(--es-muted);
+  font:750 11px/1.3 var(--font-esports-ui),sans-serif;
+}
+.rosterCard > header [data-team-logo] {
+  width:42px; height:42px; background:transparent;
+}
+.rosterSeed {
+  margin:0; padding:8px 12px; border-bottom:1px dashed var(--es-soft-line);
+  color:var(--es-muted); font:700 12px/1.35 var(--font-esports-ui),sans-serif; overflow-wrap:anywhere;
+}
+.rosterCard > section { margin:0; padding:12px; border-top:0; }
+.rosterCard > section [data-igl] { border-inline-start:3px solid var(--es-accent-ink); }
+.rosterCard > section ul > li {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) 18px;
+  align-items:center; gap:4px; block-size:76px; padding:7px 9px;
+}
+.rosterCard > section li strong { min-width:0; font-size:14px; font-weight:800; line-height:1.12; }
+.rosterCard > section li :is(strong:not(:has(button)),button > span) {
+  display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+}
+.rosterCard > section li > span {
+  justify-self:start; min-width:0; max-width:100%; padding-block:1px;
+  border:1px dashed var(--es-soft-line);
+  font-weight:750; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.announcedAwards { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:14px 20px 0; list-style:none; }
+.announcedAwards li { padding:8px 10px; border:1px dashed var(--es-soft-line); background:var(--es-bg); font-weight:700; }
+.prizeCards,.payoutStages {
+  display:grid; gap:clamp(10px,1.4vw,18px); margin:0; padding:clamp(12px,1.65vw,24px);
+}
+.prizeCards { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.prizeCards > div {
+  min-width:0; padding:clamp(13px,1.7vw,24px);
+  border:1px dashed var(--es-soft-line); background:var(--es-bg);
+}
+.prizeCards > div[data-total] {
+  border-inline-start:3px solid var(--es-accent-ink);
+  background:linear-gradient(115deg,var(--es-accent-soft),var(--es-surface-raised) 80%);
+}
+.prizeCards dt { display:flex; align-items:center; gap:8px; font:750 11px/1.3 var(--font-esports-ui),sans-serif; text-transform:uppercase; }
+.prizeCards dt svg { flex:none; color:var(--es-accent-ink); }
+.prizeCards dd {
+  margin:9px 0 0; color:var(--es-ink);
+  font:400 clamp(27px,3.1vw,49px)/1.08 var(--font-esports-default-display),sans-serif; overflow-wrap:anywhere;
+}
+.prizeCards [data-total] dd { color:var(--es-accent-ink); }
+.payoutStage { min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-bg); }
+.payoutStage > summary {
+  display:flex; align-items:center; gap:9px; min-height:52px; padding:9px 13px;
+  background:var(--es-topbar); cursor:pointer; list-style:none;
+}
+.payoutStage > summary::-webkit-details-marker { display:none; }
+.payoutStage > summary:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:-2px; }
+.payoutStage > summary strong { flex:1; min-width:0; font:400 clamp(18px,2vw,26px)/1.12 var(--font-esports-default-display),sans-serif; text-transform:uppercase; overflow-wrap:anywhere; }
+.payoutStage > summary span { min-width:0; padding:5px 7px; border:1px dashed var(--es-soft-line); background:var(--es-bg); color:var(--es-accent-ink); font-size:clamp(11px,1.05vw,14px); font-weight:800; overflow-wrap:anywhere; }
+.payoutStage > summary svg { flex:none; color:var(--es-accent-ink); }
+.payoutStage[open] > summary { border-bottom:1px dashed var(--es-soft-line); }
+.payoutStage[open] > summary svg { transform:rotate(180deg); }
+.payoutStage thead th { color:var(--es-ink); font-weight:800; text-transform:uppercase; }
+.payoutStage tbody td:first-child { color:var(--es-muted); font:400 21px/1 var(--font-esports-default-display),sans-serif; }
+.payoutStage tbody td:last-child { font:400 clamp(19px,2vw,30px)/1.1 var(--font-esports-default-display),sans-serif; white-space:nowrap; }
+.payoutStage tbody td button { font-weight:750; }
+.payoutStage [data-team-logo] { background:transparent; }
+@media (max-width:480px) {
+  .payoutStage > summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; }
+  .payoutStage > summary span { grid-row:2; justify-self:start; }
+  .payoutStage > summary svg { grid-column:2; grid-row:1 / span 2; }
+}
+.trailer { min-width:0; }
+.trailer > footer { flex-wrap:wrap; background:var(--es-surface-raised); }
+.trailer > footer a { color:var(--es-ink); }
+.eliminators.eliminators { grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr)); gap:8px; margin:0; padding:clamp(10px,1.65vw,24px); }
+.eliminators.eliminators li { min-width:0; gap:10px; padding:12px; border:1px dashed var(--es-soft-line); background-color:var(--es-bg); }
+.eliminators.eliminators li > span { display:grid; place-items:center; width:36px; height:36px; border:1px dashed var(--es-soft-line); background:var(--es-topbar); color:var(--es-ink); }
+.eliminators.eliminators li > strong { padding-top:9px; border-top:1px dashed var(--es-soft-line); font:400 34px/1 var(--font-esports-default-display),sans-serif; }
+.eliminators.eliminators li > strong small { font:750 10px/1.3 var(--font-esports-ui),sans-serif; text-transform:uppercase; }
+.eliminators [data-team-logo] { background:transparent; }
+@media(max-width:480px) { .eliminators.eliminators { grid-template-columns:repeat(2,minmax(0,1fr)); } }

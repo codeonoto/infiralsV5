@@ -4,6 +4,8 @@ import { StudioError } from "@/lib/esports/studio-repository.mjs";
 import { liveLeaseMs, projectStudioEvent, validateStudioDocument, type StudioDocument } from "@/lib/esports/studio-model";
 import { studioOriginAllowed } from "@/lib/esports/studio-origin";
 import { normalizeStudioLiveFeed } from "@/lib/esports/studio-live-feed";
+import { localPilotRepository } from "@/lib/esports/staged-event-server";
+import { EventPublicationError } from "@/lib/esports/event-publication-repository.mjs";
 
 const headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"};
 const maxBodyBytes=16*1024*1024;
@@ -15,6 +17,14 @@ export async function GET(request:Request){
   try{
     const query=request?new URL(request.url).searchParams:null;
     if(query?.has("access")){
+      if(query.has("event")){
+        const id=query.get("event")??"", game=query.get("game")??"";
+        if(!/^[a-z0-9-]{3,100}$/.test(id)||!studioGameIds.includes(game))return reply({allowed:false},400);
+        const registered=await localPilotRepository()?.registeredEvent(id);
+        if(registered && (registered.deleted_at || registered.game!==game))return reply({allowed:false});
+        const {role}=await repo.authorization(actor,id,game);
+        return reply({allowed:canOpenEsports(role)});
+      }
       const {role}=await repo.versions(actor);
       return reply({allowed:canOpenEsports(role)});
     }
@@ -45,12 +55,28 @@ export async function POST(request:Request){
   try{
     const raw=await boundedBody(request);
     const body=JSON.parse(raw);
+    const eventId=body.id??body.document?.event?.id;
+    const pilot=localPilotRepository();
+    const shared=body.action!=="access"&&typeof eventId==="string"&&await pilot?.registeredEvent(eventId);
     if(body.action==="delete-event"||body.action==="restore-event"||body.action==="force-delete-event"){
       if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return reply({error:"Not available."},404);
-      if(!/^[a-z0-9-]{3,96}$/.test(body.id??"")||!Number.isInteger(body.revision)||body.revision<1)return reply({error:"Choose a saved event."},400);
+      if(typeof body.id!=="string"||!/^[a-z0-9-]{3,96}$/.test(body.id)||!Number.isSafeInteger(body.revision)||body.revision<1)return reply({error:"Choose a saved event."},400);
+      if(pilot&&shared){
+        const restore=body.action==="restore-event";
+        if(body.action==="force-delete-event")return reply({error:"Shared events can be restored from Deleted events."},403);
+        if(!restore&&body.publishedRevision!==null&&(!Number.isSafeInteger(body.publishedRevision)||body.publishedRevision<1)){
+          return reply({error:"Reload the event before moving it to Deleted events."},400);
+        }
+        return reply(await pilot.trashEvent({id:body.id,expectedRevision:body.revision,expectedPublishedRevision:body.publishedRevision,
+          restore,actor,authorize:async (client:Parameters<typeof repo.access>[0])=>{
+            const member=await repo.access(client,actor,{lockMembership:true});
+            if(member.role!=="owner")throw new StudioError("FORBIDDEN");
+          }}));
+      }
       if(body.action==="force-delete-event")return reply(await repo.forceDeleteEvent(actor,body.id,body.revision));
       return reply(await repo.trashEvent(actor,body.id,body.revision,body.action==="restore-event"));
     }
+    if(shared)return reply({error:"Open this event from the Events list to edit its shared publication."},409);
     if(body.action==="access"){
       const access=await repo.authorization(actor);if(access.role!=="owner")throw new StudioError("FORBIDDEN");
       const account=body.account??body.userId;
@@ -98,6 +124,9 @@ export async function POST(request:Request){
 function failure(e:unknown){
   if(e instanceof RangeError)return reply({error:"Event data is too large."},413);
   if(e instanceof SyntaxError)return reply({error:"Invalid JSON event data."},400);
+  if(e instanceof EventPublicationError&&e.message==="REVISION_CONFLICT"){
+    return reply({error:"This event changed. Reload the page and try again."},409);
+  }
   if(e instanceof StudioError){
     if(e.code==="CONFLICT")return reply({error:"Another editor saved this event. Reload the saved version before continuing."},409);
     if(e.code==="STALE_ACCESS")return reply({error:"This account’s access changed. Reload the directory and review it again.",code:"STALE_ACCESS"},409);

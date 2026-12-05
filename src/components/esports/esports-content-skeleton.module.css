@@ -1,0 +1,15 @@
+.srOnly { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.grid,.feed { display:grid; gap:14px; min-width:0; }
+.grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.feed { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+.card { min-width:0; border:1px dashed var(--es-soft-line); background:var(--es-surface); }
+.artwork { display:block; width:100%; aspect-ratio:16/8; background:color-mix(in srgb,var(--es-ink) 8%,var(--es-bg)); }
+.feed .artwork { aspect-ratio:16/9; }
+.lines { display:grid; gap:11px; padding:14px; }
+.lines i { display:block; width:76%; height:12px; background:color-mix(in srgb,var(--es-ink) 11%,var(--es-bg)); }
+.lines i:nth-child(2n) { width:51%; }
+.lines i:nth-child(3n) { width:64%; }
+[data-esports-skeleton="table"] .lines { gap:0; padding-block:0; }
+[data-esports-skeleton="table"] .lines i { margin-block:10px; height:16px; }
+@media(max-width:750px) { .feed { grid-template-columns:1fr; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .grid { grid-template-columns:1fr; } .grid > div:nth-of-type(3) { display:none; } }

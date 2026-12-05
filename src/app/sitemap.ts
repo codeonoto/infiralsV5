@@ -9,10 +9,11 @@ import { searchPages } from "@/content/search";
 import { primaryNavigation } from "@/content/site";
 import { publicContent } from "@/lib/content/registry";
 import { publishedCompetitions } from "@/lib/esports/automation-server";
-import { competitionListingRecords } from "@/lib/esports/competition-listing";
+import { competitionEventHref, competitionListingRecords } from "@/lib/esports/competition-listing";
 import { eventDetailSection } from "@/lib/esports/live-status";
 import { esportsHref } from "@/lib/esports/section-navigation";
 import { publicStudioSnapshot } from "@/lib/esports/studio-server";
+import { localPilotPublications } from "@/lib/esports/staged-event-server";
 import { studioScheduled } from "@/lib/esports/studio-model";
 import { esportsGames, type GameId } from "@/lib/esports/types";
 
@@ -28,7 +29,7 @@ function sitemapImage(src?: string): string[] | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [saved, studio, competitions] = await Promise.all([
+  const [saved, studio, competitions, shared] = await Promise.all([
     publicWorkspace(),
     publicStudioSnapshot(true).catch(error => {
       console.error("Unable to include published Studio events in sitemap", error);
@@ -37,6 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     publishedCompetitions().catch(error => {
       console.error("Unable to include published automated competitions in sitemap", error);
       return [];
+    }),
+    localPilotPublications(undefined).catch(error => {
+      console.error("Unable to verify shared event visibility for the sitemap", error);
+      return null;
     }),
   ]);
   const paths = new Set(["/", ...primaryNavigation.map(page => page.href), ...searchPages.map(page => page.href),
@@ -76,11 +81,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!post.deleted && post.published && post.publishedAt) gamesWithNews.add(post.published.game);
   }
   for (const record of studio?.published ?? []) {
-    if (deleted.has(record.id)) continue;
+    if (!shared || deleted.has(record.id) || shared.ids.has(record.id)) continue;
     if (record.published.status !== "completed") gamesWithOngoing.add(record.published.event.game);
   }
   for (const event of studio?.catalog ?? []) {
-    if (deleted.has(event.id)) continue;
+    if (!shared || deleted.has(event.id) || shared.ids.has(event.id)) continue;
     if (event.news?.length) gamesWithNews.add(event.game);
     if (!managed.has(event.id) && event.scheduled && (event.scheduled.status === "Ongoing" || event.scheduled.status === "Upcoming")) {
       gamesWithOngoing.add(event.game);
@@ -110,13 +115,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const event of activeCompetitions) {
-    const url = siteUrl + esportsHref(event.game, `events/${event.id}`);
+    const url = siteUrl + competitionEventHref(event);
     const lastModified = event.publishedAt || undefined;
     unique.set(url, { url, ...(lastModified ? { lastModified } : {}) });
   }
   for (const { id, published, publishedAt } of studio?.published ?? []) {
     const game = published.event.game;
-    if (deleted.has(id) || automated.has(esportsHref(game, `events/${id}`))) continue;
+    if (!shared || deleted.has(id) || shared.ids.has(id) || automated.has(esportsHref(game, `events/${id}`))) continue;
     const section = published.status === "completed"
       ? `events/${published.event.id}`
       : eventDetailSection(studioScheduled(published, publishedAt));
@@ -124,7 +129,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     unique.set(url, { url, ...(publishedAt ? { lastModified: publishedAt } : {}) });
   }
   for (const event of studio?.catalog ?? []) {
-    if (managed.has(event.id) || deleted.has(event.id) ||
+    if (!shared || managed.has(event.id) || deleted.has(event.id) || shared.ids.has(event.id) ||
       automated.has(esportsHref(event.game, `events/${event.scheduled?.id ?? event.slug}`))) continue;
     const section = event.scheduled ? eventDetailSection(event.scheduled) : `events/${event.slug}`;
     const url = siteUrl + esportsHref(event.game, section);

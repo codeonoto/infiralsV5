@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { teamCountries } from '../src/lib/esports/team-countries.ts';
-import { normalizeTeamCountry, showTeamFlags } from '../src/lib/esports/team-nationality.ts';
+import { competitionShowsTeamFlags, normalizeTeamCountry, showTeamFlags } from '../src/lib/esports/team-nationality.ts';
 import { parseStudioTeamImport, importStudioTeams } from '../src/lib/esports/studio-team-import.ts';
 import { registerHooks } from 'node:module';
 registerHooks({resolve(specifier,context,nextResolve){
@@ -26,6 +26,16 @@ test('Indian-only and unrecorded tables hide flags, mixed events retain Indian f
  assert.equal(showTeamFlags([{},{}]),false);
  assert.equal(showTeamFlags([{countryCode:'IN'},{countryCode:'TH'},{}]),true);
  assert.equal(showTeamFlags([{countryCode:'BR'},{countryCode:'BR'}]),true);
+});
+test('event flag settings override game defaults and country availability',()=>{
+ const teams=[{countryCode:'IN'},{countryCode:'KR'}];
+ assert.equal(competitionShowsTeamFlags({game:'bgmi',teams}),false);
+ assert.equal(competitionShowsTeamFlags({game:'bgmi',teams,showTeamFlags:true}),true);
+ assert.equal(competitionShowsTeamFlags({game:'pubgm',teams:[{countryCode:'IN'}]}),true);
+ assert.equal(competitionShowsTeamFlags({game:'pubg',teams,showTeamFlags:false}),false);
+ assert.equal(competitionShowsTeamFlags({game:'pubg',teams}),true);
+ assert.equal(competitionShowsTeamFlags({game:'ffmax',teams}),true);
+ assert.equal(competitionShowsTeamFlags({game:'valorant',teams:[{countryCode:'IN'}]}),false);
 });
 test('import, save round-trip and standings projection preserve team nationality',()=>{
  const teams=parseStudioTeamImport(JSON.stringify([input('th')]));

@@ -1,0 +1,7 @@
+.action.action {
+  display:inline-flex; min-height:43px;
+}
+.action { composes:control from "./esports-event-navigation.module.css"; }
+.shareLabel { display:grid; }
+.shareLabel > * { grid-area:1 / 1; }
+.shareSize { visibility:hidden; }

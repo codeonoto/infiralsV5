@@ -27,6 +27,21 @@ test('all seven games have their own result family and trusted source hosts', ()
   assert.equal(allowedSource('https://user:password@krafton.in/event', 'bgmi'), false);
   assert.equal(allowedSource('https://krafton.in:444/event', 'bgmi'), false);
   assert.equal(allowedSource('https://krafton.in/event', 'codm'), false);
+  assert.equal(allowedSource('https://www.16score.com/bgmi-series/example/teams/team/players/player?tab=matches', 'bgmi'), true);
+  assert.equal(allowedSource('https://www.16score.com/bgmi-series/example/teams/team/players/player?tab=matches', 'pubgm'), false);
+  assert.equal(allowedSource('https://www.16score.com/redirect?tab=matches', 'bgmi'), false);
+  assert.equal(allowedSource('https://technosports.co.in/example-match-report/', 'bgmi'), true);
+  assert.equal(allowedSource('https://technosports.co.in/example-match-report/?redirect=elsewhere', 'bgmi'), false);
+});
+test('a migrated event can preserve an exact historical source without accepting source changes', () => {
+  const draft = event('pubgm');
+  const historical = { ...draft.sources[0], url: 'https://example.invalid/archived-standings' };
+  draft.sources = [historical];
+  draft.evidence = draft.evidence.map(entry => ({ ...entry, sourceUrl: historical.url }));
+  assert.match(validateCompetition(draft).join(' '), /registered source URLs/);
+  assert.deepEqual(validateCompetition(draft, { historicalSources: [historical] }), []);
+  draft.sources = [{ ...historical, label: 'Changed attribution' }];
+  assert.match(validateCompetition(draft, { historicalSources: [historical] }).join(' '), /registered source URLs/);
 });
 test('calendar evidence cannot manufacture dates, event identities, live status or results', () => {
   const base = { game: 'bgmi', name: 'Test Championship 2026', startsOn: '2026-03-01', endsOn: null, evidence: ['Test Championship 2026 starts March 1, 2026.'] }, url = 'https://krafton.in/event';
@@ -119,6 +134,7 @@ test('public snapshots never include private revisions or operational metadata',
     store.seed(); const snapshot = store.snapshot(); assert.equal(Object.getPrototypeOf(snapshot.jobs[0]), Object.prototype);
   } finally { store.close(); }
 });
+
 test('provider failures retain uncertain reservations and paused workers do not spend', async () => {
   const store = new AutomationStore(':memory:'); let calls = 0;
   try {

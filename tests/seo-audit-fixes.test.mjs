@@ -72,6 +72,9 @@ test('projectCompetitionForTab strips multi-MB statistics and scorecards on over
   assert.equal(overview.standings.length, 1);
   assert.equal(overview.teams[0].roster.length, 1);
 
+  const awards = projectCompetitionForTab(event, 'awards');
+  assert.deepEqual(awards.statistics.map(({ matchId, metrics }) => [matchId, metrics.matches, metrics.eliminations]), [[null, 1, 2]]);
+
   const statsTab = projectCompetitionForTab(event, 'statistics');
   assert.equal(statsTab.statistics.length, 500);
   assert.equal(statsTab.recordedScorecardCount, 174);

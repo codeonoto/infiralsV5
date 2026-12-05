@@ -25,6 +25,7 @@ const hubShortcuts = [
   { label: "News", href: "/esports#esports-headlines", icon: NewspaperIcon },
   { label: "Tournaments", href: "/esports#esports-events", icon: CalendarBlankIcon },
   { label: "Results", href: "/esports?events=completed#esports-events", icon: TrophyIcon },
+  { label: "Calendar", href: "/esports/calendar", icon: CalendarBlankIcon },
 ] as const;
 
 function watchHubHash(notify: () => void) {
@@ -63,17 +64,14 @@ function SectionLinks({ game, view, data, pathname, ongoingEvent }: {
 
 const sectionIcons = {
   live: BroadcastIcon, ongoing: CalendarBlankIcon, past: FlagCheckeredIcon,
-  rankings: RankingIcon, lineups: UsersThreeIcon, news: NewspaperIcon,
+  rankings: RankingIcon, lineups: UsersThreeIcon, news: NewspaperIcon, calendar: CalendarBlankIcon,
 };
 
 function GameSections({ game, view, data, ongoingEvent }: {
   game: GameId; view: EsportsView | null; data: PreviewData; ongoingEvent: boolean;
 }) {
   const sections = esportsLinks.filter(section =>
-    (section.view !== "lineups" || game === "bgmi") &&
     (section.view !== "rankings" || hasRankings(data, game)));
-  const extra = game === "bgmi" ? [] : sections.filter(section => section.view === "lineups" || section.view === "news");
-  const primary = sections.filter(section => !extra.some(item => item.view === section.view));
   const active = view === "event" ? (ongoingEvent ? "ongoing" : "past")
     : view === "match" ? "live" : view;
   const activeLabel = sections.find(section => section.view === active)?.label ?? "Sections";
@@ -90,9 +88,7 @@ function GameSections({ game, view, data, ongoingEvent }: {
 
   return <nav className={s.gameSections} aria-label="Game sections">
     <div className={s.desktopSections}>
-      {primary.map(sectionLink)}
-      {extra.length > 0 && <SectionPicker label={extra.some(section => section.view === active) ? activeLabel : "More"}
-        highlighted={extra.some(section => section.view === active)}>{extra.map(sectionLink)}</SectionPicker>}
+      {sections.map(sectionLink)}
       {detail && <span className={s.sectionMarker}>{detail}</span>}
     </div>
     <div className={s.compactSections}>
@@ -160,7 +156,7 @@ function GamePicker({ pathname, selectedGame, data }: { pathname: string; select
   </div>;
 }
 
-function AccentControl({ accent, onChange }: { accent: EsportsAccent; onChange: (color: EsportsAccent) => void }) {
+export function EsportsAccentControl({ accent, onChange }: { accent: EsportsAccent; onChange: (color: EsportsAccent) => void }) {
   return <Popover.Root>
     <Popover.Trigger className={s.accentTrigger} aria-label="Accent color" title={`Accent color · ${accent}`}>
       <PaletteIcon size={18} aria-hidden="true" />
@@ -209,7 +205,7 @@ export function EsportsSectionBar({ pathname, game, selectedGame, view, data, on
       </div>
       <HeaderSearch key={selectedGame ?? "home"} game={game} data={data} />
       <EsportsAccountControls accent={accent} colorMode={colorMode} onColorModeChange={onColorModeChange}
-        accentControl={<AccentControl accent={accent} onChange={onAccentChange} />} />
+        accentControl={<EsportsAccentControl accent={accent} onChange={onAccentChange} />} />
     </div>
     <div className={s.secondaryBar} data-game-page={selectedGame ? "true" : undefined} data-game={selectedGame}>
       <nav className={s.gameNavigation} aria-label="Esports games">

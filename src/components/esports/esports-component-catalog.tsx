@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { InfoIcon } from "@phosphor-icons/react/dist/ssr";
 import { EsportsNotificationMenuPreview, EsportsThemeSwitcherPreview } from "./esports-account-controls";
 import {
@@ -11,6 +11,12 @@ import { EsportsHubLinks } from "./esports-sidebar";
 import { EsportsUtilityLink } from "./esports-utility-link";
 import { EventCustomTags } from "./event-custom-tags";
 import { EventStatusBadge } from "./event-status-badge";
+import { StudioComponentPreview } from "./studio/studio-component-preview";
+import { StudioRosterCard } from "./studio/studio-roster-card";
+import { StudioEditorButton, StudioEditorCard, StudioEditorFacts } from "./studio/studio-editor-ui";
+import { competitionRoster } from "@/lib/esports/competition-roster";
+import { projectCompetitionForTab } from "@/lib/esports/competition-tab-projection";
+import { stagedEvent } from "@/lib/esports/staged-event-server";
 import front from "./esports-front-page.module.css";
 import styles from "./esports-component-catalog.module.css";
 
@@ -18,6 +24,7 @@ const sections = [
   { id: "navigation", label: "Buttons and tooltips" },
   { id: "tags", label: "Tags and dates" },
   { id: "cards", label: "Sections and cards" },
+  { id: "studio", label: "Studio editor" },
 ] as const;
 
 function Sample({ id, name, children }: { id: string; name: string; children: ReactNode }) {
@@ -27,9 +34,20 @@ function Sample({ id, name, children }: { id: string; name: string; children: Re
   </article>;
 }
 
+async function NewsCardPreview() {
+  const [article] = await esportsFrontPageNews();
+  return article ? <EsportsNewsCard article={article} /> : <p>No published esports news to preview.</p>;
+}
+
 export async function EsportsComponentCatalog() {
-  const [[article], { completed, ongoing, upcoming }] = await Promise.all([esportsFrontPageNews(), esportsFrontPageTournaments()]);
+  const [{ completed, ongoing, upcoming }, studioEvent] = await Promise.all([
+    esportsFrontPageTournaments(), stagedEvent("/esports/bgmi/events/bmsd-2026", false),
+  ]);
   const event = completed.find(item => item.image) ?? ongoing[0] ?? upcoming[0] ?? completed[0];
+  const competition = studioEvent?.kind === "publication" ? studioEvent.competition.published : undefined;
+  const match = competition?.brMatches.at(-1);
+  const studioTeam = competition?.teams.find(team => team.roster.length);
+  const winner = match?.results.find(result => result.placement === 1);
 
   return <div className={`${front.page} ${styles.catalog}`}>
     <header className={styles.intro}>
@@ -85,7 +103,9 @@ export async function EsportsComponentCatalog() {
         </Sample>
         <Sample id="section-skeleton" name="EsportsSectionSkeleton"><EsportsSectionSkeleton label="tournaments" /></Sample>
         <Sample id="news-card" name="EsportsNewsCard">
-          {article ? <EsportsNewsCard article={article} /> : <p>No published esports news to preview.</p>}
+          <Suspense fallback={<EsportsSectionSkeleton label="esports news" variant="news" />}>
+            <NewsCardPreview />
+          </Suspense>
         </Sample>
         <Sample id="tournament-card" name="EsportsTournamentCard">
           {event ? <ul className={front.eventGrid}><EsportsTournamentCard event={event} count={1} /></ul> : <p>No published tournament to preview.</p>}
@@ -93,6 +113,27 @@ export async function EsportsComponentCatalog() {
         <Sample id="tournament-watch" name="EsportsTournamentWatch"><EsportsTournamentWatch /></Sample>
         <Sample id="instagram-promo" name="EsportsInstagramPromo"><EsportsInstagramPromo /></Sample>
       </div>
+    </section>
+    <section id="studio" aria-labelledby="studio-heading" className={styles.section}>
+      <h2 id="studio-heading">{sections[3].label}</h2>
+      <Sample id="studio-editor-fields" name="Studio editor controls, cards and dialogs">
+        <StudioComponentPreview game={competition?.game ?? event?.game} eventName={competition?.name ?? event?.title}
+          eventStatus={competition?.status ?? event?.status} competition={competition && projectCompetitionForTab(competition,"format")} match={match && {
+            number:match.number, map:match.map, teamCount:match.results.length, date:match.startsAt,
+            winner:competition?.teams.find(team => team.id === winner?.teamId)?.name,
+            logo:winner ? competition?.media?.teamLogos?.[winner.teamId] : undefined, points:winner?.points, elims:winner?.eliminations,
+          }}/>
+      </Sample>
+      {studioTeam && competition && <Sample id="studio-roster-card" name="Studio roster card and event facts">
+        <div className={styles.grid}>
+          <StudioRosterCard name={studioTeam.name} code={studioTeam.code} logo={competition.media?.teamLogos?.[studioTeam.id]}
+            players={competitionRoster(studioTeam)} actions={<StudioEditorButton disabled>Edit team</StudioEditorButton>}/>
+          <StudioEditorCard title="Event counts"><StudioEditorFacts items={[
+            {label:"Registered teams",value:competition.teams.length},
+            {label:"Recorded scorecards",value:competition.brMatches.length},
+          ]}/></StudioEditorCard>
+        </div>
+      </Sample>}
     </section>
   </div>;
 }

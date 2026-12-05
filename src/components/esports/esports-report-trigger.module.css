@@ -1,0 +1,9 @@
+.trigger {
+  display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%;
+  padding:2px 0; border:0; background:none; color:inherit; font:inherit; text-align:start;
+  cursor:pointer;
+}
+.trigger > span { min-width:0; overflow-wrap:anywhere; }
+.trigger > svg { color:var(--es-accent-ink); flex:none; }
+.trigger:is(:hover,:focus-visible) > span { text-decoration:underline; text-underline-offset:3px; }
+.trigger:focus-visible { outline:2px solid var(--es-accent-ink); outline-offset:2px; }

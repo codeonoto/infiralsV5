@@ -19,11 +19,11 @@ export const requireAdminIdentity=cache(async():Promise<AdminIdentity>=>{
 });
 
 /** Request-local only. Pages also call this because layouts do not guard every navigation. */
-export const requireAdminPageAccess=cache(async():Promise<StudioAccess>=>{
+export const requireAdminPageAccess=cache(async(omitSharedArchives=false):Promise<StudioAccess>=>{
   const identity=await requireAdminIdentity(),repo=studioRepository();
   if(!repo)notFound();
   try{
-    const access=await repo.read(identity.actor);
+    const access=await repo.read(identity.actor,{omitSharedArchives});
     return {state:"ready",...access,members:await studioMemberLabels(access.members)} as StudioAccess;
   }catch{notFound();}
 });

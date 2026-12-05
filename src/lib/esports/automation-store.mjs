@@ -231,6 +231,22 @@ export class AutomationStore {
   eventIndex(game) {
     return this.db.prepare("SELECT id,game,json_extract(draft,'$.name') name,json_extract(draft,'$.startsOn') startsOn,json_extract(draft,'$.legacyId') legacyId,json_extract(draft,'$.sources') sources FROM events WHERE game=? AND json_extract(draft,'$.supersededBy') IS NULL").all(game).map(r => ({ ...r, sources: JSON.parse(r.sources) }));
   }
+  competitionSummaries(games) {
+    if (!games.length) return [];
+    return this.db.prepare(`
+      SELECT id, game, json_extract(draft, '$.name') AS name, json_extract(draft, '$.startsOn') AS startsOn,
+             json_extract(draft, '$.endsOn') AS endsOn, json_extract(draft, '$.status') AS status,
+             json_extract(draft, '$.organizer') AS organizer, json_extract(draft, '$.legacyId') AS legacyId,
+             json_extract(draft, '$.media.bannerSrc') AS bannerSrc, json_extract(draft, '$.media.bannerCredit') AS bannerCredit,
+             json_extract(draft, '$.media.logoSrc') AS logoSrc,
+             json_extract(draft, '$.coverage') AS coverage, published IS NOT NULL AS published,
+             checked_at AS checkedAt, coalesce(json_array_length(draft, '$.brMatches'), 0)
+             + coalesce(json_array_length(draft, '$.series'), 0) AS matchCount
+      FROM events WHERE game IN (${games.map(() => '?').join(',')})
+             AND json_extract(draft, '$.supersededBy') IS NULL
+      ORDER BY checked_at DESC, id
+    `).all(...games).map(row => ({ ...row, published: Boolean(row.published) }));
+  }
   snapshot(games = Object.keys(gameProfiles), now = new Date().toISOString(), summaries = false) {
     const config = this.config(), p = games.map(() => '?').join(',');
     if (!games.length) throw Error('No game access.');
@@ -256,15 +272,18 @@ export class AutomationStore {
     const document = JSON.parse(row.published);document.lifecycle={...document.lifecycle,...competitionLifecycle(document)};
     return { id: row.id, game: row.game, published: document, publishedAt: row.published_at, checkedAt: document.sources.map(s => s.checkedAt).sort().at(-1) ?? row.published_at };
   }
-  publishedFeeds(game,now=new Date().toISOString()){
-    return this.db.prepare("SELECT id,game,published,published_at FROM events WHERE game=? AND published IS NOT NULL AND json_extract(published,'$.supersededBy') IS NULL AND (json_extract(published,'$.status')='ongoing' OR json_extract(published,'$.endsOn')>=? OR json_extract(published,'$.endsOn') IS NULL)").all(game,new Date(Date.parse(now)-2*86400000).toISOString().slice(0,10)).flatMap(r=>{const d=JSON.parse(r.published);if(!competitionLifecycle(d,now).feedVisible)return [];return [{id:r.id,game:r.game,published:competitionFeedDocument(d,now),publishedAt:r.published_at,checkedAt:d.sources.map(s=>s.checkedAt).sort().at(-1)??r.published_at}];});
+  publishedFeeds(game,now=new Date().toISOString(),project=competitionFeedDocument){
+    return this.db.prepare("SELECT id,game,published,published_at FROM events WHERE game=? AND published IS NOT NULL AND json_extract(published,'$.supersededBy') IS NULL AND (json_extract(published,'$.status')='ongoing' OR json_extract(published,'$.endsOn')>=? OR json_extract(published,'$.endsOn') IS NULL)").all(game,new Date(Date.parse(now)-2*86400000).toISOString().slice(0,10)).flatMap(r=>{const d=JSON.parse(r.published);if(!competitionLifecycle(d,now).feedVisible)return [];return [{id:r.id,game:r.game,published:project(d,now),publishedAt:r.published_at,checkedAt:d.sources.map(s=>s.checkedAt).sort().at(-1)??r.published_at}];});
   }
   publicationSignature(game){return this.db.prepare('SELECT id,published_at FROM events WHERE game=? AND published IS NOT NULL ORDER BY id').all(game).map(r=>r.id+':'+r.published_at).join('|');}
-  published(summaries = false) {
-    return this.db.prepare(`SELECT id,game,${summaries ? "json_remove(published,'$.teams','$.series','$.brMatches','$.standings','$.statistics','$.teamStatistics','$.matchStandings','$.fixtures','$.stages','$.evidence')" : 'published'} published,published_at FROM events WHERE published IS NOT NULL ORDER BY published_at DESC`).all().map(r => {
+  published(summaries = false, game, includePodium = false) {
+    const summary = "json_remove(published,'$.series','$.brMatches','$.statistics','$.teamStatistics','$.matchStandings','$.fixtures','$.evidence')";
+    return this.db.prepare(`SELECT id,game,${summaries ? includePodium ? summary : `json_remove(${summary},'$.teams','$.standings','$.stages')` : 'published'} published,published_at,
+      ${summaries ? "json_array_length(published,'$.teams')" : "NULL"} team_count
+      FROM events WHERE published IS NOT NULL ${game ? 'AND game=?' : ''} ORDER BY published_at DESC`).all(...(game ? [game] : [])).map(r => {
       const document = JSON.parse(r.published);
       document.lifecycle={...document.lifecycle,...competitionLifecycle(document)};
-      return { id: r.id, game: r.game, published: document, publishedAt: r.published_at, checkedAt: document.sources.map(s => s.checkedAt).sort().at(-1) ?? r.published_at };
+      return { id: r.id, game: r.game, published: document, publishedAt: r.published_at, checkedAt: document.sources.map(s => s.checkedAt).sort().at(-1) ?? r.published_at, ...(r.team_count != null && { teamCount: r.team_count }) };
     });
   }
 }

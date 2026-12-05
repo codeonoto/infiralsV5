@@ -6,6 +6,9 @@ import os from "node:os";
 import {createClient} from "@supabase/supabase-js";
 import {requireAdminIdentity} from "@/lib/esports/admin-page-access";
 import {studioRepository} from "@/lib/esports/studio-server";
+import type {StudioRepository} from "@/lib/esports/studio-repository.mjs";
+import {studioDirectoryForActor} from "@/lib/esports/studio-directory-server";
+import {studioEventOverview} from "@/lib/esports/studio-events-directory";
 import {notFound} from "next/navigation";
 import {managesAllGames,canOpenDashboard} from "@/lib/esports/studio-permissions.mjs";
 import {esportsInitialAccount} from "@/lib/esports/initial-session";
@@ -93,11 +96,16 @@ async function publishedArticles(){
   };
 }
 
+async function esportsOverview(repo: StudioRepository, actor: string) {
+  const [{ directory, partial }, staff] = await Promise.all([studioDirectoryForActor(repo, actor), repo.staffCount(actor)]);
+  return partial ? null : { ...studioEventOverview(directory.entries), staff };
+}
+
 export async function adminOverview(articleRoom=false):Promise<AdminOverview>{
   const identity=await requireAdminIdentity(),privileged=managesAllGames(identity.role),repo=studioRepository();
   if(!articleRoom&&!canOpenDashboard(identity.role))notFound();
   const [account,studio,members,media,server,release,operations,articles]=await Promise.all([
-    esportsInitialAccount(),privileged?repo?.overview(identity.actor).catch(()=>null)??null:null,
+    esportsInitialAccount(),privileged&&repo?esportsOverview(repo,identity.actor).catch(()=>null):null,
     privileged?memberCount().catch(()=>null):null,privileged?mediaUsage().catch(()=>null):null,
     privileged&&process.env.NODE_ENV==="production"?serverVitals().catch(()=>null):null,privileged?deployment().catch(()=>({sha:null,createdAt:null,environment:process.env.NODE_ENV==="production"?"Production" as const:"Local preview" as const})):Promise.resolve({sha:null,createdAt:null,environment:"Local preview" as const}),privileged?adminOperations():null,
     articleRoom?null:publishedArticles().catch(()=>null),
@@ -105,5 +113,5 @@ export async function adminOverview(articleRoom=false):Promise<AdminOverview>{
   return {checkedAt:new Date().toISOString(),role:identity.role,gameIds:identity.gameIds,privileged,
     account:{name:account?.displayName||"Your account",avatar:account?.avatar||null,level:account?.level??0,xpFill:account?.xpFill??0},members:members?.count??null,
     trends:{members:members?.dates?creationTrend(members.dates,Date.now()):null,articles:articles?.trend??null,events:studio?.created?creationTrend(studio.created,Date.now()):null},
-    articles:articles?.counts??null,studio:studio?{...studio,recent:studio.recent.map((row:{id:string;game:string;name:string;status:string;updatedAt:string})=>({...row,updatedAt:new Date(row.updatedAt).toISOString()}))}:null,media:operations?.media??media,server:operations?.host??server,deployment:operations?{sha:operations.deployment.sha,createdAt:operations.deployment.changedAt,environment:"Production"}:release,operations};
+    articles:articles?.counts??null,studio,media:operations?.media??media,server:operations?.host??server,deployment:operations?{sha:operations.deployment.sha,createdAt:operations.deployment.changedAt,environment:"Production"}:release,operations};
 }

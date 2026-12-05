@@ -31,6 +31,8 @@ export function esportsSectionDescription(game: GameId, view: EsportsView): stri
       return clampSeoDescription(`Check published ${label} esports team and player rankings on INFIRALS with points, standings updates and official sources.`);
     case "news":
       return clampSeoDescription(`Read ${label} esports news, tournament updates and match coverage with linked official sources on INFIRALS.`);
+    case "calendar":
+      return clampSeoDescription(`Find upcoming ${label} esports matches, published tournament dates and match times on INFIRALS.`);
     case "lineups":
       return clampSeoDescription(`INFIRALS ${label} esports team lineups and roster coverage. Planned section, coming soon.`);
     default:
@@ -149,6 +151,7 @@ export function esportsSectionJsonLd(input: {
     rankings: "Rankings",
     news: "News",
     lineups: "Lineups",
+    calendar: "Calendar",
   };
   const crumbs = [
     { label: "Home", href: "/" },

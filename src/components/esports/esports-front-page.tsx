@@ -1,4 +1,5 @@
 import { cache, Suspense, type ReactNode } from "react";
+import { EsportsEmptyState } from "./esports-empty-state";
 import Link from "next/link";
 import { esportsInstagramUrl } from "@/content/site";
 import { ArrowRightIcon, ArrowUpRightIcon, BroadcastIcon, CalendarBlankIcon, FlagCheckeredIcon } from "@phosphor-icons/react/dist/ssr";
@@ -11,7 +12,12 @@ import { esportsHref } from "@/lib/esports/section-navigation";
 import type { ContentCard } from "@/lib/content/types";
 import { FrontPageImage } from "./front-page-image";
 import { EsportsArtworkImage } from "./esports-artwork-image";
+import { EsportsSectionHeading } from "./esports-section-heading";
+import { EsportsEditorialLink } from "./esports-editorial-link";
 import styles from "./esports-front-page.module.css";
+
+export { EsportsSectionHeading } from "./esports-section-heading";
+export { EsportsEditorialLink } from "./esports-editorial-link";
 
 const articleDate = new Intl.DateTimeFormat("en-IN", {
   day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
@@ -27,23 +33,6 @@ export function EsportsDateLabel({ label, dateTime }: { label: string; dateTime?
     <CalendarBlankIcon size={14} aria-hidden="true" />
     {dateTime ? <time dateTime={dateTime}>{display}</time> : <span>{display}</span>}
   </span>;
-}
-
-export function EsportsEditorialLink({ href, children, newTab }: { href: string; children: ReactNode; newTab?: boolean }) {
-  return <Link className={styles.editorialLink} href={href} prefetch={false}
-    target={newTab ? "_blank" : undefined} rel={newTab ? "noreferrer" : undefined}>
-    <span>{children}</span><ArrowUpRightIcon aria-hidden="true" size={16} />
-  </Link>;
-}
-
-export function EsportsSectionHeading({ id, children, action, level = 2 }: {
-  id: string; children: ReactNode; action?: ReactNode; level?: 2 | 3;
-}) {
-  const Heading = level === 2 ? "h2" : "h3";
-  return <header className={styles.sectionHeader}>
-    <Heading id={id}>{children}</Heading>
-    {action}
-  </header>;
 }
 
 export function EsportsSectionSkeleton({ label, variant = "events" }: { label: string; variant?: "events" | "news" }) {
@@ -82,7 +71,7 @@ export const esportsFrontPageNews = cache(async () => workspaceCards(await publi
 
 async function LatestNews() {
   const [lead, ...featured] = await esportsFrontPageNews();
-  if (!lead) return <p className={styles.empty}>No esports articles have been published yet.</p>;
+  if (!lead) return <EsportsEmptyState title="No esports articles yet"/>;
   return <div className={styles.newsGrid} data-has-featured={featured.length > 0}>
       <EsportsNewsCard article={lead} priority />
       {featured.length > 0 && <div className={styles.featureStack}>
@@ -122,9 +111,9 @@ export const esportsFrontPageTournaments = cache(async () => frontPageEvents((aw
 export async function EsportsTournamentWatch() {
   const { ongoing, upcoming, completed } = await esportsFrontPageTournaments();
   const featured = [
-    { label: "Ongoing", event: ongoing.find(event => event.image && !event.contain) ?? ongoing[0], icon: BroadcastIcon, empty: "No ongoing events listed." },
-    { label: "Upcoming", event: upcoming[0], icon: CalendarBlankIcon, empty: "No upcoming events listed." },
-    { label: "Latest result", event: completed[0], icon: FlagCheckeredIcon, empty: "No results published yet." },
+    { label: "Ongoing", event: ongoing.find(event => event.image && !event.contain) ?? ongoing[0], icon: BroadcastIcon, empty: "No ongoing events" },
+    { label: "Upcoming", event: upcoming[0], icon: CalendarBlankIcon, empty: "No upcoming events" },
+    { label: "Latest result", event: completed[0], icon: FlagCheckeredIcon, empty: "No results yet" },
   ];
   return <ul className={styles.watchList}>{featured.map(({ label, event, icon: Icon, empty }) => {
     const game = esportsGames.find(item => item.id === event?.game);
@@ -137,7 +126,7 @@ export async function EsportsTournamentWatch() {
         <h3>{event.title}</h3>
         {event.dates && <EsportsDateLabel label={event.dates} />}
         <ArrowUpRightIcon className={styles.cardArrow} size={16} aria-hidden="true" />
-      </> : <p className={styles.watchEmpty}>{empty}</p>}
+      </> : <EsportsEmptyState compact title={empty}/>}
     </div>;
     return <li key={label} data-status={event?.status.toLowerCase()}>
       {event ? <Link href={event.href} prefetch={false}>
@@ -188,9 +177,9 @@ function GameDesks() {
 async function Tournaments({ eventView, page }: { eventView?: EventView; page: number }) {
   const { ongoing, upcoming, completed } = await esportsFrontPageTournaments();
   const sections = [
-    { id: "ongoing", view: "ongoing", title: "Ongoing", events: ongoing, empty: "No ongoing tournaments in the published schedule.", action: "All ongoing events" },
-    { id: "upcoming", view: "upcoming", title: "Upcoming", events: upcoming, empty: "No upcoming tournaments in the published schedule.", action: "All upcoming events" },
-    { id: "results", view: "completed", title: "Recent results", events: completed, empty: "No completed tournaments in the published archive.", action: "Browse all results" },
+    { id: "ongoing", view: "ongoing", title: "Ongoing", events: ongoing, empty: "No ongoing tournaments", action: "All ongoing events" },
+    { id: "upcoming", view: "upcoming", title: "Upcoming", events: upcoming, empty: "No upcoming tournaments", action: "All upcoming events" },
+    { id: "results", view: "completed", title: "Recent results", events: completed, empty: "No completed tournaments", action: "Browse all results" },
   ] as const;
   return <div className={styles.eventSections}>{sections.filter(section => !eventView || eventView === section.view).map(section => {
     const pageSize = 12;
@@ -207,7 +196,7 @@ async function Tournaments({ eventView, page }: { eventView?: EventView; page: n
       }>{section.title}{" "}<span className={styles.eventCount}>{section.events.length} {section.events.length === 1 ? "event" : "events"}</span></EsportsSectionHeading>
       {visible.length ? <ul className={styles.eventGrid} data-featured={!eventView || undefined}>
         {visible.map(event => <EsportsTournamentCard key={event.href} event={event} count={visible.length} />)}
-      </ul> : <p className={styles.empty}>{section.empty}</p>}
+      </ul> : <EsportsEmptyState title={section.empty}/>}
       {eventView && pageCount > 1 && <nav className={styles.pagination} aria-label="Tournament pages">
         {currentPage > 1 && <Link className={styles.editorialLink} href={href(currentPage - 1)} prefetch={false}><span>Previous page</span></Link>}
         <span>Page {currentPage} of {pageCount}</span>

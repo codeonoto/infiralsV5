@@ -5,7 +5,7 @@ import type { StudioAccess } from "@/lib/esports/studio-server";
 import { normalizeStudioLiveFeed } from "@/lib/esports/studio-live-feed";
 import { sameStudioValue,sameStudioDraft } from "@/lib/esports/studio-equality";
 
-export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initialId?:string){
+export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initialId?:string,readOnly=false){
   const initial=[...access.records.map(r=>r.draft),...seeds.filter(d=>!access.records.some(r=>r.id===d.event.id))];
   const first=initial.find(d=>d.event.id===initialId)??initial.find(d=>d.event.game==="bgmi")??initial[0];
   const [records,setRecords]=useState(access.records),recordsRef=useRef(records);
@@ -33,6 +33,7 @@ export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initi
     const changed=!saved?.revision||!sameStudioDraft(next,saved.draft);dirtyRef.current=changed;setDirty(changed);setErrors([]);setMessage("");if(!changed)setConflict(false);
   },[setWorking,refreshHistory]);
   const perform=useCallback(async(action:string,value?:StudioDocument,quiet=false)=>{
+    if(readOnly){setErrors(["This preview is read only."]);return false;}
     const current=value??draftRef.current;if(!current||busyRef.current||access.state!=="ready")return false;
     const saved=recordsRef.current.find(r=>r.id===current.event.id);
     if(action==="save"&&saved?.revision&&sameStudioDraft(current,saved.draft)){dirtyRef.current=false;setDirty(false);setConflict(false);setErrors([]);return true;}
@@ -50,7 +51,7 @@ export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initi
       return true;
     }catch(e){setErrors([e instanceof Error?e.message:"The update could not be saved."]);return false;}
     finally{busyRef.current=false;setBusy(null);}
-  },[access.state,updateRecord,setWorking]);
+  },[access.state,readOnly,updateRecord,setWorking]);
   useEffect(()=>{
     if(access.state!=="ready")return;
     const controller=new AbortController();let running=false;
@@ -75,7 +76,6 @@ export function useStudioEditor(access:StudioAccess,seeds:StudioDocument[],initi
     return()=>{controller.abort();window.clearInterval(timer);document.removeEventListener("visibilitychange",visible);};
   },[access.state,setWorking,updateRecord]);
   useEffect(()=>{if(!dirty)return;const handler=(e:BeforeUnloadEvent)=>e.preventDefault();unloadHandler.current=handler;window.addEventListener("beforeunload",handler);return()=>{window.removeEventListener("beforeunload",handler);if(unloadHandler.current===handler)unloadHandler.current=null;};},[dirty]);
-  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();void perform("save");}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[perform]);
   function history(direction:"undo"|"redo"){
     const from=direction==="undo"?past:future,to=direction==="undo"?future:past,next=from.current.pop();if(!next||!draftRef.current)return;to.current.push(draftRef.current);setWorking(next);const saved=recordsRef.current.find(r=>r.id===next.event.id);const changed=!saved?.revision||!sameStudioDraft(next,saved.draft);dirtyRef.current=changed;setDirty(changed);if(!changed)setConflict(false);setErrors([]);refreshHistory();
   }

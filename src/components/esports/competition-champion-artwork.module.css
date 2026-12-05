@@ -34,24 +34,17 @@
 .artwork[data-detail] .inner { width: min(100%, 630px); }
 
 .logo {
+  composes:frame from "./team-logo-frame.module.css";
   position: relative;
-  flex: 0 0 auto;
   width: clamp(46px, 8vw, 94px);
   aspect-ratio: 1;
+  padding:5px;
   border: 1px dashed var(--es-soft-line);
   background: var(--es-bg);
-  overflow: hidden;
 }
 
 .artwork[data-detail] .logo { width: clamp(58px, 13vw, 144px); }
 
-.artwork .logo img {
-  width: 100%;
-  height: 100%;
-  padding: 5px;
-  object-fit: contain;
-  object-position: center;
-}
 
 .copy { display: grid; gap: 4px; min-width: 0; }
 

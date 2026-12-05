@@ -1,0 +1,352 @@
+.section, .card, .sampleStudio {
+  --studio-rule: color-mix(in srgb, var(--es-soft-line) 90%, var(--es-ink));
+}
+.heading {
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  border: 1px dashed var(--es-soft-line);
+  background: var(--es-bg);
+}
+.heading > header { min-height: 42px; border: 0; margin: 0; }
+.heading > header > h3 {
+  margin: 0;
+  font: 400 clamp(21px, 2vw, 27px)/1.17 var(--font-esports-default-display, Arial), sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.card .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 40px;
+  margin: 0;
+  color: var(--es-ink);
+  font: 600 13px/1.3 var(--font-esports-ui, Arial), sans-serif;
+  cursor: pointer;
+}
+.toggleControl { position: relative; display: flex; align-items: center; flex: none; }
+.toggleControl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.toggleTrack {
+  display: flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  border: 1px dashed var(--es-accent-ink);
+  background: var(--es-surface-raised);
+  pointer-events: none;
+}
+.toggleTrack::before { content: ""; display: block; width: 14px; height: 14px; background: var(--es-accent-ink); }
+.toggleControl input:checked + .toggleTrack { justify-content: end; background: var(--es-accent-ink); }
+.toggleControl input:checked + .toggleTrack::before { background: var(--es-bg); }
+.toggleControl input:focus-visible + .toggleTrack { outline: 2px solid var(--es-accent-ink); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .toggleTrack { forced-color-adjust: none; border-color: ButtonText; background: ButtonFace; }
+  .toggleTrack::before { background: ButtonText; }
+  .toggleControl input:checked + .toggleTrack { background: Highlight; }
+  .toggleControl input:checked + .toggleTrack::before { background: HighlightText; }
+  .toggleControl input:focus-visible + .toggleTrack { outline-color: Highlight; }
+}
+.section {
+  min-width: 0;
+  border: 1px dashed var(--studio-rule);
+  background: color-mix(in srgb, var(--es-bg) 90%, var(--es-surface));
+}
+.section > .heading {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--studio-rule);
+  border-inline-start: 3px solid var(--es-accent-ink);
+  background: color-mix(in srgb, var(--es-chrome) 86%, var(--es-accent-soft));
+}
+.sectionBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(14px, 1.5vw, 22px);
+  padding: clamp(12px, 1.5vw, 22px);
+  min-width: 0;
+}
+.sectionBody > :where(div, section, header, details, article) { min-width: 0; }
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px dashed var(--studio-rule);
+  background: var(--es-bg);
+}
+.card .cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-bottom: 1px dashed var(--studio-rule);
+  background: var(--es-surface);
+}
+.card.card .cardHeader > :is(h4, strong) {
+  margin: 0;
+  min-width: 0;
+  color: var(--es-ink);
+  font: 400 18px/1.25 var(--font-esports-default-display, Arial), sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.cardBody {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 1.2vw, 17px);
+}
+.cardBody > :where(p, ul, ol, dl, blockquote) { margin: 0; }
+.cardBody > :where(p, ul, ol, dl) { line-height: 1.55; }
+.cardBody :where(p, small) { overflow-wrap: anywhere; }
+.cardBody > p { color: var(--es-muted); }
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px;
+}
+.cardGrid[data-wide="true"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; margin: 0; }
+.facts > div { padding: 10px 12px; min-width: 0; border: 1px dashed var(--studio-rule, var(--es-soft-line)); background: var(--es-surface); }
+.facts dt { color: var(--es-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.facts dd { margin: 4px 0 0; color: var(--es-accent-ink); font: 400 clamp(20px, 2vw, 28px)/1.15 var(--font-esports-default-display, Arial), sans-serif; overflow-wrap: anywhere; }
+.rosterCard {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  border: 1px dashed var(--studio-rule);
+  background: var(--es-bg);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
+}
+.rosterCard > header { display: flex; gap: 10px; align-items: center; min-width: 0; min-height:92px; padding: 12px; border-bottom: 1px dashed var(--studio-rule); background: var(--es-chrome); }
+.rosterCard > header > div { flex: 1; min-width: 0; }
+.rosterCard > header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; font: 400 22px/1.12 var(--font-esports-default-display, Arial), sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
+.rosterCard > header > div > span { color: var(--es-muted); font-size: 11px; font-weight: 600; }
+.rosterLogo { composes:frame from "../team-logo-frame.module.css"; width: 52px; height: 52px; padding:5px; color: var(--es-accent-ink); background: var(--es-bg); border: 1px dashed var(--studio-rule); }
+.rosterCard > div { min-width: 0; padding: 12px; }
+.rosterCard > div > p { color: var(--es-muted); font-size: 13px; }
+.rosterCard > footer { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-top: 1px dashed var(--studio-rule); background: var(--es-surface); }
+.rosterMembers { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rosterMembers > li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px; border: 1px dashed var(--studio-rule); }
+.rosterMembers > li[data-igl] { background: var(--es-accent-soft); border-color: var(--es-accent-ink); }
+.versions { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.versions > li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px dashed var(--studio-rule); background: var(--es-surface); }
+.versions > li > svg { color: var(--es-accent-ink); flex: none; }
+.versions > li > div { flex: 1 1 190px; min-width: 0; }
+.versions strong { margin-inline-end: 8px; }
+.versions span { display: inline-block; padding: 2px 5px; color: var(--es-accent-ink); border: 1px dashed currentColor; font-size: 11px; }
+.versions time { display: block; margin-top: 4px; color: var(--es-muted); font-size: 12px; }
+.versions p { margin: 6px 0 0; }
+.details > .cardHeader { cursor: pointer; list-style: none; }
+.details > .cardHeader:hover { background: var(--es-accent-soft); }
+.details:not([open]) > .cardHeader { border-bottom: 0; }
+.details > .cardHeader::-webkit-details-marker { display: none; }
+.details[open] > .cardHeader > svg { transform: rotate(180deg); }
+.matchGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr)); gap: 14px; }
+@supports (grid-template-rows: subgrid) {
+  .matchGrid > .matchCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0;
+  }
+}
+.matchCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px dashed var(--studio-rule);
+  background: var(--es-bg);
+  color: var(--es-ink);
+}
+.matchCard:focus-within { border-color: var(--es-accent-ink); }
+.matchHeader {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 12px;
+  border-bottom: 1px dashed var(--studio-rule);
+  background: var(--es-chrome);
+}
+.matchHeader > div { display: flex; min-width: 0; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.matchHeader strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font: 400 19px/1.15 var(--font-esports-default-display, Arial), sans-serif;
+  text-transform: uppercase;
+}
+.matchNumber, .matchState, .matchCount {
+  padding: 4px 6px;
+  border: 1px dashed var(--studio-rule);
+  background: var(--es-bg);
+  color: var(--es-muted);
+  font: 600 10px/1.2 var(--font-esports-ui, Arial), sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.matchCard[data-completed="true"] .matchState { border-color: var(--es-accent-ink); color: var(--es-accent-ink); }
+.matchWinner {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 81px;
+  padding: 11px 12px;
+  background: color-mix(in srgb, var(--es-bg) 58%, var(--es-accent-soft));
+}
+.matchLogo {
+  composes:frame from "../team-logo-frame.module.css";
+  width: 40px;
+  height: 40px;
+  border: 1px dashed var(--studio-rule);
+  background: var(--es-bg);
+  color: var(--es-accent-ink);
+}
+.matchLogo img { padding:3px; }
+.matchTeam { display: grid; gap: 3px; min-width: 0; }
+.matchTeam > span, .matchTotal dt, .matchScores dt, .matchContext dt {
+  color: var(--es-muted);
+  font: 600 10px/1.25 var(--font-esports-ui, Arial), sans-serif;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.matchTeam strong {
+  display: -webkit-box;
+  min-block-size: 2lh;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.matchTotal { display: grid; gap: 3px; margin: 0; padding-inline-start: 9px; border-inline-start: 1px dashed var(--studio-rule); text-align: end; }
+.matchTotal dt { white-space: nowrap; }
+.matchTotal dd { margin: 0; color: var(--es-accent-ink); font: 400 31px/1.05 var(--font-esports-default-display, Arial), sans-serif; font-variant-numeric: tabular-nums; }
+.matchScores {
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 9px 12px;
+  border-top: 1px dashed var(--studio-rule);
+  background: var(--es-surface);
+}
+.matchScores dd { margin: 3px 0 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.matchContext { grid-row: 4; flex: 1; display: grid; align-content: start; gap: 8px; padding: 10px 12px; border-top: 1px dashed var(--studio-rule); }
+.matchHeader + .matchContext { border-top: 0; }
+.matchContext time { display: flex; align-items: center; gap: 7px; color: var(--es-ink); font-size: 12px; font-weight: 600; }
+.matchContext time svg, .matchSearch svg, .matchEmpty svg { flex: none; color: var(--es-accent-ink); }
+.matchContext dl { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; }
+.matchContext dl > div { display: flex; align-items: baseline; gap: 5px; }
+.matchContext dd { margin: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.matchActions { grid-row: 5; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: auto; padding: 8px 10px; border-top: 1px dashed var(--studio-rule); background: var(--es-chrome); }
+.matchActions:has(> [data-icon-only]) { grid-template-columns: minmax(0, 1fr) auto; }
+.matchFilters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; padding: 10px; border: 1px dashed var(--studio-rule); background: var(--es-surface); }
+.matchFilters.matchFilters label { margin: 0; }
+.matchFilters label, .matchFilters > div > span { font: 600 12px/1.35 var(--font-esports-ui, Arial), sans-serif; color: var(--es-ink); }
+.matchSearch { position: relative; margin-top: 7px; }
+.matchSearch > svg { position: absolute; inset: 13px auto auto 10px; pointer-events: none; }
+.matchFilters .matchSearch input { min-height: 43px; border: 1px dashed var(--studio-rule); width: 100%; padding-inline-start: 35px; background: var(--es-surface-raised); color: var(--es-ink); font-size: 14px; }
+.matchEmpty { display: flex; align-items: center; gap: 9px; min-height: 57px; padding: 10px 12px; border: 1px dashed var(--studio-rule); }
+.matchEmpty p { margin: 0; color: var(--es-muted); }
+.stageOverview.stageOverview { margin: 0; border-color: var(--studio-rule); }
+.stageToolbar, .stageSummary { padding: clamp(12px, 1.3vw, 18px); }
+.stageToolbar { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: 10px; }
+.stagePickerGroup { display: flex; flex: 1 1 240px; flex-wrap: wrap; align-items: end; gap: 10px; max-width: 520px; }
+.stageSelect { flex: 1 1 110px; min-width: 0; }
+.stagePickerGroup > button { flex: none; }
+.stageSummary { background: var(--es-surface); }
+.stageToolbar + .stageSummary { border-top: 1px dashed var(--studio-rule); }
+.stageStats, .stageActions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.stageStats { align-self: end; color: var(--es-muted); font-size: 12px; }
+.stageStats > strong { color: var(--es-ink); margin-inline-end: 3px; }
+.stageStats > span { display: flex; gap: 6px; padding: 5px 8px; border: 1px dashed var(--studio-rule); background: var(--es-bg); }
+.stageStats b { color: var(--es-ink); font-variant-numeric: tabular-nums; }
+.stageNote { border-top: 1px dashed var(--es-soft-line); padding: 10px 14px; color: var(--es-muted); font-size: 13px; }
+.sampleStudio {
+  --es-content-inset: 14px;
+  min-width: 0;
+  border: 1px dashed var(--es-soft-line);
+}
+.sampleStudio > section { margin: 12px; }
+.sampleMatch { max-width: 340px; }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.fields .field {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  min-width: 0;
+  color: var(--es-ink);
+  font: 500 13px/1.4 var(--font-esports-default, Arial), sans-serif;
+}
+.field[data-wide="true"] { grid-column: 1 / -1; }
+.fields .field > label { font: inherit; color: inherit; margin: 0; }
+.fields .field :is(input:not([type="checkbox"]), select, textarea) {
+  min-height: 43px;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 11px;
+  color: var(--es-ink);
+  border: 1px dashed var(--es-soft-line);
+  border-radius: 0;
+  background: var(--es-bg);
+  font: 400 15px/1.4 var(--font-esports-default, Arial), sans-serif;
+}
+.field small { color: var(--es-muted); font-size: 12px; font-weight: 400; }
+.field :is(input, select, textarea):focus-visible { outline: 2px solid var(--es-accent-ink); outline-offset: 2px; }
+.notice {
+  padding: 11px 14px;
+  border-inline-start: 2px solid var(--es-accent-ink);
+  background: var(--es-bg);
+  color: var(--es-ink);
+  font: 400 14px/1.5 var(--font-esports-default, Arial), sans-serif;
+  overflow-wrap: anywhere;
+}
+.notice[data-error="true"] { border-color: var(--es-danger, #a63629); }
+.table {
+  min-width: 0;
+  overflow: auto;
+  border: 1px dashed var(--es-soft-line);
+  background: var(--es-bg);
+}
+.table:focus-visible { outline: 2px solid var(--es-accent-ink); outline-offset: -2px; }
+.table > table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table > table > caption:not([class]) { padding: 10px 12px; text-align: start; color: var(--es-muted); }
+.table > table > thead { background: var(--es-chrome); }
+.table :is(th, td) { padding: 8px 10px; text-align: start; border-bottom: 1px dashed var(--es-soft-line); }
+.table thead th { color: var(--es-ink); font: 600 11px/1.35 var(--font-esports-ui, Arial), sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.table tbody tr:nth-child(even):not([data-medal]) { background: color-mix(in srgb, var(--es-bg) 62%, var(--es-surface)); }
+.table tbody tr:focus-within { background: var(--es-accent-soft); }
+.table tbody tr:last-child > :is(th, td) { border-bottom: 0; }
+@media (max-width: 580px) {
+  .fields { grid-template-columns: minmax(0,1fr); }
+  .fields .field :is(input:not([type="checkbox"]),select,textarea) { font-size: 16px; }
+  .heading { padding: 10px 12px; }
+  .matchFilters { grid-template-columns: minmax(0, 1fr); }
+}

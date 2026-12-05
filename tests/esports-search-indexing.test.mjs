@@ -88,6 +88,11 @@ const mocks = {
       deleted:snapshot.deleted.includes(id),
     }),
   },
+  '@/lib/esports/staged-event-server': {
+    stagedEvent:async () => null,
+    localPilotRepository:() => null,
+    localPilotPublications:async () => ({ids:new Set(),records:[]}),
+  },
   '@/lib/esports/studio-model': {
     projectStudioEvent:document => document.event,
     studioScheduled:document => ({ ...document.event, status:document.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }),
@@ -95,6 +100,9 @@ const mocks = {
   '@/lib/metadata': { siteUrl:'https://infirals.in', shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical) => ({ title,description,alternates:{canonical} }) },
   '@/lib/content/published-workspace': { publicWorkspace:async () => ({ published:[] }) },
   '@/lib/content/published-metadata': {},
+  '@/components/esports/esports-lineups': { EsportsLineups:() => null },
+  '@/components/esports/esports-match-calendar': { EsportsMatchCalendar:() => null },
+  '@/lib/esports/calendar-page-data': { esportsCalendarPageData:async game => ({ entries:game === 'bgmi' ? [{}] : [] }) },
   '@/content/blog': { blogPosts:[] },
   '@/content/careers': { careerRoles:[] },
   '@/content/search': { searchPages:[] },
@@ -105,7 +113,7 @@ const mocks = {
 test('public game and published event metadata permit indexing; empty shells and previews do not', async () => {
   const { generateMetadata } = loadModule('@/app/esports/(workspace)/[game]/[[...segments]]/page', mocks);
   const metadata = (segments, game = 'bgmi') => generateMetadata({ params:Promise.resolve({ game,segments }) });
-  for (const segments of [[], ['events'], ['ongoing'], ['rankings'], ['news'], ['events','published'], ['events','finished'], ['events','archive'], ['events','announced'], ['ongoing','live']]) {
+  for (const segments of [[], ['events'], ['ongoing'], ['rankings'], ['news'], ['calendar'], ['events','published'], ['events','finished'], ['events','archive'], ['events','announced'], ['ongoing','live']]) {
     const result = await metadata(segments);
     assert.equal(result.robots.index, true, segments.join('/'));
     assert.equal(result.robots.follow, true, segments.join('/'));
@@ -119,6 +127,7 @@ test('public game and published event metadata permit indexing; empty shells and
   assert.equal((await metadata(['news'], 'pubg-mobile')).robots.index, false);
   assert.equal((await metadata(['rankings'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['ongoing'], 'valorant')).robots.index, false);
+  assert.equal((await metadata(['calendar'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['events','preview'])).robots.index, false);
   assert.equal((await metadata(['matches','preview'], 'valorant')).robots.index, false);
   assert.equal((await metadata(['events','replaced'])).robots.index, false);
@@ -137,4 +146,30 @@ test('sitemap includes populated public sections and published event routes, exc
     assert.ok(!urls.has(`https://infirals.in${path}`), path);
   }
   assert.equal(urls.size, sitemap.length);
+});
+
+test('shared registry blocks legacy sitemap entries for events in Trash or restored as drafts', async () => {
+  const { default: sitemap } = loadModule('@/app/sitemap', {
+    ...mocks,
+    '@/lib/esports/staged-event-server': {
+      localPilotPublications:async () => ({ids:new Set(['archive','live','published']),records:[competitions[0]]}),
+    },
+  });
+  const urls = new Set((await sitemap()).map(item => item.url));
+  assert.ok(!urls.has('https://infirals.in/esports/bgmi/events/archive'));
+  assert.ok(!urls.has('https://infirals.in/esports/bgmi/ongoing/live'));
+  assert.ok(urls.has('https://infirals.in/esports/bgmi/events/published'));
+});
+
+test('sitemap keeps public pages available when the shared registry cannot verify legacy event visibility', async () => {
+  const { default: sitemap } = loadModule('@/app/sitemap', {
+    ...mocks,
+    '@/lib/esports/staged-event-server': {
+      localPilotPublications:async () => { throw Error('fixture database timeout'); },
+    },
+  });
+  const urls = new Set((await sitemap()).map(item => item.url));
+  assert.ok(urls.has('https://infirals.in/about'));
+  assert.ok(!urls.has('https://infirals.in/esports/bgmi/events/archive'));
+  assert.ok(!urls.has('https://infirals.in/esports/bgmi/ongoing/live'));
 });

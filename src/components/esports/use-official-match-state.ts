@@ -12,6 +12,8 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   const publication=useRef(initial?.publication??"");
   const liveIdentity=useRef(feedEntries(initial).flatMap(f=>f.liveMatch?[f.liveMatch.eventId+":"+f.liveMatch.matchId]:[]).sort().join("|"));
   const [feed,setFeed]=useState(initial);
+  const [loading,setLoading]=useState(!initial);
+  const [refreshError,setRefreshError]=useState(false);
   const [now,setNow]=useState(()=>initial?.checkedAt?Date.parse(initial.checkedAt):0);
   useEffect(()=>{
     let current:AbortController|undefined;
@@ -27,9 +29,10 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
         liveIdentity.current=identity;if(result.publication!==undefined)publication.current=result.publication;
         if(changed)router.refresh();
         setFeed(previous=>({...result,lastImportedAt:result.lastImportedAt??previous?.lastImportedAt}));
+        setRefreshError(false);
         setNow(Date.now());
-      }catch{if(!current.signal.aborted){setFeed(previous=>unavailableStageSnapshot(previous,new Date().toISOString()));setNow(Date.now());}}
-      finally{current=undefined;}
+      }catch{if(!current.signal.aborted){setFeed(previous=>unavailableStageSnapshot(previous,new Date().toISOString()));setRefreshError(true);setNow(Date.now());}}
+      finally{if(!current?.signal.aborted)setLoading(false);current=undefined;}
     }
     void refresh();
     const timer=window.setInterval(refresh,15000);
@@ -53,5 +56,5 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   const visibleFeeds=feedEntries(feed).filter(f=>visibleFeedEventId(f,now));
   const visibleEventIds=visibleFeeds.map(f=>visibleFeedEventId(f,now)!);
   const competitionFeeds=(feed?.competitionFeeds??[]).map(r=>({...r,published:{...r.published,lifecycle:{...r.published.lifecycle,...competitionLifecycle(r.published,new Date(now).toISOString())} as Competition['lifecycle']}})).filter(r=>r.published.lifecycle?.feedVisible);
-  return {feed,now,liveFeeds,liveEventIds,liveEventId:liveEventIds[0],visibleFeeds,visibleEventIds,competitionFeeds};
+  return {feed,loading,refreshError,now,liveFeeds,liveEventIds,liveEventId:liveEventIds[0],visibleFeeds,visibleEventIds,competitionFeeds};
 }

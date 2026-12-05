@@ -61,35 +61,35 @@
 .notification-menu[data-appearance="esports"] .notification-menu-empty p { font-family:var(--font-esports-ui); }
 
 /* These menus are portaled to the body, outside the public esports header. */
-body:has([data-esports-top-navigation]) :is(.profile-account-dropdown.desktop-dropdown,.notification-menu.notification-menu)[data-appearance="esports"] {
+body:has([data-esports-top-navigation]) :is(.profile-account-dropdown.desktop-dropdown,.notification-menu.notification-menu,[data-esports-picker="profile"])[data-appearance="esports"] {
   padding:10px;
   border:1px dashed var(--es-soft-line)!important;
   border-radius:0!important;
   background:var(--es-bg)!important;
   box-shadow:0 12px 32px #00000024!important;
 }
-body:has([data-esports-top-navigation]) :is(.profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading h2) {
+body:has([data-esports-top-navigation]) :is(:is(.profile-account-dropdown,[data-esports-picker="profile"])[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading h2) {
   font:400 21px/1.2 var(--font-esports-default-display),Arial,sans-serif;
   letter-spacing:normal;
   text-transform:uppercase;
   color:var(--es-ink);
   opacity:1;
 }
-body:has([data-esports-top-navigation]) :is(.profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading) {
+body:has([data-esports-top-navigation]) :is(:is(.profile-account-dropdown,[data-esports-picker="profile"])[data-appearance="esports"] .desktop-dropdown-heading,.notification-menu[data-appearance="esports"] .notification-menu-heading) {
   margin:0 0 8px;
   padding:8px;
   border:1px dashed var(--es-soft-line);
   border-inline-start:2px solid var(--es-accent-ink);
   background:var(--es-accent-soft);
 }
-html body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link:not(:disabled):is(:hover,:focus-visible) {
+html body:has([data-esports-top-navigation]) :is(.profile-account-dropdown,[data-esports-picker="profile"])[data-appearance="esports"] .desktop-dropdown-link:not(:disabled):not([data-disabled]):is(:hover,:focus-visible,[data-highlighted],[data-state="checked"]) {
   background:color-mix(in srgb,var(--es-accent) 8%,transparent);
   color:var(--es-ink);
   border-color:var(--es-accent-ink);
   box-shadow:inset 2px 0 var(--es-accent-ink);
   text-decoration:none;
 }
-body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link.desktop-dropdown-link {
+body:has([data-esports-top-navigation]) :is(.profile-account-dropdown,[data-esports-picker="profile"])[data-appearance="esports"] .desktop-dropdown-link.desktop-dropdown-link {
   margin-top:5px;
   border:1px dashed var(--es-soft-line);
   border-radius:0;
@@ -99,6 +99,9 @@ body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearanc
   text-transform:uppercase;
 }
 body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link::after {
+  content:none;
+}
+body:has([data-esports-top-navigation]) [data-esports-picker="profile"] .desktop-dropdown-link::before {
   content:none;
 }
 body:has([data-esports-top-navigation]) .profile-account-dropdown[data-appearance="esports"] .desktop-dropdown-link svg {

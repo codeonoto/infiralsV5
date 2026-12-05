@@ -4,7 +4,9 @@
   margin:0 calc(-1 * var(--es-content-inset)) 16px;
   background:var(--es-topbar); color:var(--es-ink); font:500 13px/1.35 var(--font-esports-ui);
 }
-.topBar:has(+ main [data-esports-home]) { margin-bottom:0; }
+.topBar:has(+ main :is([data-esports-home],[data-battle-royale-feed]:first-child,[data-event-chrome])) { margin-bottom:0; }
+.topBar:has(+ main[data-esports-frame]) { margin-bottom:0; }
+.topBar:has(+ main [data-event-detail-root] > [data-event-chrome]) { position:relative; }
 .primaryBar,.secondaryBar {
   align-items:center; gap:12px; min-width:0;
   padding-inline:var(--es-content-inset); border-bottom:1px dashed var(--es-soft-line);
@@ -219,13 +221,7 @@
   .primaryBar { grid-template-columns:minmax(0,1fr) clamp(90px,calc(100vw - 950px),310px) minmax(0,1fr); }
 }
 @media(max-width:1040px) { .brand .brandWord { display:none; } }
-@media(max-width:920px) {
-  .secondaryBar[data-game="bgmi"] :is(.desktopSections,.gameHome span) { display:none; }
-  .secondaryBar[data-game="bgmi"] .compactSections { display:block; min-width:0; }
-  .secondaryBar[data-game="bgmi"] .gameSections { flex:1 1 auto; padding-left:7px; }
-  .secondaryBar[data-game="bgmi"] .sectionTrigger { max-width:100%; text-align:left; }
-}
-@media(max-width:800px) {
+@media(max-width:1024px) {
   .desktopSections,.secondaryBar[data-game-page] .gameHome span { display:none; }
   .compactSections { display:block; min-width:0; }
   .gameSections { flex:1 1 auto; padding-left:7px; }

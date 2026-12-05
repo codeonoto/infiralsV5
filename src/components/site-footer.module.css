@@ -55,7 +55,7 @@
   --footer-rule:1px dashed var(--es-soft-line);
   position:relative; isolation:isolate; min-height:0; padding:0;
   border-top:var(--footer-rule);
-  background:var(--es-bg); color:var(--es-ink);
+  background:var(--es-topbar); color:var(--es-ink);
 }
 .footer[data-esports-footer] .bottom {
   margin-top:0; padding:4px var(--footer-inset); gap:4px 12px;

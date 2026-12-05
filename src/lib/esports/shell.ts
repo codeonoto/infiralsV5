@@ -3,10 +3,13 @@ export function isAdminWorkspacePath(pathname:string):boolean {
   return pathname==="/admin"||pathname.startsWith("/admin/");
 }
 
-export function isEsportsWorkspacePath(pathname: string): boolean {
-  if(isAdminWorkspacePath(pathname))return true;
+export function isPublicEsportsWorkspacePath(pathname: string): boolean {
   return (pathname === "/esports" || pathname.startsWith("/esports/"))
     && pathname !== "/esports/about" && !pathname.startsWith("/esports/about/");
+}
+
+export function isEsportsWorkspacePath(pathname: string): boolean {
+  return isAdminWorkspacePath(pathname) || isPublicEsportsWorkspacePath(pathname);
 }
 
 /** A persistent workspace doesn't need a full-page cover between its sections. */

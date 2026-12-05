@@ -7,8 +7,10 @@ import net from 'node:net';
 import {randomUUID} from 'node:crypto';
 import EmbeddedPostgres from 'embedded-postgres';
 import pg from 'pg';
-import {StudioRepository} from '../src/lib/esports/studio-repository.mjs';
-import {canManageEvent,canOpenEsports,canEditArticles,canDeleteContent,canManageAccess,mergeScopedDocument,scopedDocument,removedContent} from '../src/lib/esports/studio-permissions.mjs';
+import {StudioError,StudioRepository} from '../src/lib/esports/studio-repository.mjs';
+import {EventPublicationRepository} from '../src/lib/esports/event-publication-repository.mjs';
+import {emptyCompetition} from '../src/lib/esports/automation-model.mjs';
+import {canManageEvent,canOpenEsports,canPublishEsports,canEditArticles,canDeleteContent,canManageAccess,mergeScopedDocument,scopedDocument,removedContent} from '../src/lib/esports/studio-permissions.mjs';
 
 test('roles separate owner actions, game scope and article editing',()=>{
   for(const role of ['coowner','admin','game_editor','article_editor',undefined]){
@@ -20,6 +22,9 @@ test('roles separate owner actions, game scope and article editing',()=>{
   assert.equal(canManageEvent({role:'game_editor',game_ids:['bgmi']},'event','pubgm'),false);
   assert.equal(canManageEvent({role:'article_editor'},'event','bgmi'),false);
   assert.equal(canOpenEsports('article_editor'),false);
+  assert.equal(canManageEvent({role:'editor',event_ids:['event']},'event','bgmi'),true);
+  assert.equal(canPublishEsports('editor'),false);
+  assert.equal(canPublishEsports('game_editor'),true);
   assert.equal(canEditArticles('article_editor'),true);
   assert.equal(canEditArticles('game_editor'),false);
   const member={role:'game_editor',game_ids:['bgmi']};
@@ -33,7 +38,7 @@ test('roles separate owner actions, game scope and article editing',()=>{
   assert.equal(removedContent(before,{...before,posts:[{...before.posts[0],deleted:'true'},before.posts[1]]},'posts'),true);
 });
 
-test('migration and repository enforce protected owners and game boundaries in PostgreSQL',async()=>{
+test('migration and repository enforce protected owners and game boundaries in PostgreSQL',async t=>{
   // Windows PostgreSQL drops privileges; the workspace retains its writable ACL.
   const testRoot=process.platform==='win32'?path.resolve('output/qa'):os.tmpdir();
   await fs.mkdir(testRoot,{recursive:true});
@@ -134,6 +139,90 @@ test('migration and repository enforce protected owners and game boundaries in P
     await repo.write(owner,'bgmi-event',2,{...document('bgmi'),note:'Published change'},'publish');
     assert.equal((await repo.publicLiveSnapshot('bgmi'))[0].published.note,'Published change');
     await assert.rejects(repo.publicLiveSnapshot('unassigned-game'),{code:'INVALID'});
+
+    await t.test('shared Trash protects both revisions and restore retains unpublished edits',async()=>{
+      for(const file of ['20261202180000_esports_event_publications.sql','20261203113000_esports_revision_history.sql']) {
+        await db.query(await fs.readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
+      }
+      const shared=new EventPublicationRepository(repo.pool);
+      const id='shared-event',canonicalPath='/esports/bgmi/events/'+id,alias='/esports/bgmi/ongoing/'+id;
+      const publicDocument={id,game:'bgmi',version:1,name:'Shared event',sources:[],brMatches:[{id:'match-1'}]};
+      const draft={...publicDocument,name:'Private edits',statistics:[{matches:1,eliminations:4}]};
+      const ownerAccess=actor=>async client=>{
+        const member=await repo.access(client,actor,{lockMembership:true});
+        if(member.role!=='owner')throw new StudioError('FORBIDDEN');
+      };
+      await shared.importPublication({document:publicDocument,canonicalPath,aliases:[alias],initialDraft:draft,publishedAt:'2026-12-01T00:00:00Z'});
+      const remove={id,actor:owner,expectedRevision:2,expectedPublishedRevision:1,restore:false,authorize:ownerAccess(owner)};
+      await assert.rejects(shared.trashEvent({...remove,actor:coowner,authorize:ownerAccess(coowner)}),{code:'FORBIDDEN'});
+      await assert.rejects(shared.trashEvent({...remove,expectedPublishedRevision:2}),/REVISION_CONFLICT/);
+      const trashed=await shared.trashEvent(remove);
+      assert.equal(trashed.revision,3);
+      assert.equal(await shared.editorDetail(id),null);
+      assert.deepEqual(await shared.resolvePublishedPath(canonicalPath),{hidden:true});
+      assert.deepEqual(await shared.resolvePublishedPath(alias),{hidden:true});
+      await db.query("insert into esports_studio.event_trash values ('bgmi-new',now())");
+      const deleted=await repo.deletedEvents(owner,true);
+      assert.equal(deleted.find(row=>row.id===id)?.shared,true);
+      assert.equal(deleted.find(row=>row.id==='bgmi-new')?.shared,false);
+      await assert.rejects(repo.deletedEvents(coowner,true),{code:'FORBIDDEN'});
+
+      const restore={...remove,restore:true};
+      await assert.rejects(shared.trashEvent(restore),/REVISION_CONFLICT/);
+      const restored=await shared.trashEvent({...restore,expectedRevision:trashed.revision});
+      assert.equal(restored.revision,4);
+      const detail=await shared.editorDetail(id);
+      assert.equal(detail.record.published,false);
+      assert.deepEqual(detail.record.draft,draft);
+      assert.deepEqual(detail.history.slice(0,2).map(row=>row.action),['Restored from Deleted events','Moved to Deleted events']);
+      assert.deepEqual(await shared.resolvePublishedPath(alias),{hidden:true});
+      assert.equal((await repo.deletedEvents(owner,true)).some(row=>row.id===id),false);
+      await shared.publish({id,expectedRevision:restored.revision,actor:owner});
+      assert.deepEqual((await shared.resolvePublishedPath(canonicalPath)).document,draft);
+      assert.deepEqual(await shared.resolvePublishedPath(alias),{redirectTo:canonicalPath});
+    });
+
+    await t.test('Points Table colors follow the published revision and reject invalid values',async()=>{
+      const shared = new EventPublicationRepository(repo.pool);
+      const event = emptyCompetition('bgmi','Outcome color fixture','2026-12-02','2026-12-05');
+      const canonicalPath = `/esports/bgmi/events/${event.id}`;
+      const source = 'https://kraftonindiaesports.com/';
+      event.status = 'ongoing';
+      event.sources = [{url:source,label:'Tournament announcement',checkedAt:'2026-12-02T09:00:00Z'}];
+      event.evidence = [{field:'Event',quote:'Tournament announcement',sourceUrl:source}];
+      event.teams = [{id:'a',name:'Team A',roster:[]},{id:'b',name:'Team B',roster:[]}];
+      event.stages = [
+        {id:'group',name:'Group',format:'Battle royale',rules:[],eliminatedTeamIds:['b'],advancement:[
+          {targetStageId:'finals',label:'Top team advances',places:1,teamIds:['a']},
+        ]},
+        {id:'finals',name:'Grand Finals',format:'Battle royale',rules:[]},
+      ];
+      const authorize = async client => {
+        const member = await repo.access(client,owner,{lockMembership:true});
+        assert.equal(member.role,'owner');
+      };
+      await shared.create({document:event,canonicalPath,aliases:[],actor:owner,authorize});
+      const mutation = {id:event.id,game:event.game,actor:owner,authorize};
+      const initial = await shared.edit({...mutation,expectedRevision:1,action:'publish',document:event});
+      const update = structuredClone(event);
+      update.showTeamFlags = true;
+      update.teams[0].countryCode = 'IN';
+      update.stages[0].standingsDisplay = {mode:'divisions',divisions:[{fromRank:1,toRank:1,label:'Grand Finals'}]};
+      update.stages[0].advancement[0].standingsBadgeColor = '#675CB5';
+      update.stages[0].eliminatedBadgeColor = 'orange';
+      const save = {...mutation,expectedRevision:initial.record.revision,action:'save',document:update};
+      await assert.rejects(shared.edit(save),/valid color for each Points Table badge/);
+      update.stages[0].eliminatedBadgeColor = '#A54053';
+      const saved = await shared.edit(save);
+      assert.deepEqual(saved.record.draft.stages,update.stages);
+      assert.equal(saved.record.draft.showTeamFlags,true);
+      assert.deepEqual((await shared.resolvePublishedPath(canonicalPath)).document.stages,event.stages);
+      await shared.edit({...mutation,expectedRevision:saved.record.revision,action:'publish',document:saved.record.draft});
+      const published = (await shared.resolvePublishedPath(canonicalPath)).document;
+      assert.deepEqual(published.stages,update.stages);
+      assert.equal(published.showTeamFlags,true);
+      assert.equal(published.teams[0].countryCode,'IN');
+    });
   }finally{
     await repo?.close();await db.end().catch(()=>{});if(started)await runtime.stop();
     assert.ok(path.resolve(folder).startsWith(path.resolve(testRoot)+path.sep));

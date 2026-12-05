@@ -1,5 +1,9 @@
 import type { Competition } from "./competition";
 import { normalizeEventTab } from "./section-navigation";
+import { competitionTopEliminators } from "./competition-overview";
+import { competitionStageBoards } from "./competition-standings";
+import { competitionPublicDocument } from "./competition-public-document";
+import { competitionPublicAwards } from "./competition-roster";
 
 /**
  * Strip tab-irrelevant arrays before passing a competition into the client view.
@@ -9,11 +13,13 @@ export function projectCompetitionForTab(event: Competition, rawTab?: string): C
   const tab = normalizeEventTab(rawTab);
   const recordedScorecardCount =
     event.recordedScorecardCount ?? (event.brMatches.length + event.series.length + (event.matchStandings?.length ?? 0));
+  const publicEvent = competitionPublicDocument(event);
 
   const base: Competition = {
-    ...event,
+    ...publicEvent,
     recordedScorecardCount,
     evidence: [],
+    podium: tab === "overview" ? publicEvent.podium : undefined,
   };
 
   if (tab === "overview") {
@@ -22,10 +28,11 @@ export function projectCompetitionForTab(event: Competition, rawTab?: string): C
       series: event.series.slice(-8),
       brMatches: [],
       fixtures: [],
+      standings: event.stages.flatMap(stage => competitionStageBoards(event, stage.id)),
       statistics: [],
       matchStandings: [],
       teamStatistics: [],
-      awards: [],
+      awards: event.status === "completed" ? publicEvent.awards : [],
     };
   }
 
@@ -39,11 +46,13 @@ export function projectCompetitionForTab(event: Competition, rawTab?: string): C
   }
 
   if (tab === "statistics") {
+    const boardIds = new Set(event.matchStandings?.map(board => board.id));
+    for (const row of event.statistics ?? []) if (row.matchId) boardIds.add(row.matchId);
     return {
       ...base,
       brMatches: event.brMatches.map(match => ({ ...match, results: [] })),
-      fixtures: [],
-      matchStandings: [],
+      fixtures: event.fixtures?.filter(fixture => boardIds.has(fixture.id)),
+      matchStandings: event.matchStandings?.map(board => ({ ...board, rows: [] })),
       standings: [],
       awards: [],
     };
@@ -57,21 +66,21 @@ export function projectCompetitionForTab(event: Competition, rawTab?: string): C
       statistics: [],
       matchStandings: [],
       teamStatistics: [],
-      standings: [],
+      standings: event.stages.flatMap(stage => competitionStageBoards(event, stage.id)),
       awards: [],
     };
   }
 
-  // teams | format | prizes | awards | news
+  // teams | prizes | awards | news
   return {
     ...base,
     series: [],
     brMatches: [],
     fixtures: [],
-    statistics: [],
+    statistics: tab === "awards" ? competitionTopEliminators(event) : [],
     matchStandings: [],
     teamStatistics: [],
     standings: [],
-    awards: tab === "awards" ? event.awards : [],
+    awards: tab === "awards" ? competitionPublicAwards(event) : [],
   };
 }

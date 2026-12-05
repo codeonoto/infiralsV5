@@ -2,6 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyCompetition,validateCompetition} from '../src/lib/esports/automation-model.mjs';
 import {competitionLifecycle,sourceLifecycle} from '../src/lib/esports/automation-lifecycle.mjs';
+
+test('Studio visibility changes neither the event phase nor the live confirmation window', () => {
+  const draft = event();
+  sourceLifecycle(draft, 'ongoing', urls.bgmi, now, 'final');
+  draft.liveUntil = '2026-11-13T12:15:00Z';
+  assert.equal(competitionLifecycle(draft, now).matchLive, true);
+  draft.liveFeed = { enabled: true, showLiveBadge: false };
+  assert.equal(competitionLifecycle(draft, now).feedVisible, true);
+  assert.equal(competitionLifecycle(draft, now).matchLive, false);
+  draft.liveFeed = { enabled: false, showLiveBadge: false };
+  assert.equal(competitionLifecycle(draft, now).feedVisible, false);
+  assert.equal(competitionLifecycle(draft, now).phase, 'ongoing');
+  draft.liveFeed = { enabled: true, showLiveBadge: true };
+  assert.equal(competitionLifecycle(draft, '2026-11-13T12:16:00Z').matchLive, false);
+  sourceLifecycle(draft, 'completed', urls.bgmi, later);
+  assert.equal(competitionLifecycle(draft, later).feedVisible, false);
+});
 import {AutomationStore} from '../src/lib/esports/automation-store.mjs';
 import {processSource} from '../scripts/esports/source-worker.mjs';
 import {syncLegacy} from '../src/lib/esports/automation-legacy.mjs';

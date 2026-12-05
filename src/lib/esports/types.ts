@@ -5,7 +5,7 @@ export const esportsPlatforms: { label: string; games: GameId[] }[] = [
 
 export type GameId = "bgmi" | "pubgm" | "ffmax" | "codm" | "valorant" | "cs2" | "pubg";
 export type FeedStatus = "Live" | "Upcoming" | "Completed";
-export type EsportsView = "live" | "ongoing" | "past" | "rankings" | "lineups" | "news" | "event" | "match";
+export type EsportsView = "live" | "ongoing" | "past" | "rankings" | "lineups" | "news" | "calendar" | "event" | "match";
 
 export const esportsGames: { id: GameId; label: string; short: string; format: "br" | "tactical"; logo: string }[] = [
   { id: "bgmi", label: "BGMI", short: "BGMI", format: "br", logo: "bgmi.webp" },
@@ -24,6 +24,7 @@ export const esportsLinks = [
   { label: "Rankings", href: "/esports/rankings", view: "rankings" },
   { label: "Lineups", href: "/esports/lineups", view: "lineups" },
   { label: "News Feed", href: "/esports/news", view: "news" },
+  { label: "Calendar", href: "/esports/calendar", view: "calendar" },
 ] as const;
 
 export interface FeedEvent {
@@ -96,6 +97,8 @@ export interface ScheduledEsportsEvent {
   name: string;
   status: "Ongoing" | "Upcoming";
   dates: string;
+  startsOn?: string;
+  endsOn?: string;
   venue: string;
   prizePool: string;
   prizeAmount?: number;
@@ -121,6 +124,7 @@ export interface ScheduledEsportsEvent {
 }
 
 export interface CompletedEsportsEvent {
+  showTeamFlags?: boolean;
   trailers?:EventTrailer[];
   trailerUrl?:string;
   datesLabel?: string;
@@ -163,10 +167,14 @@ export interface CompletedEsportsEvent {
   organizers?: string[];
   checkpoint: BmsdCheckpoint;
   archive?: EventArchiveData;
+  articleLinks?: EventArticleLink[];
   news?: EventNewsEntry[];
 }
 
+export type EventArticleLink = { id: string; verifiedOn: string | null };
+
 export interface EventNewsEntry {
+  articlePath?: string;
   displayAt?:string;
   eventId?:string;
   eventName?:string;

@@ -17,7 +17,7 @@ export function competitionSchedule(event: Competition): ScheduledEsportsEvent &
   const bannerSrc = event.media?.bannerSrc;
   const status = event.lifecycle?.phase ?? event.status;
   const candidate = status === "completed" ? eventPhotos[event.id] ?? pubgmWinnerPhotos[event.id] : undefined;
-  const champions = event.awards.filter(award => /^champion$|^tournament winner$/i.test(award.title.trim()));
+  const champions = (event.awards ?? []).filter(award => /^champion$|^tournament winner$/i.test(award.title.trim()));
   const replaceUncredited = bannerSrc && candidate?.replaces === bannerSrc && !event.media?.bannerCredit;
   const photo = candidate && (!bannerSrc || candidate.src === bannerSrc || replaceUncredited) &&
     champions.every(award => winnerName(award.recipient) === winnerName(candidate.winner)) ? candidate : undefined;
@@ -32,6 +32,8 @@ export function competitionSchedule(event: Competition): ScheduledEsportsEvent &
   return {
     id: event.id, game: event.game, name: event.name,
     status: status === "ongoing" ? "Ongoing" : "Upcoming",
+    startsOn: event.startsOn ?? undefined,
+    endsOn: event.endsOn ?? undefined,
     dates: event.startsOn ? date(event.startsOn) + (event.endsOn && event.endsOn !== event.startsOn ? ` – ${date(event.endsOn)}` : !event.endsOn ? " · End date unconfirmed" : "") : "Dates to be confirmed",
     venue: event.venue ?? "To be confirmed",
     prizePool: event.prizePool ?? "To be confirmed",
