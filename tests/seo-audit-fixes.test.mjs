@@ -165,6 +165,21 @@ test('event pages keep breadcrumbs without claiming a physical event for an unkn
   assert.deepEqual(physicalEvent.location, { '@type': 'Place', name: 'Example Arena' });
 });
 
+test('competition snippets omit optional sentences that cannot fit', () => {
+  const { competitionDescription } = loadModule('@/lib/esports/seo');
+  const event = {
+    name: 'BMPS 2026', game: 'bgmi', status: 'completed', startsOn: '2026-05-06', endsOn: '2026-06-21',
+    organizer: 'KRAFTON India Esports, NODWIN Gaming', teams: Array(64).fill({}),
+    prizePool: 'INR 40000000', standings: [{ rows: [{ rank: 1 }] }],
+  };
+  const description = competitionDescription(event);
+  assert.match(description, /^BMPS 2026/);
+  assert.match(description, /64 teams · prize pool INR 40000000\.$/);
+  assert.doesNotMatch(description, /See the published\.$/);
+  assert.ok(description.length <= 156);
+  assert.match(competitionDescription({ ...event, teams: [], prizePool: null }), /See the published standings\.$/);
+});
+
 test('homepage metadata identifies the live xSkill site and its old route redirects there', async () => {
   const { xSkillUrl } = loadModule('@/content/site');
   const { homeMetadata, homeStructuredData } = loadModule('@/lib/metadata');

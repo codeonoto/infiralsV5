@@ -51,17 +51,20 @@ export function competitionDescription(event: Competition, fallbackGame?: GameId
   const start = monthDayYear(event.startsOn);
   const end = monthDayYear(event.endsOn);
   const datePart = start && end && start !== end ? `${start} to ${end}` : start || end;
-  const parts: string[] = [];
+  const maxLength = 156;
   const head = datePart ? `${event.name} (${label}, ${datePart})` : `${event.name} (${label})`;
-  parts.push(event.organizer ? `${head}, organized by ${event.organizer}.` : `${head}.`);
-  const champion = event.status === "completed"
-    ? event.teams?.find(team => team.id === (event.smashChampionTeamId ?? event.podium?.find(place => place.rank === 1)?.teamId))
+  const withOrganizer = event.organizer ? `${head}, organized by ${event.organizer}.` : `${head}.`;
+  const intro = withOrganizer.length <= maxLength ? withOrganizer : clampSeoDescription(`${head}.`, maxLength);
+  const parts: string[] = [];
+  const championId = event.smashChampionTeamId ?? event.podium?.find(place => place.rank === 1)?.teamId;
+  const champion = event.status === "completed" && championId
+    ? event.teams?.find(team => team.id === championId)
     : undefined;
   if (champion) parts.push(champion.name + " won the tournament.");
   const details: string[] = [];
   if (event.teams?.length > 0) details.push(event.teams.length + " teams");
   if (event.prizePool && !/pending|to be confirmed|^tbd$|^—$/i.test(event.prizePool)) details.push("prize pool " + event.prizePool);
-  if (details.length) parts.push(details.join(" · "));
+  if (details.length) parts.push(details.join(" · ") + ".");
   if (!champion) {
     const scored = event.brMatches?.some(match => match.results.length > 0)
       || event.series?.some(series => series.status === "completed")
@@ -70,9 +73,12 @@ export function competitionDescription(event: Competition, fallbackGame?: GameId
     else if (event.standings?.some(board => board.rows.length > 0)) parts.push("See the published standings.");
     else if (scored) parts.push("See the recorded match results.");
     else if (event.fixtures?.length) parts.push("See the published match schedule.");
-    else if (event.overview) parts.push(event.overview.trim());
+    else if (event.overview?.trim()) parts.push(event.overview.trim());
   }
-  return clampSeoDescription(parts.join(" "));
+  return parts.reduce((description, sentence) => {
+    const candidate = `${description} ${sentence}`;
+    return candidate.length <= maxLength ? candidate : description;
+  }, intro);
 }
 
 export function completedEventDescription(event: CompletedEsportsEvent, fallbackGame?: GameId): string {
