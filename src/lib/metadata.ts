@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { homeSearch, searchPages } from "@/content/search";
-import { officialProfiles } from "@/content/site";
+import { officialProfiles, xSkillUrl } from "@/content/site";
 
 export const siteUrl = "https://infirals.in";
 export const contactEmail = "official@infirals.in";
@@ -54,6 +54,7 @@ export const homeStructuredData = {
       name: "INFIRALS", alternateName: "Infirals", url: `${siteUrl}/`,
       description: homeSearch.description, inLanguage: "en-IN",
       publisher: { "@id": organizationId },
+      mentions: { "@type": "WebPage", name: "xSkill", url: xSkillUrl },
     },
     {
       "@type": "Organization", "@id": organizationId,

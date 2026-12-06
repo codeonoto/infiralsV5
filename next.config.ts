@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { xSkillUrl } from "./src/content/site";
 import { esportsEventAliases, esportsHref } from "./src/lib/esports/section-navigation";
 const stagedEvents = process.env.NODE_ENV === "development" && Boolean(process.env.ESPORTS_EVENT_STAGING_DATABASE_URL);
 const config: NextConfig = {
@@ -28,6 +29,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/sign-up", destination: "/auth?view=signup", permanent: true },
+      { source: "/xskills", destination: xSkillUrl, permanent: true },
       { source: "/privacy-statement", destination: "/privacy", permanent: true },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/terms-of-service", destination: "/terms", permanent: true },

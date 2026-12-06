@@ -15,6 +15,7 @@ import { Icon } from "@/components/icon";
 import { BrandLogo } from "@/components/brand-logo";
 import HoverStack from "@/components/ui/hover-stack";
 import { CreatorWall } from "@/components/creator-wall";
+import { xSkillUrl } from "@/content/site";
 import { preload } from "react-dom";
 const services = [
   { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "Players built towns, formed teams and competed on our Minecraft servers. Those servers are now closed. Visit the archive to see their builds and meet the community that stayed together after the worlds closed.", href: "/realms", image: "minecraft" },
@@ -31,7 +32,8 @@ function RevealHeading({ children }: { children: string }) {
   return <h2 className="home-display scroll-heading" aria-label={children}>{children.split(" ").map((word, index) => <span aria-hidden="true" key={index}>{word} </span>)}</h2>;
 }
 export default function HomePage() {
-  preload("/assets/landing/teddy-sequence/light/poster.webp", {as:"image", fetchPriority:"high"});
+  preload("/assets/landing/teddy-sequence/light/000-small.webp", { as: "image", fetchPriority: "high", media: "(max-width: 600px)" });
+  preload("/assets/landing/teddy-sequence/light/poster.webp", { as: "image", fetchPriority: "high", media: "(width > 600px)" });
   return <main id="main" className="dayos-home"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} /><HomeLoader /><HomeMotion>
     <section className="home-hero" data-nav-tone="canvas">
       <HeroGlow />
@@ -51,16 +53,16 @@ export default function HomePage() {
         </div>
         <div className="home-manifesto">
           <RevealHeading>A COMMUNITY THAT STARTED IN MINECRAFT AND KEPT GROWING.</RevealHeading>
-          <div className="manifesto-body home-reveal"><p><KeywordText>INFIRALS began with players meeting through Minecraft and staying in touch beyond the server.</KeywordText></p><p><KeywordText>We are building on those friendships with plans for a creator network, esports teams, freelance services and practical learning.</KeywordText></p><p><KeywordText>We want members to have people to play with, work on projects with and learn from, even as their interests take them to different games or skills.</KeywordText></p></div>
+          <div className="manifesto-body home-reveal"><p><KeywordText>INFIRALS began with players meeting through Minecraft and staying in touch beyond the server.</KeywordText></p><p><KeywordText>We are building on those friendships with plans for a creator network, esports teams and freelance services. Students can already find free study notes on xSkill.</KeywordText></p><p><KeywordText>We want members to have people to play with, work on projects with and learn from, even as their interests take them to different games or skills.</KeywordText></p></div>
         </div>
         <div className="home-studio" id="xstudio">
           <div><RevealHeading>INTRODUCING XSTUDIO.</RevealHeading><div className="home-reveal studio-description"><p><KeywordText>Have a project in mind and need someone to help?</KeywordText></p><p><KeywordText>We are planning xStudio to help creators and gaming communities find freelance editors, designers, developers and Minecraft builders for their projects.</KeywordText></p><p><KeywordText>Proposed services include videos, channel branding, websites and Minecraft servers. The marketplace is still in planning. We have yet to confirm the final services or launch details.</KeywordText></p><Link href="/xstudios" className="home-button">Explore xStudio <Icon name="arrow" size={17}/></Link></div></div>
           <div className="studio-mockup home-reveal"><div className="reference-laptop"><div className="laptop-screen"><Image src="/assets/landing/mockups/xstudio-workspace.webp" alt="xStudio creative-services concept for editing, brand design, development and Minecraft builds" fill sizes="(max-width: 600px) 70vw, (max-width: 1000px) 45vw, 48vw"/><BrandLogo className="mockup-brand-logo" decorative/></div><div className="laptop-base"/></div></div>
         </div>
-        <div className="home-skills" id="xskills"><RevealHeading>LEARN SOMETHING YOU CAN PUT TO WORK.</RevealHeading><p className="home-lead home-reveal"><KeywordText>We are planning xSkills for people who want to learn editing, design, development and freelancing. Lessons would include practical projects so learners can use what they study and build work to show others. Courses and launch details are still to be confirmed.</KeywordText></p><Link href="/xskills" className="home-button skills-button">Discover xSkills <Icon name="arrow" size={17}/></Link>
+        <div className="home-skills" id="xskills"><RevealHeading>LEARN SOMETHING YOU CAN PUT TO WORK.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Read free CBSE and programming notes on xSkill. Pick an NCERT chapter or try a short program in your own editor. You can read without signing in.</KeywordText></p><Link href={xSkillUrl} className="home-button skills-button">Open xSkill <Icon name="arrow" size={17}/></Link>
           <HoverStack cards={[
-            {tag:"LEARN",quote:"Learn creative and digital skills through the practical learning paths planned for xSkills.",bg:"#d1ffca",href:"/xskills"},
-            {tag:"APPLY",quote:"Try what you learn in a project. Practise your skills and build a portfolio you can share.",bg:"#fff100",href:"/xskills"},
+            {tag:"LEARN",quote:"Find chapter notes for CBSE Classes 8, 11 and 12, plus beginner programming guides.",bg:"#d1ffca",href:new URL("notes", xSkillUrl).href},
+            {tag:"APPLY",quote:"Try what you learn in a project. Practise your skills and build a portfolio you can share.",bg:"#fff100",href:new URL("notes?category=beginner", xSkillUrl).href},
             {tag:"SHARE",quote:"Share ideas with the INFIRALS community and meet people to create with.",bg:"#f77af1",href:"/creators"},
             {tag:"EARN",quote:"Build a portfolio to help you prepare for future freelance and creative work.",bg:"#b98cff",href:"/xstudios"},
           ]}/>

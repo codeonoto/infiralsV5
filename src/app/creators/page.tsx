@@ -20,7 +20,7 @@ const principles = [
   ["CREATE TOGETHER.", "We want to help creators find collaborators for streams, videos, and community projects."],
   ["LEARN FROM EACH OTHER.", "Share editing techniques, streaming experience, and honest feedback. Creators should be able to learn from each other at every stage."],
   ["EXPLAIN EACH OFFER.", "Promotion, community events, sponsorships, and paid work are part of our long-term plans. Any opportunity will be announced with its requirements and terms once confirmed."],
-  ["PLAN SERVICES FOR CREATORS.", "Our planned xStudios and xSkills platforms would give this community access to creative services and practical learning. Neither platform has launched."],
+  ["LEARN AND FIND CREATIVE HELP.", "Study with free notes on xSkill today. We are planning xStudio to help creators find people for video editing, design and development work."],
 ];
 
 export default function CreatorsPage() {

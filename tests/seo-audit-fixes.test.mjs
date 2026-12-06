@@ -149,6 +149,34 @@ test('proxy retires V3 legacy routes with HTTP 410 Gone and caches anonymous esp
   assert.match(source, /public, s-maxage=60, stale-while-revalidate=300/);
 });
 
+test('event pages keep breadcrumbs without claiming a physical event for an unknown or online venue', () => {
+  const { esportsEventJsonLd } = loadModule('@/lib/esports/seo');
+  const event = {
+    game: 'bgmi', path: '/esports/bgmi/events/bmps-2026', name: 'BMPS 2026',
+    description: 'Tournament coverage and results.', startsOn: '2026-05-06', status: 'completed',
+  };
+  for (const venue of [undefined, 'To be confirmed', 'Online', 'Online - Asia', 'Unknown', 'N/A']) {
+    const [page, breadcrumbs] = esportsEventJsonLd({ ...event, venue });
+    assert.equal(page['@type'], 'WebPage');
+    assert.equal(page.url, 'https://infirals.in/esports/bgmi/events/bmps-2026');
+    assert.equal(breadcrumbs['@type'], 'BreadcrumbList');
+  }
+  const [physicalEvent] = esportsEventJsonLd({ ...event, venue: 'Example Arena' });
+  assert.deepEqual(physicalEvent.location, { '@type': 'Place', name: 'Example Arena' });
+});
+
+test('homepage metadata identifies the live xSkill site and its old route redirects there', async () => {
+  const { xSkillUrl } = loadModule('@/content/site');
+  const { homeMetadata, homeStructuredData } = loadModule('@/lib/metadata');
+  const { default: config } = loadModule(path.join(root, 'next.config.ts'));
+  assert.match(homeMetadata.description, /CBSE and computer science notes on xSkill/);
+  assert.equal(homeMetadata.alternates.canonical, 'https://infirals.in/');
+  assert.equal(homeStructuredData['@graph'][0].mentions.url, xSkillUrl);
+  assert.deepEqual((await config.redirects()).find(entry => entry.source === '/xskills'), {
+    source: '/xskills', destination: xSkillUrl, permanent: true,
+  });
+});
+
 test('the published Free Fire duplicate redirects to the complete tournament record', async () => {
   const { default: config } = loadModule(path.join(root, 'next.config.ts'));
   const { isEsportsEventAlias } = loadModule('@/lib/esports/section-navigation');

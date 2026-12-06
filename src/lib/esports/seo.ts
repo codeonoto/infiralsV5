@@ -118,9 +118,8 @@ export function esportsEventJsonLd(input: {
   const label = gameLabelFor(input.game);
   const url = absoluteSiteUrl(input.path);
   const venue = input.venue?.trim();
-  const hasPlace = venue && !/^(?:tbd|to be confirmed|unknown|n\/a|—)$/i.test(venue);
-  const online = venue && /^(?:online|remote|virtual)(?: only)?$/i.test(venue);
-  const sportEvent = {
+  const hasPhysicalVenue = venue && !/\b(?:online|virtual|remote|tba|tbd|to be (?:confirmed|announced))\b/i.test(venue) && !/^(?:unknown|n\/a|not (?:announced|available)|[-–—]+)$/i.test(venue);
+  const eventPage = hasPhysicalVenue && input.startsOn ? {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     "@id": `${url}#event`,
@@ -131,12 +130,20 @@ export function esportsEventJsonLd(input: {
     inLanguage: "en-IN",
     ...(input.status === "cancelled" ? { eventStatus: "https://schema.org/EventCancelled" } :
       ["upcoming", "ongoing"].includes(input.status) ? { eventStatus: "https://schema.org/EventScheduled" } : {}),
-    ...(input.startsOn ? { startDate: input.startsOn } : {}),
+    startDate: input.startsOn,
     ...(input.endsOn ? { endDate: input.endsOn } : {}),
     ...(input.organizer ? { organizer: { "@type": "Organization", name: input.organizer } } : {}),
-    ...(online ? { eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode" } :
-      hasPlace ? { location: { "@type": "Place", name: venue } } : {}),
+    location: { "@type": "Place", name: venue },
     image: [absoluteSiteUrl(input.image || shareImage)],
+    isPartOf: { "@id": `${siteUrl}/#website` },
+  } : {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    name: input.name,
+    url,
+    description: input.description,
+    inLanguage: "en-IN",
     isPartOf: { "@id": `${siteUrl}/#website` },
   };
   const breadcrumbs = breadcrumbSchema([
@@ -146,7 +153,7 @@ export function esportsEventJsonLd(input: {
     { label: "Events", href: esportsHref(input.game, "events") },
     { label: input.name, href: input.path },
   ]);
-  return [sportEvent, breadcrumbs];
+  return [eventPage, breadcrumbs];
 }
 
 export function esportsSectionJsonLd(input: {

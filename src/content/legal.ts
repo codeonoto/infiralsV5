@@ -87,7 +87,7 @@ export const termsDocument: LegalDocument = {
       "title": "Current, planned and historical information",
       "paragraphs": [
         "INFIRALS distinguishes between current information, future plans and historical community activity. Please check the wording, dates and status labels on the relevant page before relying on a description.",
-        "Store, xStudio and xSkills are planned platforms. Their marketing pages communicate our intended direction. Descriptions of potential capabilities should not be treated as confirmation that those capabilities are available today."
+        "Store and xStudio are planned platforms. Their marketing pages describe features under consideration. xSkill is available on a separate website with its own terms."
       ],
       "bullets": [
         "Launch dates, prices, availability and platform-specific conditions remain TBD unless explicitly announced.",
@@ -304,7 +304,7 @@ export const privacyDocument: LegalDocument = {
       "id": "scope",
       "title": "What this page covers",
       "paragraphs": [
-        "This page applies to the INFIRALS public website and the notification forms it provides. It does not describe a future Store checkout, xStudio service account or xSkills learning account. Those features have not launched on this website, and their privacy information will need to reflect their actual operation.",
+        "This page covers the INFIRALS public website and its notification forms. xSkill runs on a separate website with its own privacy notice. A future Store checkout or xStudio account will need privacy information for those services.",
         "Third-party destinations, including creator channels and community platforms, have their own privacy notices. Information you provide directly to those services is handled under their policies."
       ]
     },

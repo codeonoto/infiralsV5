@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { BrandLogo } from "./brand-logo";
 import { useMotionPreference } from "@/lib/motion-preference";
@@ -7,13 +7,21 @@ import { MorphingText } from "@/registry/magicui/morphing-text";
 
 const loaderWords = ["INFIRALS", "PLAY", "CREATE", "BELONG"];
 const MAX_WAIT_MS = 1000;
+const loaderMedia = "(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function subscribeToLoaderMedia(onChange: () => void) {
+  const query = window.matchMedia(loaderMedia);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export function HomeLoader() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotionPreference();
+  const showLoader = useSyncExternalStore(subscribeToLoaderMedia, () => window.matchMedia(loaderMedia).matches, () => true);
   useEffect(() => {
     const el = root.current;
-    if (!el || !motion) return;
+    if (!el || !motion || !showLoader) return;
     const navType = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const slowConnection = Boolean(connection?.saveData || connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g");
@@ -47,6 +55,7 @@ export function HomeLoader() {
       window.clearTimeout(readinessTimeout);
       context.revert();
     };
-  }, [motion]);
+  }, [motion, showLoader]);
+  if (!showLoader) return null;
   return <div ref={root} className="home-loader" aria-hidden="true"><div className="home-loader-window"><div className="home-loader-brand"><BrandLogo decorative/><span className="home-loader-name"><MorphingText texts={loaderWords} interval={.4} duration={.6} loop={false}/></span></div></div><div className="home-loader-line"/></div>;
 }

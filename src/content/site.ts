@@ -1,4 +1,5 @@
 export const discordUrl = "https://discord.gg/J2ZNqmz6Wa";
+export const xSkillUrl = "https://xskill.infirals.in/";
 export const officialProfiles = {
   youtube: "https://www.youtube.com/@infirals",
   instagram: "https://www.instagram.com/infirals/",
@@ -12,7 +13,7 @@ export const primaryNavigation = [
 ];
 export const navigation = [
   ...primaryNavigation,
-  { label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: "/xskills" },
+  { label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: xSkillUrl },
   { label: "Blogs", href: "/blog" },
 ];
 export const pillars = [
@@ -20,7 +21,7 @@ export const pillars = [
   { slug: "creators", name: "Creators", verb: "Create", description: "Meet gaming creators, explore their channels, and connect with potential collaborators.", status: "Meet the creators", icon: "video" },
   { slug: "esports", name: "Esports", verb: "Compete", description: "Plans for INFIRALS competitive teams across PC and mobile games.", status: "Teams in planning", icon: "trophy" },
   { slug: "xstudios", name: "xStudios", verb: "Work", description: "A planned freelance marketplace for creators, gaming communities, and digital professionals.", status: "Planned platform", icon: "spark" },
-  { slug: "xskills", name: "xSkills", verb: "Learn", description: "A planned learning platform for practical, creative, and digital skills.", status: "Planned platform", icon: "book" },
+  { slug: "xskills", name: "xSkill", verb: "Learn", description: "Notes, lectures and practice for CBSE and CSE.", status: "Open xSkill", icon: "book" },
   { slug: "store", name: "Store", verb: "Represent", description: "INFIRALS community merchandise. Products and launch details are still to be announced.", status: "Coming soon", icon: "bag" },
 ] as const;
 export const legacy = [

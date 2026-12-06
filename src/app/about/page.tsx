@@ -10,7 +10,7 @@ import { KeywordText } from "@/components/keyword-text";
 import { serializeSchema, webPageSchema } from "@/lib/seo";
 import styles from "@/components/company/company.module.css";
 
-const aboutDescription = "How INFIRALS began, the people behind it, and our plans for gaming, creative work and learning.";
+const aboutDescription = "Meet the INFIRALS team, learn how our Minecraft community began and find free study resources on xSkill, our learning platform.";
 export const metadata: Metadata = pageMetadata("About Us", aboutDescription, "/about");
 const principles = [
   ["COMMUNITY COMES FIRST.", "The people who spend time here should feel welcome. Treat members with respect and give them credit for what they contribute."],
@@ -36,8 +36,8 @@ export default function AboutPage() {
         </section>
         <section id="mission" className={styles.storySection} data-about-section>
           <p className={styles.label}>OUR MISSION</p><h2 data-company-reveal>FIND PEOPLE TO PLAY,<br/>WORK AND<br/>LEARN WITH.</h2>
-          <div className={styles.prose} data-company-reveal><p>We want gamers and creators to find teammates, collaborators and people they can learn from. The relationships formed through gaming are the starting point for our plans.</p><p>Alongside our gaming community, we are planning esports teams, creative services, and a learning platform. We want these projects to create opportunities for Indian players, creators, and digital professionals.</p></div>
-          <div id="future-platforms" className={styles.future}><h3 data-company-reveal>WHAT WE ARE PLANNING.</h3><p>We are planning separate platforms for creative services and practical learning, along with INFIRALS merchandise.</p><FuturePlatformCards/></div>
+          <div className={styles.prose} data-company-reveal><p>We want gamers and creators to find teammates, collaborators and people they can learn from. The relationships formed through gaming are the starting point for our plans.</p><p>We are planning esports teams and creative services to create opportunities for Indian players and creators. xSkill is open for students looking for CBSE and computer science resources.</p></div>
+          <div id="future-platforms" className={styles.future}><h3 data-company-reveal>OUR PLATFORMS.</h3><p>You can study with xSkill today. We are planning xStudio for creative services and a Store for INFIRALS merchandise.</p><FuturePlatformCards/></div>
         </section>
         <section id="first-principles" className={styles.storySection} data-about-section>
           <h3 className={styles.sectionHeading} data-company-reveal>FIRST PRINCIPLES</h3><p className={styles.principleIntro}>These five principles guide how we work and treat one another:</p>

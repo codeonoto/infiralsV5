@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { xSkillUrl } from "@/content/site";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MorphingText } from "./ui/morphing-text";
 import { BubbleText } from "./ui/bubble-text";
@@ -42,7 +43,7 @@ export function HomeHeroCopy() {
     <div className="hero-ecosystem">
       <p className="hero-platforms-label">Our platforms &amp; services</p>
       <div className="hero-platform-links">
-        <Link href="/xskills" className="hero-platform-link" aria-label="Explore xSkill, our planned learning platform">
+        <Link href={xSkillUrl} className="hero-platform-link" aria-label="Explore xSkill, our learning platform">
           <span className="hero-platform-mark"><Image src="/brand/xskill.png" alt="" width={100} height={100} sizes="(max-width: 600px) 34px, (max-width: 1000px) 42px, 70px" /></span>
           <span>XSKILL</span>
         </Link>

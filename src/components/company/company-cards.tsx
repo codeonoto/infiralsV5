@@ -4,11 +4,12 @@ import { BriefcaseIcon, GraduationCapIcon, ShoppingBagIcon } from "@phosphor-ico
 import { CreatorCardSurface } from "@/components/creator-card-surface";
 import { Icon } from "@/components/icon";
 import { setRadialFillOrigin } from "@/components/radial-fill";
+import { xSkillUrl } from "@/content/site";
 import styles from "./company.module.css";
 
 const platforms = [
   {name:"xStudio",href:"/xstudios",Icon:BriefcaseIcon,status:"Planned platform",tags:["Create","Collaborate"],text:"A planned marketplace where creators and gaming communities can find freelancers for their projects."},
-  {name:"xSkills",href:"/xskills",Icon:GraduationCapIcon,status:"Planned platform",tags:["Learn","Apply"],text:"A planned platform for learning creative and digital skills through practical projects."},
+  {name:"xSkill",href:xSkillUrl,Icon:GraduationCapIcon,status:"Available",tags:["CBSE","CSE"],text:"Study with notes, lectures and practice for CBSE and CSE."},
   {name:"Store",href:"/store",Icon:ShoppingBagIcon,status:"Coming soon",tags:["Community","Merchandise"],text:"INFIRALS merchandise is coming soon. Products, prices, and delivery details have yet to be announced."},
 ];
 export function FuturePlatformCards() {

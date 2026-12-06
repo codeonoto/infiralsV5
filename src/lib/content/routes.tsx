@@ -36,7 +36,10 @@ export async function indexMetadata(kind: ContentKind, topic?: string, query?: C
   const { page, invalid } = parsePageParam(query?.page);
   const totalPages = Math.max(1, Math.ceil(cards.length / CONTENT_PAGE_SIZE));
   if (invalid || page > totalPages) notFound();
-  const baseTitle = `${topic ? `${saved.topics.find(row => row.id === topic && row.kind === kind)?.label ?? topicLabels[topic as ContentTopic] ?? topic} ` : ""}${kind === "guide" ? "Guides" : "News"}`;
+  const topicLabel = topic ? saved.topics.find(row => row.id === topic && row.kind === kind)?.label ?? topicLabels[topic as ContentTopic] ?? topic : undefined;
+  const baseTitle = topicLabel
+    ? `${topicLabel} ${kind === "guide" ? "Guides" : "News"}`
+    : kind === "guide" ? "Gaming Guides: Minecraft, Creators & Esports" : "Gaming News & Esports Results";
   const title = page > 1 ? `${baseTitle} (Page ${page})` : baseTitle;
   const canonicalPath = page > 1 ? `${path}?page=${page}` : path;
   return contentMetadata(canonicalPath, title, contentIndexDescription(kind, topic as ContentTopic | undefined));
