@@ -1,5 +1,6 @@
 export const discordUrl = "https://discord.gg/J2ZNqmz6Wa";
 export const xSkillUrl = "https://xskill.infirals.in/";
+export const xSkillLaunchPath = "/xskills";
 export const officialProfiles = {
   youtube: "https://www.youtube.com/@infirals",
   instagram: "https://www.instagram.com/infirals/",
@@ -13,7 +14,7 @@ export const primaryNavigation = [
 ];
 export const navigation = [
   ...primaryNavigation,
-  { label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: xSkillUrl },
+  { label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: xSkillLaunchPath },
   { label: "Blogs", href: "/blog" },
 ];
 export const pillars = [

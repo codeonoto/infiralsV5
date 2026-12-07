@@ -15,7 +15,7 @@ import { Icon } from "@/components/icon";
 import { BrandLogo } from "@/components/brand-logo";
 import HoverStack from "@/components/ui/hover-stack";
 import { CreatorWall } from "@/components/creator-wall";
-import { xSkillUrl } from "@/content/site";
+import { xSkillLaunchPath, xSkillUrl } from "@/content/site";
 import { preload } from "react-dom";
 const services = [
   { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "Players built towns, formed teams and competed on our Minecraft servers. Those servers are now closed. Visit the archive to see their builds and meet the community that stayed together after the worlds closed.", href: "/realms", image: "minecraft" },
@@ -59,7 +59,7 @@ export default function HomePage() {
           <div><RevealHeading>INTRODUCING XSTUDIO.</RevealHeading><div className="home-reveal studio-description"><p><KeywordText>Have a project in mind and need someone to help?</KeywordText></p><p><KeywordText>We are planning xStudio to help creators and gaming communities find freelance editors, designers, developers and Minecraft builders for their projects.</KeywordText></p><p><KeywordText>Proposed services include videos, channel branding, websites and Minecraft servers. The marketplace is still in planning. We have yet to confirm the final services or launch details.</KeywordText></p><Link href="/xstudios" className="home-button">Explore xStudio <Icon name="arrow" size={17}/></Link></div></div>
           <div className="studio-mockup home-reveal"><div className="reference-laptop"><div className="laptop-screen"><Image src="/assets/landing/mockups/xstudio-workspace.webp" alt="xStudio creative-services concept for editing, brand design, development and Minecraft builds" fill sizes="(max-width: 600px) 70vw, (max-width: 1000px) 45vw, 48vw"/><BrandLogo className="mockup-brand-logo" decorative/></div><div className="laptop-base"/></div></div>
         </div>
-        <div className="home-skills" id="xskills"><RevealHeading>LEARN SOMETHING YOU CAN PUT TO WORK.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Read free CBSE and programming notes on xSkill. Pick an NCERT chapter or try a short program in your own editor. You can read without signing in.</KeywordText></p><Link href={xSkillUrl} className="home-button skills-button">Open xSkill <Icon name="arrow" size={17}/></Link>
+        <div className="home-skills" id="xskills"><RevealHeading>LEARN SOMETHING YOU CAN PUT TO WORK.</RevealHeading><p className="home-lead home-reveal"><KeywordText>Read free CBSE and programming notes on xSkill. Pick an NCERT chapter or try a short program in your own editor. You can read without signing in.</KeywordText></p><Link href={xSkillLaunchPath} className="home-button skills-button">Discover xSkill <Icon name="arrow" size={17}/></Link>
           <HoverStack cards={[
             {tag:"LEARN",quote:"Find chapter notes for CBSE Classes 8, 11 and 12, plus beginner programming guides.",bg:"#d1ffca",href:new URL("notes", xSkillUrl).href},
             {tag:"APPLY",quote:"Try what you learn in a project. Practise your skills and build a portfolio you can share.",bg:"#fff100",href:new URL("notes?category=beginner", xSkillUrl).href},

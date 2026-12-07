@@ -12,7 +12,7 @@ import { ListIcon, XIcon, CaretDownIcon, ArrowUpRightIcon } from "@phosphor-icon
 import { YoutubeLogoIcon, DiscordLogoIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@/components/brand-icons";
 import { Popover } from "radix-ui";
 import "./desktop-navigation.css";
-import { discordUrl, navigation, xSkillUrl } from "@/content/site";
+import { discordUrl, navigation, xSkillLaunchPath } from "@/content/site";
 import { isEsportsWorkspacePath } from "@/lib/esports/shell";
 import { BrandLogo } from "./brand-logo";
 import { RegisterButton } from "./register-button";
@@ -28,7 +28,7 @@ const RealmsHeader = dynamic(() => import("./realms/realms-header").then(module 
 const mobilePageGroups = [
   [{label:"HOME",href:"/"},{label:"REALMS",href:"/realms"},
     {label:"CREATORS",href:"/creators"},{label:"ESPORTS",href:"/esports"}],
-  [{label:"XSTUDIO",href:"/xstudios"},{label:"XSKILL",href:xSkillUrl}],
+  [{label:"XSTUDIO",href:"/xstudios"},{label:"XSKILL",href:xSkillLaunchPath}],
   [{label:"BLOGS",href:"/blog"},{label:"ABOUT US",href:"/about"},{label:"CAREER",href:"/careers"}],
 ];
 
@@ -38,7 +38,7 @@ function NavMarker() {
 
 const desktopLinks = navigation.slice(0, 3);
 const desktopGroups = [
-  { label: "Explore", items: [{ label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: xSkillUrl }] },
+  { label: "Explore", items: [{ label: "xStudio", href: "/xstudios" }, { label: "xSkill", href: xSkillLaunchPath }] },
   { label: "Discover", items: [{ label: "Blogs", href: "/blog" }, { label: "About us", href: "/about" }, { label: "Our Team", href: "/about#team" }] },
 ];
 

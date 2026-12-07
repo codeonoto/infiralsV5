@@ -10,8 +10,9 @@ import { KeywordText } from "@/components/keyword-text";
 import { serializeSchema, webPageSchema } from "@/lib/seo";
 import styles from "@/components/company/company.module.css";
 
-const aboutDescription = "Meet the INFIRALS team, learn how our Minecraft community began and find free study resources on xSkill, our learning platform.";
-export const metadata: Metadata = pageMetadata("About Us", aboutDescription, "/about");
+const aboutTitle = "Our Team and How Our Minecraft Community Began";
+const aboutDescription = "Meet the INFIRALS team and see how our community grew from Minecraft servers. Find out what we're planning and where to get free study resources on xSkill.";
+export const metadata: Metadata = pageMetadata(aboutTitle, aboutDescription, "/about");
 const principles = [
   ["COMMUNITY COMES FIRST.", "The people who spend time here should feel welcome. Treat members with respect and give them credit for what they contribute."],
   ["EVERY PATH HAS A PLACE.", "You can contribute as a player, creator, developer or organiser. There is room to learn here too."],
@@ -20,7 +21,7 @@ const principles = [
   ["AMBITION NEEDS HONESTY.", "Say when a product is still planned. Share launch details only when they are confirmed."],
 ];
 export default function AboutPage() {
-  const [page, breadcrumbs] = webPageSchema({ path: "/about", name: "About Us | INFIRALS", description: aboutDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }] });
+  const [page, breadcrumbs] = webPageSchema({ path: "/about", name: `${aboutTitle} | INFIRALS`, description: aboutDescription, breadcrumbs: [{ label: "Home", href: "/" }, { label: "About Us", href: "/about" }] });
   const schema = [{ ...page, "@type": "AboutPage", mainEntity: { "@id": organizationId } }, breadcrumbs];
   return <main id="main" className={styles.page} data-company-page><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }} /><CompanyMotion>
     <section className={styles.hero} data-nav-tone="dark" data-company-hero>

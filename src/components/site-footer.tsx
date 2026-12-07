@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { DiscordLogoIcon, YoutubeLogoIcon, LinkedinLogoIcon, InstagramLogoIcon } from "@/components/brand-icons";
-import { discordUrl, officialProfiles, primaryNavigation, xSkillUrl } from "@/content/site";
+import { discordUrl, officialProfiles, primaryNavigation, xSkillLaunchPath } from "@/content/site";
 import type { ContentNavigation } from "@/lib/content/types";
 import type { FooterArticleSection } from "@/lib/content/footer-articles";
 import { footerTitleLabel } from "@/lib/content/footer-title";
@@ -55,7 +55,7 @@ export function SiteFooter({ profilePreview = false, contentNavigation = { guide
   const groups = [
     { title: "Explore", links: primaryNavigation },
     { title: "Discover", links: [...contentNavigationLinks(contentNavigation), { label: "Blog", href: "/blog" }] },
-    { title: "Platforms", links: [{ label: "xSkill", href: xSkillUrl }, { label: "xStudio", href: "/xstudios" }, { label: "Store", href: "/store" }] },
+    { title: "Platforms", links: [{ label: "xSkill", href: xSkillLaunchPath }, { label: "xStudio", href: "/xstudios" }, { label: "Store", href: "/store" }] },
     { title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Our team", href: "/about#team" }, { label: "Careers", href: "/careers" }] },
   ];
   const directory = <div className={s.directory}>{groups.map(group => <nav className={s.links} key={group.title} aria-label={"Footer " + group.title}>

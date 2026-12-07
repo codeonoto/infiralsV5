@@ -180,16 +180,21 @@ test('competition snippets omit optional sentences that cannot fit', () => {
   assert.match(competitionDescription({ ...event, teams: [], prizePool: null }), /See the published standings\.$/);
 });
 
-test('homepage metadata identifies the live xSkill site and its old route redirects there', async () => {
-  const { xSkillUrl } = loadModule('@/content/site');
-  const { homeMetadata, homeStructuredData } = loadModule('@/lib/metadata');
+test('homepage identifies live xSkill and the launch page has one public URL', async () => {
+  const { xSkillLaunchPath, xSkillUrl } = loadModule('@/content/site');
+  const { homeMetadata, homeStructuredData, searchPageMetadata } = loadModule('@/lib/metadata');
   const { default: config } = loadModule(path.join(root, 'next.config.ts'));
   assert.match(homeMetadata.description, /CBSE and computer science notes on xSkill/);
   assert.equal(homeMetadata.alternates.canonical, 'https://infirals.in/');
   assert.equal(homeStructuredData['@graph'][0].mentions.url, xSkillUrl);
-  assert.deepEqual((await config.redirects()).find(entry => entry.source === '/xskills'), {
-    source: '/xskills', destination: xSkillUrl, permanent: true,
+  const redirects = await config.redirects();
+  assert.deepEqual(redirects.find(entry => entry.source === '/xskill'), {
+    source: '/xskill', destination: xSkillLaunchPath, permanent: true,
   });
+  assert.ok(!redirects.some(entry => entry.source === xSkillLaunchPath));
+  const launchMetadata = searchPageMetadata(xSkillLaunchPath);
+  assert.equal(launchMetadata.alternates.canonical, xSkillLaunchPath);
+  assert.match(launchMetadata.title, /CBSE and Computer Science Notes/);
 });
 
 test('the published Free Fire duplicate redirects to the complete tournament record', async () => {
