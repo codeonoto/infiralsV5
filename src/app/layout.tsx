@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { homeMetadata, siteUrl } from "@/lib/metadata";
-import { Archivo_Narrow, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
+import { Archivo_Narrow, Caveat, Geist, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { publicContent } from "@/lib/content/registry";
 import { SiteFooter } from "@/components/site-footer";
-import { footerArticleSections } from "@/lib/content/footer-articles";
+import { FooterLatestArticles } from "@/components/footer-latest-articles";
 import { RouteTransition } from "@/components/route-transition";
 import { refreshLayoutBootstrap } from "@/lib/refresh-layout";
 import { BrowserPreferences } from "@/components/privacy/browser-preferences";
@@ -19,6 +19,15 @@ import { GoogleAdvertisingConsent } from "@/components/privacy/advertising-conse
 const sans = Archivo_Narrow({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const display = IBM_Plex_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", weight: ["400", "700"], display: "swap" });
 const mono = IBM_Plex_Mono({ preload: false, subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "600", "700"], display: "swap" });
+const footerSans = Geist({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-footer-sans", display: "swap" });
+const xSkillHandwriting = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--xskill-hand",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   ...homeMetadata,
   metadataBase: new URL(siteUrl),
@@ -37,6 +46,6 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contentNavigation = publicContent.navigation;
   const { publisherId, servingEnabled } = adsenseConfiguration();
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}><head><script dangerouslySetInnerHTML={{ __html: siteThemeBootstrap }} /><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><SiteThemeProvider><BrowserPreferences>{publisherId && <GoogleAdvertisingConsent publisherId={publisherId} servingEnabled={servingEnabled} />}<RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={footerArticleSections()} /><SiteToaster /></BrowserPreferences></SiteThemeProvider></body></html>;
+  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable} ${footerSans.variable} ${xSkillHandwriting.variable}`}><head><script dangerouslySetInnerHTML={{ __html: siteThemeBootstrap }} /><script dangerouslySetInnerHTML={{ __html: refreshLayoutBootstrap }} /></head><body id="top"><SiteThemeProvider><BrowserPreferences>{publisherId && <GoogleAdvertisingConsent publisherId={publisherId} servingEnabled={servingEnabled} />}<RouteTransition /><a href="#main" className="skip-link">Skip to content</a><SiteHeader contentNavigation={contentNavigation} />{children}<SiteFooter contentNavigation={contentNavigation} latest={<FooterLatestArticles />} /><SiteToaster /></BrowserPreferences></SiteThemeProvider></body></html>;
 }
 

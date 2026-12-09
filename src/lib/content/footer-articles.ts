@@ -1,6 +1,5 @@
 import "server-only";
-import { blogPosts } from "@/content/blog";
-import { publicContent } from "./registry";
+import { publicWorkspace, workspaceCards, workspaceBlogs } from "./published-workspace";
 import { filterContent, initialContentFilters } from "./discovery";
 
 export type FooterArticleSection = {
@@ -10,13 +9,14 @@ export type FooterArticleSection = {
 };
 
 // Project only public titles and paths across the client boundary.
-export function footerArticleSections(): FooterArticleSection[] {
+export async function footerArticleSections(): Promise<FooterArticleSection[]> {
+  const saved = await publicWorkspace();
   const articles = (kind: "news" | "guide") =>
-    filterContent(publicContent.cards(kind), initialContentFilters).slice(0, 3)
+    filterContent(workspaceCards(saved, kind), initialContentFilters).slice(0, 3)
       .map(article => ({ title: article.shortTitle ?? article.title, href: article.path }));
   return [
     { title: "News", href: "/news", articles: articles("news") },
-    { title: "Blogs", href: "/blog", articles: [...blogPosts]
+    { title: "Blog", href: "/blog", articles: [...workspaceBlogs(saved)]
       .sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.slug.localeCompare(b.slug))
       .slice(0, 3).map(post => ({ title: post.title, href: `/blog/${post.slug}` })) },
     { title: "Guides", href: "/guides", articles: articles("guide") },

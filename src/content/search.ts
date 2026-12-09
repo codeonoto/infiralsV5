@@ -3,15 +3,15 @@ import { xSkillLaunchPath } from "./site";
 // Public search copy. Keep planned products and closed servers explicit.
 export const homeSearch = {
   title: "Gaming Community, Creators & Esports in India",
-  description: "Explore INFIRALS’ Minecraft server archive, gaming guides and esports coverage. Study with free CBSE and computer science notes on xSkill.",
+  description: "Explore INFIRALS’ Minecraft server archive, gaming guides and esports coverage. Find free CBSE and computer science notes on xSkill.",
 };
 
 export const xSkillSearch = {
   label: "xSkill",
   href: xSkillLaunchPath,
-  title: "xSkill Free CBSE and Computer Science Notes",
-  description: "Read free CBSE notes for Classes 8, 11 and 12 on xSkill by INFIRALS. Explore computer science and beginner programming notes. Start reading without an account.",
-  image: { url: "/assets/xskill-launch/cbse-library.webp", width: 1000, height: 550, alt: "The xSkill CBSE study notes library" },
+  title: "xSkill: Free Study Notes, Mock Tests & Official PYQs",
+  description: "Study with free notes, timed mock exams, official CBSE, JEE Main and GATE past papers, and a 3D library on xSkill by INFIRALS.",
+  image: { url: "/assets/xskill-launch/cbse-library.webp", width: 1000, height: 550, alt: "The xSkill chapter notes library" },
 } as const;
 
 export const searchPages = [

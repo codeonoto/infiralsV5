@@ -1,0 +1,116 @@
+{
+  "source": "Built-in ImageGen",
+  "referenceCollection": "INFIRALS pet turnaround sheets",
+  "brandReference": "public/assets/brand/infirals-icon.png",
+  "artwork": [
+    {
+      "id": "home",
+      "petReference": "biscuit-dog.png",
+      "original": "home.png",
+      "web": "/assets/footer-pets/single/home.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Mustard varsity jacket, caramel and charcoal, retro controller between paws. Emblem on teal scarf."
+    },
+    {
+      "id": "study",
+      "petReference": "pip-panda.png",
+      "original": "study.png",
+      "web": "/assets/footer-pets/single/study.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Cocoa school cardigan and blue scarf, writing in open plain olive notebook. Emblem on blue scarf."
+    },
+    {
+      "id": "creators",
+      "petReference": "miso-cat.png",
+      "original": "creators.png",
+      "web": "/assets/footer-pets/single/creators.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Plum utility jacket and camera at waist height. Emblem on gold collar medallion.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the emblem on the round gold collar medallion right under the chin. Erase the infinity feather embroidery from the plum jacket at viewer-right chest entirely. Replace it with absolutely plain matching plum cloth, do not leave a badge outline. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "studio",
+      "petReference": "loop-axolotl.png",
+      "original": "studio.png",
+      "web": "/assets/footer-pets/single/studio.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Bottle-green chore jacket, fitting the last piece of a wooden model. Emblem on light sage neck scarf.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Move the existing infinity mark from the green jacket's viewer-right breast pocket onto the light sage triangular neck scarf tucked directly under Loop's chin. Erase the original mark from the jacket pocket and leave only plain cloth there. Exactly one logo, on scarf. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "store",
+      "petReference": "scout-fox.png",
+      "original": "store.png",
+      "web": "/assets/footer-pets/single/store.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Cinnamon canvas jacket, pulling a ribbon over an ochre parcel. Emblem on teal neck scarf.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Transfer ONE small existing headband emblem to a small fabric neckerchief directly below the fox's chin. Remove the emblem from the teal headband completely, leave the headband plain teal. Also remove the infinity feather emblem from the brown jacket chest pocket and leave the jacket blank. There is exactly one logo in the image and it is on that neckerchief. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "company",
+      "petReference": "moss-tortoise.png",
+      "original": "company.png",
+      "web": "/assets/footer-pets/single/company.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Warm tan apron and cream watering can, tending the garden shell. Emblem on harness badge under the chin.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the small dark infinity-feather emblem on the narrow oval mustard shell harness badge near the neck, immediately under the chin and just above the apron. Remove the second large infinity logo from the lower center of the apron. Entire apron must be plain ochre canvas. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "careers",
+      "petReference": "scout-fox.png",
+      "original": "careers.png",
+      "web": "/assets/footer-pets/single/careers.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Olive field jacket, one knee bent, handheld compass. Emblem on collar badge.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Move the small INFIRALS infinity-feather from the fox's teal headband onto a small understated collar badge centered directly under the chin. Headband is now plain teal. Remove the extra logo from the olive jacket pocket. Check that the compass has no logo. Exactly one logo in image. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "account",
+      "petReference": "miso-cat.png",
+      "original": "account.png",
+      "web": "/assets/footer-pets/single/account.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Indigo sweater, setting a small picture into a frame. Emblem on gold collar medallion.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the existing INFIRALS mark on the round collar medallion directly below the chin. Remove the additional gold infinity embroidery on the front of the indigo sweater, below the medallion. Match the sweater knit in that spot. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "legal",
+      "petReference": "ink-crow.png",
+      "original": "legal.png",
+      "web": "/assets/footer-pets/single/legal.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Slate-blue blazer and folded envelope. Emblem on ochre neck badge.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the emblem on the little ochre chest tab where the neck satchel strap crosses. Erase the gold infinity feather embroidery from the blue blazer's viewer-right chest/pocket entirely. Replace with plain matching slate blue cloth. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "article-violet",
+      "petReference": "ink-crow.png",
+      "original": "article-violet.png",
+      "web": "/assets/footer-pets/single/article-violet.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Muted plum reporter jacket, writing in an open reporter's notepad. Emblem on ochre neck badge.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the mark on the square ochre neck badge at the base of the bird's throat. Erase the extra small infinity feather on the PLUM JACKET viewer-right chest, alongside the ochre badge. Replace it with the same plain colored-pencil plum fabric; no patch left on jacket. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "article-rose",
+      "petReference": "loop-axolotl.png",
+      "original": "article-rose.png",
+      "web": "/assets/footer-pets/single/article-rose.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Dusty clay correspondent jacket, reading a folded newspaper. Emblem on mint neck scarf."
+    },
+    {
+      "id": "article-blue",
+      "petReference": "miso-cat.png",
+      "original": "article-blue.png",
+      "web": "/assets/footer-pets/single/article-blue.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Blue-teal jacket, holding an open field guide. Emblem on gold collar badge.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Keep ONLY the small infinity mark on the gold oval collar badge. Erase the mark from the blue-teal jacket's viewer-right chest and use plain jacket cloth. Also remove the decorative leafy illustration on the open booklet front, leaving plain blue card with subtle outline and paper grain. Clean up the base below the book, two rounded feet at the ground only, no extra row of toes. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    },
+    {
+      "id": "article-green",
+      "petReference": "moss-tortoise.png",
+      "original": "article-green.png",
+      "web": "/assets/footer-pets/single/article-green.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Sage wrap with an open field journal. Emblem on badge at the throat.",
+      "editPrompt": "One original transparent INFIRALS website footer illustration, single Moss the olive tortoise (use front-facing identity of reference one), full body with recognizable small garden shell and warm expression; holding a small plain pale paper field journal in front. Cozy dark sage shoulder scarf with the single tiny INFIRALS infinity-and-feather symbol on a neck badge at the throat. Leave any apron, shell, journal and other accessories completely unmarked and plain. Exactly one emblem on the neck badge. No duplicate external branding or marks. Hand-drawn colored pencil and dark ink texture, rich foliage green and soft cream, flatter low-contrast editorial shading, transparent outside from ear to paw edge, no cast shadow, sticker outline, background, gradient or text. Keep prop small; ensure realistic mascot anatomy. No other characters."
+    },
+    {
+      "id": "article-amber",
+      "petReference": "scout-fox.png",
+      "original": "article-amber.png",
+      "web": "/assets/footer-pets/single/article-amber.webp",
+      "prompt": "Single INFIRALS mascot in a hand-drawn ink and colored-pencil editorial pose. Match the official turnaround and put one INFIRALS infinity-and-peacock-feather emblem on the neck accessory. Keep clothing and props plain. Fully transparent background with no sticker outline or outside shadow. Amber reporting jacket, plain teal headband, with a folded clipping and pencil. Emblem on neck scarf.",
+      "editPrompt": "Surgical edit of this original transparent hand-drawn pet footer illustration. Move one small current gold infinity-feather from the headband to a little neck scarf under Scout's chin. Erase all graphics on the teal headband, and erase the infinity-feather from the jacket chest pocket. Clothing and paper are plain, except a single logo on neck scarf. Important: exactly ONE visible infinity-and-peacock-feather logo in the whole output, always on the neck-worn accessory. Logo anywhere else is an error. Everything outside these specified edits stays as close to the input as possible: face, ears, pose, body, anatomy, tail, props, size, coloring and grain. Keep the background truly transparent, no outside shadow, no outline sticker border, no crop. Do not add text."
+    }
+  ]
+}

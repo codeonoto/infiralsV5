@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 import Image from "next/image";
 import publisherLogos from "@/content/profile-collection-logos.json";
-import { faGoogle, faDiscord, faYoutube, faInstagram, faLinkedinIn, faGithub, faXTwitter, faSpotify, faSoundcloud, faSteam, faXbox, faPlaystation, faTwitch, type IconDefinition } from "@fortawesome/free-brands-svg-icons";
+import { faClaude, faOpenai, faGoogle, faDiscord, faYoutube, faInstagram, faLinkedinIn, faGithub, faXTwitter, faSpotify, faSoundcloud, faSteam, faXbox, faPlaystation, faTwitch, type IconDefinition } from "@fortawesome/free-brands-svg-icons";
 
 type BrandIconProps = SVGProps<SVGSVGElement> & { size?: number; weight?: string };
 
@@ -12,6 +12,34 @@ function brandIcon(definition: IconDefinition) {
     void _weight;
     return <svg data-brand={definition.iconName} width={size} height={size} viewBox={`0 0 ${width} ${height}`} fill="currentColor" color={definition.iconName === "twitch" ? "#9146ff" : undefined} aria-hidden="true" focusable="false" {...props}>{definition.iconName === "instagram" && <defs><linearGradient id="infirals-instagram-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#feda75" /><stop offset=".35" stopColor="#fa7e1e" /><stop offset=".65" stopColor="#d62976" /><stop offset="1" stopColor="#4f5bd5" /></linearGradient></defs>}{(Array.isArray(path) ? path : [path]).map((d, index) => <path key={index} d={d} />)}</svg>;
   };
+}
+
+export const OpenAiLogoIcon = brandIcon(faOpenai);
+export const ClaudeLogoIcon = brandIcon(faClaude);
+
+// Grok and Perplexity use their standalone marks until the brand library includes them.
+function AssistantBrandMark({ name, size = 24 }: { name: "grok" | "perplexity"; size?: number }) {
+  return (
+    <span
+      data-brand={name}
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        width: size,
+        height: size,
+        backgroundColor: "currentColor",
+        mask: "url(/assets/brand/ai-" + name + ".svg) center / contain no-repeat",
+      }}
+    />
+  );
+}
+
+export function GrokLogoIcon({ size }: { size?: number }) {
+  return <AssistantBrandMark name="grok" size={size} />;
+}
+
+export function PerplexityLogoIcon({ size }: { size?: number }) {
+  return <AssistantBrandMark name="perplexity" size={size} />;
 }
 
 export const GoogleLogoIcon = brandIcon(faGoogle);

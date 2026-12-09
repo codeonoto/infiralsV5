@@ -21,8 +21,8 @@ import theme from "../content/themes.module.css";
 import s from "./blog-guide.module.css";
 
 const font = Nunito_Sans({ subsets: ["latin"], variable: "--font-guide", display: "swap" });
-function BlogFrame({ children, topic }: { children: React.ReactNode; topic: string }) {
-  return <main id="main" className={base.page + " " + frame.page + " " + frame.guidePage + " " + c.content + " " + theme.theme + " " + s.page + " " + font.variable} data-topic={topic} data-blog-page><div className={frame.shell}>{children}</div></main>;
+function BlogFrame({ children, topic, article = false, accent }: { children: React.ReactNode; topic: string; article?: boolean; accent?: string }) {
+  return <main id="main" className={base.page + " " + frame.page + " " + frame.guidePage + " " + c.content + " " + theme.theme + " " + s.page + " " + font.variable} data-topic={topic} data-blog-page data-blog-article={article || undefined} style={accent ? { "--content-accent": accent } as React.CSSProperties : undefined}><div className={frame.shell}>{children}</div></main>;
 }
 export function BlogListing({posts=blogPosts}:{posts?:BlogPost[]}) {
   return <BlogFrame topic="blog"><div className={h.home + " " + c.indexTheme + " " + s.listing}>
@@ -35,7 +35,7 @@ export function BlogArticle({ post,heroSlot,sectionsSlot,relatedSlot,actionSlot,
   const related = blogPosts.filter(other => other.slug !== post.slug);
   const minutes=readingMinutes??blogReadingTime(post);
   const entries = [...(contentsEntries??post.sections.map(section => ({ id: section.id, title: section.title }))), { id: "sources", title: "Reading & sources" }];
-  return <BlogFrame topic={blogTheme(post.topic)}><div className={g.guide + " " + c.articleTheme + " " + s.article}>
+  return <BlogFrame topic={blogTheme(post.topic)} article accent={post.accent}><div className={g.guide + " " + c.articleTheme + " " + s.article}>
     {heroSlot??<div className={`${g.hero} ${s.cover} ${bannerStyle.banner}`}><Image src={post.image} alt={post.imageAlt} width={1600} height={900} priority sizes="100vw" unoptimized={post.image.startsWith("/article-media/")} /></div>}
     <div className={g.articleWorld}><div className={`${g.reading} ${c.articleReading}`}>
       <header className={`${g.header} ${c.articleHeader}`}><nav className={g.breadcrumb} aria-label="Breadcrumb"><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{post.title}</span></nav><span className={g.chapter}>{post.topic} · {post.format}</span><h1>{post.title}</h1><p className={g.lead}>{post.excerpt}</p><ArticleMetadata kind="blog" publishedAt={post.published} showPublishedTime={showPublishedTime} names={[post.author]} profiles={post.authorProfiles} readingMinutes={minutes} updatedAt={updatedAt}/></header>

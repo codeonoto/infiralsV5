@@ -39,6 +39,7 @@ export const homeMetadata: Metadata = {
   openGraph: {
     ...pageMetadata(homeSearch.title, homeSearch.description, "/").openGraph,
     title: `INFIRALS | ${homeSearch.title}`,
+    url: siteUrl + "/",
   },
   twitter: {
     card: "summary_large_image", title: `INFIRALS | ${homeSearch.title}`,

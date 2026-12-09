@@ -1,4 +1,14 @@
 export function publicNavbarPalette(mode: "light"|"dark", tone: string, homepage = false) {
+  if (tone === "xskill") {
+    return {
+      "--public-bg": "var(--xskill-nav-paper)",
+      "--public-ink": "var(--xskill-nav-ink)",
+      "--nav-control-bg": "var(--xskill-nav-panel)",
+      "--nav-control-fg": "var(--xskill-nav-ink)",
+      "--public-button-bg": "var(--xskill-nav-button)",
+      "--public-button-ink": "var(--xskill-nav-button-ink)",
+    };
+  }
   if (tone === "creators") return {"--public-bg":mode === "dark" ? "#182d8c" : "#0038ff","--public-ink":"#ffffff","--nav-control-bg":mode === "dark" ? "#101f68" : "#0027b8","--nav-control-fg":"#ffffff","--public-button-bg":"#fff100","--public-button-ink":"#141414"};
   const dark=mode==="dark"||tone==="dark";
   const layered = mode === "dark" && homepage;

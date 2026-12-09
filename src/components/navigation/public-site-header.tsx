@@ -7,6 +7,7 @@ import "./public-navbar.css";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { useMotionPreference } from "@/lib/motion-preference";
@@ -15,7 +16,7 @@ import { YoutubeLogoIcon, DiscordLogoIcon, InstagramLogoIcon, LinkedinLogoIcon }
 import { Popover } from "radix-ui";
 import "../desktop-navigation.css";
 import { publicNavbarLinks, publicNavbarDesktopQuery } from "./public-navbar-model";
-import { discordUrl } from "@/content/site";
+import { discordUrl, xSkillLaunchPath } from "@/content/site";
 import { BrandLogo } from "../brand-logo";
 import { RegisterButton } from "../register-button";
 import { setMenuFillOrigin } from "../radial-fill";
@@ -60,10 +61,58 @@ function DesktopNavigation({ pathname, contentNavigation }: { pathname: string; 
   </nav>;
 }
 
-const pageLabels: Record<string, string> = { "/about": "ABOUT", "/career": "CAREERS", "/careers": "CAREERS", "/terms": "TERMS", "/privacy": "PRIVACY & COOKIES" };
+const pageLabels: Record<string, string> = { [xSkillLaunchPath]: "xSkill", "/about": "ABOUT", "/career": "CAREERS", "/careers": "CAREERS", "/terms": "TERMS", "/privacy": "PRIVACY & COOKIES" };
 function PageLabel({ pathname }: { pathname: string }) {
+  const isXSkill = pathname === xSkillLaunchPath;
+  const liveGlow = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const glow = liveGlow.current;
+    if (!isXSkill || !glow) return;
+
+    const media = gsap.matchMedia();
+    media.add({
+      fullMotion: "(prefers-reduced-motion: no-preference)",
+      reducedMotion: "(prefers-reduced-motion: reduce)",
+    }, context => {
+      if (context.conditions?.reducedMotion) {
+        gsap.fromTo(glow, { opacity: 0.16 }, {
+          opacity: 0.88,
+          duration: 1.35,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
+        });
+        return;
+      }
+
+      gsap.to(glow, {
+        keyframes: {
+          "0%": { scale: 0.75, opacity: 0 },
+          "24%": { opacity: 0.9 },
+          "100%": { scale: 2.5, opacity: 0 },
+          easeEach: "none",
+        },
+        duration: 1.65,
+        ease: "power1.out",
+        repeat: -1,
+        repeatDelay: 0.3,
+      });
+    });
+    return () => media.revert();
+  }, [isXSkill]);
+
   const label = pathname === "/guides" || pathname.startsWith("/guides/") ? "GUIDE" : pathname === "/news" || pathname.startsWith("/news/") ? "NEWS" : pathname === "/blog" || pathname.startsWith("/blog/") ? "BLOG" : pathname.startsWith("/careers") ? "CAREERS" : pageLabels[pathname];
-  return label ? <span className="wordmark-page" aria-hidden="true">{label}</span> : null;
+  return label ? (
+    <span className="wordmark-page" aria-hidden="true">
+      {isXSkill && (
+        <span className="xskill-label-live">
+          <span ref={liveGlow} className="xskill-label-glow" />
+        </span>
+      )}
+      {label}
+    </span>
+  ) : null;
 }
 
 export function PublicSiteHeader({ contentNavigation = { guides: false, news: false } }: { contentNavigation?: ContentNavigation }) {
@@ -76,7 +125,7 @@ export function PublicSiteHeader({ contentNavigation = { guides: false, news: fa
   const menuMotion = motionEnabled;
   const header = useRef<HTMLElement>(null);
   usePublicNavbarTone(header, pathname, mode, motionEnabled);
-  return <header ref={header} className="site-header public-navbar" data-public-navbar="" data-initial-tone={pathname === "/creators" ? "creators" : pathname === "/about" || pathname === "/esports/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-esports-about={pathname === "/esports/about"} data-tone={pathname === "/esports/about" || pathname === "/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/careers")}>
+  return <header ref={header} className="site-header public-navbar" data-public-navbar="" data-initial-tone={pathname === xSkillLaunchPath ? "xskill" : pathname === "/creators" ? "creators" : pathname === "/about" || pathname === "/esports/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-auth={pathname === "/auth" || pathname.startsWith("/account")} data-creators={pathname === "/creators"} data-esports-about={pathname === "/esports/about"} data-tone={pathname === "/esports/about" || pathname === "/about" || pathname.startsWith("/careers") ? "dark" : "canvas"} data-home={pathname === "/"} data-about={pathname === "/about" || pathname.startsWith("/careers")}>
     <div className="public-hero-glass" aria-hidden="true"/>
     <div className="public-inner">
       <Link className="public-wordmark" href="/" aria-label="INFIRALS home" aria-current={pathname === "/" ? "page" : undefined} onClick={event => { if (pathname === "/") {event.preventDefault(); window.dispatchEvent(new Event("infirals:scroll-top")); window.scrollTo({top:0,behavior:"instant"});} }}><BrandLogo decorative/><span className="wordmark-name">INFIRALS<NavMarker/></span><PageLabel pathname={pathname}/></Link>

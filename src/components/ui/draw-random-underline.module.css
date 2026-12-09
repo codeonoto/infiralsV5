@@ -1,0 +1,28 @@
+.label {
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.underline {
+  position: absolute;
+  inset-inline: -0.06em;
+  bottom: -0.56em;
+  width: calc(100% + 0.12em);
+  height: 0.65em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stroke {
+  stroke: currentColor;
+  opacity: 0.6;
+  transition: stroke 0.28s ease, opacity 0.24s ease, stroke-width 0.24s ease;
+}
+
+:global([data-draw-active]) .stroke {
+  stroke: var(--draw-underline-color, currentColor);
+  opacity: 1;
+  stroke-width: 6.4;
+}

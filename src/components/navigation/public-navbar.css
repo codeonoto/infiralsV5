@@ -1,5 +1,6 @@
 /* Public navigation owns its layout and tokens. Page CSS does not style its internals. */
-[data-public-navbar].public-navbar { --public-bg:#e5e5e5; --public-ink:#171b1e; --nav-control-bg:#fff; --nav-control-fg:#171b1e; --public-button-bg:#171b1e; --public-button-ink:#fff; position:sticky; top:0; z-index:40; height:104px; padding:14px var(--page-gutter,3.2%); background:transparent; color:var(--public-ink); font-family:var(--font-body),Arial,sans-serif; }
+:root { --public-navbar-height:104px; }
+[data-public-navbar].public-navbar { --public-bg:#e5e5e5; --public-ink:#171b1e; --nav-control-bg:#fff; --nav-control-fg:#171b1e; --public-button-bg:#171b1e; --public-button-ink:#fff; position:sticky; top:0; z-index:40; height:var(--public-navbar-height); padding:14px var(--page-gutter,3.2%); background:transparent; color:var(--public-ink); font-family:var(--font-body),Arial,sans-serif; }
 html[data-site-theme=dark] [data-public-navbar].public-navbar { --public-bg:#141414; --public-ink:#f1f0e9; --nav-control-bg:#141414; --nav-control-fg:#f1f0e9; --public-button-bg:#fff100; --public-button-ink:#141414; }
 .public-inner { display:flex; justify-content:space-between; align-items:center; height:100%; gap:24px; width:100%; }
 .public-inner { position:relative; z-index:1; }
@@ -39,7 +40,8 @@ html[data-site-theme=dark] .public-navbar[data-creators=true] .public-tone-layer
 .public-navbar :is(a,button):focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 .desktop-dropdown[data-public-navbar-menu] { background:var(--public-menu-bg,#fff); color:var(--public-menu-ink,#171b1e); }
 @media(max-width:1300px) {
- [data-public-navbar].public-navbar { height:82px; padding-inline:24px; }
+ :root { --public-navbar-height:82px; }
+ [data-public-navbar].public-navbar { padding-inline:24px; }
  .public-nav { display:none; }
  .public-menu-button { display:grid; place-items:center; }
  .public-navbar .site-theme-control { display:none; }
@@ -123,3 +125,110 @@ html[data-site-theme=light] .public-navbar[data-esports-about=true] .public-tone
 html body [data-public-navbar-menu]:focus { outline:none; }
 
 html body .profile-account-dropdown[data-public-navbar-menu] .desktop-dropdown-link:not(:disabled):is(:hover,:focus-visible,[data-paint-hover]) { background:radial-gradient(ellipse at center,color-mix(in srgb,var(--public-menu-ink) 4%,transparent),color-mix(in srgb,var(--public-menu-ink) 2%,transparent) 50%,transparent 78%); }
+
+/* xSkill uses one paper palette across the sticky header and its portaled menus. */
+body:has(.public-navbar[data-initial-tone=xskill]) {
+  --xskill-nav-paper: #fdfbf9;
+  --xskill-nav-panel: #f7ece2;
+  --xskill-nav-ink: #251a12;
+  --xskill-nav-accent: #a53b10;
+  --xskill-nav-live: #15803d;
+  --xskill-nav-button: #251a12;
+  --xskill-nav-button-ink: #fdfbf9;
+}
+
+html[data-site-theme=dark] body:has(.public-navbar[data-initial-tone=xskill]) {
+  --xskill-nav-paper: #171513;
+  --xskill-nav-panel: #241f1c;
+  --xskill-nav-ink: #f3eae0;
+  --xskill-nav-accent: #ff9454;
+  --xskill-nav-live: #4ade80;
+  --xskill-nav-button: #ff9454;
+  --xskill-nav-button-ink: #171513;
+}
+
+html [data-public-navbar].public-navbar[data-initial-tone=xskill] {
+  --public-bg: var(--xskill-nav-paper);
+  --public-ink: var(--xskill-nav-ink);
+  --nav-control-bg: var(--xskill-nav-panel);
+  --nav-control-fg: var(--xskill-nav-ink);
+  --public-button-bg: var(--xskill-nav-button);
+  --public-button-ink: var(--xskill-nav-button-ink);
+}
+
+[data-initial-tone=xskill] .public-wordmark .wordmark-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: color-mix(in srgb, var(--xskill-nav-accent) 40%, transparent);
+  color: var(--xskill-nav-accent);
+  font: 700 26px/1 var(--xskill-hand), cursive;
+}
+
+.xskill-label-live {
+  position: relative;
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--xskill-nav-live);
+}
+
+.xskill-label-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--xskill-nav-live) 42%, transparent);
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--xskill-nav-live) 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width:600px) {
+  [data-initial-tone=xskill] .public-wordmark .wordmark-page {
+    margin-inline-start: 4px;
+    gap: 4px;
+    padding-inline-start: 7px;
+    font-size: 19px;
+  }
+}
+
+body:has(.public-navbar[data-initial-tone=xskill]) :is(.public-navbar, [data-public-navbar-menu], .reference-mobile-menu) .nav-marker path {
+  stroke: var(--xskill-nav-accent);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu {
+  --menu-fill: var(--xskill-nav-panel);
+  background: var(--xskill-nav-paper);
+  color: var(--xskill-nav-ink);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .mobile-menu-top {
+  background: var(--xskill-nav-paper);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu :is(a, button),
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .mobile-menu-page-group > [aria-current=page] {
+  color: var(--xskill-nav-ink);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu a:is(:hover, :focus-visible) {
+  color: var(--xskill-nav-accent);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .site-theme-control button[aria-pressed=true] {
+  background: var(--xskill-nav-panel);
+  color: var(--xskill-nav-accent);
+}
+
+body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .mobile-menu-divider {
+  background: color-mix(in srgb, var(--xskill-nav-ink) 24%, transparent);
+}
+
+html body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .mobile-menu-register {
+  background: var(--xskill-nav-button);
+  color: var(--xskill-nav-button-ink);
+}
+
+body:has(.public-navbar[data-initial-tone=xskill]) .reference-mobile-menu .mobile-menu-register:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--xskill-nav-button) 86%, var(--xskill-nav-paper));
+}

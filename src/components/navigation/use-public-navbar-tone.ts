@@ -13,10 +13,9 @@ export function usePublicNavbarTone(ref: RefObject<HTMLElement | null>, pathname
   useLayoutEffect(() => {
     const header = ref.current;
     const content = header?.querySelector<HTMLElement>(":scope > .public-inner");
-    if (!header || !content) return;
+    if (!header || !content || header.dataset.initialTone === "xskill") return;
     const defaultTone = pathname === "/creators" ? "creators" : pathname === "/about" || pathname === "/esports/about" || pathname.startsWith("/careers") ? "dark" : "canvas";
     const basePalette = publicNavbarPalette(mode, defaultTone, pathname === "/");
-    gsap.set(header, basePalette);
     const layers = ["dark", "white"].map(tone => {
       const layer = document.createElement("div");
       layer.className = "public-tone-layer";
@@ -104,6 +103,7 @@ export function usePublicNavbarTone(ref: RefObject<HTMLElement | null>, pathname
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const rebuildPaint = () => { rebuild = true; schedule(); };
     const context = gsap.context(() => {
+      gsap.set(header, basePalette);
       update();
       ScrollTrigger.create({start:0,end:"max",onUpdate:schedule,onRefresh:rebuildPaint});
     },header);

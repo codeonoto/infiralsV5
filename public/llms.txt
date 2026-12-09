@@ -40,7 +40,7 @@ The official website is https://infirals.in/. For articles, use the article URL 
 - [About INFIRALS](https://infirals.in/about): The community's background, team and plans.
 - [Careers](https://infirals.in/careers): Role descriptions and application details for INFIRALS.
 - [xStudio](https://infirals.in/xstudios): A planned marketplace for creative and technical work, including editing, design, development and Minecraft services.
-- [xSkill](https://infirals.in/xskills): A planned learning platform for practical creative and digital skills. Course and launch details have yet to be announced.
+- [xSkill](https://infirals.in/xskills): INFIRALS’ xSkill launch page explains its free study notes, mock exams, official past papers and 3D library. The learning platform is at https://xskill.infirals.in/.
 - [Store](https://infirals.in/store): The planned INFIRALS merchandise store. Products and launch details have yet to be announced.
 
 ## Optional

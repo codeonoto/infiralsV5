@@ -194,7 +194,9 @@ test('homepage identifies live xSkill and the launch page has one public URL', a
   assert.ok(!redirects.some(entry => entry.source === xSkillLaunchPath));
   const launchMetadata = searchPageMetadata(xSkillLaunchPath);
   assert.equal(launchMetadata.alternates.canonical, xSkillLaunchPath);
-  assert.match(launchMetadata.title, /CBSE and Computer Science Notes/);
+  assert.match(launchMetadata.title, /Free Study Notes, Mock Tests/);
+  assert.match(launchMetadata.description, /CBSE, JEE Main and GATE/);
+  assert.equal(homeMetadata.openGraph.url, homeMetadata.alternates.canonical);
 });
 
 test('the published Free Fire duplicate redirects to the complete tournament record', async () => {

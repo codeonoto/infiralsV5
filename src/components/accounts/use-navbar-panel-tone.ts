@@ -29,6 +29,7 @@ export function useNavbarPanelTone(open: boolean, enabled = true, panelKey: stri
         element.style.setProperty("--profile-text-color",foreground);
         element.style.setProperty("--profile-control-bg","color-mix(in srgb,currentColor 6%,transparent)");
         element.style.setProperty("--profile-control-border","color-mix(in srgb,currentColor 14%,transparent)");
+        if (baseTone === "xskill") return;
         const rect = element.getBoundingClientRect();
         const children = Array.from(element.children).filter(child => !child.hasAttribute("data-menu-paint"));
         for (const tone of ["dark", "white"]) {
