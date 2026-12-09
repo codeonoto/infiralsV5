@@ -188,10 +188,14 @@ test('homepage identifies live xSkill and the launch page has one public URL', a
   assert.equal(homeMetadata.alternates.canonical, 'https://infirals.in/');
   assert.equal(homeStructuredData['@graph'][0].mentions.url, xSkillUrl);
   const redirects = await config.redirects();
-  assert.deepEqual(redirects.find(entry => entry.source === '/xskill'), {
-    source: '/xskill', destination: xSkillLaunchPath, permanent: true,
-  });
-  assert.ok(!redirects.some(entry => entry.source === xSkillLaunchPath));
+  assert.equal(xSkillLaunchPath, '/xskill');
+  assert.ok(!redirects.some(entry => [xSkillLaunchPath, '/xskills'].includes(entry.source)));
+  const { GET } = loadModule('@/app/xskills/route');
+  const alias = GET(new Request('https://infirals.in/xskills'));
+  assert.equal(alias.status, 308);
+  assert.equal(alias.headers.get('Location'), '/xskill?');
+  const taggedAlias = GET(new Request('https://infirals.in/xskills?utm_source=discord&campaign=a%20b'));
+  assert.equal(taggedAlias.headers.get('Location'), '/xskill?utm_source=discord&campaign=a%20b&');
   const launchMetadata = searchPageMetadata(xSkillLaunchPath);
   assert.equal(launchMetadata.alternates.canonical, xSkillLaunchPath);
   assert.match(launchMetadata.title, /Free Study Notes, Mock Tests/);

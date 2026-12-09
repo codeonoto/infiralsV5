@@ -7,7 +7,7 @@ This is the mapping used by the xSkill preview checkout on localhost. Edit this 
 | Page | Route | Theme key | Quote, first line | Quote, accent line | Sticker ID |
 | --- | --- | --- | --- | --- | --- |
 | Home and shared default | `/` | `main` | Good games bring us together. | What we make keeps us here. | `home` |
-| xSkill | `/xskills` | `xskill` | A good explanation gives you | somewhere to start. | `study` |
+| xSkill | `/xskill` | `xskill` | A good explanation gives you | somewhere to start. | `study` |
 | Creators | `/creators` | `creators` | Start with something you wish | someone had made. | `creators` |
 | xStudio | `/xstudios` | `studio` | Give the rough idea | room to grow. | `studio` |
 | Store | `/store` | `store` | Good gear should | feel like yours. | `store` |
@@ -20,7 +20,7 @@ This is the mapping used by the xSkill preview checkout on localhost. Edit this 
 | Privacy | `/privacy` | `legal` | Your information deserves | clear answers. | `legal` |
 | Terms | `/terms` | `legal` | A fair community starts | with clear rules. | `legal` |
 
-The first URL segment selects the quote and theme. A section's nested pages inherit that section's row. Other pages that use the shared footer inherit Home. The singular `/xskill` URL redirects to `/xskills`. News, Guides and Blog articles keep their section's quote. Their footer colors and pet palette follow the article accent. The table shows the listing page's default artwork and the fallback for articles with a neutral accent.
+The first URL segment selects the quote and theme. A section's nested pages inherit that section's row. Other pages that use the shared footer inherit Home. The old `/xskills` URL redirects to `/xskill`. News, Guides and Blog articles keep their section's quote. Their footer colors and pet palette follow the article accent. The table shows the listing page's default artwork and the fallback for articles with a neutral accent.
 
 
 ## Pet artwork library
