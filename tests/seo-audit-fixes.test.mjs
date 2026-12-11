@@ -267,7 +267,7 @@ test('the public sitemap keeps one canonical URL per published destination', asy
   const entries = await sitemap();
   const paths = entries.map(entry => entry.url);
   assert.deepEqual(entries.find(entry => entry.url === 'https://infirals.in/')?.images,
-    ['https://infirals.in/assets/landing/services/minecraft.webp']);
+    ['https://infirals.in/assets/brand/infirals-logo.png']);
   assert.deepEqual(entries.find(entry => entry.url === 'https://infirals.in/about')?.images,
     ['https://infirals.in/assets/team/sblock.webp']);
   for (const path of ['/', '/realms', '/esports', '/creators', '/xskill', '/guides/minecraft', article]) {

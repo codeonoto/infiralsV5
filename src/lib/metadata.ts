@@ -13,10 +13,10 @@ export const organizationId = siteUrl + "/#organization";
 type SocialImage = { url: string; alt: string; width?: number; height?: number };
 
 export const homePrimaryImage: SocialImage = {
-  url: "/assets/landing/services/minecraft.webp",
-  alt: "INFIRALS teddy beside a grass block",
-  width: 1200,
-  height: 1200,
+  url: "/assets/brand/infirals-logo.png",
+  alt: "Black INFIRALS logo on yellow",
+  width: 1024,
+  height: 1024,
 };
 
 export const aboutPrimaryImage: SocialImage = {
