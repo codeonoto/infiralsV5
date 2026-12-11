@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { homeMetadata, siteUrl } from "@/lib/metadata";
+import { homeSearch } from "@/content/search";
 import { Archivo_Narrow, Caveat, Geist, IBM_Plex_Mono, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { publicContent } from "@/lib/content/registry";
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   verification: {
     other: { "msvalidate.01": "993F8E01450D9EF809CEB77A5F482ACF" },
   },
-  title: { default: "INFIRALS | Gaming Community, Creators & Esports in India", template: "%s | INFIRALS" },
+  title: { default: "INFIRALS | " + homeSearch.title, template: "%s | INFIRALS" },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
   // Next's file conventions also expose favicon.ico, icon.png and apple-icon.png.
   icons: {

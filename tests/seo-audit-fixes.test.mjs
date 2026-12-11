@@ -236,3 +236,41 @@ test('IndexNow sends each changed INFIRALS URL once and reports rejection', asyn
   request.mock.mockImplementation(async () => new Response(null, { status: 429 }));
   await assert.rejects(submitIndexNow(['/events']), /HTTP 429/);
 });
+
+test('completed competitions with published standings lead with the winner in search', () => {
+  const { competitionSearchTitle, competitionDescription } = loadModule('@/lib/esports/seo');
+  const event = {
+    name: 'BMPS 2026', game: 'bgmi', status: 'completed',
+    stages: [{ id: 'finals' }],
+    teams: [{ id: 'champion', name: 'Example Esports' }],
+    standings: [{ stageId: 'finals', rows: [{ teamId: 'champion', rank: 1, points: 162 }] }],
+  };
+
+  assert.equal(competitionSearchTitle(event), 'BMPS 2026 Results & Points Table');
+  assert.equal(competitionDescription(event), 'BMPS 2026 results. Example Esports won with 162 points. See the final standings. 1 team.');
+  assert.equal(competitionSearchTitle({ ...event, status: 'ongoing' }), event.name);
+  assert.equal(competitionSearchTitle({ ...event, standings: [] }), event.name);
+});
+
+test('the public sitemap keeps one canonical URL per published destination', async () => {
+  const article = '/guides/minecraft/java-smp-server-setup';
+  const { default: sitemap } = loadModule('@/app/sitemap', {
+    '@/lib/content/registry': {
+      publicContent: { paths: ['/guides', '/guides/minecraft', article], find: () => null },
+    },
+    '@/lib/content/published-workspace': { publicWorkspace: async () => ({ published: [] }) },
+    '@/lib/esports/studio-server': { publicStudioSnapshot: async () => null },
+    '@/lib/esports/automation-server': { publishedCompetitions: async () => [] },
+    '@/lib/esports/staged-event-server': { localPilotPublications: async () => null },
+    '@/lib/esports/calendar-page-data': { esportsCalendarPageData: async () => ({ entries: [] }) },
+  });
+  const paths = (await sitemap()).map(entry => entry.url);
+  for (const path of ['/', '/realms', '/esports', '/creators', '/xskill', '/guides/minecraft', article]) {
+    assert.ok(paths.includes('https://infirals.in' + path), 'missing published URL ' + path);
+  }
+  for (const path of ['/xskills', '/minecraft', '/servers', '/esports/lineups']) {
+    assert.ok(!paths.includes('https://infirals.in' + path), 'unexpected sitemap URL ' + path);
+  }
+  assert.ok(paths.every(url => url.startsWith('https://infirals.in/')));
+  assert.equal(paths.length, new Set(paths).size);
+});

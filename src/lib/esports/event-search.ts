@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { competitionRecordWithMedia } from "@/lib/esports/automation-server";
 import { eventDetailSection } from "@/lib/esports/live-status";
 import { esportsHref } from "@/lib/esports/section-navigation";
-import { competitionDescription, competitionIndexable, completedEventDescription, gameLabelFor, scheduledEventDescription } from "@/lib/esports/seo";
+import { competitionDescription, competitionIndexable, competitionSearchTitle, completedEventDescription, gameLabelFor, scheduledEventDescription } from "@/lib/esports/seo";
 import { stagedEvent } from "@/lib/esports/staged-event-server";
 import { projectStudioEvent, studioScheduled } from "@/lib/esports/studio-model";
 import { publicStudioEvent } from "@/lib/esports/studio-server";
@@ -15,6 +15,7 @@ import type { CompletedEsportsEvent, GameId } from "@/lib/esports/types";
 type EventShare = {
   game: GameId;
   name: string;
+  searchTitle?: string;
   description: string;
   path: string;
   index: boolean;
@@ -43,6 +44,7 @@ export const studioEvent = cache(async (id: string, game: GameId) => {
 function competitionShare(event: Competition, path: string, revision: string): EventShare {
   return {
     game: event.game, name: event.name, path, revision,
+    searchTitle: competitionSearchTitle(event),
     description: competitionDescription(event),
     index: competitionIndexable(event),
     artwork: [event.media?.bannerCardSrc, event.media?.bannerSrc],
@@ -92,7 +94,7 @@ export function esportsEventMetadata(share: EventShare) {
   const url = "/share/esports/" + game + "/" + encodeURIComponent(event)
     + (Number.isFinite(revision) ? "?v=" + revision.toString(36) : "");
   return {
-    ...pageMetadata(share.name, share.description, share.path, {
+    ...pageMetadata(share.searchTitle ?? share.name, share.description, share.path, {
       url, width: 1200, height: 630, alt: share.name + " · " + gameLabelFor(share.game),
     }),
     robots: { index: share.index, follow: true },

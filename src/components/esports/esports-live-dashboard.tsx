@@ -48,7 +48,11 @@ export function EsportsLiveDashboard({game,events,scheduledEvents,initial,compet
   const hasCalendar = calendarSchedules.length > 0 || (["ongoing", "upcoming"] as const).some(category =>
     competitionListingRecords(calendarCompetitions, game, category).length > 0);
 
-  const recent=[...events.filter(event=>event.game===game).map(event=>({id:event.id,href:esportsHref(game,`events/${event.slug}`),name:event.name,date:event.datesLabel||formatEsportsDate(event.endsOn),end:event.endsOn,logo:eventLogoArtwork(event),winner:eventPodiumRows(event)[0]})),...competitionListingRecords(competitions,game,"past",events.map(e=>e.id)).map(r=>({id:r.id,href:competitionEventHref(r),name:r.published.name,date:r.published.endsOn?formatEsportsDate(r.published.endsOn):r.published.startsOn?formatEsportsDate(r.published.startsOn):'Dates awaiting confirmation',end:r.published.endsOn??r.published.startsOn??'',logo:{logoSrc:r.published.media?.logoSrc,logoVariants:r.published.media?.logoVariants,logoBackground:'transparent'},winner:undefined}))].sort((a,b)=>b.end.localeCompare(a.end)).slice(0,2);
+  const archived=[...events.filter(event=>event.game===game).map(event=>({id:event.id,href:esportsHref(game,`events/${event.slug}`),name:event.name,date:event.datesLabel||formatEsportsDate(event.endsOn),end:event.endsOn,logo:eventLogoArtwork(event),winner:eventPodiumRows(event)[0]})),...competitionListingRecords(competitions,game,"past",events.map(e=>e.id)).map(r=>({id:r.id,href:competitionEventHref(r),name:r.published.name,date:r.published.endsOn?formatEsportsDate(r.published.endsOn):r.published.startsOn?formatEsportsDate(r.published.startsOn):'Dates awaiting confirmation',end:r.published.endsOn??r.published.startsOn??'',logo:{logoSrc:r.published.media?.logoSrc,logoVariants:r.published.media?.logoVariants,logoBackground:'transparent'},winner:undefined}))].sort((a,b)=>b.end.localeCompare(a.end));
+  const recent = archived.slice(0, 2);
+  const bgmiResults = game === "bgmi"
+    ? archived.filter(event => ["bmps-2026", "bgis-2026"].includes(event.id))
+    : [];
   return <>
     <div className={hasLiveFeed ? undefined : live.liveRecentGrid}>
       <section aria-label="Live Feed">
@@ -90,6 +94,13 @@ export function EsportsLiveDashboard({game,events,scheduledEvents,initial,compet
         <Link href={esportsHref(game,"events")} className={live.recentFooter}>View past events<ArrowUpRightIcon size={17} aria-hidden="true"/></Link>
       </section>}
     </div>
+    {bgmiResults.length > 0 && (
+      <nav className={live.resultShortcuts} aria-label="BGMI tournament results">
+        {bgmiResults.map(event => (
+          <Link key={event.id} href={event.href}>{event.name} results <ArrowUpRightIcon size={17} aria-hidden="true" /></Link>
+        ))}
+      </nav>
+    )}
     {hasCalendar && <>
       <hr className={live.sectionDivider} />
       <CompletedEventList events={events} scheduledEvents={calendarSchedules} game={game} competitions={calendarCompetitions}

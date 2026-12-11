@@ -3,6 +3,7 @@ import { absoluteSiteUrl, breadcrumbSchema, clampSeoDescription, clampSeoTitle }
 import { esportsHref } from "./section-navigation";
 import { esportsGames, type CompletedEsportsEvent, type EsportsView, type GameId, type ScheduledEsportsEvent } from "./types";
 import type { Competition } from "./competition";
+import { competitionCardPodium } from "./event-podium";
 
 export { clampSeoDescription as clampDescription, clampSeoTitle };
 
@@ -45,6 +46,18 @@ export function competitionIndexable(event: Competition) {
     Boolean(event.startsOn && event.sources?.some(source => source.url)));
 }
 
+function hasPublishedStandings(event: Competition) {
+  return event.standings?.some(board => !board.scorecardsOnly && board.rows.length > 0);
+}
+
+export function competitionSearchTitle(event: Competition) {
+  if ((event.lifecycle?.phase ?? event.status) !== "completed") return event.name;
+  const standings = hasPublishedStandings(event);
+  if (!standings && !competitionCardPodium(event).length) return event.name;
+  const title = event.name + (event.game === "bgmi" && standings ? " Results & Points Table" : " Results");
+  return title.length <= 49 ? title : event.name;
+}
+
 export function competitionDescription(event: Competition, fallbackGame?: GameId): string {
   const label = gameLabelFor(event.game ?? fallbackGame);
   const phase = event.lifecycle?.phase ?? event.status;
@@ -54,15 +67,17 @@ export function competitionDescription(event: Competition, fallbackGame?: GameId
   const maxLength = 156;
   const head = datePart ? `${event.name} (${label}, ${datePart})` : `${event.name} (${label})`;
   const withOrganizer = event.organizer ? `${head}, organized by ${event.organizer}.` : `${head}.`;
-  const intro = withOrganizer.length <= maxLength ? withOrganizer : clampSeoDescription(`${head}.`, maxLength);
+  const champion = competitionCardPodium(event).find(place => place.rank === 1);
+  const finalPoints = champion?.points;
+  const points = finalPoints === undefined ? "" : " with " + finalPoints.toLocaleString("en-IN") + " points";
+  const result = champion ? event.name + " results. " + champion.name + " won" + points + "." : undefined;
+  const intro = result && result.length <= maxLength ? result
+    : withOrganizer.length <= maxLength ? withOrganizer : clampSeoDescription(head + ".", maxLength);
   const parts: string[] = [];
-  const championId = event.smashChampionTeamId ?? event.podium?.find(place => place.rank === 1)?.teamId;
-  const champion = event.status === "completed" && championId
-    ? event.teams?.find(team => team.id === championId)
-    : undefined;
-  if (champion) parts.push(champion.name + " won the tournament.");
+  if (result && intro === result && hasPublishedStandings(event)) parts.push("See the final standings.");
+  if (champion && intro !== result) parts.push(champion.name + " won the tournament.");
   const details: string[] = [];
-  if (event.teams?.length > 0) details.push(event.teams.length + " teams");
+  if (event.teams?.length > 0) details.push(event.teams.length + (event.teams.length === 1 ? " team" : " teams"));
   if (event.prizePool && !/pending|to be confirmed|^tbd$|^—$/i.test(event.prizePool)) details.push("prize pool " + event.prizePool);
   if (details.length) parts.push(details.join(" · ") + ".");
   if (!champion) {

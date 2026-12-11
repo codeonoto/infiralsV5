@@ -2,8 +2,8 @@ import { xSkillLaunchPath } from "./site";
 
 // Public search copy. Keep planned products and closed servers explicit.
 export const homeSearch = {
-  title: "Gaming Community, Creators & Esports in India",
-  description: "Explore INFIRALS’ Minecraft server archive, gaming guides and esports coverage. Find free CBSE and computer science notes on xSkill.",
+  title: "Minecraft, Esports & Gaming Community in India",
+  description: "Read Minecraft server guides, follow esports results and meet gaming creators. Find free CBSE and computer science notes on xSkill.",
 };
 
 export const xSkillSearch = {

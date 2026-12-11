@@ -88,6 +88,24 @@
 .scoreBreakdown > span:first-child strong { color:var(--es-accent-ink); }
 .nextDot { width:5px; height:5px; border-radius:50%; background:var(--es-accent); }
 .scheduleMatch[data-state="Next"] .scheduleState { color:var(--es-accent-ink); font-weight:500; }
+.resultShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-block: 20px;
+  padding-block: 8px;
+  border-block: 1px solid var(--es-soft-line);
+}
+
+.resultShortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .sectionDivider { height:0; margin:28px 0; border:0; border-top:1px dashed var(--es-soft-line); }
 .standingsSection { border:1px dashed var(--es-soft-line); background:var(--es-bg); }
 .standingsHeading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:18px; background:var(--es-accent); color:var(--es-print-text); }

@@ -1,3 +1,4 @@
+import { competitionCardPodium } from "@/lib/esports/event-podium";
 import type { Competition } from "@/lib/esports/competition";
 import { eventSections, type EventSection } from "@/lib/esports/event-sections";
 import type { EventNewsEntry } from "@/lib/esports/types";
@@ -17,8 +18,7 @@ export function CompetitionArchiveSummary({ event, path, sections, news }: {
     ...event.series.filter(series => series.status === "completed" && series.score.every(score => score !== null)).map(series => series.id),
   ]).size;
   const completed = event.status === "completed";
-  const winnerId = completed ? event.smashChampionTeamId ?? event.podium?.find(place => place.rank === 1)?.teamId : undefined;
-  const winner = winnerId ? event.teams.find(team => team.id === winnerId)?.name : undefined;
+  const winner = competitionCardPodium(event).find(place => place.rank === 1);
   const teamCount = event.teams.length;
   const source = event.sources.find(item => !item.retired && /^https?:\/\//i.test(item.url));
   const articles = news.filter(entry => entry.articlePath).slice(0, 4);
@@ -27,7 +27,8 @@ export function CompetitionArchiveSummary({ event, path, sections, news }: {
   const links = eventSections.filter(([section]) => section !== "overview" && sections.includes(section));
   return <EventOverviewPanel title={completed ? "Tournament recap" : "Tournament coverage"}>
     <div className={s.recordCopy}>
-      {winner && <p><strong>{winner}</strong> won {event.name}.</p>}
+      {winner && <p><strong>{winner.name}</strong> won {event.name}{winner.points === undefined
+        ? "." : " with " + winner.points.toLocaleString("en-IN") + " points."}</p>}
       {teamCount > 0 && <p>{teamCount} {teamCount === 1 ? "team" : "teams"} in the published tournament roster.</p>}
       {stageNames.length > 0 && <p>Stages include {stageNames.join(", ")}.</p>}
       {results > 0 && <p>Results are available for {results} {results === 1 ? "match" : "matches"}.</p>}
