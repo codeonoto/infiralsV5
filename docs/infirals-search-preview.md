@@ -24,13 +24,15 @@ This preview uses existing INFIRALS artwork to illustrate placement. Google choo
 
 | Site | Live XML inventory | What INFIRALS can use |
 | --- | --- | --- |
-| INFIRALS | One sitemap with 342 unique page URLs, 291 last-modified entries and 120 image references | A single map covers the current site. The candidate adds preferred images for the homepage and About. [Live sitemap](https://infirals.in/sitemap.xml) |
-| GeeksforGeeks | A sitemap index with 205 children across articles, quizzes, categories and videos | Group by content type if separate Search Console reporting becomes useful. [Sitemap index](https://www.geeksforgeeks.org/sitemap_index_new.xml) |
-| PC Gamer | The US index contains 223 children, including monthly archives and a dedicated News map | Add a rolling News map when regular reporting resumes. It should contain eligible articles published in the past two days. [Sitemap index](https://www.pcgamer.com/sitemap.xml) · [Google News sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap) |
+| INFIRALS | One sitemap with 342 unique page URLs, 291 last-modified entries and 120 image references | The local candidate makes this URL an index and adds preferred images for the homepage and About. [Live sitemap](https://infirals.in/sitemap.xml) |
+| GeeksforGeeks | A sitemap index with 205 children across articles, quizzes, categories and videos | The candidate groups URLs by content type to make Search Console review easier. [Sitemap index](https://www.geeksforgeeks.org/sitemap_index_new.xml) |
+| PC Gamer | The US index contains 223 children, including monthly archives and a dedicated News map | The candidate exposes a rolling News map while it has stories published in the past two days. [Sitemap index](https://www.pcgamer.com/sitemap.xml) · [Google News sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap) |
 
-The candidate keeps one canonical sitemap for the existing public pages. The robots file points crawlers to the main map. The existing RSS feed carries recent articles, and the separate llms.txt describes public sections for tools that use it. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+The candidate keeps the existing sitemap URL as an index for Pages, Guides, Esports, News Archive and Blog. The rolling News sitemap is listed in the index while it has eligible stories. The robots file points crawlers to the index. The existing RSS feed carries recent articles, and the separate llms.txt describes public sections for tools that use it. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 
 ## Verification and release
+
+See the [SEO audit and page priorities](infirals-seo-audit.md) and [production URL evidence](search-preview/infirals-live-page-audit.csv).
 
 - Live hostname checks returned a single HTTP 308 from www and HTTP variants to the apex HTTPS homepage, which returns HTTP 200. The last signed-in inspection on 11 December showed Google selecting the legacy www URL despite successfully fetching the apex homepage.
 - After production deployment, inspect the homepage and About page in Search Console. Confirm that Google selects and indexes the apex homepage. Check the preferred image markup and sitemap processing before requesting a recrawl.

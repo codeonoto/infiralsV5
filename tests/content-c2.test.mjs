@@ -208,7 +208,7 @@ test('actual route functions/static params/metadata/sitemap share eligibility; B
         assert.equal(metadata.openGraph.publishedTime, article.publishedAt);
       }
     }
-    const sitemap = l('@/app/sitemap').default();
+    const sitemap = l('@/lib/search-sitemap-inventory').default();
     for (const p of reg.paths) assert.ok(sitemap.some(s => s.url.endsWith(p)));
     for (const slug of ['gaming-stress-and-finding-balance', 'india-mobile-esports-and-the-pc-gap', 'esports-belongs-in-the-school-conversation']) assert.ok(sitemap.some(s => s.url.endsWith(`/blog/${slug}`)));
     assert.ok(!json(sitemap).includes('/dev/'));

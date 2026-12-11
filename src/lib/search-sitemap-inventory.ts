@@ -1,6 +1,5 @@
-import {publicWorkspace} from "@/lib/content/published-workspace";
-import {publicationDates} from "@/lib/content/published-metadata";
-export const dynamic="force-dynamic";
+import { publicWorkspace } from "@/lib/content/published-workspace";
+import { publicationDates } from "@/lib/content/published-metadata";
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blog";
 import { careerRoles } from "@/content/careers";
@@ -18,6 +17,7 @@ import { studioScheduled } from "@/lib/esports/studio-model";
 import { esportsCalendarPageData } from "@/lib/esports/calendar-page-data";
 import { competitionIndexable } from "@/lib/esports/seo";
 import { esportsGames, type GameId } from "@/lib/esports/types";
+import { sitemapGroup, type SitemapGroup } from "@/lib/search-sitemap-xml";
 
 function sitemapImage(src?: string): string[] | undefined {
   if (!src) return;
@@ -30,31 +30,10 @@ function sitemapImage(src?: string): string[] | undefined {
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [saved, studio, competitions, shared, calendar] = await Promise.all([
-    publicWorkspace(),
-    publicStudioSnapshot(true).catch(error => {
-      console.error("Unable to include published Studio events in sitemap", error);
-      return null;
-    }),
-    publishedCompetitions().catch(error => {
-      console.error("Unable to include published automated competitions in sitemap", error);
-      return [];
-    }),
-    localPilotPublications(undefined).catch(error => {
-      console.error("Unable to verify shared event visibility for the sitemap", error);
-      return null;
-    }),
-    esportsCalendarPageData().catch(error => {
-      console.error("Unable to include esports calendars in sitemap", error);
-      return null;
-    }),
-  ]);
-  const gamesWithCalendars = new Set(calendar?.entries.map(entry => entry.game));
+export default async function sitemap(group?: SitemapGroup): Promise<MetadataRoute.Sitemap> {
   const paths = new Set([...primaryNavigation.map(page => page.href), ...searchPages.map(page => page.href),
     "/esports/about", "/store", "/careers", "/privacy", "/terms"]);
-  if (calendar?.entries.length) paths.add("/esports/calendar");
-  const baseline:MetadataRoute.Sitemap = [
+  const baseline: MetadataRoute.Sitemap = [
     { url: siteUrl + "/", images: sitemapImage(homePrimaryImage.url) },
     ...Array.from(paths, path => ({ url: `${siteUrl}${path}` })),
     ...publicContent.paths.map(path => {
@@ -73,7 +52,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     ...careerRoles.map(role => ({ url: `${siteUrl}/careers/${role.slug}` })),
   ];
-  const unique=new Map(baseline.map(entry=>[entry.url,entry]));
+  const unique = new Map(baseline.map(entry => [entry.url, entry]));
+
+  if (!group || group === "esports") await addEsportsEntries(unique);
+
+  if (!group || group === "blog" || group === "guides" || group === "news-archive") {
+    const saved = await publicWorkspace();
+    for (const row of saved.published ?? []) {
+      const { publishedAt, updatedAt } = publicationDates(row);
+      const images = sitemapImage(row.article.banner?.src);
+      const url = siteUrl + row.path;
+      unique.set(url, { url, lastModified: updatedAt ?? publishedAt, ...(images ? { images } : {}) });
+
+      const categoryUrl = siteUrl + row.path.slice(0, row.path.lastIndexOf("/"));
+      const rootUrl = siteUrl + "/" + row.path.split("/")[1];
+      for (const url of [rootUrl, categoryUrl]) {
+        if (!unique.has(url)) unique.set(url, { url });
+      }
+    }
+  }
+
+  return [...unique.values()].filter(entry => !group || sitemapGroup(entry.url) === group);
+}
+
+async function addEsportsEntries(unique: Map<string, MetadataRoute.Sitemap[number]>) {
+  const [studio, competitions, shared, calendar] = await Promise.all([
+    publicStudioSnapshot(true).catch(error => {
+      console.error("Unable to include published Studio events in sitemap", error);
+      return null;
+    }),
+    publishedCompetitions().catch(error => {
+      console.error("Unable to include published automated competitions in sitemap", error);
+      return [];
+    }),
+    localPilotPublications(undefined).catch(error => {
+      console.error("Unable to verify shared event visibility for the sitemap", error);
+      return null;
+    }),
+    esportsCalendarPageData().catch(error => {
+      console.error("Unable to include esports calendars in sitemap", error);
+      return null;
+    }),
+  ]);
+  const gamesWithCalendars = new Set(calendar?.entries.map(entry => entry.game));
+  if (calendar?.entries.length) {
+    const url = siteUrl + "/esports/calendar";
+    unique.set(url, { url });
+  }
 
   // The detail route resolves automated records first, then Studio publications and catalog entries.
   const publicEvents = new Map(competitions.map(event => [competitionEventHref(event), event]));
@@ -153,12 +178,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const section = event.scheduled ? eventDetailSection(event.scheduled) : `events/${event.slug}`;
     addEvent(esportsHref(event.game, section), event.lastImportedAt, event.bannerSrc);
   }
-  for(const row of saved.published??[]){
-    const dates=publicationDates(row);
-    const images=sitemapImage(row.article.banner?.src);
-    unique.set(siteUrl+row.path,{url:siteUrl+row.path,lastModified:dates.updatedAt??dates.publishedAt,...(images?{images}:{})});
-    const root=row.article.kind==="blog"?"/blog":row.article.kind==="guide"?"/guides":"/news";
-    for(const category of [root,...(row.article.kind==="blog"?[]:[row.path.split("/").slice(0,-1).join("/")])])if(!unique.has(siteUrl+category))unique.set(siteUrl+category,{url:siteUrl+category});
-  }
-  return [...unique.values()];
 }

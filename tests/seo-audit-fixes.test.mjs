@@ -254,7 +254,7 @@ test('completed competitions with published standings lead with the winner in se
 
 test('the public sitemap keeps one canonical URL per published destination', async () => {
   const article = '/guides/minecraft/java-smp-server-setup';
-  const { default: sitemap } = loadModule('@/app/sitemap', {
+  const { default: sitemap } = loadModule('@/lib/search-sitemap-inventory', {
     '@/lib/content/registry': {
       publicContent: { paths: ['/guides', '/guides/minecraft', article], find: () => null },
     },
@@ -307,4 +307,80 @@ test('homepage metadata agrees on the preferred image and navigation exposes onl
   assert.ok(links.some(link => link.label === 'Minecraft Guides' && link.href === '/guides/minecraft'));
   assert.ok(available.mobile.flat().some(link => link.href === '/guides/minecraft'));
   assert.ok(!publicNavbarLinks({ guides: true, news: false }).groups[1].items.some(link => link.href === '/guides/minecraft'));
+});
+
+test('sitemap groups cover canonical page URLs and retain escaped dates and images', () => {
+  const { sitemapGroup, sitemapIndexXml, pageSitemapXml } = loadModule('@/lib/search-sitemap-xml');
+  const origin = 'https://infirals.in';
+  const paths = ['/', '/about', '/guides/minecraft', '/esports/bgmi/events/bmps-2026', '/news/games/post', '/blog/'];
+  assert.deepEqual(paths.map(path => sitemapGroup(origin + path)), ['pages', 'pages', 'guides', 'esports', 'news-archive', 'blog']);
+  assert.match(sitemapIndexXml([origin + '/sitemap-pages.xml']), /<sitemapindex [^>]+>\n  <sitemap><loc>https:\/\/infirals\.in\/sitemap-pages\.xml<\/loc>/);
+  const xml = pageSitemapXml([{ url: origin + '/?a=1&b=2', lastModified: new Date('2026-12-11'), images: [origin + '/assets/logo.png'] }]);
+  assert.match(xml, /<loc>https:\/\/infirals\.in\/\?a=1&amp;b=2<\/loc>/);
+  assert.match(xml, /<lastmod>2026-12-11T00:00:00.000Z<\/lastmod>/);
+  assert.match(xml, /<image:loc>https:\/\/infirals\.in\/assets\/logo\.png<\/image:loc>/);
+});
+
+test('the news sitemap uses publication time and escapes headlines', () => {
+  const { freshNews, newsSitemapXml } = loadModule('@/lib/search-sitemap-xml');
+  const now = Date.parse('2026-12-11T12:00:00Z');
+  const entry = { url: 'https://infirals.in/news/games/example', title: 'A & B < launch' };
+  const fresh = freshNews([
+    { ...entry, publishedAt: '2026-12-10T18:00:00+05:30' },
+    { ...entry, publishedAt: '2026-12-09T11:59:59Z' },
+    { ...entry, publishedAt: '2026-12-11T12:00:01Z' },
+    { ...entry, publishedAt: 'invalid' },
+  ], now);
+  assert.equal(fresh.length, 1);
+  const xml = newsSitemapXml(fresh);
+  assert.match(xml, /<news:publication_date>2026-12-10T12:30:00.000Z<\/news:publication_date>/);
+  assert.match(xml, /<news:title>A &amp; B &lt; launch<\/news:title>/);
+});
+
+test('sitemap readers accept old flat maps and resolve index children on the fetch host', async () => {
+  const { readSitemapUrls } = await import('../scripts/seo/read-sitemap.mjs');
+  const origin = 'https://infirals.in';
+  const base = 'http://localhost:3114';
+  const pages = '<urlset><url><loc>https://infirals.in/</loc><image:image><image:loc>https://infirals.in/logo.png</image:loc></image:image></url></urlset>';
+  const flat = await readSitemapUrls(base, { origin, request: async () => new Response(pages) });
+  assert.deepEqual([...flat], [origin + '/']);
+
+  const requestUrls = [];
+  const index = '<sitemapindex><sitemap><loc>https://infirals.in/sitemap-pages.xml</loc></sitemap></sitemapindex>';
+  const request = async url => {
+    requestUrls.push(url);
+    return new Response(url.endsWith('/sitemap.xml') ? index : pages);
+  };
+  const indexed = await readSitemapUrls(base, { request, origin });
+  assert.deepEqual(requestUrls, [base + '/sitemap.xml', base + '/sitemap-pages.xml']);
+  assert.deepEqual([...indexed], [...flat]);
+  await assert.rejects(readSitemapUrls(base, { origin, request: async () => new Response(index.replace('infirals.in', 'example.org')) }), /Unexpected sitemap host/);
+});
+
+test('the index advertises the news sitemap only when it contains fresh public articles', async () => {
+  const publicationTime = new Date(Date.now() - 3_600_000).toISOString();
+  const oldTime = new Date(Date.now() - 72 * 3_600_000).toISOString();
+  const old = { path: '/news/games/old', title: 'An old story', publishedAt: oldTime };
+  const fresh = { path: '/news/games/new', title: 'A new story', publishedAt: publicationTime };
+  const overrides = {
+    '@/lib/metadata': { siteUrl: 'https://infirals.in' },
+    '@/lib/search-sitemap-inventory': {},
+    '@/lib/content/published-workspace': { publicWorkspace: async () => ({ published: [] }) },
+    '@/lib/content/published-metadata': {},
+  };
+  const loadNews = articles => loadModule('@/lib/search-sitemap', {
+    ...overrides,
+    '@/lib/content/registry': { publicContent: { list: () => articles } },
+  });
+  const active = loadNews([old, fresh]);
+  const index = await (await active.sitemapIndexResponse()).text();
+  assert.match(index, /\/sitemap-news\.xml/);
+  const xml = await (await active.newsSitemapResponse()).text();
+  assert.match(xml, /\/news\/games\/new/);
+  assert.doesNotMatch(xml, /\/news\/games\/old/);
+
+  const inactive = loadNews([old]);
+  const emptyIndex = await (await inactive.sitemapIndexResponse()).text();
+  assert.doesNotMatch(emptyIndex, /\/sitemap-news\.xml/);
+  assert.match(emptyIndex, /\/sitemap-news-archive\.xml/);
 });

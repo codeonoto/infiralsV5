@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { searchPageMetadata } from "@/lib/metadata";
 import Image from "next/image";
+import Link from "next/link";
 import { CommunityCredits } from "@/components/realms/community-credits";
 import { ArrowDownLeftIcon, ArrowDownRightIcon, ArrowUpRightIcon, HeartIcon, SwordIcon, ShieldIcon, UsersIcon, HouseLineIcon, TreasureChestIcon } from "@phosphor-icons/react/dist/ssr";
 import { discordUrl } from "@/content/site";
@@ -47,7 +48,7 @@ export default function RealmsPage() {
         <figure><div className="realms-image-frame"><Image src="/assets/realms/osaka-editorial.webp" alt="Osaka Minecraft builds interpreted as a vintage ink illustration" width={1672} height={941} sizes="(max-width:767px) 100vw, 70vw" /></div><figcaption><span aria-hidden="true" />OSAKA / THE WORLD WE BUILT</figcaption></figure>
         <div className="realms-story-byline"><span>{realmsArchive.spirals.period}</span><span className="realms-stamp">CLOSED / LEGACY</span></div>
         <h2 id="spirals-title">SPIRALS<br />MC.</h2>
-        <div className="spirals-description-column"><p className="realms-lead-description">{realmsArchive.spirals.description}</p><p><span data-realms-mark="highlight">Kingdoms and modern cities</span> grew from the players&apos; ideas. Villager trading, player shops, arena battles and <span data-realms-mark="underline">build competitions</span> connected builders, fighters and friends.</p><div className="realms-story-details">{realmsArchive.spirals.details.map(detail => <span key={detail}>{detail}</span>)}</div><p className="realms-historical-ip">Historical address: {realmsArchive.spirals.historicalIp}. The server is closed.</p></div>
+        <div className="spirals-description-column"><p className="realms-lead-description">{realmsArchive.spirals.description}</p><p><span data-realms-mark="highlight">Kingdoms and modern cities</span> grew from the players&apos; ideas. Villager trading, player shops, arena battles and <span data-realms-mark="underline">build competitions</span> connected builders, fighters and friends.</p><div className="realms-story-details">{realmsArchive.spirals.details.map(detail => <span key={detail}>{detail}</span>)}</div><p className="realms-historical-ip">Historical address: {realmsArchive.spirals.historicalIp}. The server is closed.</p><Link href="/guides/minecraft/java-smp-server-setup" className="realms-text-link">Set up your own Java SMP <ArrowUpRightIcon size={20} aria-hidden="true" /></Link></div>
       </article>
       <aside className="blueprint-lead-sidebar"><a href="#spirals-results" className="journey-jump"><h2>BUILD<br />EVENTS.</h2><p>Bharat Mata and the Republic Day competition.<br />Meet the winners.</p><span aria-hidden="true"><ArrowDownLeftIcon size={85}/></span></a><div className="sidebar-thanks"><h3>THANK YOU.</h3><p>To the people who made these worlds home.</p><CommunityCredits /></div></aside>
     </section>

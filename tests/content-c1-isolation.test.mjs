@@ -39,7 +39,7 @@ test('C1 has an independent page guard and no public registry integration', () =
   const page = readFileSync(new URL('../src/app/dev/content-c1/[[...view]]/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /process\.env\.NODE_ENV !== "development"/);
   assert.match(page, /index: false, follow: false/);
-  for (const path of ['../src/app/sitemap.ts', '../src/content/search.ts', '../src/components/site-header.tsx']) {
+  for (const path of ['../src/lib/search-sitemap-inventory.ts', '../src/content/search.ts', '../src/components/site-header.tsx']) {
     assert.doesNotMatch(readFileSync(new URL(path, import.meta.url), 'utf8'), /content-c1/);
   }
 });

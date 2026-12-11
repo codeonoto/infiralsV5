@@ -1,9 +1,9 @@
 import {publicWorkspace, workspaceBlogs, workspaceCards} from "@/lib/content/published-workspace";
 import {siteUrl} from "@/lib/metadata";
 
-export const dynamic = "force-dynamic";
+import { escapeXml } from "@/lib/xml";
 
-const escapeXml = (value: string) => value.replace(/[<>&'"]/g, character => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[character] ?? character));
+export const dynamic = "force-dynamic";
 
 type Item = { title: string; path: string; summary: string; date: string; kind: string; topic?: string };
 

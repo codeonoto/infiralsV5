@@ -160,7 +160,7 @@ try{
    await db.query('update member_profile.state set available=false where owner_id=$1',[a.id]);assert.equal((await page.goto(base+'/u/'+newName)).status(),404);await db.query('update member_profile.state set available=true where owner_id=$1',[a.id]);
    await db.query('revoke execute on function public.get_member_overview(text) from service_role');try{assert.equal((await page.goto(base+'/u/'+newName)).status(),503);await page.getByRole('heading',{name:'Profile service unavailable',exact:true}).waitFor();assert.equal((await api(guest,'/public/'+newName)).status,503);}finally{await db.query('grant execute on function public.get_member_overview(text) to service_role');}
    for(const [url,title,status] of [[process.env.P4_MISSING_CONFIG_URL,'Profile service unavailable',503],[process.env.P4_FEATURE_OFF_URL,'Profile unavailable',404]]){assert.equal((await page.goto(url+'/u/'+newName)).status(),status);await page.getByRole('heading',{name:title,exact:true}).waitFor();assert.equal(await page.locator('footer').count(),0);}
-   await visit(page,newName);assert.equal((await guest.request.get(base+'/sitemap.xml')).status(),200);assert.ok(!(await (await guest.request.get(base+'/sitemap.xml')).text()).includes('/u/'));
+   await visit(page,newName);assert.equal((await guest.request.get(base+'/sitemap.xml')).status(),200);const pagesMap=await guest.request.get(base+'/sitemap-pages.xml');assert.equal(pagesMap.status(),200);assert.ok(!(await pagesMap.text()).includes('/u/'));
  });
 }catch(error){failure=error;console.error(error.stack);await contexts.at(-1)?.pages()[0]?.screenshot({path:path.join(evidence,'p5-failure.png'),fullPage:true}).catch(()=>{});}
 finally{

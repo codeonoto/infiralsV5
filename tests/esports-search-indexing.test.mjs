@@ -98,7 +98,7 @@ const mocks = {
     projectStudioEvent:document => document.event,
     studioScheduled:document => ({ ...document.event, status:document.status === 'ongoing' ? 'Ongoing' : 'Upcoming' }),
   },
-  '@/lib/metadata': { siteUrl:'https://infirals.in', shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical,image) => ({ title,description,alternates:{canonical},openGraph:{images:[image]} }) },
+  '@/lib/metadata': { siteUrl:'https://infirals.in', homePrimaryImage:{url:'/assets/brand/infirals-logo.png'}, aboutPrimaryImage:{url:'/assets/team/sblock.webp'}, shareImage:'/assets/brand/infirals-share.png', pageMetadata:(title,description,canonical,image) => ({ title,description,alternates:{canonical},openGraph:{images:[image]} }) },
   '@/lib/content/published-workspace': { publicWorkspace:async () => ({ published:[] }) },
   '@/lib/content/published-metadata': {},
   '@/components/esports/esports-lineups': { EsportsLineups:() => null },
@@ -140,7 +140,7 @@ test('public game and published event metadata permit indexing; empty shells and
 });
 
 test('sitemap includes populated public sections and published event routes, excluding empty shells and deleted records', async () => {
-  const sitemap = await loadModule('@/app/sitemap', mocks).default();
+  const sitemap = await loadModule('@/lib/search-sitemap-inventory', mocks).default();
   const urls = new Set(sitemap.map(item => item.url));
   for (const path of ['/esports/calendar','/esports/bgmi/calendar','/esports/bgmi','/esports/bgmi/events','/esports/bgmi/ongoing','/esports/bgmi/rankings','/esports/bgmi/news','/esports/bgmi/ongoing/live','/esports/bgmi/events/finished','/esports/bgmi/events/archive','/esports/bgmi/events/announced','/esports/bgmi/events/published']) {
     assert.ok(urls.has(`https://infirals.in${path}`), path);
@@ -152,7 +152,7 @@ test('sitemap includes populated public sections and published event routes, exc
 });
 
 test('shared registry blocks legacy sitemap entries for events in Trash or restored as drafts', async () => {
-  const { default: sitemap } = loadModule('@/app/sitemap', {
+  const { default: sitemap } = loadModule('@/lib/search-sitemap-inventory', {
     ...mocks,
     '@/lib/esports/staged-event-server': {
       localPilotPublications:async () => ({ids:new Set(['archive','live','published']),records:[competitions[0]]}),
@@ -165,7 +165,7 @@ test('shared registry blocks legacy sitemap entries for events in Trash or resto
 });
 
 test('sitemap keeps public pages available when the shared registry cannot verify legacy event visibility', async () => {
-  const { default: sitemap } = loadModule('@/app/sitemap', {
+  const { default: sitemap } = loadModule('@/lib/search-sitemap-inventory', {
     ...mocks,
     '@/lib/esports/staged-event-server': {
       localPilotPublications:async () => { throw Error('fixture database timeout'); },
@@ -179,7 +179,7 @@ test('sitemap keeps public pages available when the shared registry cannot verif
 
 test('the sitemap discovers shared publications when the legacy listing fails', async () => {
   const record = { ...competitions[0], canonicalPath: '/esports/bgmi/events/shared-cup' };
-  const { default: sitemap } = loadModule('@/app/sitemap', {
+  const { default: sitemap } = loadModule('@/lib/search-sitemap-inventory', {
     ...mocks,
     '@/lib/esports/automation-server': { publishedCompetitions:async () => [] },
     '@/lib/esports/staged-event-server': {

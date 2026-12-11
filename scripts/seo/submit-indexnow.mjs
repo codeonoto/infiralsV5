@@ -1,3 +1,4 @@
+import { readSitemapUrls } from "./read-sitemap.mjs";
 import { indexNowKeyLocation, indexNowOrigin, indexNowUrls, submitIndexNow } from "../../src/lib/indexnow.mjs";
 
 const args = process.argv.slice(2);
@@ -10,9 +11,7 @@ if (!paths.length || paths.some(path => !path.startsWith("/") && !path.startsWit
 
 try {
   const urls = indexNowUrls(paths);
-  const sitemap = await fetch(`${indexNowOrigin}/sitemap.xml`, { signal: AbortSignal.timeout(10_000) });
-  if (!sitemap.ok) throw new Error(`Sitemap returned HTTP ${sitemap.status}`);
-  const sitemapUrls = new Set(Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), match => new URL(match[1]).href));
+  const sitemapUrls = await readSitemapUrls(indexNowOrigin);
 
   for (const url of urls) {
     const response = await fetch(url, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(10_000) });
