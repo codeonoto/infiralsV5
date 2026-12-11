@@ -4,14 +4,14 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { FounderBio } from "./founder-bio";
 import { IDCardLanyard } from "@/components/ui/id-card-lanyard";
 import { founderBiographies } from "@/content/founder-biographies";
-import { teamMembers } from "@/content/team";
+import { founder, founderProfileId, teamMembers } from "@/content/team";
 import styles from "./company.module.css";
 
 
 export function TeamCards() {
   return <div className={styles.teamLayout}>
     <h4 className={styles.teamGroupHeading}>FOUNDERS</h4>
-    <div className={styles.founderPanels}>{teamMembers.slice(0,2).map((person,index) => <article className={styles.founderPanel} data-reverse={index === 1} key={person.name}>
+    <div className={styles.founderPanels}>{teamMembers.slice(0,2).map((person,index) => <article id={person === founder ? founderProfileId : undefined} className={styles.founderPanel} data-reverse={index === 1} key={person.name}>
       <div className={styles.founderCopy}>
         <span className={styles.label}>{person.role}</span><h5>{person.realName}</h5>
         <span className={styles.teamAlias}>{person.alias} · {person.address}</span>

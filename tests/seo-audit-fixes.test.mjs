@@ -264,7 +264,10 @@ test('the public sitemap keeps one canonical URL per published destination', asy
     '@/lib/esports/staged-event-server': { localPilotPublications: async () => null },
     '@/lib/esports/calendar-page-data': { esportsCalendarPageData: async () => ({ entries: [] }) },
   });
-  const paths = (await sitemap()).map(entry => entry.url);
+  const entries = await sitemap();
+  const paths = entries.map(entry => entry.url);
+  assert.deepEqual(entries.find(entry => entry.url === 'https://infirals.in/about')?.images,
+    ['https://infirals.in/assets/team/sblock.webp']);
   for (const path of ['/', '/realms', '/esports', '/creators', '/xskill', '/guides/minecraft', article]) {
     assert.ok(paths.includes('https://infirals.in' + path), 'missing published URL ' + path);
   }
@@ -273,4 +276,15 @@ test('the public sitemap keeps one canonical URL per published destination', asy
   }
   assert.ok(paths.every(url => url.startsWith('https://infirals.in/')));
   assert.equal(paths.length, new Set(paths).size);
+});
+
+test('INFIRALS identifies its founder and preferred About portrait consistently', () => {
+  const { aboutPrimaryImage, founderStructuredData, homeStructuredData, organizationId } = loadModule('@/lib/metadata');
+  const organization = homeStructuredData['@graph'].find(node => node['@type'] === 'Organization');
+  assert.equal(organization.founder['@id'], founderStructuredData['@id']);
+  assert.equal(founderStructuredData.worksFor['@id'], organizationId);
+  assert.equal(founderStructuredData.name, 'Deepanshu Sahu');
+  assert.equal(founderStructuredData.alternateName, 'SBlockGamer');
+  assert.equal(founderStructuredData.image, 'https://infirals.in' + aboutPrimaryImage.url);
+  assert.ok(existsSync(path.join(root, 'public', aboutPrimaryImage.url)));
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { homeSearch, searchPages } from "@/content/search";
 import { officialProfiles, xSkillUrl } from "@/content/site";
+import { founder, founderProfileId } from "@/content/team";
 
 export const siteUrl = "https://infirals.in";
 export const contactEmail = "official@infirals.in";
@@ -10,6 +11,41 @@ export const shareIcon = "/assets/brand/infirals-icon.png";
 export const organizationId = siteUrl + "/#organization";
 
 type SocialImage = { url: string; alt: string; width?: number; height?: number };
+
+export const aboutPrimaryImage: SocialImage = {
+  url: founder.portrait,
+  alt: "Illustrated portrait of Deepanshu Sahu, founder of INFIRALS",
+  width: 640,
+  height: 960,
+};
+
+export const founderStructuredData = {
+  "@type": "Person",
+  "@id": siteUrl + "/about#" + founderProfileId,
+  url: siteUrl + "/about#" + founderProfileId,
+  name: founder.realName,
+  alternateName: founder.alias,
+  jobTitle: founder.role,
+  image: siteUrl + aboutPrimaryImage.url,
+  worksFor: { "@id": organizationId },
+  sameAs: founder.socials.filter(profile => profile.platform === "youtube" || profile.platform === "instagram")
+    .map(profile => profile.href).filter(href => href.startsWith("https://")),
+};
+
+export const organizationStructuredData = {
+  "@type": "Organization",
+  "@id": organizationId,
+  name: "INFIRALS",
+  alternateName: "Infirals",
+  url: siteUrl + "/",
+  description: homeSearch.description,
+  logo: { "@type": "ImageObject", url: siteUrl + shareIcon },
+  image: siteUrl + shareImage,
+  email: contactEmail,
+  founder: { "@id": founderStructuredData["@id"] },
+  subjectOf: { "@id": siteUrl + "/about#webpage" },
+  sameAs: Object.values(officialProfiles),
+};
 
 export function pageMetadata(title: string, description: string, path: string, socialImage?: SocialImage): Metadata {
   const image = socialImage ?? { url: shareImage, width: 1200, height: 630, alt: "INFIRALS gaming community" };
@@ -57,15 +93,7 @@ export const homeStructuredData = {
       publisher: { "@id": organizationId },
       mentions: { "@type": "WebPage", name: "xSkill", url: xSkillUrl },
     },
-    {
-      "@type": "Organization", "@id": organizationId,
-      name: "INFIRALS", alternateName: "Infirals", url: siteUrl + "/",
-      description: homeSearch.description,
-      logo: { "@type": "ImageObject", url: siteUrl + shareIcon },
-      image: siteUrl + shareImage,
-      email: contactEmail,
-      subjectOf: { "@id": siteUrl + "/about#webpage" },
-      sameAs: Object.values(officialProfiles),
-    },
+    organizationStructuredData,
+    founderStructuredData,
   ],
 };

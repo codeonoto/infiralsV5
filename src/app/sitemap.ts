@@ -4,7 +4,7 @@ export const dynamic="force-dynamic";
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/content/blog";
 import { careerRoles } from "@/content/careers";
-import { siteUrl } from "@/lib/metadata";
+import { aboutPrimaryImage, siteUrl } from "@/lib/metadata";
 import { searchPages } from "@/content/search";
 import { primaryNavigation } from "@/content/site";
 import { publicContent } from "@/lib/content/registry";
@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const gamesWithCalendars = new Set(calendar?.entries.map(entry => entry.game));
   const paths = new Set(["/", ...primaryNavigation.map(page => page.href), ...searchPages.map(page => page.href),
-    "/esports/about", "/store", "/about", "/careers", "/privacy", "/terms"]);
+    "/esports/about", "/store", "/careers", "/privacy", "/terms"]);
   if (calendar?.entries.length) paths.add("/esports/calendar");
   const baseline:MetadataRoute.Sitemap = [
     ...Array.from(paths, path => ({ url: `${siteUrl}${path}` })),
@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(images ? { images } : {}),
       };
     }),
+    { url: siteUrl + "/about", images: sitemapImage(aboutPrimaryImage.url) },
     ...blogPosts.map(post => {
       const images = sitemapImage(post.image);
       return { url: `${siteUrl}/blog/${post.slug}`, lastModified: post.published, ...(images ? { images } : {}) };

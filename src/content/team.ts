@@ -4,15 +4,19 @@ export type TeamMember = {
   profileId: string; dob: string; dobPending?: boolean; address: string; description: string; socials: TeamSocial[];
 };
 
+export const founderProfileId = "deepanshu-sahu";
+
+export const founder: TeamMember = {
+  name: "Sblock", realName: "Deepanshu Sahu", role: "Founder", alias: "SBlockGamer",
+  portrait: "/assets/team/sblock.webp", portraitOffset: "0px", profileId: "INF-TEAM-01", dob: "04 Dec 2003", address: "MP, India",
+  description: "I founded INFIRALS after getting to know people through shared games and Minecraft worlds. I want us to keep those connections as we work on plans for creators, esports and learning.",
+  socials: [{ platform: "youtube", href: "https://www.youtube.com/@SBlockGamer" }, { platform: "instagram", href: "https://www.instagram.com/_ig_sblockgamer__/" }, { platform: "discord", href: "https://discord.gg/J2ZNqmz6Wa" }, { platform: "twitter", href: "#" }, { platform: "github", href: "#" }, { platform: "linkedin", href: "#" }],
+};
+
 // User-supplied names, dates and addresses. Profile IDs are display references.
 // Unconfirmed dates are omitted from the rendered card.
 export const teamMembers: TeamMember[] = [
-  {
-    name: "Sblock", realName: "Deepanshu Sahu", role: "Founder", alias: "SBlockGamer",
-    portrait: "/assets/team/sblock.webp", portraitOffset: "0px", profileId: "INF-TEAM-01", dob: "04 Dec 2003", address: "MP, India",
-    description: "I founded INFIRALS after getting to know people through shared games and Minecraft worlds. I want us to keep those connections as we work on plans for creators, esports and learning.",
-    socials: [{ platform: "youtube", href: "https://www.youtube.com/@SBlockGamer" }, { platform: "instagram", href: "https://www.instagram.com/_ig_sblockgamer__/" }, { platform: "discord", href: "https://discord.gg/J2ZNqmz6Wa" }, { platform: "twitter", href: "#" }, { platform: "github", href: "#" }, { platform: "linkedin", href: "#" }],
-  },
+  founder,
   {
     name: "Beast", realName: "Priyanshu Sahu", role: "Co-Founder", alias: "Beast",
     portrait: "/assets/team/beast.webp", portraitOffset: "0px", profileId: "INF-TEAM-02", dob: "16 Aug 2007", address: "MP, India",

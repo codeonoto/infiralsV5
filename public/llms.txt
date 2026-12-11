@@ -12,7 +12,8 @@ The official website is https://infirals.in/. For articles, use the article URL 
 
 ## Esports coverage
 
-- [BGMI](https://infirals.in/esports/bgmi): Battlegrounds Mobile India event coverage, standings and results.
+- [BGMI](https://infirals.in/esports/bgmi): Battlegrounds Mobile India tournament coverage.
+- [BGMI past events](https://infirals.in/esports/bgmi/events): Completed tournaments with published standings and results.
 - [PUBG Mobile](https://infirals.in/esports/pubg-mobile): Mobile tournament coverage, including event schedules and results where available.
 - [Free Fire MAX](https://infirals.in/esports/free-fire-max): Game-specific events and competitive coverage.
 - [Call of Duty Mobile](https://infirals.in/esports/call-of-duty-mobile): Competitive mobile coverage and event listings.
@@ -30,6 +31,7 @@ The official website is https://infirals.in/. For articles, use the article URL 
 - [Valorant news](https://infirals.in/news/valorant): Valorant updates and competitive coverage.
 - [Guides](https://infirals.in/guides): Practical tutorials and reference material for players and creators.
 - [Minecraft guides](https://infirals.in/guides/minecraft): Minecraft and server setup guides.
+- [Set up a Java SMP server](https://infirals.in/guides/minecraft/java-smp-server-setup): A first Paper server, local connection and backups.
 - [Creator guides](https://infirals.in/guides/creator): Recording, streaming and publishing workflows for gaming creators.
 - [Esports guides](https://infirals.in/guides/esports): Practical guides for players and competitive communities.
 - [Blog](https://infirals.in/blog): Longer articles on gaming, wellbeing, esports and the creator community.
@@ -37,7 +39,8 @@ The official website is https://infirals.in/. For articles, use the article URL 
 
 ## About and planned projects
 
-- [About INFIRALS](https://infirals.in/about): The community's background, team and plans.
+- [About INFIRALS](https://infirals.in/about): How the Minecraft community began, and the team behind INFIRALS.
+- [Deepanshu Sahu (SBlockGamer)](https://infirals.in/about#deepanshu-sahu): Founder of INFIRALS. His biography is in the About page’s team section.
 - [Careers](https://infirals.in/careers): Role descriptions and application details for INFIRALS.
 - [xStudio](https://infirals.in/xstudios): A planned marketplace for creative and technical work, including editing, design, development and Minecraft services.
 - [xSkill](https://infirals.in/xskill): INFIRALS’ xSkill launch page explains its free study notes, mock exams, official past papers and 3D library. The learning platform is at https://xskill.infirals.in/.
