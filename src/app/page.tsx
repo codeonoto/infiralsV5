@@ -18,9 +18,9 @@ import { CreatorWall } from "@/components/creator-wall";
 import { xSkillLaunchPath, xSkillUrl } from "@/content/site";
 import { preload } from "react-dom";
 const services = [
-  { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "Players built towns, formed teams and competed on our Minecraft servers. Those servers are now closed. Visit the archive to see their builds and meet the community that stayed together after the worlds closed.", href: "/realms", image: "minecraft" },
-  { title: "YOUR TEAM.\nYOUR NEXT CHALLENGE.", name: "Esports", body: "We are planning INFIRALS teams for PC and mobile games. Join the community to meet other players and talk about the games you compete in. We will share rosters, recruitment details and competitions once confirmed.", href: "/esports", image: "esports" },
-  { title: "MORE MOMENTS.\nMORE REASONS TO PLAY.", name: "Events & Giveaways", body: "We are planning game nights, creative challenges and community celebrations. When we announce an event or giveaway, we will share its dates, eligibility and participation rules so you can decide whether to join.", href: "#register", image: "events" },
+  { title: "MINECRAFT WORLDS.\nREAL CONNECTIONS.", name: "Minecraft Realms", body: "Players built towns, formed teams and competed on our Minecraft servers. Those servers are now closed. Visit the archive to see their builds and meet the community that stayed together after the worlds closed.", href: "/realms", image: "minecraft", linkLabel: "Explore Minecraft Realms" },
+  { title: "YOUR TEAM.\nYOUR NEXT CHALLENGE.", name: "Esports", body: "We are planning INFIRALS teams for PC and mobile games. Join the community to meet other players and talk about the games you compete in. We will share rosters, recruitment details and competitions once confirmed.", href: "/esports", image: "esports", linkLabel: "Browse Esports" },
+  { title: "MORE MOMENTS.\nMORE REASONS TO PLAY.", name: "Events & Giveaways", body: "We are planning game nights, creative challenges and community celebrations. When we announce an event or giveaway, we will share its dates, eligibility and participation rules so you can decide whether to join.", href: "#register", image: "events", linkLabel: "See registration options" },
 ];
 const realms = [
   { title: "Spirals SMP", body: "Remember the bases, friendships, and PvP stories of Spirals MC. This Java and Bedrock world closed in May 2026.", href: "/realms", image: "spirals-plains" },

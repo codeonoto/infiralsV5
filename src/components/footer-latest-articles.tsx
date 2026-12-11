@@ -7,12 +7,12 @@ import { footerTitleLabel } from "@/lib/content/footer-title";
 import editorial from "./site-footer-editorial.module.css";
 
 const categories: FooterArticleSection[] = [
-  { title: "News", href: "/news", articles: [] },
+  { title: "Gaming News", href: "/news", articles: [] },
   { title: "Blog", href: "/blog", articles: [] },
   { title: "Guides", href: "/guides", articles: [] },
 ];
 
-export function FooterLatestArticles() {
+export function FooterLatestArticles({ minecraftGuides }: { minecraftGuides?: boolean }) {
   const [sections, setSections] = useState(categories);
   useEffect(() => {
     const controller = new AbortController();
@@ -34,8 +34,11 @@ export function FooterLatestArticles() {
       {sections.map(section => (
         <div key={section.href} className={editorial.latestSection}>
           <Link className={editorial.latestHeading} href={section.href}>{section.title}</Link>
-          {section.articles.length > 0 && (
+          {(section.articles.length > 0 || (minecraftGuides && section.href === "/guides")) && (
             <ul>
+              {minecraftGuides && section.href === "/guides" && (
+                <li><Link href="/guides/minecraft">Minecraft Guides</Link></li>
+              )}
               {section.articles.map(article => (
                 <li key={article.href}>
                   <Link href={article.href} aria-label={article.title}>{footerTitleLabel(article.title)}</Link>

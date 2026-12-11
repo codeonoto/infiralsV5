@@ -12,6 +12,13 @@ export const organizationId = siteUrl + "/#organization";
 
 type SocialImage = { url: string; alt: string; width?: number; height?: number };
 
+export const homePrimaryImage: SocialImage = {
+  url: "/assets/landing/services/minecraft.webp",
+  alt: "INFIRALS teddy beside a grass block",
+  width: 1200,
+  height: 1200,
+};
+
 export const aboutPrimaryImage: SocialImage = {
   url: founder.portrait,
   alt: "Illustrated portrait of Deepanshu Sahu, founder of INFIRALS",
@@ -68,18 +75,20 @@ export function searchPageMetadata(path: string): Metadata {
   return pageMetadata(page.title, page.description, path, "image" in page ? page.image : undefined);
 }
 
+const homePageMetadata = pageMetadata(homeSearch.title, homeSearch.description, "/", homePrimaryImage);
+
 export const homeMetadata: Metadata = {
-  ...pageMetadata(homeSearch.title, homeSearch.description, "/"),
+  ...homePageMetadata,
   title: { absolute: `INFIRALS | ${homeSearch.title}` },
   alternates: { canonical: siteUrl + "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    ...pageMetadata(homeSearch.title, homeSearch.description, "/").openGraph,
+    ...homePageMetadata.openGraph,
     title: `INFIRALS | ${homeSearch.title}`,
     url: siteUrl + "/",
   },
   twitter: {
     card: "summary_large_image", title: `INFIRALS | ${homeSearch.title}`,
-    description: homeSearch.description, images: [shareImage],
+    description: homeSearch.description, images: [{ url: homePrimaryImage.url, alt: homePrimaryImage.alt }],
   },
 };
 
@@ -92,6 +101,15 @@ export const homeStructuredData = {
       description: homeSearch.description, inLanguage: "en-IN",
       publisher: { "@id": organizationId },
       mentions: { "@type": "WebPage", name: "xSkill", url: xSkillUrl },
+    },
+    {
+      "@type": "WebPage",
+      "@id": siteUrl + "/#webpage",
+      url: siteUrl + "/",
+      name: "INFIRALS | " + homeSearch.title,
+      isPartOf: { "@id": siteUrl + "/#website" },
+      about: { "@id": organizationId },
+      primaryImageOfPage: { "@type": "ImageObject", url: siteUrl + homePrimaryImage.url },
     },
     organizationStructuredData,
     founderStructuredData,

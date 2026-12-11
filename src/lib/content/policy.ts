@@ -125,7 +125,11 @@ export function createPublicRegistry(records: readonly ContentRecord[], now = Da
     list, paths,
     cards: (kind: ContentKind, topic?: string) => list(kind, topic).map(a => card(eligible.find(r => r.id === a.id)!)),
     find: (path: string) => articles.find(a => a.path === path),
-    navigation: { guides: list("guide").length > 0, news: list("news").length > 0 },
+    navigation: {
+      guides: list("guide").length > 0,
+      news: list("news").length > 0,
+      ...(list("guide", "minecraft").length > 0 ? { minecraftGuides: true } : {}),
+    },
     breadcrumbs: (a: ContentCard) => [{ label: a.kind === "guide" ? "Guides" : "News", href: a.kind === "guide" ? "/guides" : "/news" }, { label: topicLabels[a.topic], href: `/${a.kind === "guide" ? "guides" : "news"}/${a.topic}` }, { label: a.title, href: a.path }],
     redirect: (path: string) => eligible.find(r => r.aliases?.some(a => a.path === path))?.canonicalPath ?? null,
     withdrawn: (path: string) => { const r = records.find(r => (r.canonicalPath === path || r.aliases?.some(a => a.path === path)) && r.state === "withdrawn"); return r?.withdrawal ? { reason: r.withdrawal.publicReason, at: r.withdrawal.at } : null; },

@@ -34,4 +34,4 @@ export type PublicArticle = ContentCard & {
   guide: { prerequisites: string[]; outcome: string; troubleshooting: string } | null;
   news: { event: string; region: string; eventStart: string | null; eventEnd: string | null; timezone: string; status: string; factsAsOf: string; uncertainty: string; period: { start: string; end: string } | null; results: { game: string; organizer: string; event: string; outcome: string; sourceId: string }[] } | null;
 };
-export type ContentNavigation = { guides: boolean; news: boolean };
+export type ContentNavigation = { guides: boolean; news: boolean; minecraftGuides?: boolean };

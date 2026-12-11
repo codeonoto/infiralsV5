@@ -266,6 +266,8 @@ test('the public sitemap keeps one canonical URL per published destination', asy
   });
   const entries = await sitemap();
   const paths = entries.map(entry => entry.url);
+  assert.deepEqual(entries.find(entry => entry.url === 'https://infirals.in/')?.images,
+    ['https://infirals.in/assets/landing/services/minecraft.webp']);
   assert.deepEqual(entries.find(entry => entry.url === 'https://infirals.in/about')?.images,
     ['https://infirals.in/assets/team/sblock.webp']);
   for (const path of ['/', '/realms', '/esports', '/creators', '/xskill', '/guides/minecraft', article]) {
@@ -287,4 +289,22 @@ test('INFIRALS identifies its founder and preferred About portrait consistently'
   assert.equal(founderStructuredData.alternateName, 'SBlockGamer');
   assert.equal(founderStructuredData.image, 'https://infirals.in' + aboutPrimaryImage.url);
   assert.ok(existsSync(path.join(root, 'public', aboutPrimaryImage.url)));
+});
+
+test('homepage metadata agrees on the preferred image and navigation exposes only published categories', () => {
+  const { homeMetadata, homePrimaryImage, homeStructuredData, siteUrl } = loadModule('@/lib/metadata');
+  const { publicNavbarLinks } = loadModule('@/components/navigation/public-navbar-model');
+  const homepage = homeStructuredData['@graph'].find(node => node['@type'] === 'WebPage');
+  assert.equal(homepage.url, homeMetadata.alternates.canonical);
+  assert.equal(homepage.primaryImageOfPage.url, siteUrl + homePrimaryImage.url);
+  assert.equal(homeMetadata.openGraph.images[0].url, homePrimaryImage.url);
+  assert.equal(homeMetadata.twitter.images[0].url, homePrimaryImage.url);
+  assert.ok(existsSync(path.join(root, 'public', homePrimaryImage.url)));
+
+  const available = publicNavbarLinks({ guides: true, news: true, minecraftGuides: true });
+  const links = available.groups[1].items;
+  assert.ok(links.some(link => link.label === 'Gaming News' && link.href === '/news'));
+  assert.ok(links.some(link => link.label === 'Minecraft Guides' && link.href === '/guides/minecraft'));
+  assert.ok(available.mobile.flat().some(link => link.href === '/guides/minecraft'));
+  assert.ok(!publicNavbarLinks({ guides: true, news: false }).groups[1].items.some(link => link.href === '/guides/minecraft'));
 });
