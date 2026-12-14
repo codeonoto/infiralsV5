@@ -33,7 +33,7 @@ export function StudioDeletedEvents({ events, now, busy, readOnly, onRestore, on
   return <>
     <section className={s.deletedPage} aria-labelledby="deleted-events-heading">
       <header className={s.panelHeader}><h2 id="deleted-events-heading">Deleted events</h2><span>{visible.length} {visible.length === 1 ? "event" : "events"}</span></header>
-      <p className={s.deletedNotice}>Shared events stay here until you restore them as drafts. Older Studio events have a 28-day restore period.</p>
+      <p className={s.deletedNotice}>Deleted events stay in trash until you restore or permanently delete them. Older Studio events auto-expire after 28 days.</p>
       {restored && <div className={s.deletedRestore}>
         <StudioEditorNotice>“{restored.name}” {restored.shared ? "was restored as a draft." : "was restored."}</StudioEditorNotice>
         <Link className={s.buttonLink} href={`/admin/esports?event=${encodeURIComponent(restored.id)}`}>{restored.shared ? "Open restored draft" : "Open restored event"}</Link>
@@ -56,9 +56,9 @@ export function StudioDeletedEvents({ events, now, busy, readOnly, onRestore, on
             <StudioEditorButton emphasis="primary" disabled={busy || readOnly || expired} onClick={() => setPending({ event, restore: true })}>
               <ArrowCounterClockwiseIcon size={17} aria-hidden="true"/>{event.shared ? "Restore draft" : "Restore event"}
             </StudioEditorButton>
-            {!event.shared && <StudioEditorButton emphasis="danger" disabled={busy || readOnly} onClick={() => setPending({ event, restore: false })}>
+            <StudioEditorButton emphasis="danger" disabled={busy || readOnly} onClick={() => setPending({ event, restore: false })}>
               <TrashIcon size={17} aria-hidden="true"/>Force delete
-            </StudioEditorButton>}
+            </StudioEditorButton>
           </footer>
         </article>;
       })}</div>

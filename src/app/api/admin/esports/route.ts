@@ -62,16 +62,19 @@ export async function POST(request:Request){
       if(process.env.NODE_ENV!=="development"&&process.env.ESPORTS_STUDIO_ENABLED!=="true")return reply({error:"Not available."},404);
       if(typeof body.id!=="string"||!/^[a-z0-9-]{3,96}$/.test(body.id)||!Number.isSafeInteger(body.revision)||body.revision<1)return reply({error:"Choose a saved event."},400);
       if(pilot&&shared){
+        const authorize=async (client:Parameters<typeof repo.access>[0])=>{
+          const member=await repo.access(client,actor,{lockMembership:true});
+          if(member.role!=="owner")throw new StudioError("FORBIDDEN");
+        };
+        if(body.action==="force-delete-event"){
+          return reply(await pilot.purgeEvent({id:body.id,expectedRevision:body.revision,authorize}));
+        }
         const restore=body.action==="restore-event";
-        if(body.action==="force-delete-event")return reply({error:"Shared events can be restored from Deleted events."},403);
         if(!restore&&body.publishedRevision!==null&&(!Number.isSafeInteger(body.publishedRevision)||body.publishedRevision<1)){
           return reply({error:"Reload the event before moving it to Deleted events."},400);
         }
         return reply(await pilot.trashEvent({id:body.id,expectedRevision:body.revision,expectedPublishedRevision:body.publishedRevision,
-          restore,actor,authorize:async (client:Parameters<typeof repo.access>[0])=>{
-            const member=await repo.access(client,actor,{lockMembership:true});
-            if(member.role!=="owner")throw new StudioError("FORBIDDEN");
-          }}));
+          restore,actor,authorize}));
       }
       if(body.action==="force-delete-event")return reply(await repo.forceDeleteEvent(actor,body.id,body.revision));
       return reply(await repo.trashEvent(actor,body.id,body.revision,body.action==="restore-event"));

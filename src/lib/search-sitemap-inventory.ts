@@ -24,7 +24,7 @@ function sitemapImage(src?: string): string[] | undefined {
   try {
     const image = new URL(src, siteUrl);
     if (image.origin === siteUrl && !image.username && !image.password && !image.search && !image.hash &&
-      /^\/(article-media|assets|images)\//.test(image.pathname)) return [image.href];
+      /^\/(article-media|assets|dev\/esports-studio-media|images)\//.test(image.pathname)) return [image.href];
   } catch {
     // Ignore a cover reference that cannot resolve to a public site image.
   }

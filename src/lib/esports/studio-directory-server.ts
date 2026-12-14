@@ -14,9 +14,10 @@ type Scope = Pick<StudioAccess, "role" | "eventIds" | "gameIds" | "deletedIds">;
 export async function studioCompetitionDirectory(access: Scope) {
   const allGames = managesAllGames(access.role);
   const games = allGames ? studioGameIds : access.role === "editor" ? [] : access.gameIds ?? [];
+  const sharedEnabled = process.env.ESPORTS_SHARED_PUBLICATIONS_ENABLED === "true";
   const [shared, legacy] = await Promise.allSettled([
     localPilotRepository()?.editorEvents(access.role === "editor" ? studioGameIds : games, true),
-    canManageCollection({ role: access.role }) ? withAutomationStore(store => store.competitionSummaries(games)) : [],
+    !sharedEnabled && canManageCollection({ role: access.role }) ? withAutomationStore(store => store.competitionSummaries(games)) : [],
   ]);
   const summaries = new Map<string, CompetitionSummary>();
   const removed = new Set(access.deletedIds);

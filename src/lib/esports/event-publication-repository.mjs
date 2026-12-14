@@ -238,6 +238,39 @@ export class EventPublicationRepository {
     });
   }
 
+  async purgeEvent({ id, expectedRevision, authorize }) {
+    return this.transaction(async client => {
+      await client.query("select pg_advisory_xact_lock(hashtext('esports-events:' || $1))", [id]);
+      await authorize?.(client);
+      const event = (await client.query(
+        'select id, draft_revision, deleted_at from esports_events.events where id = $1 for update',
+        [id]
+      )).rows[0];
+      if (!event || !event.deleted_at || event.draft_revision !== expectedRevision) {
+        throw new EventPublicationError('REVISION_CONFLICT');
+      }
+      await client.query(
+        `update esports_events.events
+         set draft_revision = null, published_revision = null, published_at = null, published_by = null
+         where id = $1`,
+        [id]
+      );
+      await client.query('delete from esports_events.event_updates where event_id = $1', [id]);
+      await client.query('delete from esports_events.revision_history where event_id = $1', [id]);
+      await client.query('delete from esports_events.event_revisions where event_id = $1', [id]);
+      await client.query('delete from esports_events.event_paths where event_id = $1', [id]);
+      await client.query('delete from esports_events.events where id = $1', [id]);
+      await client.query(
+        `select case
+           when to_regprocedure('esports_studio.purge_legacy_event_mirror(text)') is not null
+             then esports_studio.purge_legacy_event_mirror($1)
+         end`,
+        [id]
+      );
+      return { ok: true, id };
+    });
+  }
+
   /** @returns {Promise<import('./competition').CompetitionScoringPreset[]>} */
   async scoringPresets(game) {
     return this.transaction(async client => (await client.query(`select name,revision,scoring from esports_events.scoring_presets
@@ -383,6 +416,25 @@ export class EventPublicationRepository {
       } else if (action === 'unpublish' && event.published_revision !== null) {
         await client.query(`update esports_events.events
           set published_revision=null,published_at=null,published_by=null where id=$1`, [id]);
+      }
+      if (action === 'publish' && (document.status === 'completed' || document.status === 'cancelled')) {
+        const targetPath = (await client.query(
+          `select path, canonical from esports_events.event_paths
+           where event_id = $1 and path like $2 limit 1`,
+          [id, `/esports/%/events/${id}`]
+        )).rows[0];
+        if (targetPath && !targetPath.canonical) {
+          await client.query(
+            `update esports_events.event_paths set canonical = false
+             where event_id = $1 and canonical = true and path <> $2`,
+            [id, targetPath.path]
+          );
+          await client.query(
+            `update esports_events.event_paths set canonical = true
+             where event_id = $1 and path = $2`,
+            [id, targetPath.path]
+          );
+        }
       }
       return editorDetail(client, id, deferStatistics, deferHistory);
     });

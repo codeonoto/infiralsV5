@@ -22,5 +22,5 @@ export async function GET(request:Request,{params}:{params:Promise<{asset:string
       }
     }
   }
-  try{const body=await readEsportsImage(asset);if(!body)return new Response(null,{status:404});return new Response(new Uint8Array(body),{headers:{"Content-Type":asset.endsWith(".svg")?"image/svg+xml":asset.endsWith(".png")?"image/png":asset.endsWith(".jpg")?"image/jpeg":"image/webp","Cache-Control":published?"public, max-age=31536000, immutable":"private, no-store","Content-Security-Policy":"default-src 'none'; sandbox","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}});}catch{return new Response(null,{status:404});}
+  try{const body=await readEsportsImage(asset);if(!body)return new Response(null,{status:404});return new Response(new Uint8Array(body),{headers:{"Content-Type":asset.endsWith(".svg")?"image/svg+xml":asset.endsWith(".png")?"image/png":asset.endsWith(".jpg")?"image/jpeg":"image/webp","Cache-Control":published?"public, max-age=31536000, immutable":"private, no-store","Content-Security-Policy":"default-src 'none'; sandbox","X-Content-Type-Options":"nosniff",...(published?{}:{"X-Robots-Tag":"noindex, nofollow"})}});}catch{return new Response(null,{status:404});}
 }
