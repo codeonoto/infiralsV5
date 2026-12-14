@@ -50,7 +50,11 @@ export function competitionLifecycle(document, now = new Date().toISOString()) {
   const phase = sourceState === 'cancelled' ? 'cancelled' : closedBySource ? 'completed' : closedBySchedule ? 'schedule-ended' : ongoing ? 'ongoing' : 'upcoming';
   /** @type {'live' | 'break' | 'result-pending' | 'completed' | null} */
   const matchState = !activeMatch ? null : completed ? 'completed' : control.state === 'live' && !manualLive ? 'result-pending' : control.state;
-  return { phase, feedVisible: Boolean(ongoing && document.liveFeed?.enabled !== false && (document.teams?.length || document.series?.length || fixtures.length || document.lifecycle?.feedVisible)),
+  const completedFeed = Boolean(phase === 'completed' && document.liveFeed?.enabled === true
+    && validTime(document.liveFeed?.completedUntil) && Date.parse(document.liveFeed.completedUntil) > moment);
+  const hasFeedContent = Boolean(document.teams?.length || document.series?.length || fixtures.length
+    || document.brMatches?.length || document.standings?.length || document.lifecycle?.feedVisible);
+  return { phase, feedVisible: Boolean(((ongoing && document.liveFeed?.enabled !== false) || completedFeed) && hasFeedContent),
     matchLive: Boolean(ongoing && freshLive && document.liveFeed?.showLiveBadge !== false), stageId, activeMatchId: activeMatch?.id ?? null, matchState,
     windowStartsAt:windowStart===null?null:new Date(windowStart).toISOString(),windowEndsAt:windowEnd===null?null:new Date(windowEnd).toISOString(),
     closureReason: closedBySource ? editorial ? 'Studio closed the event' : 'Source confirmed event closure' : closedBySchedule ? 'Scheduled event window ended; final results may still be incomplete' : null };

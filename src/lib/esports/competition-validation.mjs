@@ -106,8 +106,10 @@ function validateDocument(d, historicalSources) {
       !Number.isFinite(Date.parse(control.at)) || !/(Z|[+-]\d\d:\d\d)$/.test(control.at) ||
       ![...d.series, ...d.brMatches, ...(d.fixtures ?? []).filter(fixture => !fixture.cancelled)]
         .some(match => match.id === control.id))) errors.push('Choose a scheduled or recorded match for Live Feed.');
+  const validFeedTime = value => typeof value === 'string' && /(Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
   if (d.liveFeed !== undefined && (typeof d.liveFeed?.enabled !== 'boolean' ||
-      (d.liveFeed.showLiveBadge !== undefined && typeof d.liveFeed.showLiveBadge !== 'boolean'))) errors.push('Check Live Feed visibility.');
+      (d.liveFeed.showLiveBadge !== undefined && typeof d.liveFeed.showLiveBadge !== 'boolean') ||
+      (d.liveFeed.completedUntil != null && !validFeedTime(d.liveFeed.completedUntil)))) errors.push('Check Live Feed visibility.');
   if (d.articleLinks !== undefined && (!Array.isArray(d.articleLinks) || d.articleLinks.length > 25 ||
       new Set(d.articleLinks.map(link => link.id)).size !== d.articleLinks.length ||
       d.articleLinks.some(link => !text(link.id, 150) || (link.verifiedOn !== null && !date(link.verifiedOn))))) errors.push('Choose distinct articles with valid verification dates.');

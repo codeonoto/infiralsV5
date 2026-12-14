@@ -42,7 +42,11 @@ export function useOfficialMatchState(game:GameId,initial?:PubgmOfficialFeed) {
   },[game,router]);
   useEffect(()=>{
     const expiries=feedEntries(feed).flatMap(f=>{const m=f.liveMatch;if(!m)return [];const expiry=m.source==="INFIRALS Esports Studio"?Date.parse(m.expiresAt??""):Date.parse(m.observedAt)+liveEvidenceMaxAge;return expiry>Date.now()?[expiry]:[];});
-    for(const r of feed?.competitionFeeds??[]){const expiry=Date.parse(r.published.liveUntil??'');if(expiry>Date.now())expiries.push(expiry);}
+    for(const r of feed?.competitionFeeds??[]){
+      for(const until of [r.published.liveUntil,r.published.liveFeed?.completedUntil]){
+        const expiry=Date.parse(until??'');if(expiry>Date.now())expiries.push(expiry);
+      }
+    }
     // Refresh the clock even when the endpoint is unavailable so event windows and LIVE leases expire.
     expiries.push(Date.now()+60000);
     if(!expiries.length)return;

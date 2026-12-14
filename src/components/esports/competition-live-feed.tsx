@@ -47,9 +47,10 @@ export function CompetitionLiveFeed({ record, now, initialTarget }: { record: Pu
   const defaultStage = event.lifecycle?.matchLive ? currentStage : scheduledStage ?? currentStage;
   const stageId = event.stages.find(stage => stage.id === selectedStage)?.id ?? defaultStage;
   const isCurrentStage = stageId === currentStage;
-  const actualLive = isCurrentStage && Boolean(event.lifecycle?.matchLive);
-  const matchState = isCurrentStage ? event.lifecycle?.matchState : undefined;
-  const status = matchState === "break" ? "On break" : matchState === "result-pending" ? "Result pending" : "Ongoing";
+  const completedEvent = event.lifecycle?.phase === "completed" || event.status === "completed";
+  const actualLive = !completedEvent && isCurrentStage && Boolean(event.lifecycle?.matchLive);
+  const matchState = !completedEvent && isCurrentStage ? event.lifecycle?.matchState : undefined;
+  const status = completedEvent ? "Completed" : matchState === "break" ? "On break" : matchState === "result-pending" ? "Result pending" : "Ongoing";
   const activeId = isCurrentStage ? event.lifecycle?.activeMatchId : undefined;
   const matchday = competitionLiveView(event, stageId, activeId, now);
   const { active, upcoming, undated, pending, results, boards, leaders, nextStage } = matchday;
@@ -139,8 +140,8 @@ export function CompetitionLiveFeed({ record, now, initialTarget }: { record: Pu
           <span className={styles.featureLabel}><CalendarBlankIcon size={16} aria-hidden="true"/>Next stage</span>
           <button type="button" aria-haspopup="dialog" onClick={() => setReport({entity:{kind:"stage",id:nextStage.id,label:nextStage.name}})}>
             {nextStage.name}<ArrowRightIcon size={16} aria-hidden="true"/></button>
-        </section> : <EsportsEmptyState title={pending.length ? "Result pending" : "No upcoming matches"}
-          description={pending.length ? undefined : "No matches are scheduled for this stage."}/>}
+        </section> : <EsportsEmptyState title={completedEvent ? "Tournament completed" : pending.length ? "Result pending" : "No upcoming matches"}
+          description={completedEvent ? "Final results and standings are available below." : pending.length ? undefined : "No matches are scheduled for this stage."}/>}
         {results[0]?.series && <section className={styles.feedLatest}>
           <h3><TrophyIcon size={16} aria-hidden="true"/>Latest result</h3>
           <CompetitionSeriesCard event={event} series={results[0].series} hideScores={hideScores} onInspect={inspectTeam} onInspectMatch={inspectMatch}/>

@@ -31,8 +31,11 @@ type Props={competitions?:PublishedCompetition[];game:GameId;events:CompletedEsp
 export function EsportsLiveDashboard({game,events,scheduledEvents,initial,competitions=[],feedTarget}:Props) {
   const {visibleFeeds,competitionFeeds,now,loading,refreshError}=useOfficialMatchState(game,initial);
   const [selectedFeedId, setSelectedFeedId] = useState(feedTarget?.event);
+  const feedPriority = (record: PublishedCompetition) =>
+    record.published.lifecycle?.matchLive ? 2
+      : (record.published.lifecycle?.phase ?? record.published.status) === "completed" ? 0 : 1;
   const rankedFeeds = [...competitionFeeds].sort((left, right) =>
-    Number(Boolean(right.published.lifecycle?.matchLive)) - Number(Boolean(left.published.lifecycle?.matchLive))
+    feedPriority(right) - feedPriority(left)
     || right.checkedAt.localeCompare(left.checkedAt));
   const featuredFeed = rankedFeeds.find(record => record.id === selectedFeedId) ?? rankedFeeds[0];
   const hasLiveFeed = Boolean(featuredFeed) || visibleFeeds.length > 0;

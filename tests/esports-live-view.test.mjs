@@ -5,7 +5,10 @@ import { competitionScorecard, competitionScorecardHref, competitionTeamMatches 
 import { competitionTeamProfile } from "../src/lib/esports/competition-team-profile.ts";
 import { competitionStageReport, competitionMatchReport, competitionPlayerReport } from "../src/lib/esports/competition-entity-report.ts";
 import { standingOutcomeColor, standingRouteBadge, standingsContext, standingsDividers } from "../src/lib/esports/standings-context.ts";
-import { standingsDisplayIssues } from "../src/lib/esports/competition-validation.mjs";
+import { standingsDisplayIssues, validateCompetition } from "../src/lib/esports/competition-validation.mjs";
+import { competitionLifecycle } from "../src/lib/esports/automation-lifecycle.mjs";
+import { competitionListingCategory } from "../src/lib/esports/competition-listing.ts";
+import { competitionCardPodium } from "../src/lib/esports/event-podium.ts";
 import { competitionPlayerRadars, competitionPointsByMap, competitionPointsByMatch } from "../src/lib/esports/competition-report-charts.ts";
 
 const now = Date.parse("2026-12-03T12:00:00Z");
@@ -361,4 +364,63 @@ test("Battle Royale playback entries stay out of the schedule without hiding a m
     ],
   }), "groups", null, now);
   assert.deepEqual(view.pending.map(row => row.id), ["actual-match"]);
+});
+
+test("completed events can stay on Live Feed until completedUntil while staying completed in listings and podiums", () => {
+  const sourceUrl = "https://esports.pubgmobile.com/";
+  const base = {
+    version: 1,
+    id: "pmgc-test-event",
+    game: "pubgm",
+    format: "battle-royale",
+    name: "PMGC Test Event",
+    startsOn: "2026-12-10",
+    endsOn: "2026-12-13",
+    status: "completed",
+    organizer: "PUBG Mobile Esports",
+    venue: "Bangkok",
+    prizePool: "USD 3000000",
+    sources: [{ url: sourceUrl, label: "Official", checkedAt: "2026-12-13T18:00:00Z" }],
+    evidence: [{ field: "status", quote: "Grand Finals concluded.", sourceUrl }],
+    teams: [
+      { id: "t1", name: "Team One", roster: [] },
+      { id: "t2", name: "Team Two", roster: [] },
+      { id: "t3", name: "Team Three", roster: [] },
+    ],
+    stages: [{ id: "finals", name: "Grand Finals", format: "Battle Royale", rules: [] }],
+    series: [],
+    brMatches: [],
+    standings: [{
+      stageId: "finals", throughMatch: 18, sourceUrl, rows: [
+        { teamId: "t1", rank: 1, played: 18, points: 170, wins: 3, eliminations: 95 },
+        { teamId: "t2", rank: 2, played: 18, points: 150, wins: 2, eliminations: 80 },
+        { teamId: "t3", rank: 3, played: 18, points: 140, wins: 1, eliminations: 75 },
+      ],
+    }],
+    podium: [
+      { id: "p1", rank: 1, teamId: "t1", prizeInr: 0 },
+      { id: "p2", rank: 2, teamId: "t2", prizeInr: 0 },
+      { id: "p3", rank: 3, teamId: "t3", prizeInr: 0 },
+    ],
+    awards: [],
+    coverage: "complete",
+    missing: [],
+    lifecycle: { stageId: "finals", editorStatus: { status: "completed", at: "2026-12-13T18:00:00Z" } },
+    liveFeed: { enabled: true, showLiveBadge: true, completedUntil: "2026-12-18T23:59:59+05:30" },
+  };
+
+  assert.deepEqual(validateCompetition(base), []);
+  assert.deepEqual(validateCompetition({ ...base, liveFeed: { enabled: true, showLiveBadge: false, completedUntil: null } }), []);
+  assert.match(validateCompetition({ ...base, liveFeed: { enabled: true, completedUntil: "2026-12-18T23:59:59" } }).join(), /Live Feed visibility/);
+
+  const activeWindow = competitionLifecycle(base, "2026-12-14T12:00:00Z");
+  assert.equal(activeWindow.phase, "completed");
+  assert.equal(activeWindow.feedVisible, true);
+  assert.equal(activeWindow.matchLive, false);
+  assert.equal(competitionListingCategory({ published: { ...base, lifecycle: { ...base.lifecycle, ...activeWindow } }, checkedAt: "2026-12-14T12:00:00Z" }), "past");
+  assert.deepEqual(competitionCardPodium({ ...base, lifecycle: { ...base.lifecycle, ...activeWindow } }).map(row => row.teamId), ["t1", "t2", "t3"]);
+
+  assert.equal(competitionLifecycle(base, "2026-12-19T00:00:00+05:30").feedVisible, false);
+  assert.equal(competitionLifecycle({ ...base, liveFeed: { enabled: true } }, "2026-12-14T12:00:00Z").feedVisible, false);
+  assert.equal(competitionLifecycle({ ...base, status: "cancelled", lifecycle: { editorStatus: { status: "cancelled", at: "2026-12-13T18:00:00Z" } } }, "2026-12-14T12:00:00Z").feedVisible, false);
 });

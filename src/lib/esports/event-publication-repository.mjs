@@ -284,8 +284,14 @@ export class EventPublicationRepository {
       select event.id,event.game,publication.published_at as "publishedAt",publication.canonical_path as "canonicalPath",
         case when $2 and jsonb_typeof(publication.document->'teams') = 'array'
           then jsonb_array_length(publication.document->'teams') end as "teamCount",
-        case when $3 and coalesce(publication.document#>>'{lifecycle,editorStatus,status}',
-          publication.document#>>'{lifecycle,sourceState}',publication.document->>'status') in ('completed','cancelled') then null
+        case when $3 and (
+            coalesce(publication.document#>>'{lifecycle,editorStatus,status}',
+              publication.document#>>'{lifecycle,sourceState}',publication.document->>'status') = 'cancelled'
+            or (coalesce(publication.document#>>'{lifecycle,editorStatus,status}',
+              publication.document#>>'{lifecycle,sourceState}',publication.document->>'status') = 'completed'
+              and not (publication.document#>>'{liveFeed,enabled}' = 'true'
+                and nullif(publication.document#>>'{liveFeed,completedUntil}', '') is not null))
+          ) then null
           when $3 then publication.document - '{statistics,teamStatistics,evidence,podium,awards}'::text[]
           when $2 and $4 then publication.document - '{series,brMatches,statistics,teamStatistics,matchStandings,fixtures,evidence}'::text[]
           when $2 then publication.document - '{teams,series,brMatches,standings,statistics,teamStatistics,matchStandings,fixtures,stages,evidence,podium}'::text[]

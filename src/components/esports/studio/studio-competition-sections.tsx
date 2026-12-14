@@ -12,7 +12,7 @@ import { competitionMetricLabel, competitionPlayerMetricColumns, competitionStat
 import { competitionStageBoards } from "@/lib/esports/competition-standings";
 import { competitionAwardRecipient, competitionRoster } from "@/lib/esports/competition-roster";
 import { broadcastEmbed } from "@/lib/esports/broadcast-embed";
-import { esportsDateTimeInput, formatEsportsDate, formatEsportsDateTime } from "@/lib/esports/date-time";
+import { esportsDateTimeInput, esportsIsoDay, formatEsportsDate, formatEsportsDateTime } from "@/lib/esports/date-time";
 import { youtubeVideoId } from "@/lib/esports/youtube";
 import { studioImageBackgrounds } from "@/lib/esports/studio-artwork";
 import { CompetitionLiveFeed } from "../competition-live-feed";
@@ -37,8 +37,13 @@ export function CompetitionLiveControls({ event, change, locked, now, checkedAt,
   const [selectedMatch, setSelectedMatch] = useState("");
   const state = competitionLifecycle(event, new Date(now).toISOString());
   const ongoing = state.phase === "ongoing";
-  const enabled = ongoing && event.liveFeed?.enabled !== false;
-  const badge = enabled && event.liveFeed?.showLiveBadge !== false;
+  const completed = state.phase === "completed";
+  const canToggleFeed = ongoing || completed;
+  const completedUntil = event.liveFeed?.completedUntil ?? null;
+  const hasFutureCompletedUntil = Boolean(completedUntil && Number.isFinite(Date.parse(completedUntil)) && Date.parse(completedUntil) > now);
+  const defaultCompletedUntil = `${esportsIsoDay(now + 4 * 86400000)}T23:59:59+05:30`;
+  const enabled = ongoing ? event.liveFeed?.enabled !== false : completed && event.liveFeed?.enabled === true && hasFutureCompletedUntil;
+  const badge = ongoing && enabled && event.liveFeed?.showLiveBadge !== false;
   const phase = { ongoing: "Ongoing", completed: "Completed", cancelled: "Cancelled", upcoming: "Upcoming", "schedule-ended": "Schedule ended" }[state.phase];
   const finished = new Set([...event.brMatches, ...(event.matchStandings ?? [])].map(match => match.id));
   const options = [
@@ -63,19 +68,34 @@ export function CompetitionLiveControls({ event, change, locked, now, checkedAt,
     <div className={styles.feedSettings}>
       <div className={styles.liveControls}><h5>Show on Live Feed</h5>
         <div className={s.feedToggle} role="group" aria-label="Show on Live Feed">
-          <StudioEditorButton aria-pressed={enabled} disabled={locked || !ongoing} onClick={() => { if (!enabled) change("liveFeed", { ...event.liveFeed, enabled: true }); }}>Show</StudioEditorButton>
-          <StudioEditorButton aria-pressed={!enabled} disabled={locked || !ongoing} onClick={() => { if (enabled) change("liveFeed", { enabled: false, showLiveBadge: false }); }}>Hide</StudioEditorButton>
+          <StudioEditorButton aria-pressed={enabled} disabled={locked || !canToggleFeed} onClick={() => {
+            if (!enabled) change("liveFeed", completed
+              ? { ...event.liveFeed, enabled: true, showLiveBadge: false, completedUntil: hasFutureCompletedUntil ? completedUntil : defaultCompletedUntil }
+              : { ...event.liveFeed, enabled: true });
+          }}>Show</StudioEditorButton>
+          <StudioEditorButton aria-pressed={!enabled} disabled={locked || !canToggleFeed} onClick={() => {
+            if (enabled) change("liveFeed", { enabled: false, showLiveBadge: false, ...(completed ? { completedUntil: null } : {}) });
+          }}>Hide</StudioEditorButton>
         </div>
       </div>
+      {completed && event.liveFeed?.enabled === true && <div className={styles.liveControls}>
+        <StudioEditorField label="Keep until (IST)">
+          <input type="datetime-local" disabled={locked} value={esportsDateTimeInput(completedUntil)}
+            onChange={e => change("liveFeed", {
+              ...event.liveFeed, enabled: true, showLiveBadge: false,
+              completedUntil: e.target.value ? `${e.target.value.length === 16 ? `${e.target.value}:00` : e.target.value}+05:30` : null,
+            })}/>
+        </StudioEditorField>
+      </div>}
       <div className={styles.liveControls}><h5>Show live badge</h5>
         <div className={s.feedToggle} role="group" aria-label="Show live badge">
-          <StudioEditorButton aria-pressed={badge} disabled={locked || !enabled} onClick={() => { if (!badge) change("liveFeed", { enabled, showLiveBadge: true }); }}>Show</StudioEditorButton>
-          <StudioEditorButton aria-pressed={!badge} disabled={locked || !enabled} onClick={() => { if (badge) change("liveFeed", { enabled, showLiveBadge: false }); }}>Hide</StudioEditorButton>
+          <StudioEditorButton aria-pressed={badge} disabled={locked || !ongoing || !enabled} onClick={() => { if (!badge) change("liveFeed", { ...event.liveFeed, enabled, showLiveBadge: true }); }}>Show</StudioEditorButton>
+          <StudioEditorButton aria-pressed={!badge} disabled={locked || !ongoing || !enabled} onClick={() => { if (badge) change("liveFeed", { ...event.liveFeed, enabled, showLiveBadge: false }); }}>Hide</StudioEditorButton>
         </div>
       </div>
-      {event.stages.length > 0 && <div className={styles.liveControls}><EsportsSelect label="Live Feed stage" value={state.stageId ?? ""} disabled={locked || !ongoing || liveMatch}
+      {event.stages.length > 0 && <div className={styles.liveControls}><EsportsSelect label="Live Feed stage" value={state.stageId ?? ""} disabled={locked || !canToggleFeed || liveMatch}
         options={event.stages.map(stage => ({ value: stage.id, label: stage.name }))}
-        onValueChange={id => { if (!locked && ongoing && id !== state.stageId) change("lifecycle", { ...event.lifecycle, stageId: id }); }}/></div>}
+        onValueChange={id => { if (!locked && canToggleFeed && id !== state.stageId) change("lifecycle", { ...event.lifecycle, stageId: id }); }}/></div>}
     </div>
     </StudioEditorCard>
     {ongoing && <StudioEditorCard title="Match status" actions={<StudioEditorButton onClick={onEditMatches}>Open Matches</StudioEditorButton>}>
@@ -96,6 +116,7 @@ export function CompetitionLiveControls({ event, change, locked, now, checkedAt,
       <StudioEditorFacts items={[
         { label: "Event status", value: phase },
         { label: "Feed visibility", value: state.feedVisible ? "Visible after publishing" : "Hidden" },
+        ...(completed && state.feedVisible && completedUntil ? [{ label: "Visible until", value: formatEsportsDateTime(completedUntil) }] : []),
         { label: "Live badge", value: state.matchLive ? "Live now" : badge ? "Awaiting live match" : "Hidden" },
         ...(state.matchState ? [{ label: "Match status", value: { live:"Live", break:"Break", "result-pending":"Result pending", completed:"Completed" }[state.matchState] }] : []),
       ]}/>

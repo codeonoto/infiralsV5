@@ -97,7 +97,7 @@ export type Competition = {
   teamStatistics?: { id: string; teamId: string; stageId: string; sourceUrl: string; metrics: Record<string, number | null> }[];
   metricOrder?: { player: string[]; team: string[] };
   liveUntil?: string | null;
-  liveFeed?: { enabled: boolean; showLiveBadge?: boolean };
+  liveFeed?: { enabled: boolean; showLiveBadge?: boolean; completedUntil?: string | null };
   articleLinks?: EventArticleLink[];
   importReceipts?: { reference: string; sourceUrl: string; checkedAt: string; digest: string; matches: number }[];
   lifecycle?: {
